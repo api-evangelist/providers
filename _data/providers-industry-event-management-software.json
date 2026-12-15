@@ -1,6 +1,6 @@
 {
- "total": 186,
- "shown": 186,
+ "total": 251,
+ "shown": 251,
  "limit": 1000,
  "bands": [
   {
@@ -8,9 +8,145 @@
    "label": "Exemplar",
    "range": "66.5+",
    "blurb": "Reference-quality API operations across every facet.",
-   "count": 7,
-   "shown": 7,
+   "count": 9,
+   "shown": 9,
    "providers": [
+    {
+     "name": "Wistia",
+     "slug": "wistia",
+     "description": "Wistia is an all-in-one video marketing platform for businesses that combines branded video hosting, webinars, video editing, webcam and screen recording, and deep viewer analytics for B2B marketing teams focused on lead generation, brand control, and content performance. Founded in 2006, Wistia is used by more than 425,000 businesses and integrates with major marketing automation and CRM platforms. Wistia ships an unusually complete developer surface for its category: a frozen evergreen Data API at https://api.wistia.com/v1 alongside a header-versioned modern API at https://api.wistia.com/modern with dated stable releases (2026-01), OpenAPI 3.1 descriptions made discoverable through an RFC 9727 api-catalog linkset, OAuth 2.0 with RFC 8414/9728 discovery and dynamic client registration, a hosted MCP server at https://api.wistia.com/mcp/api, a Go CLI, a Speakeasy-generated TypeScript SDK, and the Aurora `<wistia-player>` web component.",
+     "screenshot": "https://artifacts.apis.io/wistia/screenshots/wistia-2026-06-20T201532.png",
+     "score": 76.1,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 80.0,
+      "contract_quality": 65.8,
+      "contract_governance": 29.5,
+      "operational_transparency": 78.6,
+      "developer_ergonomics": 73.8,
+      "access_clarity": 100.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 33.3,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 2,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "fedramp",
+        "jurisdiction": "US"
+       }
+      ]
+     },
+     "agent_score": 56.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "three_quarters"
+     },
+     "rank": 1
+    },
+    {
+     "name": "GetResponse",
+     "slug": "getresponse",
+     "description": "GetResponse is an all-in-one marketing platform for email marketing, marketing automation, landing pages, websites, webinars, SMS, web push, ecommerce and content monetization, used by small businesses, marketers and enterprises. The GetResponse API v3 is a JSON REST API authenticated with an X-Auth-Token header carrying an API key prefixed with \"api-key \", or with OAuth 2.0. The provider publishes a machine-readable OpenAPI 3.0.0 describing 220 operations across 141 paths and 42 product areas — contacts, campaigns, newsletters, autoresponders, transactional email, SMS, forms and popups, landing pages, websites, webinars, workflows, imports, suppressions and a full ecommerce tree of shops, products, variants, categories, carts, orders and taxes. The spec is discoverable through an RFC 9727 API catalog at /.well-known/api-catalog, and GetResponse also publishes an llms.txt and its own Agent Skill for the public API. Enterprise customers run on the separate GetResponse MAX platform, which requires an additional X-Domain header.",
+     "screenshot": "https://artifacts.apis.io/getresponse/screenshots/getresponse-2026-06-20T181811.png",
+     "score": 74.3,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 89.3,
+      "contract_quality": 65.4,
+      "contract_governance": 18.2,
+      "operational_transparency": 54.8,
+      "developer_ergonomics": 74.4,
+      "access_clarity": 89.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Telecommunications",
+      "regime_id": "telecommunications",
+      "score": 38.3,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 53.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
+      "event_surface_described": "verified",
+      "agent_skills": "partial",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 2
+    },
     {
      "name": "Cvent Registration",
      "slug": "cvent-registration",
@@ -68,7 +204,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 1
+     "rank": 3
     },
     {
      "name": "Cvent",
@@ -127,7 +263,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 2
+     "rank": 4
     },
     {
      "name": "Connections",
@@ -185,7 +321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 3
+     "rank": 5
     },
     {
      "name": "Entergram",
@@ -244,7 +380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 4
+     "rank": 6
     },
     {
      "name": "Joinways",
@@ -310,7 +446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 5
+     "rank": 7
     },
     {
      "name": "agendaforge-app",
@@ -369,7 +505,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 6
+     "rank": 8
     },
     {
      "name": "Cvent Event Cloud",
@@ -428,7 +564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 7
+     "rank": 9
     }
    ],
    "open": true
@@ -438,9 +574,68 @@
    "label": "Strong",
    "range": "54.3 – 66.4",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 14,
-   "shown": 14,
+   "count": 19,
+   "shown": 19,
    "providers": [
+    {
+     "name": "GoToWebinar",
+     "slug": "gotowebinar",
+     "description": "GoToWebinar is GoTo's (formerly LogMeIn) webinar and virtual event platform. The GoToWebinar REST API lets developers create and manage webinars, organizers, registrants, attendees, sessions, panelists, co-organizers, polls, surveys, and recordings, and subscribe to real-time webhook events for registrant and webinar lifecycle activity.",
+     "screenshot": "https://artifacts.apis.io/gotowebinar/screenshots/gotowebinar-2026-06-20T182257.png",
+     "score": 65.5,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 71.4,
+      "contract_quality": 60.4,
+      "contract_governance": 31.8,
+      "operational_transparency": 50.0,
+      "developer_ergonomics": 54.1,
+      "access_clarity": 91.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 45.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 32.2,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "negotiable",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "derived",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "documented",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 10
+    },
     {
      "name": "Google Wallet",
      "slug": "google-wallet",
@@ -498,7 +693,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 8
+     "rank": 11
+    },
+    {
+     "name": "Cvent Hospitality Cloud",
+     "slug": "cvent-hospitality-cloud",
+     "description": "Cvent Hospitality Cloud is the hotel and venue product line of the Cvent Platform. It includes the Cvent Supplier Network (the marketplace connecting event planners with hotels and venues for RFPs and bookings), Passkey (hotel room block and housing management), Venue Sourcing (venue search and discovery), and Sales & Catering (booking management, catering, and contracts). Programmatic access is delivered primarily through the Passkey RegLink REST APIs (with legacy SOAP and URL-based options) and the unified Cvent Platform REST API. Authentication uses OAuth 2.0 client credentials with the token endpoint at api-platform.cvent.com/ea/oauth2/token.",
+     "screenshot": "https://artifacts.apis.io/cvent-hospitality-cloud/screenshots/cvent-hospitality-cloud-2026-06-20T175403.png",
+     "score": 64.2,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 80.0,
+      "contract_quality": 65.2,
+      "contract_governance": 31.8,
+      "operational_transparency": 69.0,
+      "developer_ergonomics": 71.5,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 57.9,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "verified",
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "paginated",
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 12
     },
     {
      "name": "Cvent Social Tables",
@@ -557,7 +811,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 9
+     "rank": 13
+    },
+    {
+     "name": "Sequel",
+     "slug": "sequel",
+     "description": "Sequel is a webinar and virtual-event platform for data-driven marketing teams. It runs live, simulive, and on-demand event experiences directly on a company's own domain, capturing unified first-party engagement data (watch time, polls, questions, CTA clicks) and syncing it to CRMs like Salesforce, HubSpot, Marketo, and Pardot. Sequel exposes a REST API (the Introvoke API) for managing companies, events, presenters, organizers, registrants, networking hubs, customization/theming, analytics, simulive video, MediaHub assets, and webhooks, plus pre-built embeddable video/networking components, a JavaScript SDK, and an official hosted MCP server that gives AI agents read access to webinar transcripts for content repurposing.",
+     "screenshot": "https://artifacts.apis.io/sequel/screenshots/sequel-2026-08-17T081812.png",
+     "score": 63.6,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 56.6,
+      "contract_governance": 18.2,
+      "operational_transparency": 40.5,
+      "developer_ergonomics": 61.0,
+      "access_clarity": 95.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 33.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 50.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 14
     },
     {
      "name": "Swoogo",
@@ -623,7 +936,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 15
     },
     {
      "name": "Erxes",
@@ -682,7 +995,7 @@
       "oss_agent_tooling": "na",
       "cli": "full"
      },
-     "rank": 11
+     "rank": 16
     },
     {
      "name": "Hiver",
@@ -741,7 +1054,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 17
     },
     {
      "name": "CM.com",
@@ -800,7 +1113,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 18
     },
     {
      "name": "Airmeet",
@@ -866,7 +1179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 19
     },
     {
      "name": "EventX",
@@ -932,7 +1245,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 20
     },
     {
      "name": "ROLLER",
@@ -991,7 +1304,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 21
     },
     {
      "name": "Supaglue",
@@ -1050,7 +1363,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 22
     },
     {
      "name": "NinjaOne",
@@ -1109,7 +1422,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 23
+    },
+    {
+     "name": "Zoom",
+     "slug": "zoom",
+     "description": "Zoom is a communications platform that allows users to connect with video, audio, phone, and chat. The Zoom API provides programmatic access to Zoom's core features including meetings, webinars, recordings, users, and more.",
+     "screenshot": "https://artifacts.apis.io/zoom/screenshots/zoom-2026-06-20T165938.png",
+     "score": 56.8,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 80.0,
+      "contract_quality": 68.1,
+      "contract_governance": 13.6,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 63.3,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 40.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 56.8,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "partial",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": true,
+      "cli": "na"
+     },
+     "rank": 24
     },
     {
      "name": "EventsAir",
@@ -1167,7 +1539,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 25
     },
     {
      "name": "Active Network",
@@ -1226,7 +1598,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 26
+    },
+    {
+     "name": "WebinarJam",
+     "slug": "webinarjam",
+     "description": "WebinarJam is a live webinar platform for marketing, training, and sales events, while its sibling product EverWebinar provides automated and evergreen webinar replays. Both are published by Genesis Digital LLC and share one REST API that lets integrators list webinars, read webinar detail including schedules, presenters and custom registration fields, register attendees, pull registrant and attendee analytics, and unsubscribe leads. Every operation is a POST carrying a single account-wide 64-character api_key form field over TLS, with separate /webinarjam and /everwebinar base paths on api.webinarjam.com. API access requires a paid subscription plus an application approved by WebinarJam. No OpenAPI, AsyncAPI, MCP server or SDK is published; the reference is a human help centre and outbound custom webhooks are the only event surface.",
+     "screenshot": "https://artifacts.apis.io/webinarjam/screenshots/webinarjam-2026-06-20T201333.png",
+     "score": 56.0,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 39.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 40.5,
+      "developer_ergonomics": 57.6,
+      "access_clarity": 93.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 23.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 25.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 27
     },
     {
      "name": "Serval",
@@ -1285,7 +1716,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 21
+     "rank": 28
     }
    ],
    "open": true
@@ -1295,8 +1726,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 33,
-   "shown": 33,
+   "count": 38,
+   "shown": 38,
    "providers": [
     {
      "name": "viagogo",
@@ -1355,7 +1786,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 29
     },
     {
      "name": "Banzai",
@@ -1421,7 +1852,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 30
     },
     {
      "name": "StubHub",
@@ -1480,7 +1911,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 31
     },
     {
      "name": "Zayo",
@@ -1539,7 +1970,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 32
+    },
+    {
+     "name": "Zoho Meeting",
+     "slug": "zoho-meeting",
+     "description": "Zoho Meeting is an online meeting, video conferencing, and webinar platform from Zoho that lets teams host secure meetings, presentations, and recorded webinars from any device. The Zoho Meeting REST API enables programmatic scheduling, management, and reporting of meetings and webinars, including registrant handling and session lifecycle. Authentication uses Zoho's OAuth 2.0 (Zoho-oauthtoken) with domain-specific API endpoints.",
+     "screenshot": "https://artifacts.apis.io/zoho-meeting/screenshots/zoho-meeting-2026-06-20T201943.png",
+     "score": 51.5,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 83.9,
+      "contract_quality": 30.1,
+      "contract_governance": 22.0,
+      "operational_transparency": 28.6,
+      "developer_ergonomics": 57.6,
+      "access_clarity": 66.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 45.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 33
     },
     {
      "name": "Demio",
@@ -1605,7 +2095,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 34
     },
     {
      "name": "Events.com",
@@ -1664,7 +2154,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 35
     },
     {
      "name": "Unlock Protocol",
@@ -1723,7 +2213,132 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 36
+    },
+    {
+     "name": "Goldcast",
+     "slug": "goldcast",
+     "description": "Goldcast is an AI‑first video content platform that enables B2B companies to create, host, and manage webinars, virtual events, and on‑demand video experiences. Leveraging AI, Goldcast offers tools for content repurposing, automated highlights, analytics, and integration with marketing workflows, helping businesses engage audiences at scale.",
+     "screenshot": "https://artifacts.apis.io/goldcast/screenshots/goldcast-2026-11-03T132916.png",
+     "score": 48.8,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 39.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 48.8,
+      "access_clarity": 63.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 27.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 19.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 37
+    },
+    {
+     "name": "EasyWebinar",
+     "slug": "easywebinar",
+     "description": "EasyWebinar is a live and automated webinar platform for course creators, marketers, coaches and enterprise teams, combining live webinars, automated/simulive and evergreen webinars, an AI webinar funnel builder, EasyCast multistreaming to YouTube, LinkedIn, Facebook and custom RTMP destinations, built-in checkout for paid webinars, and Easy Suite — a native CRM with lead scoring, email sequences and automated follow-up. The platform scales to 100,000 live attendees on Dolby OptiView (Millicast) WebRTC infrastructure and is SOC 2 Type II certified (audited by Scrut Automation) with GDPR controls, SAML 2.0 SSO and SCIM provisioning on the Enterprise tier. EasyWebinar publicly serves an OAuth 2.0 / OpenID Connect authorization server at app.easywebinar.com and markets a REST API and webhooks covering registration, attendance, lead data, CRM sync and event lifecycle events — but that API is a Scale-plan and Enterprise entitlement, and no public reference, OpenAPI or webhook catalogue is published.",
+     "screenshot": "https://artifacts.apis.io/easywebinar/screenshots/easywebinar-2026-08-17T080912.png",
+     "score": 48.5,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 44.2,
+      "contract_governance": 18.2,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 93.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 33.3,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 32.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 38
     },
     {
      "name": "Bandsintown",
@@ -1782,7 +2397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 39
     },
     {
      "name": "Gleap",
@@ -1841,7 +2456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 40
     },
     {
      "name": "Eventship",
@@ -1899,7 +2514,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 41
     },
     {
      "name": "vivenu",
@@ -1965,7 +2580,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 42
     },
     {
      "name": "Udesk",
@@ -2024,7 +2639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 43
     },
     {
      "name": "konfetti",
@@ -2083,7 +2698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 44
     },
     {
      "name": "Tickets.dev",
@@ -2141,7 +2756,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 45
+    },
+    {
+     "name": "soundchecklive-io",
+     "slug": "soundchecklive-io",
+     "description": "Soundcheck Live provides crew management and event staffing software for live events, enabling production companies, entertainment agencies, and bands to coordinate crews, equipment, venues, and show schedules from load‑in through settlement. Built by musicians for the live‑events ecosystem, the platform offers scheduling, run‑of‑show sharing, payment processing, and a unified workspace to streamline operations and grow careers.",
+     "screenshot": "https://artifacts.apis.io/soundchecklive-io/screenshots/soundchecklive-io-2026-11-03T143546.png",
+     "score": 44.9,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 68.3,
+      "contract_quality": 21.1,
+      "contract_governance": 22.0,
+      "operational_transparency": 42.9,
+      "developer_ergonomics": 41.2,
+      "access_clarity": 74.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 24.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 41.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": false
+     },
+     "rank": 46
     },
     {
      "name": "Tidio",
@@ -2200,7 +2874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 47
     },
     {
      "name": "Atera",
@@ -2259,7 +2933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 48
     },
     {
      "name": "Eventbrite",
@@ -2318,7 +2992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 49
     },
     {
      "name": "31huiyi",
@@ -2377,7 +3051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 50
     },
     {
      "name": "Fever",
@@ -2436,7 +3110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 51
     },
     {
      "name": "On24",
@@ -2502,7 +3176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 52
     },
     {
      "name": "Arctic Wolf",
@@ -2561,7 +3235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 53
     },
     {
      "name": "Gorgias",
@@ -2620,7 +3294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 54
     },
     {
      "name": "TempGuru",
@@ -2678,7 +3352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 55
     },
     {
      "name": "Dispatch Tickets",
@@ -2736,7 +3410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 56
     },
     {
      "name": "JamBase",
@@ -2795,7 +3469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 57
     },
     {
      "name": "Splash",
@@ -2854,7 +3528,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 58
     },
     {
      "name": "TicketsData",
@@ -2913,7 +3587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 59
     },
     {
      "name": "hubilo",
@@ -2972,7 +3646,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 60
     },
     {
      "name": "Howler",
@@ -3031,7 +3705,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 61
     },
     {
      "name": "SeatGeek",
@@ -3090,7 +3764,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 62
     },
     {
      "name": "Ticketmaster",
@@ -3149,7 +3823,76 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 63
+    },
+    {
+     "name": "MyHuiban",
+     "slug": "myhuiban-com",
+     "description": "MyHuiban operates a conference and journal indexing platform that aggregates CFP deadlines, rankings, and researcher data across computer science venues. It provides tools for browsing conferences, journals, and fields, offers email alerts, deadline reminders, and a comparison feature for side‑by‑side venue analysis. The service supports multiple languages and supplies an API for developers to access conference data programmatically.",
+     "score": 40.6,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 76.8,
+      "contract_quality": 70.0,
+      "contract_governance": 35.6,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 19.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 26.5,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 2,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "ccpa",
+        "jurisdiction": "US"
+       }
+      ]
+     },
+     "agent_score": 36.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 64
     },
     {
      "name": "Sobot",
@@ -3208,7 +3951,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 65
     },
     {
      "name": "Tickitto",
@@ -3267,7 +4010,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 66
     }
    ]
   },
@@ -3276,8 +4019,8 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 41,
-   "shown": 41,
+   "count": 48,
+   "shown": 48,
    "providers": [
     {
      "name": "TicTacTrip",
@@ -3336,7 +4079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 67
     },
     {
      "name": "Event Escapes",
@@ -3394,7 +4137,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 56
+     "rank": 68
     },
     {
      "name": "Guidebook",
@@ -3464,7 +4207,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 69
     },
     {
      "name": "RunSignup",
@@ -3523,7 +4266,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 70
     },
     {
      "name": "Attendease",
@@ -3582,7 +4325,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 71
     },
     {
      "name": "Ticker",
@@ -3640,7 +4383,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 60
+     "rank": 72
     },
     {
      "name": "Pavoot",
@@ -3699,7 +4442,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 73
     },
     {
      "name": "Gatsby",
@@ -3758,7 +4501,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 74
     },
     {
      "name": "Eventzilla",
@@ -3817,7 +4560,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 75
     },
     {
      "name": "Keyper",
@@ -3876,7 +4619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 76
     },
     {
      "name": "Luma",
@@ -3935,7 +4678,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 77
+    },
+    {
+     "name": "MedCE Hub",
+     "slug": "medcehub",
+     "description": "MedCE Hub provides a searchable directory of CME (Continuing Medical Education) and CE (Continuing Education) conferences across the United States for physicians, nurse practitioners, nurses, veterinarians, pharmacists, and other health professionals. The site aggregates official conference information, licensing requirements, and CE credit details, linking to source organizers and offering tools such as a multi‑state CE planner and conference finder. All data is regularly verified by the editorial team.",
+     "screenshot": "https://artifacts.apis.io/medcehub/screenshots/medcehub-2026-12-08T230539.png",
+     "score": 35.9,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 64.6,
+      "contract_governance": 22.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 15.6,
+      "access_clarity": 34.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 10.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 20.1,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": "na",
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 78
     },
     {
      "name": "Incident IQ",
@@ -3994,7 +4796,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 79
+    },
+    {
+     "name": "ConferenceGrid",
+     "slug": "conferencegrid-com",
+     "description": "ConferenceGrid is a conference database and conference-intelligence service for B2B sales, marketing and event teams. It lets you look up any company and see every conference it sponsors, exhibits at or speaks at, across thousands of upcoming conferences, trade shows, expos and summits worldwide. Speakers, sponsors and exhibitors are first-class records in one graph, and tracking features (Slack alerts, call-for-speakers deadlines, company presence across editions) are free during beta. It also publishes a read-only remote MCP server at https://conferencegrid.com/api/mcp so Claude, ChatGPT and other clients can query the catalogue after signing in with OAuth 2.1 and PKCE. No API key is needed.",
+     "score": 35.2,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 37.2,
+      "access_clarity": 68.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 24.2,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 80
     },
     {
      "name": "Codebase",
@@ -4053,7 +4913,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 81
+    },
+    {
+     "name": "High Performance Software Foundation",
+     "slug": "hpsf",
+     "description": "The High Performance Software Foundation (HPSF) is a Linux Foundation project and neutral hub for open source high performance computing software, founded in 2024 and governed by a Governing Board, a Technical Advisory Council (TAC) and an Outreach Committee. HPSF hosts and supports a portable core software stack for HPC - including Spack, Kokkos, Apptainer, E4S, HPX, Charliecloud, Chapel, Viskores, Flux Framework and Wi4MPI - across Core, Established and Emerging project stages, and runs HPSFcon alongside a presence at SC and CppCon. Organizations join at Premier, General or Associate tier; projects apply to the TAC. HPSF publishes no developer program and ships no SDKs, but hpsf.io is a machine-readable surface in its own right: it serves an RFC 9727 /.well-known/api-catalog linkset, an llms.txt, a Content-Signal AI usage preference in robots.txt, and two live OpenAPI documents describing a publicly callable events API covering HPSF conferences, venues, organizers and event taxonomies. The WordPress wp/v2 content routes are advertised in the namespace list but are disabled on this installation.",
+     "screenshot": "https://artifacts.apis.io/hpsf/screenshots/hpsf-2026-06-20T182854.png",
+     "score": 34.9,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 45.3,
+      "contract_governance": 18.2,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 36.6,
+      "access_clarity": 36.2
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 28.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "documented",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "partial",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 82
     },
     {
      "name": "DICE",
@@ -4112,7 +5031,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 83
     },
     {
      "name": "Disco",
@@ -4171,7 +5090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 84
     },
     {
      "name": "RainFocus",
@@ -4230,7 +5149,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 85
     },
     {
      "name": "RingCentral Events",
@@ -4289,7 +5208,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 86
     },
     {
      "name": "Cinemark Holdings",
@@ -4348,7 +5267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 87
     },
     {
      "name": "PIQOD",
@@ -4406,7 +5325,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 88
+    },
+    {
+     "name": "atVenu",
+     "slug": "atvenu",
+     "description": "atVenu provides an all‑in‑one payment and commerce platform for live events, enabling venues, festivals, artists, and pop‑up experiences to sell merchandise, food, beverage, tickets and services through a unified POS system. The solution supports mobile ordering, promotions, inventory management, and integrates with existing ticketing and CRM tools, aiming to streamline revenue streams for transient event operators.",
+     "screenshot": "https://artifacts.apis.io/atvenu/screenshots/atvenu-2026-10-11T100804.png",
+     "score": 33.3,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 29.4,
+      "contract_governance": 35.6,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 39.5,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 17.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 16.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 89
     },
     {
      "name": "XP",
@@ -4464,7 +5442,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 90
     },
     {
      "name": "Regal Entertainment Group",
@@ -4523,7 +5501,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 91
     },
     {
      "name": "BlaBlaCar Bus API",
@@ -4582,7 +5560,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 92
     },
     {
      "name": "AddCal",
@@ -4641,7 +5619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 93
     },
     {
      "name": "ConfBuilder",
@@ -4699,7 +5677,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 94
     },
     {
      "name": "AMC Entertainment Holdings",
@@ -4758,7 +5736,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 95
     },
     {
      "name": "Hudl",
@@ -4817,7 +5795,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 96
     },
     {
      "name": "Accelevents",
@@ -4876,7 +5854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 97
     },
     {
      "name": "Fevo",
@@ -4935,7 +5913,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 98
     },
     {
      "name": "Ticket Tailor",
@@ -4994,7 +5972,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 99
     },
     {
      "name": "Freshdesk",
@@ -5053,7 +6031,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 100
+    },
+    {
+     "name": "Brella",
+     "slug": "brella",
+     "description": "Brella is an event networking and engagement platform for conferences, trade shows, livestreams, and hybrid events, best known for AI-powered attendee matchmaking and one-to-one meeting booking. Organizers manage events, attendees, speakers, sponsors, schedules, and networking through the Brella web and mobile apps. Brella exposes a documented public REST Integration API and outbound webhooks so organizers can read event data (events, attendees, speakers, sponsors, timeslots, invites) and sync it to registration, CRM, and analytics tools. API access is gated - an organization admin generates an API key from the Brella admin panel after the integration feature is enabled for the account.",
+     "screenshot": "https://artifacts.apis.io/brella/screenshots/brella-2026-07-25T203750.png",
+     "score": 29.7,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 55.1,
+      "contract_governance": 13.6,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 31.4,
+      "access_clarity": 4.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 5.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 23.7,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "na",
+      "error_semantics": false,
+      "openapi_examples": "partial",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 101
+    },
+    {
+     "name": "Crowdcast",
+     "slug": "crowdcast",
+     "description": "Crowdcast is a live video platform that enables creators, businesses, and communities to host webinars, workshops, and virtual events. It offers integrated tools for audience interaction, ticketing, and analytics, supporting millions of attendees worldwide. The service provides a seamless experience for both presenters and participants, with features like live chat, Q&A, polls, and customizable branding.",
+     "screenshot": "https://artifacts.apis.io/crowdcast/screenshots/crowdcast-2026-11-03T125700.png",
+     "score": 29.6,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 39.5,
+      "access_clarity": 66.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 102
     },
     {
      "name": "National Hockey League",
@@ -5112,7 +6208,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 103
     },
     {
      "name": "Anyroad",
@@ -5171,7 +6267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 104
     },
     {
      "name": "TicketSpice",
@@ -5230,7 +6326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 105
     },
     {
      "name": "Trainline",
@@ -5289,7 +6385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 106
     },
     {
      "name": "Atomtickets",
@@ -5348,7 +6444,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 107
     },
     {
      "name": "Tito",
@@ -5407,7 +6503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 108
     },
     {
      "name": "The Ticket Fairy",
@@ -5466,7 +6562,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 91
+     "rank": 109
     },
     {
      "name": "CultureLib",
@@ -5524,7 +6620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 110
     },
     {
      "name": "Humanitix",
@@ -5583,7 +6679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 111
     },
     {
      "name": "Brushfire",
@@ -5642,7 +6738,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 112
+    },
+    {
+     "name": "setlist.fm",
+     "slug": "setlist-fm",
+     "description": "setlist.fm is a concert setlist database providing a REST API for accessing setlists, searching by artist or venue, tracking tour dates, and accessing live music performance data. The API supports JSON and XML responses, uses MusicBrainz IDs for artist identification, and provides endpoints for artists, venues, cities, countries, and user attendance data.",
+     "screenshot": "https://artifacts.apis.io/setlist-fm/screenshots/setlist-fm-2026-06-20T193734.png",
+     "score": 26.7,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 50.8,
+      "contract_governance": 9.8,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 22.1,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 5.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 34.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "na",
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 113
     },
     {
      "name": "Live Nation",
@@ -5701,7 +6856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 114
     }
    ]
   },
@@ -5710,8 +6865,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 53,
-   "shown": 53,
+   "count": 73,
+   "shown": 73,
    "providers": [
     {
      "name": "Eventify",
@@ -5769,7 +6924,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 115
     },
     {
      "name": "Event Synoptic",
@@ -5827,7 +6982,65 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 97
+     "rank": 116
+    },
+    {
+     "name": "swsh",
+     "slug": "swsh",
+     "description": "SWSH is a fan‑engagement platform for live events that lets organizers collect, share, and monetize photo and video content from attendees. The service provides albums, real‑time photo labeling, webhook subscriptions, and a TypeScript SDK with an OpenAPI spec. Backed by a $4M seed round, SWSH serves major festivals, sports teams, and artists, offering both free consumer plans and paid business tiers with advanced moderation and branding features.",
+     "score": 25.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 65.0,
+      "contract_quality": 55.5,
+      "contract_governance": 22.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 24.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 117
     },
     {
      "name": "Race Entry",
@@ -5886,7 +7099,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 118
     },
     {
      "name": "FlixBus",
@@ -5945,7 +7158,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 119
     },
     {
      "name": "Meow Wolf",
@@ -6004,7 +7217,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 120
+    },
+    {
+     "name": "ReactLive",
+     "slug": "reactlive-com",
+     "description": "ReactLive provides AI‑powered live event transcription, translation, and summarisation. It captures every audience question, generates real‑time captions in 50+ languages, and delivers a full report shortly after the session, enabling seamless audience engagement and post‑event insights.",
+     "score": 24.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 32.6,
+      "access_clarity": 51.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 121
     },
     {
      "name": "SimpleTix",
@@ -6063,7 +7334,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 122
     },
     {
      "name": "VolunteerLocal",
@@ -6122,7 +7393,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 123
     },
     {
      "name": "Live Nation Entertainment",
@@ -6181,7 +7452,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 124
     },
     {
      "name": "SuperProfile",
@@ -6239,7 +7510,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 104
+     "rank": 125
     },
     {
      "name": "Tildei",
@@ -6298,7 +7569,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 126
+    },
+    {
+     "name": "Ultiplace",
+     "slug": "ultiplace-com",
+     "description": "Ultiplace is a French platform that provides a comprehensive directory of professional trade shows and virtual exhibitions created with AI. It offers users the ability to generate, explore, and attend both physical and immersive 2D/3D virtual salons across various sectors such as technology, health, education, and industry. The service includes AI‑driven salon creation, searchable event listings, and tools for organizers to manage stands and networking, all accessible via a free visitor account.",
+     "score": 23.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 0.0,
+      "contract_governance": 4.5,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 44.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 22.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 127
     },
     {
      "name": "Tessitura",
@@ -6357,7 +7686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 128
     },
     {
      "name": "HeadOut",
@@ -6416,7 +7745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 129
     },
     {
      "name": "Charter Communications",
@@ -6475,7 +7804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 130
     },
     {
      "name": "Cuseum",
@@ -6534,7 +7863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 131
     },
     {
      "name": "Launchmetrics",
@@ -6593,7 +7922,73 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 132
+    },
+    {
+     "name": "Fun Friday",
+     "slug": "funfriday-work",
+     "description": "Fun Friday provides free online team‑building games for remote and hybrid teams. Users join a room code to play trivia, drawing, guessing and other interactive activities that run directly in the browser with no downloads. The platform offers over twenty‑three activity types, seasonal events, and customizable settings for icebreakers, happy hours, and virtual happy‑hour games, helping teams stay engaged and connected across distances.",
+     "screenshot": "https://artifacts.apis.io/funfriday-work/screenshots/funfriday-work-2026-12-08T211053.png",
+     "score": 22.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 76.7,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 36.2
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 24.5,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 9.9,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "platform",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": true,
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 133
     },
     {
      "name": "Seated",
@@ -6652,7 +8047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 134
     },
     {
      "name": "Swapcard",
@@ -6711,7 +8106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 135
     },
     {
      "name": "Bizzabo",
@@ -6770,7 +8165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 136
     },
     {
      "name": "Boompop",
@@ -6829,7 +8224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 137
     },
     {
      "name": "Fotify",
@@ -6888,7 +8283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 138
     },
     {
      "name": "Satisfi Labs",
@@ -6947,7 +8342,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 139
+    },
+    {
+     "name": "Web Summit",
+     "slug": "web-summit",
+     "description": "Web Summit is one of the world's largest technology conferences, held annually in Lisbon, Portugal each November. Founded in 2009, it attracts over 70,000 attendees including founders, investors, policymakers, and executives. Web Summit operates a proprietary event technology platform using data analytics and network science to facilitate attendee connections and meeting scheduling. The organization also runs Collision (Toronto), RISE (Hong Kong), Web Summit Rio, Web Summit Qatar, and Web Summit Vancouver.",
+     "screenshot": "https://artifacts.apis.io/web-summit/screenshots/web-summit-2026-06-20T201325.png",
+     "score": 18.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 60.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 11.9,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 140
+    },
+    {
+     "name": "Boingo Wireless",
+     "slug": "boingo-wireless",
+     "description": "Boingo Wireless designs, builds and operates wireless networks, offering converged 5G, DAS, small cell, Wi‑Fi, private 5G, tower and public‑safety solutions. It provides these services to venues and properties such as airports, sports stadiums, hospitals, military bases, commercial real‑estate and multifamily communities. The company tailors connectivity to the operational needs of each environment to enable reliable, high‑speed wireless access.",
+     "screenshot": "https://artifacts.apis.io/boingo-wireless/screenshots/boingo-wireless-2026-11-03T122125.png",
+     "score": 18.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 19.5,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 141
     },
     {
      "name": "Jupiter Signup",
@@ -7006,7 +8519,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 142
+    },
+    {
+     "name": "Circa",
+     "slug": "circa",
+     "description": "Circa is an event planning platform that helps planners manage tens to thousands of events efficiently. It offers a comprehensive suite of tools for event request forms, customizable calendars, and streamlined workflows, aiming to reduce stress and boost productivity for event professionals worldwide. The platform provides a free trial and is trusted by many organizations for its scalable, user‑friendly solution.",
+     "score": 17.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 48.5
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 143
     },
     {
      "name": "Tickadoo",
@@ -7064,7 +8635,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 144
     },
     {
      "name": "Easol",
@@ -7123,7 +8694,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 145
     },
     {
      "name": "Tiqets",
@@ -7181,7 +8752,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 146
     },
     {
      "name": "Risotto",
@@ -7240,7 +8811,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 147
+    },
+    {
+     "name": "AdvisorIQ",
+     "slug": "advisoriq-com",
+     "description": "AdvisorIQ provides free, independent continuing education for U.S. financial advisors, offering live webinars, on-demand replays, and a comprehensive CE tracker. As of Oct 31 2026, it tracks CE requirements for 17 designations across 25 jurisdictions, delivering up-to-date compliance deadlines, designation-specific calculators, and a searchable directory of RIAs. All content is sponsored but remains editorially independent, with no product pitches. The platform also supplies research articles, succession resources, and tools to help advisors manage their practice.",
+     "screenshot": "https://artifacts.apis.io/advisoriq-com/screenshots/advisoriq-com-2026-12-08T091301.png",
+     "score": 16.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 80.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 7.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 4.3,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": false
+     },
+     "rank": 148
+    },
+    {
+     "name": "Peerspace",
+     "slug": "peerspace",
+     "description": "Peerspace is an online marketplace for booking unique venues and spaces by the hour — event spaces, meeting rooms, photo and film studios, production locations, and unconventional rooms and residences — connecting space owners (hosts) with people who need distinctive locations for events, meetings, photo shoots, and productions. Surfaced as a portfolio company of gv and added to the API Evangelist network. Peerspace operates a consumer marketplace with web and mobile apps but does not publish a public developer API; this profile captures its public identity, security posture, and legal and support surface.",
+     "screenshot": "https://artifacts.apis.io/peerspace/screenshots/peerspace-2026-09-02T150947.png",
+     "score": 16.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 149
     },
     {
      "name": "Kundo",
@@ -7299,7 +8988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 150
     },
     {
      "name": "CommitChange",
@@ -7358,7 +9047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 151
     },
     {
      "name": "Gametime",
@@ -7417,7 +9106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 152
     },
     {
      "name": "Globaltix",
@@ -7476,7 +9165,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 153
+    },
+    {
+     "name": "Brandlive",
+     "slug": "brandlive",
+     "description": "Brandlive provides a video streaming platform for businesses, enabling live town halls, video podcasts, on‑demand content, and interactive virtual events. Their solutions include BrandTV®, a streaming service, and Brandlive Studios for high‑production video creation. Serving enterprises such as Nike, Cognizant, Pfizer, and Shopify, Brandlive helps companies inject creativity into internal communications and external audiences, turning ordinary meetings into engaging, broadcast‑quality experiences.",
+     "screenshot": "https://artifacts.apis.io/brandlive/screenshots/brandlive-2026-11-03T122504.png",
+     "score": 15.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 69.6,
+      "contract_quality": 11.7,
+      "contract_governance": 15.9,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 14.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 8.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 14.5,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 154
+    },
+    {
+     "name": "Beatport",
+     "slug": "beatport",
+     "description": "Beatport is the leading online music store and streaming platform for electronic dance music DJs and producers, founded in 2004 and headquartered in Denver, Colorado. Beatport sells high-quality downloads (lossless WAV, AIFF, and FLAC, plus AAC) of tracks, releases, and DJ tools across more than 150 electronic genres, and operates a subscription streaming tier — Beatport Streaming — that delivers catalog tracks directly into supported DJ applications and hardware including Pioneer DJ rekordbox, Serato DJ Pro, Denon DJ Engine DJ, Algoriddim djay, Virtual DJ, Traktor, and others through integration partners. The Beatport Group also operates Beatsource (open- format DJ streaming and download store), DJCity (open-format record pool), Beatport LINK and Beatsource LINK (in-app streaming for DJ software), BeatportAmp (distribution and rights management for labels, formerly Ampsuite), Plugin Boutique (audio software and plugin marketplace), Loopcloud (sample subscription for producers), Label Radar (demo submission), Beatport Live (live events and streaming), Beatportal (editorial and media), and the International Music Summit (IMS) industry conference. The company reports ten million registered users, eighty thousand labels, four hundred thousand artists, and four hundred million USD paid out to rights holders since launch. Beatport operates a v4 REST API at api.beatport.com governed by OAuth 2.0 (authorization-code grant) with an interactive Swagger-UI developer portal at /v4/docs/; access is gated to approved partners through the Beatport Partner Portal, and there is no public client-credentials tier for general developers. The API exposes the Beatport catalog (tracks, releases, artists, labels, genres, sub-genres, charts, playlists, my-beatport collections, holds, and DJ-oriented search filters such as BPM, key, and released-date) and is the same surface that powers the public beatport.com applications and third-party DJ-software integrations. Beatport does not publish a downloadable OpenAPI document, an official SDK, or a CLI; partner integration is brokered case-by-case through the Partner Portal and the business-development team.",
+     "screenshot": "https://artifacts.apis.io/beatport/screenshots/beatport-2026-07-25T202559.png",
+     "score": 15.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 58.9,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 17.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 7.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 155
     },
     {
      "name": "Ingresse",
@@ -7535,7 +9342,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 156
+    },
+    {
+     "name": "PartySlate",
+     "slug": "partyslate",
+     "description": "PartySlate is a Chicago-based dual marketplace and SaaS platform for the events industry, connecting people planning weddings, galas, corporate events, birthdays, and holiday parties with the leading venues, event professionals, and vendors across the country. The photo-rich platform lets vendors showcase their work through millions of real event photos, build networks of industry partners, and connect directly with prospective clients, while PartySlate Pro provides venues, planners, and vendors an AI-powered SaaS suite to organize, search, and share their photo portfolios with Canva integration and content-management tools built for events. No public developer API or documentation surface was found during enrichment.",
+     "screenshot": "https://artifacts.apis.io/partyslate/screenshots/partyslate-2026-08-07T191517.png",
+     "score": 14.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 14.0,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 157
     },
     {
      "name": "Liftopia",
@@ -7594,7 +9460,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 158
+    },
+    {
+     "name": "Venue",
+     "slug": "venue",
+     "description": "Venue is an all-in-one internal communications platform that makes it easy for teams to host, organize, and share all hands, webinars, AMAs, and fireside chats. It combines HD live streaming, recording, automatic transcription and summarization, branded Q&A, engagement tracking, and Channels for centralizing events and videos. Aimed at internal comms and employer-brand teams at companies like Shopify, PwC, Wealthsimple, and Yelp, Venue is a Toronto-based, Accel- and Y Combinator-backed productivity company. As of this enrichment pass Venue publishes no public developer API, SDK, or API documentation surface — this profile captures its identity, website properties, and domain security posture.",
+     "screenshot": "https://artifacts.apis.io/venue/screenshots/venue-2026-09-02T165648.png",
+     "score": 14.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 46.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 159
     },
     {
      "name": "TicketSocket",
@@ -7652,7 +9577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 160
     },
     {
      "name": "Cadmium",
@@ -7711,7 +9636,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 161
+    },
+    {
+     "name": "CatchaSet",
+     "slug": "catchaset-live",
+     "description": "CatchaSet is a live‑music discovery platform focused on Austin, helping users find concerts that match their musical tastes. The service aggregates event data, provides personalized recommendations, and offers tools for browsing venues, artists, and upcoming shows. It aims to connect music fans with live experiences through an intuitive web interface and curated listings.",
+     "score": 13.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 51.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 6.3,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.6,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 162
     },
     {
      "name": "Eventnoire",
@@ -7770,7 +9753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 163
     },
     {
      "name": "ReadySetAuction",
@@ -7829,7 +9812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 164
     },
     {
      "name": "Fandango",
@@ -7888,7 +9871,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 165
+    },
+    {
+     "name": "Wave",
+     "slug": "wave",
+     "description": "Wave is a virtual entertainment company that produces interactive, avatar-driven virtual concerts and immersive live music experiences known as \"Waves.\" The platform streams stylized, real-time performances from major recording artists — including The Weeknd, Justin Bieber, John Legend, J Balvin, and Alison Wonderland — as animated avatars across VR headsets, desktop, mobile, and social video platforms, letting fans attend and interact with shows from anywhere. Wave is a consumer-facing entertainment and media product (accessed at wavexr.com) rather than a developer platform; as of this profile it publishes no public API, developer portal, SDKs, or technical documentation. It was surfaced as a venture-portfolio company and added to the API Evangelist network, where this profile captures its public identity and domain-security posture.",
+     "score": 13.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 166
     },
     {
      "name": "Boletia",
@@ -7947,7 +9988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 167
     },
     {
      "name": "TicketRev",
@@ -8006,7 +10047,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 168
+    },
+    {
+     "name": "Cosm",
+     "slug": "cosm",
+     "description": "Cosm is a Los Angeles-based immersive technology, media and entertainment company formed in 2020 from the merger of LiveLike VR (now Cosm Immersive) and C360, followed by the acquisition of planetarium pioneers Evans & Sutherland and Spitz. It operates three lines: Cosm Tech (the CX System LED dome, Digistar planetarium software, and end-to-end immersive display systems sold to planetariums, museums and attractions), Cosm Media (immersive content production and licensing through Cosm Studios) and Cosm Venues (the \"Shared Reality\" experiential venues in Los Angeles and Dallas, with Atlanta, Detroit and Cleveland following). Cosm sells and operates systems and venues rather than a developer platform: it publishes no public API, SDK, developer portal or machine-readable specification. The one API it markets — the Digistar scripting/automation interface, advertised as \"the most fully featured API across the planetarium industry\" — is documented only inside the customer support portal at partners.cosm.com, which requires a login.",
+     "screenshot": "https://artifacts.apis.io/cosm/screenshots/cosm-2026-09-02T145155.png",
+     "score": 13.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 13.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 169
     },
     {
      "name": "Agile Ticketing",
@@ -8065,7 +10165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 170
     },
     {
      "name": "Moviepass",
@@ -8124,7 +10224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 171
     },
     {
      "name": "TicketsMinistry",
@@ -8182,7 +10282,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 172
+    },
+    {
+     "name": "LiveControl",
+     "slug": "livecontrol",
+     "description": "LiveControl provides remote live video production services, enabling organizations to stream events such as worship services, conferences, education sessions, and funerals without on‑site crews. Their platform includes hardware encoders, remote videographers, multi‑camera switching, analytics, and a branded web player, supporting thousands of events annually across various industries.",
+     "screenshot": "https://artifacts.apis.io/livecontrol/screenshots/livecontrol-2026-11-03T134936.png",
+     "score": 12.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 173
     },
     {
      "name": "Hobnob",
@@ -8241,7 +10400,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 174
+    },
+    {
+     "name": "Insuretech Connect",
+     "slug": "insuretech-connect",
+     "description": "InsureTech Connect (ITC) is the world's largest insurance innovation event series, produced by Clarion Events. Its flagship, ITC Vegas, brings together 9,000+ insurance carriers, insurtech startups, brokers, reinsurers, and investors for three days of content, networking, and dealmaking, with regional editions in Europe and Asia. Surfaced as a portfolio company of qed-investors and added to the API Evangelist network. ITC is an events and media brand; as of this profile it does not publish a public developer API, OpenAPI, SDKs, or event webhooks, so this entry carries company identity and probed domain-security signals only.",
+     "screenshot": "https://artifacts.apis.io/insuretech-connect/screenshots/insuretech-connect-2026-07-25T222627.png",
+     "score": 12.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 34.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 7.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 175
     },
     {
      "name": "EventMobi",
@@ -8300,7 +10518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 176
     },
     {
      "name": "Attraction Tickets",
@@ -8359,7 +10577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 177
     },
     {
      "name": "Wanderu",
@@ -8418,7 +10636,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 178
+    },
+    {
+     "name": "Bash",
+     "slug": "bash-video",
+     "description": "Bash Films provides conference video recording services worldwide, offering 4K UHD recordings, motion tracking, color correction, audio cleaning, and full‑service post‑production editing. They serve organizations globally with professional video production for conferences, events, promotional interviews, and highlight reels, ensuring high‑quality visual content that reflects the client’s brand and messaging.",
+     "screenshot": "https://artifacts.apis.io/bash-video/screenshots/bash-video-2026-11-03T121555.png",
+     "score": 11.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 179
     },
     {
      "name": "details.page",
@@ -8476,7 +10753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 180
     },
     {
      "name": "LiveSpot",
@@ -8535,7 +10812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 181
     },
     {
      "name": "TicketsMinistry",
@@ -8593,7 +10870,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 182
     },
     {
      "name": "ApniBus",
@@ -8652,7 +10929,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 183
+    },
+    {
+     "name": "Immersive Gamebox",
+     "slug": "immersive-gamebox",
+     "description": "Immersive Gamebox is a London-founded (2018) location-based entertainment company operating indoor gaming venues across the UK, US, Germany, and the UAE. Each Gamebox combines projection mapping, touch screens, motion tracking, and surround sound to deliver fully immersive, interactive games for teams of two to six players in 30-60 minute sessions. Its catalog spans licensed titles built with partners such as Netflix (Squid Game), Aardman (Shaun the Sheep), Rovio (Angry Birds), and Tetris, alongside originals, and the business runs on bookings, party and corporate packages, Game Pass subscriptions, and a multi-unit franchise model. The company was surfaced as a portfolio company of index-ventures. It exposes no public web/REST API today; developer collaboration is limited to a Unity-based SDK offered to game studios building titles for the Gamebox hardware platform.",
+     "screenshot": "https://artifacts.apis.io/immersive-gamebox/screenshots/immersive-gamebox-2026-07-25T222128.png",
+     "score": 11.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 184
     },
     {
      "name": "Robylon AI",
@@ -8711,7 +11047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 185
     },
     {
      "name": "ScoreBig (TicketNetwork)",
@@ -8770,7 +11106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 186
     },
     {
      "name": "Tickets 4 Pets",
@@ -8828,7 +11164,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 187
     }
    ]
   },
@@ -8837,8 +11173,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 38,
-   "shown": 38,
+   "count": 64,
+   "shown": 64,
    "providers": [
     {
      "name": "EventMatey",
@@ -8896,7 +11232,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 188
+    },
+    {
+     "name": "88rising",
+     "slug": "88rising",
+     "description": "88rising (stylized 88 with a rising arrow) is an American mass media company and record label founded in 2015 by Sean Miyashiro, headquartered in Los Angeles and New York with a division in Shanghai. It describes itself as a hybrid management, record label, video production and marketing company, and is known for building a global platform for Asian and Asian American artists including Rich Brian, NIKI, Joji and Keith Ape. Beyond recorded music it operates the Head in the Clouds festival franchise and the 88 Night Market live and commerce brand. It is a media and entertainment company rather than a software company: it publishes no developer program, no public API documentation and no machine-readable specifications.",
+     "screenshot": "https://artifacts.apis.io/88rising/screenshots/88rising-2026-10-11T134518.png",
+     "score": 10.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 189
     },
     {
      "name": "Jump",
@@ -8955,7 +11350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 190
     },
     {
      "name": "Book My Show",
@@ -9014,7 +11409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 191
     },
     {
      "name": "Shoobs",
@@ -9073,7 +11468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 192
     },
     {
      "name": "Season Share",
@@ -9132,7 +11527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 193
     },
     {
      "name": "LineLeap",
@@ -9191,7 +11586,299 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 194
+    },
+    {
+     "name": "Collision (now Web Summit Vancouver)",
+     "slug": "collision",
+     "description": "Collision was the major annual North American technology conference organized by Web Summit, held in Toronto from 2019 through 2024 and widely dubbed the \"Olympics of Tech.\" Beginning in 2025, the event was relocated to the Vancouver Convention Centre and rebranded as Web Summit Vancouver, aligning with the global Web Summit family (Lisbon, Rio, Doha, Qatar). Web Summit Vancouver is contracted through at least 2027 and was held May 27-30, 2025; Web Summit Vancouver 2026 is scheduled for May 11-14, 2026. The Collision brand is retired but this profile is preserved for historical reference. Collision/Web Summit does not publish a public developer REST API; the conference operates speaker, partner, attendee, and press portals.",
+     "screenshot": "https://artifacts.apis.io/collision/screenshots/collision-2026-06-20T174751.png",
+     "score": 9.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 195
+    },
+    {
+     "name": "Toots Jazz Club",
+     "slug": "toots-brussels",
+     "description": "Toots Jazz Club is a cultural venue in Brussels offering high‑quality live jazz concerts five nights a week. Founded as a tribute to Belgian jazz legend Jean‑Baptiste “Toots” Thielemans, the club provides an intimate setting with a bar serving cocktails, beers, wines and non‑alcoholic drinks. Located at 6 rue des Chapeliers near the Grand‑Place, it welcomes all visitors and opposes discrimination, offering a vibrant program of swing, bebop, and modern jazz.",
+     "score": 8.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 19.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 196
+    },
+    {
+     "name": "Venues Abroad",
+     "slug": "venuesabroad-com",
+     "description": "Venues Abroad is a directory of wedding venues and planners across Portugal, providing detailed listings, photos, capacity, and exclusive‑use information. The site is operated by Wilde Horndt LLC and includes data on over 300 venues, with transparent privacy practices and no tracking cookies.",
+     "score": 8.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 66.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.4,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 197
+    },
+    {
+     "name": "Mixhalo",
+     "slug": "mixhalo",
+     "description": "Mixhalo is an AI-enabled digital audio platform for live events that streams broadcast-quality speaker audio, real-time language interpretation, transcription, and summaries directly to attendees' smartphones, eliminating the need for silent-session headsets or dedicated receiver hardware. Its flagship product, Mixhalo Live, delivers low-latency multilingual audio into event apps, and it has partnered with Eventbase to offer an SDK for embedding the experience in client event applications. Mixhalo is now part of DeepL, extending DeepL's multilingual communication capabilities to in-person events. The company is backed by Cowboy Ventures. This profile currently exposes no public developer portal or API surface.",
+     "screenshot": "https://artifacts.apis.io/mixhalo/screenshots/mixhalo-2026-08-07T183821.png",
+     "score": 8.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 198
+    },
+    {
+     "name": "Rainmaker Live",
+     "slug": "rainmaker-live",
+     "description": "Rainmaker Live is a platform for live streaming, virtual events, and audience engagement. No public REST APIs or developer documentation have been verified as of the latest research. The platform focuses on event management, live streaming delivery, and interactive audience participation for webinars, conferences, and live productions.",
+     "score": 8.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 12.7,
+      "contract_governance": 13.6,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 199
     },
     {
      "name": "EVNTDSH",
@@ -9249,7 +11936,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 200
+    },
+    {
+     "name": "PXL8 Technology, Inc.",
+     "slug": "pxl8-io",
+     "description": "PXL8 Technology, Inc. operates the HYPD platform, a live event engagement app for combat sports, enabling fans to discover, support, and monetize emerging athletes. The company provides a suite of digital services including content hosting, subscription management, and in‑app rewards, while complying with privacy and KYC regulations. Based in Delaware, United States, PXL8 aims to empower athletes to build lasting brands and monetize their audiences through a unified platform.",
+     "score": 8.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 201
     },
     {
      "name": "Multicines Ortega",
@@ -9307,7 +12052,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 202
     },
     {
      "name": "TicketGlide",
@@ -9365,7 +12110,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 203
+    },
+    {
+     "name": "Engineering Leadership Conference",
+     "slug": "elc-conference-io",
+     "description": "Engineering Leadership Conference (ELC) is an annual event in Prague bringing together over 500 engineering leaders for talks, workshops, and 1:1 mentoring. Scheduled for 22 April 2027, the conference focuses on leadership, technology strategy, and community building, offering a platform for networking and knowledge sharing among senior tech professionals.",
+     "score": 7.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 76.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 7.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 204
     },
     {
      "name": "Whova",
@@ -9424,7 +12227,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 205
     },
     {
      "name": "SilverRail",
@@ -9483,7 +12286,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 206
+    },
+    {
+     "name": "Australian Venue Co.",
+     "slug": "ausvenueco-com",
+     "description": "Australian Venue Co. (AVC) operates more than 200 pubs, bars, hotels and function venues across Australia, with a sister group in New Zealand (NZ Venue Co.), taking a local-first approach to each venue backed by a centralised head office. It runs consumer products including the Australian Venue Co app, The Pass App and AVC Experience+, and offers functions, accommodation and gift cards. It publishes no developer program or public API; its website runs on WordPress. Surfaced via the API Evangelist harvest backlog (secondary-market-caplight).",
+     "score": 7.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 207
     },
     {
      "name": "Project Admission",
@@ -9542,7 +12403,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 208
     },
     {
      "name": "Let's Do This",
@@ -9601,7 +12462,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 209
     },
     {
      "name": "Alisports",
@@ -9660,7 +12521,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 210
     },
     {
      "name": "Sajilni",
@@ -9719,7 +12580,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 211
     },
     {
      "name": "Entrino.net",
@@ -9778,7 +12639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 212
     },
     {
      "name": "Grassroots Unwired",
@@ -9837,7 +12698,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 213
+    },
+    {
+     "name": "Unrivaled Sports",
+     "slug": "unrivaled-sports",
+     "description": "Unrivaled Sports is a youth sports platform and experience operator founded in March 2024 by Josh Harris and David Blitzer (Harris Blitzer Sports & Entertainment) with a strategic investment from The Chernin Group, later joined by DICK'S Sporting Goods and Under Armour as strategic investors. The company owns and operates a portfolio of youth sports destinations, tournaments and camps across baseball, softball, flag football and action sports — including Ripken Baseball, Cooperstown All Star Village, Baseball Factory, Softball Factory, Diamond Nation, Big League Dreams, Sports Force Parks, ForeverLawn Sports Complex at the Pro Football Hall of Fame Village, Rocker B Ranch, Unrivaled Flag, Under the Lights Flag Football and the We Are Camp action-sports properties (High Cascade, Windells, Snöbahn, Seek Skate Camp, Milepost 35). It reports 15 venues, 2 million annual visitors and 800,000 athletes served. It is a venue and event operator rather than a software company: as of 2026-09-02 it publishes no developer program, no public API, and no machine-readable API contract on any of its own or its portfolio brands' hosts.",
+     "screenshot": "https://artifacts.apis.io/unrivaled-sports/screenshots/unrivaled-sports-2026-10-11T131500.png",
+     "score": 5.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 214
     },
     {
      "name": "Blink Identity",
@@ -9896,7 +12816,242 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 215
+    },
+    {
+     "name": "FloSports",
+     "slug": "flolive",
+     "description": "FloSports (operating as FloLive) is a digital sports media platform that streams live and on‑demand sports events, provides news, articles, rankings and team information across a wide range of sports including cricket, lacrosse, wrestling, and more. The service offers subscription options, a fan community, and integrates with partner platforms to deliver real‑time scores and highlights for fans worldwide.",
+     "screenshot": "https://artifacts.apis.io/flolive/screenshots/flolive-2026-12-08T205959.png",
+     "score": 5.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 216
+    },
+    {
+     "name": "ElixirConf",
+     "slug": "elixirconf-com",
+     "description": "ElixirConf is America’s premier conference dedicated to the Elixir programming language and the Phoenix web framework. Held annually in Chicago with both in‑person and virtual attendance, the event features keynotes, talks, lightning talks, training sessions, and a vibrant community of developers. The 2026 conference runs September 10‑11, offering opportunities for learning, networking, and showcasing the latest advances in the Elixir ecosystem.",
+     "score": 4.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 217
+    },
+    {
+     "name": "Geospatial Media & Communications Pvt Ltd",
+     "slug": "geospatial-media-communications-pvt-ltd",
+     "description": "Geospatial Media & Communications Pvt Ltd is a leading geospatial media company that provides industry news, conferences, market research, and analysis. It aims to raise the bar of the geospatial industry globally, offering insights, events, and publications to professionals and organizations in the geospatial sector.",
+     "screenshot": "https://artifacts.apis.io/geospatial-media-communications-pvt-ltd/screenshots/geospatial-media-communications-pvt-ltd-2026-11-03T132628.png",
+     "score": 4.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 218
+    },
+    {
+     "name": "SFX",
+     "slug": "sfx",
+     "description": "SFX (SFX Entertainment, now operating as LiveStyle, Inc) is a Beverly Hills based global live-events and electronic dance music company. Originally founded by Robert F.X. Sillerman as a roll-up of EDM festival and event brands, the company reorganized as LiveStyle and continues to produce live music experiences, festivals, and fan events under the banner \"For the Love of Music.\" It was surfaced as a portfolio-linked company and added to the API Evangelist network for enrichment. The company presents a corporate marketing web presence and publishes no public developer, API, or technical integration surface at this time.",
+     "screenshot": "https://artifacts.apis.io/sfx/screenshots/sfx-2026-09-02T155043.png",
+     "score": 4.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 219
     },
     {
      "name": "BileteLive.ro",
@@ -9954,7 +13109,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 220
+    },
+    {
+     "name": "Eventup",
+     "slug": "eventup",
+     "description": "EventUp is a global online marketplace and directory for event venues, operated by Tripleseat. It lists over 15,000 restaurants, hotels, breweries, rooftop bars, museums, libraries, and other unique spaces that people can browse and request quotes from for parties, weddings, corporate events, and meetings. Event planners and consumers search venues by city, capacity, event type, and amenities and submit free quote requests directly to venue owners, while venue owners list and market their spaces to receive booking inquiries. A companion product, EventUp Planner, adds marketing, planning, and analytics tooling. EventUp is a consumer-facing web marketplace and does not publish a public developer API, OpenAPI specification, SDKs, or agent/MCP surface. This API Evangelist profile was seeded as a 500 Global portfolio lead and enriched with the discoverability, identity, and domain-security signals that are publicly observable.",
+     "screenshot": "https://artifacts.apis.io/eventup/screenshots/eventup-2026-07-25T213723.png",
+     "score": 4.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 5.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 221
     },
     {
      "name": "Filmgrail",
@@ -10013,7 +13227,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 222
+    },
+    {
+     "name": "Volta",
+     "slug": "volta",
+     "description": "Volta is an experiential technology company that turns passive audiences into active participants in live events, retail spaces, and out-of-home advertising. Its Dynamic Experience Engine, powered by the VoltaConnect backend, lets attendees control stage visuals, brand content, and public displays directly from their smartphones, creating audio-reactive, audience-driven activations for concerts, brand experiences, museum exhibitions, and retail environments. Volta is a Techstars-backed company; as of this profile it publishes a marketing site (hosted on Squarespace) with no public developer portal, API documentation, SDKs, or other machine-readable API surface, so this entry is limited to verified identity and domain-security signals.",
+     "screenshot": "https://artifacts.apis.io/volta/screenshots/volta-2026-10-11T133236.png",
+     "score": 4.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 223
     },
     {
      "name": "Gastrosync",
@@ -10072,7 +13345,124 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 224
+    },
+    {
+     "name": "GTM Release",
+     "slug": "gtm-release",
+     "description": "An API Evangelist network index of the 55 companies, platforms, and events that make up a software go-to-market release surface — press and tech media, developer communities and content platforms, open-source and developer-tool directories, social media, podcasts, business and startup directories, product-launch and SaaS platforms, review platforms, and conferences. GTM Release is not a company and operates no API of its own; each member is a separately profiled provider in the api-evangelist network with its own apis.yml, artifacts, and Kin Score.",
+     "score": 3.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 225
+    },
+    {
+     "name": "IEEE Geoscience & Remote Sensing Society",
+     "slug": "ieee-geoscience-remote-sensing-society",
+     "description": "The IEEE Geoscience & Remote Sensing Society provides publications, conferences, webinars, standards, and a member community for researchers and practitioners working in geoscience and remote sensing.",
+     "screenshot": "https://artifacts.apis.io/ieee-geoscience-remote-sensing-society/screenshots/ieee-geoscience-remote-sensing-society-2026-11-03T133636.png",
+     "score": 3.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 5.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 226
     },
     {
      "name": "Sofar Sounds",
@@ -10131,7 +13521,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 227
     },
     {
      "name": "Bravegroup",
@@ -10190,7 +13580,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 228
     },
     {
      "name": "MoreTickets",
@@ -10249,7 +13639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 229
     },
     {
      "name": "Ring Radar",
@@ -10308,7 +13698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 230
     },
     {
      "name": "Dreamscape Immersive",
@@ -10367,7 +13757,124 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 231
+    },
+    {
+     "name": "Infocast",
+     "slug": "infocast",
+     "description": "Infocast is an event management company (acquired by Clarion Events in 2024) that has produced premier deal-making conferences and summits for more than 35 years across energy, finance, infrastructure, manufacturing, and emerging technology sectors. Infocast does not currently publish a public API.",
+     "screenshot": "https://artifacts.apis.io/infocast/screenshots/infocast-2026-06-20T183339.png",
+     "score": 2.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 232
+    },
+    {
+     "name": "Fan Controlled Football",
+     "slug": "fan-controlled-football",
+     "description": "Fan Controlled Football (FCF) was a professional indoor American football league in which fans voted on play calls in real time through a mobile app, playing a fast, 7-on-7 format staged at Pullman Yards in Atlanta and streamed to social and live-video audiences. The league drew high-profile athlete and celebrity team owners and investors and positioned itself as a fan-interactive, tech-driven sports and entertainment property. It was surfaced as a portfolio company of Lightspeed Venture Partners and added to the API Evangelist network. FCF paused operations and its public web presence (fcf.io) no longer serves a live site, so it currently exposes no developer portal, documentation, or API surface.",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 233
     },
     {
      "name": "Flixster",
@@ -10426,7 +13933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 234
     },
     {
      "name": "Partyphile",
@@ -10484,7 +13991,124 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 235
+    },
+    {
+     "name": "Pop-Up Magazine",
+     "slug": "popupmagazine",
+     "description": "Pop-Up Magazine is a live magazine created for a stage, a screen, and a live audience, produced by the team behind The California Sunday Magazine. Each production combines original nonfiction storytelling, live music, illustration, animation, and photography performed on tour in theaters across the United States. The company also operates Pop-Up Magazine Brand Studio, producing custom live and multimedia storytelling for brand partners. It was surfaced as a portfolio company of Slow Ventures and added to the API Evangelist network. Pop-Up Magazine is a consumer media and live-events brand; it publishes a public promotional website but exposes no developer program, public API, SDKs, or machine-readable API surface, so this profile is identity- and security-posture-only.",
+     "screenshot": "https://artifacts.apis.io/popupmagazine/screenshots/popupmagazine-2026-09-02T151753.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 236
+    },
+    {
+     "name": "OU Reports",
+     "slug": "ou-reports-com",
+     "description": "OU Reports provides open-source tools and data platforms for market intelligence, live event calendars, and Qlik cloud migration services. Their site showcases three main offerings: Signal – a macro‑intelligence instrument with auditable ticker registry; First Coast Nights – a live event calendar across Jacksonville, St. Augustine, and Gainesville; and Qlik Cloud Conversions – services to inventory, convert, and validate QlikView and Qlik Sense estates for cloud migration. All content is published openly, with receipts and documentation available on their website.",
+     "score": 2.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 237
     },
     {
      "name": "CMC Global Company Limited",
@@ -10542,7 +14166,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 238
     },
     {
      "name": "Expeto",
@@ -10600,7 +14224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 239
     },
     {
      "name": "Qubit Smart Tickets",
@@ -10659,7 +14283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 240
     },
     {
      "name": "Escape Artists",
@@ -10717,7 +14341,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 241
+    },
+    {
+     "name": "ActEvolve",
+     "slug": "actevolve",
+     "description": "ActEvolve Inc. (株式会社ActEvolve) was a Tokyo virtual-reality entertainment company incorporated on 9 August 2017 by Takuya Kato, a former Capcom game developer, together with other ex-game-industry engineers. In November 2018 it launched VARK, a VR live platform on which VTuber and virtual-artist performances — most visibly the long-running \"Cinderella switch\" series with hololive — were staged as ticketed, seat-based concerts for Meta Quest, Android and iOS, paid for with in-app VARK Coin. The company took strategic investment from KLab Inc. in August 2019, renamed itself VARK Inc. (株式会社VARK) on 1 May 2020 alongside a roughly ¥200M round from ANRI, raised a further ¥600M in May 2021, and diversified into the VARK SHORTS 3D animation tool and the STAR BLOOM liver-management agency, producing metaverse events for ANYCOLOR, Avex, KADOKAWA, COVER, Dwango, Shochiku and Meta. VARK was a consumer entertainment app rather than a platform business: it never operated a developer program, and no public API, SDK, webhook catalogue or machine-readable specification (OpenAPI, AsyncAPI, GraphQL SDL, MCP manifest, agent card) was published on any of its hosts at any point — 1,812 archived URLs across vark.co.jp and its subdomains contain no /api, /developers, /docs, /openapi or /graphql path of any kind. The VARK metaverse service shut down on 4 March 2024 with same-day notice, refunding unused VARK Coin until 5 May 2024 under Japan's Payment Services Act; the free tier of VARK SHORTS ended on 30 September 2024; and in March 2025 the entire company was sold in an all-share transaction whose acquirer and terms were kept confidential, with founder Takuya Kato stepping down as representative director. This profile is retained as a historical record — there is no API surface to enrich.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 242
     },
     {
      "name": "Eventtus",
@@ -10775,7 +14457,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 243
     },
     {
      "name": "Fanimal",
@@ -10834,7 +14516,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 244
+    },
+    {
+     "name": "Leade.rs",
+     "slug": "leaders",
+     "description": "Leade.rs, Inc. was a two-sided marketplace that matched keynote, motivational, and business speakers with the conferences, corporate events, brands, and press that wanted to book them. Event organizers could search a curated roster and create an event, while speakers maintained a profile covering their availability and topics — the platform's stated aim was to remove the cold-outreach grind from conference programming and surface newer and more diverse voices. The company was co-founded by Loïc Le Meur, the French entrepreneur behind the LeWeb conference and a Silicon Valley angel investor; at acquisition its network was reported at roughly 300 speakers across 11 core fields including crypto, AI, and entrepreneurship. ASX-listed Animoca Brands acquired 100% of the equity on 6 May 2019 for US$0.5 million upfront, intending to grow the roster into a mentor and investor network bridging East and West alongside its Zeroth accelerator, with Le Meur joining Animoca as a venture partner. The product did not survive the acquisition. Leade.rs never published a public API, developer portal, SDK, or machine-readable documentation, and as of the July 2026 enrichment pass the leade.rs domain no longer resolves — it remains registered through December 2026 and is delegated to EuroDNS nameservers, but the zone is not served, so there is no live surface of any kind to harvest. This profile is retained as a historical company record.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 245
     },
     {
      "name": "Parature",
@@ -10892,7 +14632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 246
     },
     {
      "name": "Scoopola",
@@ -10950,7 +14690,124 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 247
+    },
+    {
+     "name": "Sessions",
+     "slug": "sessions",
+     "description": "Sessions (Session Technologies, formerly Flow OS) was a Bucharest-based unified communication and collaboration platform founded in 2021 by Radu Negulescu and Radu Tintescu, backed by earlybird's Digital East Fund (invested 2022, lead Dan Lupu). The product bundled voice, video, chat, webinars and meetings with third-party productivity integrations on a proprietary \"Flow OS\" framework at sessions.us. As of this enrichment pass (2026-07-21) the company appears defunct: the sessions.us domain no longer serves the product (it resolves to an unrelated parked/casino-spam page behind a bare-IP TLS certificate), the docs, developers and api subdomains do not respond, and no live developer, API, OpenAPI, SDK or documentation surface could be located to enrich. This profile is retained as a portfolio lead record; no API artifacts exist to harvest.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 248
+    },
+    {
+     "name": "Spectra",
+     "slug": "spectra",
+     "description": "Spectra (formerly Spectra Experiences, originally Comcast-Spectacor Ventures / Global Spectrum + Ovations Food Services + Paciolan + Front Row Marketing) was a North American venue management, food services & hospitality, and partnership-sales company headquartered in Philadelphia, PA. Owned jointly by Comcast Spectacor and Atairos, Spectra was acquired by Oak View Group (OVG) in a deal announced August 31, 2021 and closed on November 15, 2021 after receiving U.S. Department of Justice approval. On February 25, 2022, OVG formally consolidated Spectra and OVG Facilities into a single, rebranded division called OVG360. The Spectra and Spectra Experiences brands were retired as a result, and the spectraexperiences.com domain is no longer resolvable. This apis.yml is preserved as an historical record only — Spectra never published a public developer API, OpenAPI specification, SDK, or developer portal. Operational successor: OVG360 (https://www.oakviewgroup.com/ovg360-2/). Ticketing platform Paciolan, which had been part of the Spectra portfolio, was divested before the OVG deal and is now an independent Learfield subsidiary.",
+     "screenshot": "https://artifacts.apis.io/spectra/screenshots/spectra-2026-06-20T194300.png",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 249
     },
     {
      "name": "Ticketfly",
@@ -11009,7 +14866,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 250
     },
     {
      "name": "yplanapp",
@@ -11068,7 +14925,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 251
     }
    ]
   }

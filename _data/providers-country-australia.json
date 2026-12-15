@@ -1,6 +1,6 @@
 {
- "total": 452,
- "shown": 452,
+ "total": 453,
+ "shown": 453,
  "limit": 1000,
  "bands": [
   {
@@ -19316,8 +19316,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 127,
-   "shown": 127,
+   "count": 128,
+   "shown": 128,
    "providers": [
     {
      "name": "ausref",
@@ -25976,6 +25976,64 @@
      "rank": 436
     },
     {
+     "name": "Cairns Health Collective",
+     "slug": "cairns-health",
+     "description": "Cairns Health Collective is a community-focused healthcare provider in Far North Queensland, offering a range of services including general practice, specialist consultations, mental health, women's health, chronic disease management, and preventative care. The collective brings together GPs, specialists, and allied health practitioners to deliver personalized, accessible care for individuals and families across the Cairns region, emphasizing holistic health and community wellbeing.",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 437
+    },
+    {
      "name": "Light Tune",
      "slug": "lighttune-com-au",
      "description": "Light Tune is an Australian AI solutions company that builds custom web applications, AI‑powered automations, and sustainability‑focused technology. They help organisations automate repetitive work, make better data‑driven decisions, and develop intelligent products. Their services include AI application development, automation platforms, and consulting for building code workflows through their BuildMate tool.",
@@ -26032,7 +26090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 438
     },
     {
      "name": "MYSALE GROUP PLC",
@@ -26090,7 +26148,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 438
+     "rank": 439
     },
     {
      "name": "DGIT",
@@ -26149,7 +26207,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 440
     },
     {
      "name": "AustralianSuper",
@@ -26208,7 +26266,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 441
     },
     {
      "name": "Bega Cheese",
@@ -26267,7 +26325,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 442
     },
     {
      "name": "Eagers Automotive",
@@ -26326,7 +26384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 443
     },
     {
      "name": "Goodman Group",
@@ -26385,7 +26443,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 444
     },
     {
      "name": "Lynas Rare Earths",
@@ -26444,7 +26502,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 445
     },
     {
      "name": "National Storage",
@@ -26502,7 +26560,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 445
+     "rank": 446
     },
     {
      "name": "PLS Group",
@@ -26561,7 +26619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 446
+     "rank": 447
     },
     {
      "name": "South32",
@@ -26620,7 +26678,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 448
     },
     {
      "name": "Vault Minerals",
@@ -26679,7 +26737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 449
     },
     {
      "name": "Tuas",
@@ -26738,7 +26796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 449
+     "rank": 450
     },
     {
      "name": "University of Technology Sydney",
@@ -26797,7 +26855,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 451
     }
    ]
   },
@@ -26813,14 +26871,14 @@
      "name": "Conveyancing Fees Australia",
      "slug": "conveyancingfeesaustralia-com",
      "description": "Conveyancing Fees Australia (conveyancingfeesaustralia.com, styled ConveyancingFeesAU) is an Australian consumer site that collects quote requests from licensed conveyancers and property solicitors and sets out the state transfer (stamp) duty alongside the professional fee. It publishes a conveyancing fees and stamp duty calculator, guides on NSW, Victoria and Queensland conveyancing costs, who may act in each state and what is in a conveyancing bill, plus citable datasets such as an Australian conveyancing fee index and a transfer duty and registration table. It was surfaced via the MCP registry.",
-     "rank": 451
+     "rank": 452
     },
     {
      "name": "Freight Forwarder Finder",
      "slug": "freightforwarderfinder-com",
      "description": "Freight Forwarder Finder provides comprehensive guidance for selecting and verifying freight forwarders in Australia. The site offers detailed information on licensing, cost breakdowns, regulatory compliance, and practical advice for importers, helping users navigate the complexities of international shipping and avoid common pitfalls. It serves as an educational resource rather than a commercial service, aiming to empower businesses with transparent, up-to-date freight forwarding knowledge.",
      "screenshot": "https://artifacts.apis.io/freightforwarderfinder-com/screenshots/freightforwarderfinder-com-2026-12-08T210817.png",
-     "rank": 452
+     "rank": 453
     }
    ]
   }

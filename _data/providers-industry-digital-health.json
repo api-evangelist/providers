@@ -1,5 +1,5 @@
 {
- "total": 2600,
+ "total": 2622,
  "shown": 1000,
  "limit": 1000,
  "bands": [
@@ -31110,7 +31110,7 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 984,
+   "count": 990,
    "shown": 490,
    "providers": [
     {
@@ -38772,6 +38772,65 @@
      "rank": 634
     },
     {
+     "name": "Encord",
+     "slug": "encord",
+     "description": "Encord is a computer vision data labeling and model evaluation platform that provides tools and APIs for managing datasets, annotation tasks, labels, and quality workflows at scale. The platform supports multimodal data including images, video, audio, DICOM, point clouds, and text. Encord exposes a REST API and a Python SDK (encord) for programmatically managing projects, datasets, ontologies, storage, and automated labeling workflows. Authentication is handled via SSH private key or service account credentials, with separate US and UK API endpoints available. Encord is used by AI teams in healthcare, autonomous systems, and other industries to accelerate model development by streamlining data curation, annotation, and evaluation pipelines.",
+     "screenshot": "https://artifacts.apis.io/encord/screenshots/encord-2026-06-20T180648.png",
+     "score": 22.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 7.9,
+      "contract_governance": 0.0,
+      "operational_transparency": 45.2,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 9.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 16.1,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "verified",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 635
+    },
+    {
      "name": "Paige",
      "slug": "paige",
      "description": "Paige (Paige AI, Inc.) is a New York City computational-pathology company founded in 2017 out of Memorial Sloan Kettering, and the first company to receive FDA authorization for a clinical AI application in digital pathology (Paige Prostate, De Novo 2021) alongside the FDA-cleared FullFocus whole-slide-image viewer. Its product line spans the Paige Platform, the Alba pathology copilot, OmniScreen, the AppLab third-party AI marketplace, and the openly published Virchow / Virchow2 / PRISM foundation-model family. Paige markets \"UnifAI\" — an SDK plus a set of APIs for vendor-neutral integration into laboratory workflows — but that developer surface is sold to laboratory customers rather than published: the developer docs host docs.paige.ai no longer resolves for the public. What Paige does publish openly is its research stack: the Paige-AI GitHub organization (paige-ml-sdk, philips-isyntax-rs, cdh1-cancer-res, omniscreen-eval-results) and the paige-ai Hugging Face organization carrying the Virchow and PRISM model weights. Paige was acquired by Tempus AI in September 2025.",
@@ -38839,7 +38898,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 635
+     "rank": 636
     },
     {
      "name": "PanTheryx",
@@ -38898,7 +38957,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 636
+     "rank": 637
     },
     {
      "name": "SimplePractice",
@@ -38957,7 +39016,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 637
+     "rank": 638
     },
     {
      "name": "SyderaAI",
@@ -39015,7 +39074,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 638
+     "rank": 639
     },
     {
      "name": "Tellescope",
@@ -39073,7 +39132,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 639
+     "rank": 640
     },
     {
      "name": "All In",
@@ -39132,7 +39191,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 640
+     "rank": 641
     },
     {
      "name": "BostonGene",
@@ -39191,7 +39250,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 641
+     "rank": 642
     },
     {
      "name": "Ecton",
@@ -39257,7 +39316,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 642
+     "rank": 643
     },
     {
      "name": "Klara",
@@ -39323,7 +39382,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 643
+     "rank": 644
     },
     {
      "name": "PatientFi",
@@ -39389,7 +39448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 644
+     "rank": 645
     },
     {
      "name": "Sesame",
@@ -39448,7 +39507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 645
+     "rank": 646
     },
     {
      "name": "A-Bio Materials",
@@ -39507,7 +39566,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 646
+     "rank": 647
     },
     {
      "name": "Ionetix",
@@ -39566,7 +39625,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 647
+     "rank": 648
     },
     {
      "name": "restor3d",
@@ -39625,7 +39684,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 648
+     "rank": 649
     },
     {
      "name": "Anchored Hope Index",
@@ -39684,7 +39743,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 649
+     "rank": 650
     },
     {
      "name": "Flywheel",
@@ -39743,7 +39802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 650
+     "rank": 651
     },
     {
      "name": "Pathai",
@@ -39813,7 +39872,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 651
+     "rank": 652
     },
     {
      "name": "Scimar",
@@ -39872,7 +39931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 652
+     "rank": 653
     },
     {
      "name": "YOUB",
@@ -39930,7 +39989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 653
+     "rank": 654
     },
     {
      "name": "Alaffia",
@@ -40000,7 +40059,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 654
+     "rank": 655
     },
     {
      "name": "Greenlight Guru",
@@ -40059,7 +40118,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 655
+     "rank": 656
     },
     {
      "name": "Healthy.io",
@@ -40118,7 +40177,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 656
+     "rank": 657
     },
     {
      "name": "iFIT",
@@ -40177,7 +40236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 657
+     "rank": 658
     },
     {
      "name": "Juli",
@@ -40236,7 +40295,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 658
+     "rank": 659
     },
     {
      "name": "kaiahealth",
@@ -40314,7 +40373,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 659
+     "rank": 660
     },
     {
      "name": "Kyo",
@@ -40373,7 +40432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 660
+     "rank": 661
     },
     {
      "name": "Omada Health",
@@ -40439,7 +40498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 661
+     "rank": 662
     },
     {
      "name": "ConcertAI",
@@ -40505,7 +40564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 662
+     "rank": 663
     },
     {
      "name": "iDevice",
@@ -40563,7 +40622,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 663
+     "rank": 664
     },
     {
      "name": "SAMRUM",
@@ -40628,7 +40687,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 664
+     "rank": 665
     },
     {
      "name": "Strata Oncology",
@@ -40694,7 +40753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 665
+     "rank": 666
     },
     {
      "name": "Bicycle Health",
@@ -40753,7 +40812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 666
+     "rank": 667
     },
     {
      "name": "Dental Monitoring",
@@ -40812,7 +40871,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 667
+     "rank": 668
     },
     {
      "name": "IDOVEN",
@@ -40871,7 +40930,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 668
+     "rank": 669
     },
     {
      "name": "Array Behavioral Care",
@@ -40937,7 +40996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 669
+     "rank": 670
     },
     {
      "name": "Scene Health",
@@ -41007,7 +41066,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 670
+     "rank": 671
     },
     {
      "name": "WellSky",
@@ -41066,7 +41125,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 671
+     "rank": 672
     },
     {
      "name": "Aidoc",
@@ -41125,7 +41184,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 672
+     "rank": 673
     },
     {
      "name": "Catalina Crunch",
@@ -41184,7 +41243,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 673
+     "rank": 674
     },
     {
      "name": "HeartFlow",
@@ -41262,7 +41321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 674
+     "rank": 675
     },
     {
      "name": "Navina",
@@ -41328,7 +41387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 675
+     "rank": 676
     },
     {
      "name": "ScoreMindset",
@@ -41386,7 +41445,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 676
+     "rank": 677
     },
     {
      "name": "Flinn",
@@ -41456,7 +41515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 677
+     "rank": 678
     },
     {
      "name": "Happy Health",
@@ -41515,7 +41574,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 678
+     "rank": 679
     },
     {
      "name": "IM8 Health",
@@ -41574,7 +41633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 679
+     "rank": 680
     },
     {
      "name": "Natera",
@@ -41633,7 +41692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 680
+     "rank": 681
     },
     {
      "name": "QT Medical",
@@ -41692,7 +41751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 681
+     "rank": 682
     },
     {
      "name": "Quartet Health",
@@ -41762,7 +41821,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 682
+     "rank": 683
     },
     {
      "name": "Alife",
@@ -41821,7 +41880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 683
+     "rank": 684
     },
     {
      "name": "CareFusion (BD)",
@@ -41880,7 +41939,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 684
+     "rank": 685
     },
     {
      "name": "Enzyme",
@@ -41939,7 +41998,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 685
+     "rank": 686
     },
     {
      "name": "OhMD",
@@ -41997,7 +42056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 686
+     "rank": 687
     },
     {
      "name": "WebPT",
@@ -42056,7 +42115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 687
+     "rank": 688
     },
     {
      "name": "Wellth",
@@ -42126,7 +42185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 688
+     "rank": 689
     },
     {
      "name": "Bhaptics",
@@ -42185,7 +42244,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 689
+     "rank": 690
     },
     {
      "name": "Birdie",
@@ -42244,7 +42303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 690
+     "rank": 691
     },
     {
      "name": "Cresilon",
@@ -42303,7 +42362,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 691
+     "rank": 692
     },
     {
      "name": "Journey Clinical",
@@ -42369,7 +42428,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 692
+     "rank": 693
     },
     {
      "name": "Pointone",
@@ -42439,7 +42498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 693
+     "rank": 694
     },
     {
      "name": "Vivoo",
@@ -42498,7 +42557,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 694
+     "rank": 695
     },
     {
      "name": "Affineon Health",
@@ -42557,7 +42616,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 695
+     "rank": 696
     },
     {
      "name": "Big Picture Medical",
@@ -42627,7 +42686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 696
+     "rank": 697
     },
     {
      "name": "Expressable",
@@ -42693,7 +42752,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 697
+     "rank": 698
     },
     {
      "name": "Herohealth",
@@ -42752,7 +42811,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 698
+     "rank": 699
     },
     {
      "name": "Counsel Health",
@@ -42811,7 +42870,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 699
+     "rank": 700
     },
     {
      "name": "LUMICKS",
@@ -42870,7 +42929,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 700
+     "rank": 701
     },
     {
      "name": "OSSIO",
@@ -42929,7 +42988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 701
+     "rank": 702
     },
     {
      "name": "Butterfly Network",
@@ -42988,7 +43047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 702
+     "rank": 703
     },
     {
      "name": "PurpleLab",
@@ -43047,7 +43106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 703
+     "rank": 704
     },
     {
      "name": "Somatus",
@@ -43106,7 +43165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 704
+     "rank": 705
     },
     {
      "name": "Decorte Future Industries",
@@ -43165,7 +43224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 705
+     "rank": 706
     },
     {
      "name": "Guardhat",
@@ -43224,7 +43283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 706
+     "rank": 707
     },
     {
      "name": "Magical",
@@ -43283,7 +43342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 707
+     "rank": 708
     },
     {
      "name": "Online Fitness",
@@ -43341,7 +43400,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 708
+     "rank": 709
     },
     {
      "name": "aetherAI",
@@ -43400,7 +43459,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 709
+     "rank": 710
     },
     {
      "name": "Brightside Health",
@@ -43459,7 +43518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 710
+     "rank": 711
     },
     {
      "name": "Huel",
@@ -43518,7 +43577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 711
+     "rank": 712
     },
     {
      "name": "Abre",
@@ -43577,7 +43636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 712
+     "rank": 713
     },
     {
      "name": "Hone Health",
@@ -43636,7 +43695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 713
+     "rank": 714
     },
     {
      "name": "Impulse Dynamics",
@@ -43695,7 +43754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 714
+     "rank": 715
     },
     {
      "name": "Lena Health",
@@ -43761,7 +43820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 715
+     "rank": 716
     },
     {
      "name": "STAS",
@@ -43819,7 +43878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 716
+     "rank": 717
     },
     {
      "name": "Axena Health",
@@ -43878,7 +43937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 717
+     "rank": 718
     },
     {
      "name": "Clipboard Health",
@@ -43937,7 +43996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 718
+     "rank": 719
     },
     {
      "name": "Halo Collar",
@@ -43996,7 +44055,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 719
+     "rank": 720
+    },
+    {
+     "name": "hormonaly-ai",
+     "slug": "hormonaly-ai",
+     "description": "Hormonaly provides applied agentic AI solutions for modern and longevity medicine. Its products include the Helix API for clinical intelligence, E‑Prescribing Agents for drafting prescriptions, and Perceptors LMS for governed medical education. The offerings are targeted at health systems, digital‑health teams, prescribers, compounding pharmacies, telehealth and longevity clinics, as well as medical schools and training programs.",
+     "score": 20.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 69.6,
+      "contract_quality": 30.1,
+      "contract_governance": 22.0,
+      "operational_transparency": 28.6,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 8.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 15.1,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 721
     },
     {
      "name": "HealthJoy",
@@ -44062,7 +44179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 720
+     "rank": 722
     },
     {
      "name": "Koda Health",
@@ -44132,7 +44249,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 721
+     "rank": 723
     },
     {
      "name": "MicroTransponder",
@@ -44191,7 +44308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 722
+     "rank": 724
     },
     {
      "name": "The Clinician",
@@ -44250,7 +44367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 723
+     "rank": 725
     },
     {
      "name": "x-tention",
@@ -44309,7 +44426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 724
+     "rank": 726
     },
     {
      "name": "Ankr Health",
@@ -44367,7 +44484,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 725
+     "rank": 727
     },
     {
      "name": "Moveat",
@@ -44425,7 +44542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 726
+     "rank": 728
     },
     {
      "name": "OncoLens",
@@ -44484,7 +44601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 727
+     "rank": 729
     },
     {
      "name": "Anoma Network",
@@ -44543,7 +44660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 728
+     "rank": 730
     },
     {
      "name": "Future Perfect (Healthcare)",
@@ -44602,7 +44719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 729
+     "rank": 731
     },
     {
      "name": "Hammerhead",
@@ -44661,7 +44778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 730
+     "rank": 732
     },
     {
      "name": "HumanFirst",
@@ -44720,7 +44837,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 731
+     "rank": 733
     },
     {
      "name": "YAZIO",
@@ -44779,7 +44896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 732
+     "rank": 734
     },
     {
      "name": "Affect Therapeutics",
@@ -44845,7 +44962,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 733
+     "rank": 735
     },
     {
      "name": "Answering Service Picker",
@@ -44898,7 +45015,7 @@
       "operation_distinctiveness": "na",
       "mcp_tool_quality": "na"
      },
-     "rank": 734
+     "rank": 736
     },
     {
      "name": "Constat",
@@ -44956,7 +45073,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 735
+     "rank": 737
     },
     {
      "name": "ElloMind",
@@ -45014,7 +45131,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 736
+     "rank": 738
     },
     {
      "name": "Sempre Health",
@@ -45084,7 +45201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 737
+     "rank": 739
     },
     {
      "name": "Boulder Care",
@@ -45150,7 +45267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 738
+     "rank": 740
     },
     {
      "name": "Mabel",
@@ -45209,7 +45326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 739
+     "rank": 741
     },
     {
      "name": "Andon Health",
@@ -45268,7 +45385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 740
+     "rank": 742
     },
     {
      "name": "Notable",
@@ -45338,7 +45455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 741
+     "rank": 743
     },
     {
      "name": "Owletcare",
@@ -45397,7 +45514,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 742
+     "rank": 744
     },
     {
      "name": "Woebot Health",
@@ -45456,7 +45573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 743
+     "rank": 745
     },
     {
      "name": "Arine",
@@ -45515,7 +45632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 744
+     "rank": 746
     },
     {
      "name": "Clara 2",
@@ -45574,7 +45691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 745
+     "rank": 747
     },
     {
      "name": "measureQuick",
@@ -45633,7 +45750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 746
+     "rank": 748
     },
     {
      "name": "Brightseed",
@@ -45692,7 +45809,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 747
+     "rank": 749
     },
     {
      "name": "Elixir Medical",
@@ -45751,7 +45868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 748
+     "rank": 750
     },
     {
      "name": "Veratech for Health",
@@ -45810,7 +45927,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 749
+     "rank": 751
     },
     {
      "name": "Bevel",
@@ -45869,7 +45986,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 750
+     "rank": 752
     },
     {
      "name": "Legacy",
@@ -45928,7 +46045,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 751
+     "rank": 753
     },
     {
      "name": "PraxisPro AI",
@@ -45987,7 +46104,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 752
+     "rank": 754
     },
     {
      "name": "Vergent Bioscience",
@@ -46046,7 +46163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 753
+     "rank": 755
     },
     {
      "name": "Angstrom Bio",
@@ -46105,7 +46222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 754
+     "rank": 756
     },
     {
      "name": "Cardiosense",
@@ -46164,7 +46281,72 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 755
+     "rank": 757
+    },
+    {
+     "name": "Chorus Sleep",
+     "slug": "chorus-sleep",
+     "description": "Sleep Reset provides a digital sleep clinic that offers personalized treatment for insomnia and obstructive sleep apnea. It delivers at‑home sleep testing, CBT‑I–based therapy, oral appliance and CPAP options, and clinician‑guided coaching through telehealth. The service is aimed at individuals seeking clinically validated, insurance‑eligible sleep care without in‑person visits.",
+     "score": 19.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 16.4,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 14.0,
+      "access_clarity": 48.5
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 10.2,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "hipaa",
+        "jurisdiction": "US"
+       }
+      ]
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 758
     },
     {
      "name": "Defense Health Agency",
@@ -46223,7 +46405,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 756
+     "rank": 759
     },
     {
      "name": "Ellipsis Health",
@@ -46289,7 +46471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 757
+     "rank": 760
     },
     {
      "name": "Kimba",
@@ -46348,7 +46530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 758
+     "rank": 761
     },
     {
      "name": "Lassie",
@@ -46407,7 +46589,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 759
+     "rank": 762
     },
     {
      "name": "Latent",
@@ -46473,7 +46655,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 760
+     "rank": 763
     },
     {
      "name": "Vida Health",
@@ -46532,7 +46714,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 761
+     "rank": 764
     },
     {
      "name": "Cerapedics",
@@ -46591,7 +46773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 762
+     "rank": 765
     },
     {
      "name": "Fortell",
@@ -46657,7 +46839,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 763
+     "rank": 766
     },
     {
      "name": "Lighten",
@@ -46723,7 +46905,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 764
+     "rank": 767
     },
     {
      "name": "Boundless Bio",
@@ -46782,7 +46964,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 765
+     "rank": 768
     },
     {
      "name": "Judi Health",
@@ -46841,7 +47023,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 766
+     "rank": 769
     },
     {
      "name": "Kairo",
@@ -46900,7 +47082,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 767
+     "rank": 770
     },
     {
      "name": "Sword",
@@ -46959,7 +47141,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 768
+     "rank": 771
     },
     {
      "name": "Campbell's",
@@ -47018,7 +47200,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 769
+     "rank": 772
     },
     {
      "name": "Lively",
@@ -47077,7 +47259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 770
+     "rank": 773
     },
     {
      "name": "Modern Health",
@@ -47136,7 +47318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 771
+     "rank": 774
     },
     {
      "name": "House Rx",
@@ -47195,7 +47377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 772
+     "rank": 775
     },
     {
      "name": "Invitae",
@@ -47254,7 +47436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 773
+     "rank": 776
     },
     {
      "name": "Moneta Health",
@@ -47313,7 +47495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 774
+     "rank": 777
     },
     {
      "name": "Poppins",
@@ -47372,7 +47554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 775
+     "rank": 778
     },
     {
      "name": "Workit Health",
@@ -47431,7 +47613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 776
+     "rank": 779
     },
     {
      "name": "AcuityMD",
@@ -47490,7 +47672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 777
+     "rank": 780
     },
     {
      "name": "Aidaly",
@@ -47549,7 +47731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 778
+     "rank": 781
     },
     {
      "name": "Camber",
@@ -47615,7 +47797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 779
+     "rank": 782
     },
     {
      "name": "Equip Health",
@@ -47674,7 +47856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 780
+     "rank": 783
     },
     {
      "name": "MORE Health",
@@ -47733,7 +47915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 781
+     "rank": 784
     },
     {
      "name": "NeuroFlow",
@@ -47792,7 +47974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 782
+     "rank": 785
     },
     {
      "name": "Waiv",
@@ -47851,7 +48033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 783
+     "rank": 786
     },
     {
      "name": "Agilemd",
@@ -47910,7 +48092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 784
+     "rank": 787
     },
     {
      "name": "CVS Health",
@@ -47969,7 +48151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 785
+     "rank": 788
     },
     {
      "name": "FineRx",
@@ -48027,7 +48209,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 786
+     "rank": 789
     },
     {
      "name": "Fortuna Health",
@@ -48086,7 +48268,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 787
+     "rank": 790
     },
     {
      "name": "Plume Health",
@@ -48145,7 +48327,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 788
+     "rank": 791
     },
     {
      "name": "QUIBIM",
@@ -48215,7 +48397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 789
+     "rank": 792
     },
     {
      "name": "98point6 Technologies",
@@ -48274,7 +48456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 790
+     "rank": 793
     },
     {
      "name": "ACTO",
@@ -48340,7 +48522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 791
+     "rank": 794
     },
     {
      "name": "Lifebit",
@@ -48399,7 +48581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 792
+     "rank": 795
     },
     {
      "name": "Vitrue Health",
@@ -48458,7 +48640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 793
+     "rank": 796
     },
     {
      "name": "Blooming Health",
@@ -48524,7 +48706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 794
+     "rank": 797
     },
     {
      "name": "Disclo",
@@ -48583,7 +48765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 795
+     "rank": 798
     },
     {
      "name": "TytoCare",
@@ -48653,7 +48835,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 796
+     "rank": 799
     },
     {
      "name": "ianacare",
@@ -48712,7 +48894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 797
+     "rank": 800
     },
     {
      "name": "Imagen",
@@ -48782,7 +48964,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 798
+     "rank": 801
     },
     {
      "name": "Nolla Health",
@@ -48852,7 +49034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 799
+     "rank": 802
     },
     {
      "name": "Nourish",
@@ -48911,7 +49093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 800
+     "rank": 803
     },
     {
      "name": "RapidClaims",
@@ -48981,7 +49163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 801
+     "rank": 804
     },
     {
      "name": "solofire-com",
@@ -49039,7 +49221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 802
+     "rank": 805
     },
     {
      "name": "Eden Health",
@@ -49097,7 +49279,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 803
+     "rank": 806
     },
     {
      "name": "Parachute Health",
@@ -49156,7 +49338,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 804
+     "rank": 807
     },
     {
      "name": "DynamiCare Health",
@@ -49215,7 +49397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 805
+     "rank": 808
     },
     {
      "name": "Headway",
@@ -49274,7 +49456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 806
+     "rank": 809
     },
     {
      "name": "Medeloop",
@@ -49333,7 +49515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 807
+     "rank": 810
     },
     {
      "name": "9am Health",
@@ -49392,7 +49574,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 808
+     "rank": 811
     },
     {
      "name": "AccessHope",
@@ -49451,7 +49633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 809
+     "rank": 812
     },
     {
      "name": "Findoctave",
@@ -49510,7 +49692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 810
+     "rank": 813
     },
     {
      "name": "Transcarent",
@@ -49569,7 +49751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 811
+     "rank": 814
     },
     {
      "name": "CoachClub",
@@ -49628,7 +49810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 812
+     "rank": 815
     },
     {
      "name": "CUTISS",
@@ -49687,7 +49869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 813
+     "rank": 816
     },
     {
      "name": "Force Therapeutics",
@@ -49753,7 +49935,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 814
+     "rank": 817
     },
     {
      "name": "Genalyte",
@@ -49812,7 +49994,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 815
+     "rank": 818
     },
     {
      "name": "Vetcove",
@@ -49871,7 +50053,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 816
+     "rank": 819
     },
     {
      "name": "Virgo",
@@ -49930,7 +50112,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 817
+     "rank": 820
     },
     {
      "name": "Blueberry Pediatrics",
@@ -49988,7 +50170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 818
+     "rank": 821
     },
     {
      "name": "BrightSpring Health Services",
@@ -50047,7 +50229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 819
+     "rank": 822
     },
     {
      "name": "Cleerly",
@@ -50106,7 +50288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 820
+     "rank": 823
     },
     {
      "name": "Juno Chat",
@@ -50165,7 +50347,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 821
+     "rank": 824
     },
     {
      "name": "Lifesum",
@@ -50224,7 +50406,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 822
+     "rank": 825
     },
     {
      "name": "Attuned Intelligence",
@@ -50290,7 +50472,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 823
+     "rank": 826
     },
     {
      "name": "Little Spoon",
@@ -50349,7 +50531,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 824
+     "rank": 827
     },
     {
      "name": "PreciseDx",
@@ -50408,7 +50590,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 825
+     "rank": 828
     },
     {
      "name": "10x Genomics",
@@ -50467,7 +50649,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 826
+     "rank": 829
     },
     {
      "name": "Accurx",
@@ -50526,7 +50708,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 827
+     "rank": 830
     },
     {
      "name": "ADOR Diagnostics",
@@ -50585,7 +50767,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 828
+     "rank": 831
     },
     {
      "name": "Ascenix",
@@ -50654,7 +50836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 829
+     "rank": 832
     },
     {
      "name": "Bristol Myers Squibb",
@@ -50713,7 +50895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 830
+     "rank": 833
     },
     {
      "name": "Limbic",
@@ -50772,7 +50954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 831
+     "rank": 834
     },
     {
      "name": "Vektor Medical",
@@ -50831,7 +51013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 832
+     "rank": 835
     },
     {
      "name": "Being Health",
@@ -50897,7 +51079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 833
+     "rank": 836
     },
     {
      "name": "Eleos Health",
@@ -50956,7 +51138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 834
+     "rank": 837
     },
     {
      "name": "Meridian Trace",
@@ -51015,7 +51197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 835
+     "rank": 838
     },
     {
      "name": "Murj",
@@ -51074,7 +51256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 836
+     "rank": 839
     },
     {
      "name": "Proxy",
@@ -51124,7 +51306,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 837
+     "rank": 840
     },
     {
      "name": "RefleXion Medical",
@@ -51183,7 +51365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 838
+     "rank": 841
     },
     {
      "name": "TrueCoach",
@@ -51242,7 +51424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 839
+     "rank": 842
     },
     {
      "name": "wiastandards-com",
@@ -51301,7 +51483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 840
+     "rank": 843
     },
     {
      "name": "Ash Wellness",
@@ -51360,7 +51542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 841
+     "rank": 844
     },
     {
      "name": "Blocks",
@@ -51418,7 +51600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 842
+     "rank": 845
     },
     {
      "name": "MTN OPS",
@@ -51477,7 +51659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 843
+     "rank": 846
     },
     {
      "name": "Radial Analytics",
@@ -51536,7 +51718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 844
+     "rank": 847
     },
     {
      "name": "Superpower",
@@ -51595,7 +51777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 845
+     "rank": 848
     },
     {
      "name": "Tava Health",
@@ -51661,7 +51843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 846
+     "rank": 849
     },
     {
      "name": "TwinStrand Biosciences",
@@ -51720,7 +51902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 847
+     "rank": 850
     },
     {
      "name": "Virta Health",
@@ -51779,7 +51961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 848
+     "rank": 851
     },
     {
      "name": "Handspringhealth",
@@ -51838,7 +52020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 849
+     "rank": 852
     },
     {
      "name": "RealWear",
@@ -51897,7 +52079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 850
+     "rank": 853
     },
     {
      "name": "Siemens Healthineers",
@@ -51956,7 +52138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 851
+     "rank": 854
     },
     {
      "name": "Sprinter Health",
@@ -52015,7 +52197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 852
+     "rank": 855
     },
     {
      "name": "Stack Health",
@@ -52074,7 +52256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 853
+     "rank": 856
     },
     {
      "name": "Ambiq Micro",
@@ -52133,7 +52315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 854
+     "rank": 857
     },
     {
      "name": "Medigate",
@@ -52192,7 +52374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 855
+     "rank": 858
     },
     {
      "name": "nference",
@@ -52251,7 +52433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 856
+     "rank": 859
     },
     {
      "name": "Peppy",
@@ -52321,7 +52503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 857
+     "rank": 860
     },
     {
      "name": "Unmind",
@@ -52380,7 +52562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 858
+     "rank": 861
     },
     {
      "name": "Airwave",
@@ -52439,7 +52621,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 859
+     "rank": 862
     },
     {
      "name": "Brie",
@@ -52497,7 +52679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 860
+     "rank": 863
     },
     {
      "name": "Forus",
@@ -52556,7 +52738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 861
+     "rank": 864
     },
     {
      "name": "Framewise Health",
@@ -52622,7 +52804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 862
+     "rank": 865
     },
     {
      "name": "GT Medical Technologies",
@@ -52681,7 +52863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 863
+     "rank": 866
     },
     {
      "name": "Headspace",
@@ -52740,7 +52922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 864
+     "rank": 867
     },
     {
      "name": "Allotex",
@@ -52799,7 +52981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 865
+     "rank": 868
     },
     {
      "name": "Dialogue",
@@ -52858,7 +53040,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 866
+     "rank": 869
     },
     {
      "name": "Md Ally",
@@ -52917,7 +53099,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 867
+     "rank": 870
     },
     {
      "name": "4baseCare",
@@ -52983,7 +53165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 868
+     "rank": 871
     },
     {
      "name": "Chefaa",
@@ -53042,7 +53224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 869
+     "rank": 872
     },
     {
      "name": "Docquity",
@@ -53101,7 +53283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 870
+     "rank": 873
     },
     {
      "name": "NutriSense",
@@ -53160,7 +53342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 871
+     "rank": 874
     },
     {
      "name": "Proximie",
@@ -53230,7 +53412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 872
+     "rank": 875
     },
     {
      "name": "Bidwell Health",
@@ -53288,7 +53470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 873
+     "rank": 876
     },
     {
      "name": "Cala Health",
@@ -53347,7 +53529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 874
+     "rank": 877
     },
     {
      "name": "Contego Medical",
@@ -53406,7 +53588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 875
+     "rank": 878
     },
     {
      "name": "Greater Good Health",
@@ -53472,7 +53654,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 876
+     "rank": 879
     },
     {
      "name": "Intact Vascular",
@@ -53531,7 +53713,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 877
+     "rank": 880
     },
     {
      "name": "Aluna",
@@ -53590,7 +53772,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 878
+     "rank": 881
     },
     {
      "name": "BestDoc",
@@ -53649,7 +53831,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 879
+     "rank": 882
     },
     {
      "name": "Carecloud",
@@ -53715,7 +53897,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 880
+     "rank": 883
     },
     {
      "name": "Illumix",
@@ -53774,7 +53956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 881
+     "rank": 884
     },
     {
      "name": "Author Health",
@@ -53833,7 +54015,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 882
+     "rank": 885
     },
     {
      "name": "Basata",
@@ -53899,7 +54081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 883
+     "rank": 886
     },
     {
      "name": "Bonsai Health",
@@ -53958,7 +54140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 884
+     "rank": 887
     },
     {
      "name": "Clouddentistry",
@@ -54017,7 +54199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 885
+     "rank": 888
     },
     {
      "name": "Edifice Health",
@@ -54075,7 +54257,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 886
+     "rank": 889
     },
     {
      "name": "Felix Health",
@@ -54133,7 +54315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 887
+     "rank": 890
     },
     {
      "name": "PetCare Atlas",
@@ -54191,7 +54373,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 888
+     "rank": 891
     },
     {
      "name": "Rivet Health",
@@ -54250,7 +54432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 889
+     "rank": 892
     },
     {
      "name": "SuppCo",
@@ -54309,7 +54491,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 890
+     "rank": 893
     },
     {
      "name": "7 Cups",
@@ -54368,7 +54550,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 891
+     "rank": 894
     },
     {
      "name": "Avelios",
@@ -54427,7 +54609,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 892
+     "rank": 895
     },
     {
      "name": "Benchmark Electronics",
@@ -54486,7 +54668,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 893
+     "rank": 896
     },
     {
      "name": "Cayaba Care",
@@ -54552,7 +54734,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 894
+     "rank": 897
     },
     {
      "name": "Dutch",
@@ -54611,7 +54793,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 895
+     "rank": 898
     },
     {
      "name": "Seer",
@@ -54670,7 +54852,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 896
+     "rank": 899
     },
     {
      "name": "Tomorrow Health",
@@ -54729,7 +54911,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 897
+     "rank": 900
     },
     {
      "name": "EDDA Technology",
@@ -54788,7 +54970,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 898
+     "rank": 901
     },
     {
      "name": "HealthEngine",
@@ -54847,7 +55029,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 899
+     "rank": 902
     },
     {
      "name": "Hello Heart",
@@ -54906,7 +55088,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 900
+     "rank": 903
     },
     {
      "name": "joinzoe",
@@ -54965,7 +55147,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 901
+     "rank": 904
     },
     {
      "name": "Machinify",
@@ -55024,7 +55206,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 902
+     "rank": 905
     },
     {
      "name": "Midi Health",
@@ -55083,7 +55265,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 903
+     "rank": 906
     },
     {
      "name": "Neko Health",
@@ -55142,7 +55324,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 904
+     "rank": 907
     },
     {
      "name": "Peppol network (OpenPeppol)",
@@ -55207,7 +55389,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 905
+     "rank": 908
     },
     {
      "name": "Viome",
@@ -55266,7 +55448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 906
+     "rank": 909
     },
     {
      "name": "Allara",
@@ -55325,7 +55507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 907
+     "rank": 910
     },
     {
      "name": "Blackrock Neurotech",
@@ -55384,7 +55566,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 908
+     "rank": 911
     },
     {
      "name": "Brightline",
@@ -55443,7 +55625,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 909
+     "rank": 912
     },
     {
      "name": "Dedalus",
@@ -55502,7 +55684,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 910
+     "rank": 913
     },
     {
      "name": "DigiLens",
@@ -55561,7 +55743,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 911
+     "rank": 914
     },
     {
      "name": "Evvy",
@@ -55620,7 +55802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 912
+     "rank": 915
     },
     {
      "name": "Fort",
@@ -55679,7 +55861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 913
+     "rank": 916
     },
     {
      "name": "Roger",
@@ -55738,7 +55920,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 914
+     "rank": 917
     },
     {
      "name": "Teal Health",
@@ -55797,7 +55979,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 915
+     "rank": 918
     },
     {
      "name": "UDSLib",
@@ -55855,7 +56037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 916
+     "rank": 919
     },
     {
      "name": "32 Biosciences",
@@ -55914,7 +56096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 917
+     "rank": 920
     },
     {
      "name": "ainode-tech",
@@ -55973,7 +56155,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 918
+     "rank": 921
     },
     {
      "name": "Ceresti Health",
@@ -56039,7 +56221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 919
+     "rank": 922
     },
     {
      "name": "Doro Mind",
@@ -56098,7 +56280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 920
+     "rank": 923
     },
     {
      "name": "ExaCare AI",
@@ -56157,7 +56339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 921
+     "rank": 924
     },
     {
      "name": "Fax.Plus",
@@ -56215,7 +56397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 922
+     "rank": 925
     },
     {
      "name": "Resmed",
@@ -56274,7 +56456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 923
+     "rank": 926
     },
     {
      "name": "Comprehensive Pharmacy Services",
@@ -56333,7 +56515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 924
+     "rank": 927
     },
     {
      "name": "Floy",
@@ -56392,7 +56574,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 925
+     "rank": 928
     },
     {
      "name": "Hormona",
@@ -56451,7 +56633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 926
+     "rank": 929
     },
     {
      "name": "Opalite Health",
@@ -56510,7 +56692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 927
+     "rank": 930
     },
     {
      "name": "Rupa Health",
@@ -56569,7 +56751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 928
+     "rank": 931
     },
     {
      "name": "Telepatia AI",
@@ -56628,7 +56810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 929
+     "rank": 932
     },
     {
      "name": "Voom Medical Devices",
@@ -56687,7 +56869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 930
+     "rank": 933
     },
     {
      "name": "Atalan",
@@ -56746,7 +56928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 931
+     "rank": 934
     },
     {
      "name": "Healthleap",
@@ -56805,7 +56987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 932
+     "rank": 935
     },
     {
      "name": "Sage Care",
@@ -56864,7 +57046,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 933
+     "rank": 936
     },
     {
      "name": "Valera Health",
@@ -56923,7 +57105,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 934
+     "rank": 937
     },
     {
      "name": "Werlabs",
@@ -56982,7 +57164,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 935
+     "rank": 938
     },
     {
      "name": "Caliber Fitness",
@@ -57041,7 +57223,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 936
+     "rank": 939
     },
     {
      "name": "Denticon",
@@ -57100,7 +57282,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 937
+     "rank": 940
     },
     {
      "name": "DERATE",
@@ -57158,7 +57340,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 938
+     "rank": 941
     },
     {
      "name": "Petfolk",
@@ -57217,7 +57399,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 939
+     "rank": 942
     },
     {
      "name": "Simpatico Project",
@@ -57276,7 +57458,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 940
+     "rank": 943
     },
     {
      "name": "TMRW Life Sciences *",
@@ -57335,7 +57517,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 941
+     "rank": 944
     },
     {
      "name": "UptimeHealth",
@@ -57394,7 +57576,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 942
+     "rank": 945
     },
     {
      "name": "28 labs",
@@ -57453,7 +57635,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 943
+     "rank": 946
     },
     {
      "name": "Cadence Solutions",
@@ -57512,7 +57694,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 944
+     "rank": 947
     },
     {
      "name": "Circle Medical",
@@ -57571,7 +57753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 945
+     "rank": 948
     },
     {
      "name": "Dandy",
@@ -57630,7 +57812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 946
+     "rank": 949
     },
     {
      "name": "DeepScribe",
@@ -57689,7 +57871,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 947
+     "rank": 950
     },
     {
      "name": "FirstVet",
@@ -57748,7 +57930,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 948
+     "rank": 951
     },
     {
      "name": "K01",
@@ -57807,7 +57989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 949
+     "rank": 952
     },
     {
      "name": "recordo-app",
@@ -57866,7 +58048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 950
+     "rank": 953
     },
     {
      "name": "Berrystreetafa3",
@@ -57925,7 +58107,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 951
+     "rank": 954
     },
     {
      "name": "Naluri",
@@ -57984,7 +58166,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 952
+     "rank": 955
     },
     {
      "name": "Prax Health",
@@ -58043,7 +58225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 953
+     "rank": 956
     },
     {
      "name": "Spectrum Medical",
@@ -58102,7 +58284,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 954
+     "rank": 957
     },
     {
      "name": "BeMe Health",
@@ -58168,7 +58350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 955
+     "rank": 958
     },
     {
      "name": "Caer",
@@ -58227,7 +58409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 956
+     "rank": 959
     },
     {
      "name": "Calo",
@@ -58286,7 +58468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 957
+     "rank": 960
     },
     {
      "name": "Floreo",
@@ -58345,7 +58527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 958
+     "rank": 961
     },
     {
      "name": "Grow Therapy",
@@ -58404,7 +58586,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 959
+     "rank": 962
     },
     {
      "name": "Headlight",
@@ -58463,7 +58645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 960
+     "rank": 963
     },
     {
      "name": "Homage",
@@ -58522,7 +58704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 961
+     "rank": 964
     },
     {
      "name": "Identify3D",
@@ -58581,7 +58763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 962
+     "rank": 965
     },
     {
      "name": "kelaHealth",
@@ -58647,7 +58829,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 963
+     "rank": 966
     },
     {
      "name": "Meditopia",
@@ -58706,7 +58888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 964
+     "rank": 967
     },
     {
      "name": "Pear Suite",
@@ -58765,7 +58947,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 965
+     "rank": 968
     },
     {
      "name": "Swift Medical",
@@ -58824,7 +59006,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 966
+     "rank": 969
     },
     {
      "name": "CVRx",
@@ -58883,7 +59065,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 967
+     "rank": 970
     },
     {
      "name": "Faks",
@@ -58942,7 +59124,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 968
+     "rank": 971
     },
     {
      "name": "Heard",
@@ -59001,7 +59183,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 969
+     "rank": 972
     },
     {
      "name": "Tendo",
@@ -59060,7 +59242,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 970
+     "rank": 973
     },
     {
      "name": "Bold",
@@ -59119,7 +59301,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 971
+     "rank": 974
     },
     {
      "name": "Delve Bio",
@@ -59178,7 +59360,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 972
+     "rank": 975
     },
     {
      "name": "Radical Health",
@@ -59237,7 +59419,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 973
+     "rank": 976
+    },
+    {
+     "name": "Anterior",
+     "slug": "anterior-com",
+     "description": "Anterior builds and deploys clinical AI that works on behalf of health plans, TPAs and delegated entities. Its Florence system automates utilization management, case management, HEDIS, risk adjustment and payment integrity workflows, aiming to lower medical and operating costs while improving member outcomes and provider satisfaction.",
+     "score": 15.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 21.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 16.4,
+      "matched_via": "tags"
+     },
+     "agent_score": 10.9,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "full"
+     },
+     "rank": 977
     },
     {
      "name": "Bristle",
@@ -59296,7 +59536,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 974
+     "rank": 978
     },
     {
      "name": "Everself",
@@ -59355,7 +59595,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 975
+     "rank": 979
     },
     {
      "name": "MedHOK (Hearst Communications)",
@@ -59414,7 +59654,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 976
+     "rank": 980
     },
     {
      "name": "Nutritics",
@@ -59473,7 +59713,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 977
+     "rank": 981
     },
     {
      "name": "Tasso",
@@ -59532,7 +59772,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 978
+     "rank": 982
     },
     {
      "name": "Weno Exchange",
@@ -59591,7 +59831,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 979
+     "rank": 983
     },
     {
      "name": "Kalderos",
@@ -59657,7 +59897,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 980
+     "rank": 984
     },
     {
      "name": "Lenus eHealth",
@@ -59716,7 +59956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 981
+     "rank": 985
     },
     {
      "name": "Prosper Health",
@@ -59775,7 +60015,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 982
+     "rank": 986
     },
     {
      "name": "Sevaro",
@@ -59834,7 +60074,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 983
+     "rank": 987
     },
     {
      "name": "Sifter Solutions",
@@ -59892,7 +60132,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 984
+     "rank": 988
     },
     {
      "name": "WellTheory",
@@ -59951,7 +60191,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 985
+     "rank": 989
     },
     {
      "name": "10percenthappier",
@@ -60010,7 +60250,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 986
+     "rank": 990
     },
     {
      "name": "Asepha",
@@ -60069,7 +60309,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 987
+     "rank": 991
     },
     {
      "name": "Backpack Healthcare",
@@ -60128,7 +60368,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 988
+     "rank": 992
     },
     {
      "name": "Casana",
@@ -60187,7 +60427,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 989
+     "rank": 993
     },
     {
      "name": "Cognoa",
@@ -60246,7 +60486,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 990
+     "rank": 994
     },
     {
      "name": "Digbi Health",
@@ -60305,7 +60545,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 991
+     "rank": 995
     },
     {
      "name": "Hello Patient",
@@ -60379,7 +60619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 992
+     "rank": 996
     },
     {
      "name": "Lucis",
@@ -60438,7 +60678,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 993
+     "rank": 997
     },
     {
      "name": "Namandu",
@@ -60496,7 +60736,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 994
+     "rank": 998
     },
     {
      "name": "OBD Vault",
@@ -60554,7 +60794,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 995
+     "rank": 999
     },
     {
      "name": "Terapify",
@@ -60613,249 +60853,6 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 996
-    },
-    {
-     "name": "Aiwyn",
-     "slug": "aiwyn",
-     "description": "Aiwyn is a practice-automation platform built for modern accounting and CPA firms, unifying payments, practice management, client experience, and tax into a single relationship-centered system. Aiwyn Payments automates invoicing, card and ACH collection, and reconciliation; Aiwyn Practice covers time, billing, project management and resource planning; Aiwyn Experience delivers a unified client portal for engagement letters and secure document exchange; and Aiwyn Tax adds AI-assisted tax preparation. The company serves 800+ firms and raised $113M from KKR and Bessemer Venture Partners. This profile was surfaced as a Bessemer portfolio company; Aiwyn publishes no public developer API, OpenAPI, or SDK surface at this time, so enrichment is limited to identity, its published llms.txt, and probed domain security.",
-     "screenshot": "https://artifacts.apis.io/aiwyn/screenshots/aiwyn-2026-07-25T195456.png",
-     "score": 15.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 14.3,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 40.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 6.7,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 997
-    },
-    {
-     "name": "Alli Connect",
-     "slug": "alli-connect",
-     "description": "Alli Connect provides peer support and wellness software for public safety agencies, including law enforcement, fire, EMS, and military. Their platform enables internal peer connections, therapist matching with AI, digital resource centers, wellness check‑ins across six domains, and 24/7 clinical support for critical incidents. The solution aims to improve mental health outcomes and resilience for first‑responders and related personnel.",
-     "screenshot": "https://artifacts.apis.io/alli-connect/screenshots/alli-connect-2026-11-03T120639.png",
-     "score": 15.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 58.9,
-      "contract_quality": 0.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 25.6,
-      "access_clarity": 12.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 7.0,
-      "matched_via": "tags",
-      "jurisdictions_satisfied": 1,
-      "jurisdictions": [
-       {
-        "standard": "hipaa",
-        "jurisdiction": "US"
-       }
-      ]
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 998
-    },
-    {
-     "name": "C. R. Bard",
-     "slug": "cr-bard",
-     "description": "C. R. Bard, Inc. was an American multinational developer, manufacturer, and marketer of medical technologies in the fields of vascular, urology, oncology, and surgical specialties. Bard was founded in 1907 by Charles Russell Bard and was acquired by Becton, Dickinson and Company (BD) in December 2017 for approximately $24 billion. Bard's product lines now operate as part of BD's Interventional segment under the BD Bard brand. No public API or developer portal is published; integrations with hospital and provider systems are arranged through BD enterprise channels.",
-     "screenshot": "https://artifacts.apis.io/cr-bard/screenshots/cr-bard-2026-06-20T175204.png",
-     "score": 15.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 57.1,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 4.7,
-      "access_clarity": 29.8
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 19.5,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 999
-    },
-    {
-     "name": "Gaia",
-     "slug": "gaia",
-     "description": "Gaia (Gaia Family) is a value-based family-building company that makes fertility treatment financially accessible. Founded by Nader AlSalim after his own multi-year IVF journey, Gaia replaces unpredictable cycle-by-cycle IVF billing with fixed-price, all-inclusive plans and monthly payments, backed by a protection model that offers more tries — or money back — if treatment does not succeed. It partners with 180+ fertility clinics across the US and UK, covering IVF, egg freezing, embryo transfer, hormone and lab testing, and fertility navigation, and also offers fertility benefits to employers. This profile is a company lead (no public API surface) maintained in the API Evangelist network.",
-     "screenshot": "https://artifacts.apis.io/gaia/screenshots/gaia-2026-07-25T215352.png",
-     "score": 15.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.0,
-      "access_clarity": 51.1
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Insurance",
-      "regime_id": "insurance",
-      "score": 7.0,
-      "matched_via": "tags"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
      "rank": 1000
     }
    ]
@@ -60865,7 +60862,7 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 1104,
+   "count": 1120,
    "shown": 0,
    "providers": []
   },

@@ -1,6 +1,6 @@
 {
- "total": 629,
- "shown": 629,
+ "total": 656,
+ "shown": 656,
  "limit": 1000,
  "bands": [
   {
@@ -262,8 +262,8 @@
    "label": "Strong",
    "range": "54.3 – 66.4",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 10,
-   "shown": 10,
+   "count": 11,
+   "shown": 11,
    "providers": [
     {
      "name": "Android",
@@ -561,6 +561,64 @@
      "rank": 9
     },
     {
+     "name": "Vardic",
+     "slug": "vardic-dev",
+     "description": "Vardic provides a unified API offering UK vehicle data (DVLA and MOT history), company information from Companies House, sanctions screening for UK, US and EU, postcode lookup and fuel price data, all accessible with a single API key. The service includes a free tier and sandbox access for testing, with detailed documentation and an OpenAPI specification available.",
+     "score": 56.9,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 83.9,
+      "contract_quality": 73.0,
+      "contract_governance": 22.0,
+      "operational_transparency": 45.2,
+      "developer_ergonomics": 39.0,
+      "access_clarity": 61.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 30.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 53.8,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 10
+    },
+    {
      "name": "AutoLeadStar",
      "slug": "autoleadstar",
      "description": "AutoLeadStar is an automotive marketing technology company founded in 2015 in Jerusalem, Israel, that rebranded as Fullpath in March 2023 after raising a $40M Series C. It builds an enhanced Customer Data Platform (CDP) and AI ecosystem for franchise car dealerships, unifying first-party data from the dealership CRM, DMS, website, inventory feed and advertising accounts into a single shopper profile, then activating it through digital advertising, VIN-specific campaigns, equity mining, email/SMS audience activation, website personalization and an AI chat agent. The company opened a public API for the platform in November 2022 and today publishes a Scalar-rendered OpenAPI 3.0 reference at developers.fullpath.com covering shoppers, audiences, leads, tasks, appointments, activities and a vendor Consent Management API, alongside a downloadable Model Context Protocol tool manifest. Fullpath reports more than 2,000 dealership clients across North America and 200+ pre-built integrations, and was acquired by Cox Automotive.",
@@ -624,7 +682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "Avito",
@@ -683,7 +741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "PartsTech",
@@ -742,7 +800,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "Wenmar Pro",
@@ -800,7 +858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "Auto.dev",
@@ -859,7 +917,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 14
+     "rank": 15
     }
    ],
    "open": true
@@ -869,8 +927,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 60,
-   "shown": 60,
+   "count": 61,
+   "shown": 61,
    "providers": [
     {
      "name": "AutoFi",
@@ -929,7 +987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "MarketCheck",
@@ -995,7 +1053,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 17
+    },
+    {
+     "name": "Clearline",
+     "slug": "clearline",
+     "description": "Clearline is an AI-native CRM platform designed specifically for car dealerships. It leverages artificial intelligence to handle inbound calls, web chats, and follow‑up communications via phone, text, and email. The AI agent Luna automates lead nurturing and books sales and service appointments directly into dealership DMS and calendars, streamlining the sales funnel and improving customer engagement.",
+     "score": 53.0,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 61.9,
+      "contract_governance": 79.1,
+      "operational_transparency": 31.0,
+      "developer_ergonomics": 51.2,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 22.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 41.5,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": "documented",
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 18
     },
     {
      "name": "Lyft",
@@ -1054,7 +1170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 19
     },
     {
      "name": "Ktemia",
@@ -1113,7 +1229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 20
     },
     {
      "name": "U.S. Department of Transportation",
@@ -1172,7 +1288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 21
     },
     {
      "name": "carstat-app",
@@ -1231,7 +1347,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 20
+     "rank": 22
     },
     {
      "name": "Volteras",
@@ -1290,7 +1406,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 23
     },
     {
      "name": "Meero",
@@ -1349,7 +1465,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 24
     },
     {
      "name": "StickerByVIN",
@@ -1414,7 +1530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 25
     },
     {
      "name": "Cox Automotive",
@@ -1473,7 +1589,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 26
     },
     {
      "name": "Visor",
@@ -1531,7 +1647,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 25
+     "rank": 27
     },
     {
      "name": "Audatex",
@@ -1590,7 +1706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 28
     },
     {
      "name": "INRIX",
@@ -1649,7 +1765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 29
     },
     {
      "name": "Tekmetric",
@@ -1708,7 +1824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 30
     },
     {
      "name": "Hyundai",
@@ -1767,7 +1883,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 31
     },
     {
      "name": "May Mobility",
@@ -1826,7 +1942,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 32
     },
     {
      "name": "Tessie",
@@ -1885,7 +2001,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 33
     },
     {
      "name": "Automile",
@@ -1944,7 +2060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 34
     },
     {
      "name": "Mercedes-Benz Mercedes me",
@@ -2003,7 +2119,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 35
     },
     {
      "name": "RunBuggy",
@@ -2062,7 +2178,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 36
     },
     {
      "name": "officina.it",
@@ -2120,7 +2236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 37
     },
     {
      "name": "WhichTrim",
@@ -2178,7 +2294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 38
     },
     {
      "name": "Shop-Ware",
@@ -2237,7 +2353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 39
     },
     {
      "name": "Autoza UK",
@@ -2296,7 +2412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 40
     },
     {
      "name": "Shiftmove",
@@ -2362,7 +2478,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 41
     },
     {
      "name": "Advance Auto Parts",
@@ -2421,7 +2537,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 42
     },
     {
      "name": "LuxuryGarageBuilders",
@@ -2480,7 +2596,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 43
     },
     {
      "name": "Volkswagen",
@@ -2539,7 +2655,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 44
     },
     {
      "name": "Dealer.com",
@@ -2598,7 +2714,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 45
     },
     {
      "name": "Renesas",
@@ -2657,7 +2773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 46
     },
     {
      "name": "CarGene",
@@ -2716,7 +2832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 47
     },
     {
      "name": "Chaiz",
@@ -2775,7 +2891,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 48
     },
     {
      "name": "Spyne",
@@ -2834,7 +2950,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 49
     },
     {
      "name": "Conversica",
@@ -2893,7 +3009,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 50
     },
     {
      "name": "State Farm",
@@ -2952,7 +3068,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 51
     },
     {
      "name": "BMW ConnectedDrive",
@@ -3011,7 +3127,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 52
     },
     {
      "name": "Gracenote",
@@ -3070,7 +3186,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 53
     },
     {
      "name": "Vehicles.dev",
@@ -3129,7 +3245,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 54
     },
     {
      "name": "Sunbit",
@@ -3195,7 +3311,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 55
     },
     {
      "name": "The Used Car Index",
@@ -3253,7 +3369,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 56
     },
     {
      "name": "Avizo",
@@ -3312,7 +3428,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 55
+     "rank": 57
     },
     {
      "name": "Driver and Vehicle Licensing Agency (DVLA)",
@@ -3370,7 +3486,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 58
     },
     {
      "name": "Dana",
@@ -3429,7 +3545,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 59
     },
     {
      "name": "FinditParts",
@@ -3488,7 +3604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 60
     },
     {
      "name": "Sheeva",
@@ -3547,7 +3663,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 61
     },
     {
      "name": "Agora Data",
@@ -3606,7 +3722,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 62
     },
     {
      "name": "encarapi-com",
@@ -3665,7 +3781,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 61
+     "rank": 63
     },
     {
      "name": "silvercar",
@@ -3724,7 +3840,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 64
     },
     {
      "name": "Autodesk PowerMill",
@@ -3783,7 +3899,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 65
     },
     {
      "name": "Swift Navigation",
@@ -3842,7 +3958,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 64
+     "rank": 66
     },
     {
      "name": "Motomarks",
@@ -3901,7 +4017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 67
     },
     {
      "name": "ADRO",
@@ -3960,7 +4076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 68
     },
     {
      "name": "Embay, LLC",
@@ -4018,7 +4134,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 69
     },
     {
      "name": "KeySavvy",
@@ -4077,7 +4193,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 70
     },
     {
      "name": "AlgoDriven",
@@ -4136,7 +4252,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 71
     },
     {
      "name": "Window Sticker VIN API",
@@ -4195,7 +4311,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 72
     },
     {
      "name": "Ethernovia",
@@ -4254,7 +4370,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 73
     },
     {
      "name": "CDK Global",
@@ -4313,7 +4429,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 72
+     "rank": 74
     },
     {
      "name": "TruVideo",
@@ -4372,7 +4488,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 75
     },
     {
      "name": "Car API (carapi.app)",
@@ -4431,7 +4547,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 76
     }
    ]
   },
@@ -4440,8 +4556,8 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 65,
-   "shown": 65,
+   "count": 71,
+   "shown": 71,
    "providers": [
     {
      "name": "3M",
@@ -4500,7 +4616,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 77
     },
     {
      "name": "Jerry",
@@ -4559,7 +4675,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 78
     },
     {
      "name": "Tesla",
@@ -4618,7 +4734,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 79
     },
     {
      "name": "RS Performance",
@@ -4677,7 +4793,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 80
     },
     {
      "name": "Telenav",
@@ -4736,7 +4852,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 81
     },
     {
      "name": "Affectiva",
@@ -4795,7 +4911,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 82
     },
     {
      "name": "CarScout",
@@ -4853,7 +4969,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 83
     },
     {
      "name": "KentekenKompas",
@@ -4912,7 +5028,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 84
     },
     {
      "name": "chinacarapi-com",
@@ -4971,7 +5087,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 85
     },
     {
      "name": "High Mobility",
@@ -5030,7 +5146,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 86
     },
     {
      "name": "Autoservicefinancelimited",
@@ -5089,7 +5205,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 87
     },
     {
      "name": "Transportli",
@@ -5147,7 +5263,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 88
     },
     {
      "name": "Ryder System",
@@ -5206,7 +5322,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 89
     },
     {
      "name": "Autopass",
@@ -5265,7 +5381,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 90
     },
     {
      "name": "Xzar Network",
@@ -5323,7 +5439,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 91
     },
     {
      "name": "Widewail",
@@ -5388,7 +5504,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 92
     },
     {
      "name": "Edmunds",
@@ -5447,7 +5563,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 93
     },
     {
      "name": "Vincario",
@@ -5506,7 +5622,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 94
     },
     {
      "name": "Visteon",
@@ -5564,7 +5680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 95
     },
     {
      "name": "DAS Technology",
@@ -5623,7 +5739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 96
     },
     {
      "name": "Porsche",
@@ -5682,7 +5798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 97
     },
     {
      "name": "texasautoquotes-com",
@@ -5741,7 +5857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 98
     },
     {
      "name": "TuneWorks",
@@ -5799,7 +5915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 99
     },
     {
      "name": "Comma.ai",
@@ -5858,7 +5974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 100
     },
     {
      "name": "Department of Transportation",
@@ -5917,7 +6033,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 101
+    },
+    {
+     "name": "Parkopedia",
+     "slug": "parkopedia",
+     "description": "Parkopedia provides comprehensive parking data and services for drivers, automotive manufacturers, and parking operators worldwide. Leveraging a global database of over 90 million parking spaces across 90 countries, the platform offers real‑time availability, pricing, and navigation integration. Its APIs enable developers to embed parking information into in‑car systems, mobile apps, and navigation platforms, supporting connected‑car ecosystems, EV charging locations, and indoor mapping solutions. The business also supplies analytics and data feeds for urban planning and mobility services, positioning itself as a leading source of parking intelligence.",
+     "screenshot": "https://artifacts.apis.io/parkopedia/screenshots/parkopedia-2026-06-20T191413.png",
+     "score": 32.2,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 58.9,
+      "contract_quality": 61.0,
+      "contract_governance": 22.0,
+      "operational_transparency": 11.9,
+      "developer_ergonomics": 23.3,
+      "access_clarity": 14.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 22.7,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 102
     },
     {
      "name": "ELISA",
@@ -5976,7 +6151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 103
     },
     {
      "name": "omniaauto-ca",
@@ -6035,7 +6210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 104
     },
     {
      "name": "Toyota",
@@ -6094,7 +6269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 105
     },
     {
      "name": "Automotive Grade Linux",
@@ -6153,7 +6328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 106
     },
     {
      "name": "Seyond",
@@ -6212,7 +6387,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 104
+     "rank": 107
     },
     {
      "name": "Irvine Used Cars",
@@ -6271,7 +6446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 108
     },
     {
      "name": "Otonomo",
@@ -6330,7 +6505,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 109
+    },
+    {
+     "name": "Federal Highway Administration",
+     "slug": "federal-highway-administration",
+     "description": "The Federal Highway Administration (FHWA) provides stewardship over the construction, maintenance and preservation of the Nations highways, bridges and tunnels. FHWA also conducts research and provides technical assistance to state and local agencies to improve safety, mobility, and to encourage innovation.",
+     "screenshot": "https://artifacts.apis.io/federal-highway-administration/screenshots/federal-highway-administration-2026-06-20T181115.png",
+     "score": 30.4,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 52.9,
+      "contract_governance": 13.6,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 27.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 10.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 26.7,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 110
     },
     {
      "name": "HopDrive",
@@ -6389,7 +6623,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 111
+    },
+    {
+     "name": "CarSignal",
+     "slug": "carsignal",
+     "description": "CarSignal provides an intelligent auto repair shop management platform that streamlines estimates, digital inspections, approvals, texting, scheduling, parts ordering, payments, bookkeeping, and AI‑driven receptionist and live‑call coaching. The SaaS solution aims to reduce administrative overhead for auto shops, improve customer communication, and integrate payment processing, all for a flat monthly fee.",
+     "score": 30.3,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 53.6,
+      "contract_quality": 39.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 25.6,
+      "access_clarity": 51.5
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 16.5,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 112
     },
     {
      "name": "CarGurus",
@@ -6448,7 +6740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 113
     },
     {
      "name": "Carvana",
@@ -6507,7 +6799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 114
     },
     {
      "name": "BuyerAware",
@@ -6565,7 +6857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 115
     },
     {
      "name": "Ford",
@@ -6624,7 +6916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 116
     },
     {
      "name": "Car Handshake",
@@ -6682,7 +6974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 117
     },
     {
      "name": "Cleveland-Cliffs",
@@ -6741,7 +7033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 118
     },
     {
      "name": "Fleetio",
@@ -6800,7 +7092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 119
     },
     {
      "name": "Mercedes-Benz",
@@ -6859,7 +7151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 120
     },
     {
      "name": "Horizon Robotics",
@@ -6918,7 +7210,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 116
+     "rank": 121
     },
     {
      "name": "Tekion",
@@ -6977,7 +7269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 122
     },
     {
      "name": "Volvo Cars",
@@ -7036,7 +7328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 123
     },
     {
      "name": "Amphenol",
@@ -7095,7 +7387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 124
     },
     {
      "name": "flautoquotes-com",
@@ -7154,7 +7446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 125
     },
     {
      "name": "Elead",
@@ -7213,7 +7505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 126
     },
     {
      "name": "Kia",
@@ -7272,7 +7564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 127
     },
     {
      "name": "DealerSocket",
@@ -7331,7 +7623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 128
     },
     {
      "name": "Garmin",
@@ -7390,7 +7682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 129
     },
     {
      "name": "LicensePlateData",
@@ -7449,7 +7741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 130
     },
     {
      "name": "Old Cars Data",
@@ -7507,7 +7799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 131
     },
     {
      "name": "Road User Tools",
@@ -7565,7 +7857,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 132
+    },
+    {
+     "name": "Modern",
+     "slug": "modern",
+     "description": "Modern (modernis.com) is a two-way customer interaction platform for heavy-equipment dealerships, unifying service communications \"from intake to invoice\" across construction, agriculture, mining, landscaping, and material-handling sectors. It provides two-way text and email messaging, digital repair-order approvals, inspection and warranty documentation, outbound maintenance scheduling, rental tracking, parts-order status, and DMS integration. The MODERN Partner API (docs.modernis.com, base https://connect.modernis.com) lets authorized integrators read dealership dashboards, manage service work orders, post work-order events, send customer notifications, and maintain technicians and notes on a franchise's behalf using 24-hour bearer tokens exchanged from franchise credentials.",
+     "screenshot": "https://artifacts.apis.io/modern/screenshots/modern-2026-08-07T183934.png",
+     "score": 27.9,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 18.9,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 45.9,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 22.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 133
     },
     {
      "name": "Quikr",
@@ -7624,7 +7975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 134
     },
     {
      "name": "CarChat",
@@ -7682,7 +8033,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 135
+    },
+    {
+     "name": "Fleetsu",
+     "slug": "fleetsu",
+     "description": "Fleetsu is an Australian connected-fleet and GPS telematics platform offering real-time vehicle tracking, fuel management and fuel tax credit reporting, ATO-compliant automated logbooks, driver safety scoring, AI video dashcams, location alerts, asset tracking and service reminders for car, truck, trailer and plant fleets. Its fleetsu.com site is now branded Rand McNally (\"Rand Platform\", (c) 2025 Rand McNally) and its help center redirects to help.randmcnally.io. The Fleetsu Platform API, documented at api-docs.fleetsu.com, is a REST/JSON API over HTTPS using HTTP Basic authentication, covering assets, accounts, drivers, events, faults, fences, groups, logbooks, trips, reports and more.",
+     "screenshot": "https://artifacts.apis.io/fleetsu/screenshots/fleetsu-2026-11-03T132132.png",
+     "score": 27.2,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 15.2,
+      "contract_governance": 33.3,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 37.8,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 34.8,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 136
     },
     {
      "name": "Vehicle API",
@@ -7741,7 +8151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 137
     },
     {
      "name": "HPT.SU",
@@ -7800,7 +8210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 138
     },
     {
      "name": "ServiceUp",
@@ -7859,7 +8269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 139
     },
     {
      "name": "United States Steel",
@@ -7918,7 +8328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 140
     },
     {
      "name": "4.screen",
@@ -7977,7 +8387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 141
     },
     {
      "name": "ClearVIN",
@@ -8036,7 +8446,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 142
+    },
+    {
+     "name": "TRONITY",
+     "slug": "tronity",
+     "description": "TRONITY is a connected-car platform that aggregates electric vehicle and fleet telematics across 20-plus OEM brands into one normalized REST API. The TRONITY Platform API exposes vehicle data - battery state of charge, range, odometer, location, charging sessions and trips - plus remote commands (start/stop charging, wake-up) and webhooks, secured with OAuth2.",
+     "screenshot": "https://artifacts.apis.io/tronity/screenshots/tronity-2026-09-02T164310.png",
+     "score": 26.5,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 48.8,
+      "contract_governance": 13.6,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 17.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 143
     },
     {
      "name": "Vehicle Databases",
@@ -8095,7 +8564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 144
     },
     {
      "name": "Defectbird",
@@ -8147,7 +8616,7 @@
       "operation_distinctiveness": "na",
       "mcp_tool_quality": "na"
      },
-     "rank": 137
+     "rank": 145
     },
     {
      "name": "Vayyar",
@@ -8206,7 +8675,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 146
     },
     {
      "name": "AskMyEV",
@@ -8265,7 +8734,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 147
     }
    ]
   },
@@ -8274,8 +8743,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 178,
-   "shown": 178,
+   "count": 190,
+   "shown": 190,
    "providers": [
     {
      "name": "MotorLoop",
@@ -8333,7 +8802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 148
     },
     {
      "name": "carbikly-com",
@@ -8386,7 +8855,7 @@
       "operation_distinctiveness": "na",
       "mcp_tool_quality": "na"
      },
-     "rank": 141
+     "rank": 149
     },
     {
      "name": "VINaudit",
@@ -8445,7 +8914,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 150
     },
     {
      "name": "Autonomy",
@@ -8504,7 +8973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 151
     },
     {
      "name": "Oil & Miles",
@@ -8562,7 +9031,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 152
     },
     {
      "name": "Moonshot Lab",
@@ -8620,7 +9089,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 153
     },
     {
      "name": "Vayyar Imaging",
@@ -8679,7 +9148,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 154
     },
     {
      "name": "Goodyear Tire & Rubber",
@@ -8738,7 +9207,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 155
     },
     {
      "name": "Stellantis",
@@ -8797,7 +9266,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 156
     },
     {
      "name": "ACV Auctions",
@@ -8856,7 +9325,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 157
     },
     {
      "name": "CheckMyVIN",
@@ -8915,7 +9384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 158
     },
     {
      "name": "FuelEconomy.gov",
@@ -8974,7 +9443,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 159
     },
     {
      "name": "AutoLeap",
@@ -9033,7 +9502,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 160
     },
     {
      "name": "Reed Semiconductor",
@@ -9092,7 +9561,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 161
     },
     {
      "name": "Dominion DMS",
@@ -9150,7 +9619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 162
     },
     {
      "name": "Kleio",
@@ -9209,7 +9678,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 163
     },
     {
      "name": "PlateQuery",
@@ -9267,7 +9736,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 164
     },
     {
      "name": "Trader Interactive",
@@ -9326,7 +9795,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 165
     },
     {
      "name": "Kelley Blue Book",
@@ -9385,7 +9854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 166
     },
     {
      "name": "TeslaLogger (self-hosted)",
@@ -9444,7 +9913,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 167
+    },
+    {
+     "name": "Apiauto Space",
+     "slug": "apiauto-space",
+     "description": "Apiauto Space provides a unified REST API aggregating used‑car listings from three major markets: Korea (Encar), China (Che168), and the United States (Copart and IAAI). The service consolidates data such as vehicle details, photos, pricing, and availability into a single JSON format, enabling importers, dealers, price trackers, and Telegram bots to access comprehensive car catalogs without building individual scrapers. A demo API key offers 100 free requests per day, and the platform updates listings hourly, ensuring fresh market data for automotive businesses and developers.",
+     "screenshot": "https://artifacts.apis.io/apiauto-space/screenshots/apiauto-space-2026-12-08T192411.png",
+     "score": 22.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 0.0,
+      "contract_governance": 4.5,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 52.8,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 168
     },
     {
      "name": "Ather Energy",
@@ -9503,7 +10031,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 169
     },
     {
      "name": "DigniFi",
@@ -9561,7 +10089,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 170
     },
     {
      "name": "One Auto API",
@@ -9620,7 +10148,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 171
     },
     {
      "name": "Upstream Security",
@@ -9686,7 +10214,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 172
     },
     {
      "name": "FleetBid",
@@ -9744,7 +10272,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 173
     },
     {
      "name": "Tesla Wraps",
@@ -9802,7 +10330,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 174
     },
     {
      "name": "Aptera Motors",
@@ -9861,7 +10389,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 175
     },
     {
      "name": "Lendbuzz",
@@ -9920,7 +10448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 176
     },
     {
      "name": "Harbinger",
@@ -9979,7 +10507,73 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 177
+    },
+    {
+     "name": "Cambridge Mobile Telematics",
+     "slug": "cambridge-mobile-telematics",
+     "description": "Cambridge Mobile Telematics (CMT) is the world's largest telematics service provider, on a mission to make roads and drivers safer. Its AI-driven DriveWell Fusion platform gathers sensor data from millions of IoT devices — smartphones, proprietary Tags, connected vehicles, dashcams, and third-party devices — and fuses it with contextual data to build a unified view of vehicle and driver behavior. CMT powers usage-based insurance (UBI), crash detection and assistance, distracted-driving programs, fleet safety, and public-sector road-safety initiatives for insurers, automakers, rideshare, and government customers worldwide. Developers integrate via the gated DriveWell Mobile SDK (iOS/Android) and the DriveWell Portal; the platform is ISO 27001, ISO 27701, and SOC 2 Type II aligned. Backed by SoftBank Vision Fund and General Catalyst.",
+     "screenshot": "https://artifacts.apis.io/cambridge-mobile-telematics/screenshots/cambridge-mobile-telematics-2026-07-25T204305.png",
+     "score": 21.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 25.6,
+      "access_clarity": 36.2
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 21.9,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 178
     },
     {
      "name": "National Highway Traffic Safety Administration",
@@ -10038,7 +10632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 179
     },
     {
      "name": "Claim Genius",
@@ -10097,7 +10691,73 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 180
+    },
+    {
+     "name": "By Miles",
+     "slug": "by-miles",
+     "description": "By Miles is a London-based insurtech that pioneered pay-by-mile motor insurance in the United Kingdom, founded in 2016 for low-mileage drivers who cover under roughly 7,000 miles a year. Its single line of business is UK private motor (personal lines property and casualty), priced as a fixed annual premium covering the parked car plus a per-mile charge for the distance actually driven. Mileage is measured either by the OBD-II \"Miles Tracker\" telematics dongle or, on its \"connect\" trackerless policies, by pulling odometer data directly from the manufacturer's connected-car platform after the driver links a Tesla, Ford or Mercedes-Benz account. By Miles was acquired by Direct Line Group in April 2023 and, following Aviva's acquisition of Direct Line Group, has been wound down — it stopped quoting new business and, from 6 January 2026, stopped offering renewal quotes to existing customers. Its API posture is that of a pure API CONSUMER, not a producer: it was the first UK insurtech directly authorised by the FCA as an AISP/PISP to consume Open Banking APIs (January 2020), and it consumes OEM connected-car APIs for mileage, but it publishes no public self-serve developer portal, no reference documentation, no OpenAPI, no Postman collection and no webhook catalogue. The only integration surface is a partnerships email address and a private AWS API Gateway host serving its own mobile app, so this record is a partner-gated stub by design.",
+     "screenshot": "https://artifacts.apis.io/by-miles/screenshots/by-miles-2026-07-25T204131.png",
+     "score": 21.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 26.3,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "uk-gdpr",
+        "jurisdiction": "UK"
+       }
+      ]
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 181
     },
     {
      "name": "CarsMultiverse",
@@ -10155,7 +10815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 182
     },
     {
      "name": "Envisics",
@@ -10214,7 +10874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 183
     },
     {
      "name": "Faraday Future",
@@ -10272,7 +10932,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 184
     },
     {
      "name": "Open Vehicle Monitoring System (self-hosted)",
@@ -10331,7 +10991,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 174
+     "rank": 185
     },
     {
      "name": "Mihup",
@@ -10390,7 +11050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 186
     },
     {
      "name": "Hireology",
@@ -10449,7 +11109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 187
     },
     {
      "name": "BMW",
@@ -10508,7 +11168,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 188
     },
     {
      "name": "CurbSpec",
@@ -10566,7 +11226,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 189
+    },
+    {
+     "name": "Platform Science",
+     "slug": "platform-science",
+     "description": "Platform Science is an enterprise connected-vehicle and fleet management platform for commercial trucking and transportation. It combines ELD and telematics, driver applications (Hours of Service, DVIR, navigation, workflow, media management), back-office fleet management, and video safety intelligence on a single connected-vehicle platform. Its Virtual Vehicle Marketplace hosts 100+ partner integrations across 18 categories (asset tracking, compliance, fuel, navigation, sensors, TMS, and more), and a gated developer program (the Remote Platform Management system, an Android SDK, and a data-retrieval API governed by SPEED Certification) lets partners build edge and cloud integrations against the platform.",
+     "screenshot": "https://artifacts.apis.io/platform-science/screenshots/platform-science-2026-09-02T151435.png",
+     "score": 20.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 44.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 24.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 190
     },
     {
      "name": "CARFAX",
@@ -10625,7 +11344,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 191
+    },
+    {
+     "name": "Heex Technologies",
+     "slug": "heex-technologies",
+     "description": "Heex Technologies builds the Smart-Data Platform, an event-based data management solution for autonomous systems, robotics, and ADAS/AD vehicles. Instead of moving raw big data off fleets, Heex lets engineering teams define Smart Events with pre-set triggers so software agents capture only the most relevant, context-rich data (\"Smart-Data\") directly at the edge or in the cloud. The platform spans a Heex Agent/SDK deployed on robots and vehicles (Ubuntu x86_64/ARM, ROS/ROS2), a Heex CLI for operating the SDK and Heex Cloud, and a web platform for triggers, events, recordings, and fleet monitoring. It is used across AMRs, industrial robots, smart mobility, and off-road autonomy, with customers and partners including NVIDIA, Siemens, RATP, Vinci, Stanley Robotics, Apex.AI and Helm.AI. Backed by Techstars, Google for Startups, and AWS Activate.",
+     "screenshot": "https://artifacts.apis.io/heex-technologies/screenshots/heex-technologies-2026-08-07T170049.png",
+     "score": 20.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 34.9,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 13.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 5.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "half"
+     },
+     "rank": 192
     },
     {
      "name": "Vanderhall Motor Works",
@@ -10684,7 +11462,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 193
     },
     {
      "name": "Revolution Parts",
@@ -10742,7 +11520,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 194
     },
     {
      "name": "Cognosos",
@@ -10801,7 +11579,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 195
     },
     {
      "name": "YoAuto",
@@ -10859,7 +11637,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 196
     },
     {
      "name": "American Tire Distributors Holdings",
@@ -10918,7 +11696,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 197
     },
     {
      "name": "AUTOsist",
@@ -10977,7 +11755,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 198
     },
     {
      "name": "Droom",
@@ -11042,7 +11820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 199
     },
     {
      "name": "Saudi Arabian Services Company for Automotive and Equipment",
@@ -11100,7 +11878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 200
     },
     {
      "name": "Fleet Leader Guide",
@@ -11159,7 +11937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 201
     },
     {
      "name": "Amkor Technology",
@@ -11218,7 +11996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 202
     },
     {
      "name": "CarMD",
@@ -11277,7 +12055,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 203
     },
     {
      "name": "AramisAuto",
@@ -11336,7 +12114,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 204
     },
     {
      "name": "Revion",
@@ -11395,7 +12173,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 205
     },
     {
      "name": "Web Shop Manager",
@@ -11454,7 +12232,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 206
     },
     {
      "name": "Polaris Industries",
@@ -11512,7 +12290,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 207
     },
     {
      "name": "Ridecell",
@@ -11571,7 +12349,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 208
     },
     {
      "name": "Speero",
@@ -11630,7 +12408,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 209
     },
     {
      "name": "Electrify America",
@@ -11689,7 +12467,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 210
+    },
+    {
+     "name": "Nissan",
+     "slug": "nissan",
+     "description": "Nissan is a multinational automaker that designs, manufactures, and sells a wide range of vehicles, including cars, trucks, and SUVs. They are known for their innovative technology and commitment to sustainability, with a focus on producing electric and hybrid vehicles. In addition to their automotive business, Nissan also invests in research and development to create new products and services that cater to the changing needs of consumers.",
+     "screenshot": "https://artifacts.apis.io/nissan/screenshots/nissan-2026-06-20T190331.png",
+     "score": 17.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 34.9,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 9.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.9,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 211
     },
     {
      "name": "OnStar",
@@ -11748,7 +12585,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 212
     },
     {
      "name": "Metalenz",
@@ -11807,7 +12644,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 213
     },
     {
      "name": "Hyundai Bluelink",
@@ -11866,7 +12703,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 214
     },
     {
      "name": "GirnarSoft",
@@ -11925,7 +12762,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 215
     },
     {
      "name": "Uhnder",
@@ -11984,7 +12821,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 216
     },
     {
      "name": "HomeNet (Cox Automotive)",
@@ -12043,7 +12880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 217
     },
     {
      "name": "Breathe Battery Technologies",
@@ -12102,7 +12939,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 218
     },
     {
      "name": "Cirrus Logic",
@@ -12160,7 +12997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 219
     },
     {
      "name": "BorgWarner",
@@ -12219,7 +13056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 220
     },
     {
      "name": "General Motors",
@@ -12278,7 +13115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 221
     },
     {
      "name": "Renault Group",
@@ -12337,7 +13174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 222
     },
     {
      "name": "Caliber Collision Centers",
@@ -12396,7 +13233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 223
     },
     {
      "name": "DigiLens",
@@ -12455,7 +13292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 224
     },
     {
      "name": "EAS Innovations Inc",
@@ -12514,7 +13351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 225
     },
     {
      "name": "AdsKub",
@@ -12573,7 +13410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 226
     },
     {
      "name": "CarMax",
@@ -12632,7 +13469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 227
     },
     {
      "name": "Black Book",
@@ -12690,7 +13527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 228
     },
     {
      "name": "reservoPrix",
@@ -12748,7 +13585,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 229
     },
     {
      "name": "DERATE",
@@ -12806,7 +13643,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 230
     },
     {
      "name": "Ambarella",
@@ -12865,7 +13702,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 231
+    },
+    {
+     "name": "Aperiatechnologies",
+     "slug": "aperiatechnologies",
+     "description": "Aperiatechnologies (operating as Aperia) provides automatic tire inflation solutions for commercial truck fleets. Their Halo platform monitors and maintains optimal tire pressure, reducing roadside breakdowns, safety violations, and fuel costs. The company combines IoT sensors, cloud analytics, and real‑time alerts to improve fleet safety and efficiency across North America.",
+     "screenshot": "https://artifacts.apis.io/aperiatechnologies/screenshots/aperiatechnologies-2026-10-11T095923.png",
+     "score": 15.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 62.5,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 23.3,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 232
     },
     {
      "name": "Blackberry",
@@ -12924,7 +13820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 233
     },
     {
      "name": "OLX",
@@ -12983,7 +13879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 234
     },
     {
      "name": "Yellow Stake (Agent Desk)",
@@ -13041,7 +13937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 235
     },
     {
      "name": "Bosch",
@@ -13100,7 +13996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 236
     },
     {
      "name": "Click Mechanic",
@@ -13159,7 +14055,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 237
+    },
+    {
+     "name": "Nirvana Tech",
+     "slug": "nirvana-tech",
+     "description": "Nirvana Insurance (Nirvana Tech, Inc.) is a technology-driven commercial trucking insurance provider that pairs A-rated fleet insurance coverage with an AI-powered active safety platform. Nirvana ingests telematics and connected-vehicle data from motor carriers to price risk more accurately, help fleets save up to 20% on premiums, and reduce accidents through real-time safety alerts, driver coaching, and predictive risk scoring. The company serves fleets and independent insurance agents through a digital quoting and policy-management agent portal, and is backed by General Catalyst. Nirvana raised a Series D round to expand its data-driven insurance and safety products across the trucking industry. As of this profile Nirvana operates a marketing site plus an agent sign-in portal and does not publish a public developer API, SDKs, or API documentation.",
+     "screenshot": "https://artifacts.apis.io/nirvana-tech/screenshots/nirvana-tech-2026-08-07T185338.png",
+     "score": 15.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 16.4,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 238
     },
     {
      "name": "Group 1 Automotive",
@@ -13218,7 +14173,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 239
     },
     {
      "name": "Cars24",
@@ -13277,7 +14232,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 240
     },
     {
      "name": "Vishay Intertechnology",
@@ -13336,7 +14291,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 241
     },
     {
      "name": "Xirgo",
@@ -13394,7 +14349,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 242
     },
     {
      "name": "Fueloyal",
@@ -13453,7 +14408,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 243
     },
     {
      "name": "Vroom",
@@ -13512,7 +14467,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 244
     },
     {
      "name": "Rush Enterprises",
@@ -13571,7 +14526,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 245
     },
     {
      "name": "Xtime",
@@ -13630,7 +14585,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 246
     },
     {
      "name": "ARB Corporation",
@@ -13689,7 +14644,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 247
     },
     {
      "name": "Fortellis",
@@ -13748,7 +14703,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 248
     },
     {
      "name": "OBD Vault",
@@ -13806,7 +14761,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 249
     },
     {
      "name": "AutoNation",
@@ -13865,7 +14820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 250
     },
     {
      "name": "Reynolds and Reynolds",
@@ -13924,7 +14879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 251
     },
     {
      "name": "Carma",
@@ -13983,7 +14938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 252
     },
     {
      "name": "SPREAD",
@@ -14042,7 +14997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 253
     },
     {
      "name": "Spiffy",
@@ -14101,7 +15056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 254
     },
     {
      "name": "Kenect",
@@ -14160,7 +15115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 255
     },
     {
      "name": "Aerospace Engineering Equipment",
@@ -14219,7 +15174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 256
     },
     {
      "name": "iMotorbike",
@@ -14278,7 +15233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 257
     },
     {
      "name": "Certivity",
@@ -14337,7 +15292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 258
     },
     {
      "name": "TradeBasis",
@@ -14395,7 +15350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 259
     },
     {
      "name": "tradebasis-net",
@@ -14454,7 +15409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 260
     },
     {
      "name": "CarNow",
@@ -14513,7 +15468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 261
     },
     {
      "name": "Invisible AI",
@@ -14572,7 +15527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 262
     },
     {
      "name": "material.one",
@@ -14631,7 +15586,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 263
     },
     {
      "name": "Autocrypt",
@@ -14690,7 +15645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 264
     },
     {
      "name": "Rimac Automobili",
@@ -14749,7 +15704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 265
     },
     {
      "name": "Slate Auto",
@@ -14808,7 +15763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 266
     },
     {
      "name": "Finn",
@@ -14867,7 +15822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 267
     },
     {
      "name": "Lightship",
@@ -14926,7 +15881,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 268
     },
     {
      "name": "Sanctuary AI",
@@ -14985,7 +15940,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 269
     },
     {
      "name": "Applied Ev",
@@ -15044,7 +15999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 270
     },
     {
      "name": "BizzyCar",
@@ -15103,7 +16058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 271
     },
     {
      "name": "JLR (Jaguar Land Rover)",
@@ -15162,7 +16117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 272
     },
     {
      "name": "Acerta",
@@ -15221,7 +16176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 273
     },
     {
      "name": "Authenticom",
@@ -15280,7 +16235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 274
     },
     {
      "name": "United Auto Credit",
@@ -15338,7 +16293,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 275
     },
     {
      "name": "CarSaver",
@@ -15397,7 +16352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 276
     },
     {
      "name": "Brumbrum",
@@ -15456,7 +16411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 277
     },
     {
      "name": "Flease",
@@ -15515,7 +16470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 278
     },
     {
      "name": "Snap-on",
@@ -15574,7 +16529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 279
     },
     {
      "name": "Carzone",
@@ -15633,7 +16588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 280
     },
     {
      "name": "Internet Brands",
@@ -15692,7 +16647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 281
     },
     {
      "name": "Xpeng",
@@ -15751,7 +16706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 282
     },
     {
      "name": "ams OSRAM",
@@ -15810,7 +16765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 283
     },
     {
      "name": "Invygo",
@@ -15869,7 +16824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 284
     },
     {
      "name": "Manheim",
@@ -15928,7 +16883,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 285
     },
     {
      "name": "Avatr Technology",
@@ -15987,7 +16942,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 286
     },
     {
      "name": "Green Hills Software",
@@ -16046,7 +17001,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 287
     },
     {
      "name": "HAAS Alert",
@@ -16105,7 +17060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 288
     },
     {
      "name": "Adastec",
@@ -16164,7 +17119,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 289
     },
     {
      "name": "Electric Car Scheme",
@@ -16223,7 +17178,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 290
     },
     {
      "name": "Tenneco",
@@ -16282,7 +17237,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 291
     },
     {
      "name": "Gearbox Reconditioning Cost",
@@ -16341,7 +17296,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 292
     },
     {
      "name": "Aptiv",
@@ -16400,7 +17355,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 293
     },
     {
      "name": "Modern Meadow",
@@ -16459,7 +17414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 294
     },
     {
      "name": "TrueCar",
@@ -16517,7 +17472,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 295
     },
     {
      "name": "Trail Fortress",
@@ -16575,7 +17530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 296
     },
     {
      "name": "actnano",
@@ -16634,7 +17589,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 297
     },
     {
      "name": "Helm.ai",
@@ -16693,7 +17648,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 298
     },
     {
      "name": "Carwow",
@@ -16752,7 +17707,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 299
     },
     {
      "name": "VinSolutions",
@@ -16810,7 +17765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 300
     },
     {
      "name": "VROOM (Vehicle Routing Open-source Optimization Machine)",
@@ -16868,7 +17823,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 301
+    },
+    {
+     "name": "Cardino",
+     "slug": "cardino",
+     "description": "Cardino GmbH provides a white‑label remarketing operating system for leasing companies, rental firms, OEMs and dealers. Founded in Berlin in 2022, the platform enables faster car sales across Europe by allowing dealers to bid on vehicles before they return, reducing time‑to‑sale and increasing resale value. Backed by Point Nine, Sequoia and F1 champion Nico Rosberg, Cardino offers AI‑native software that can be branded and run under a partner’s own name, supporting cross‑border transactions and full‑stack vehicle remarketing.",
+     "score": 12.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 21.3
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 302
     },
     {
      "name": "Boréastechnologies",
@@ -16927,7 +17940,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 303
     },
     {
      "name": "KUKA",
@@ -16986,7 +17999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 304
     },
     {
      "name": "WiTricity",
@@ -17045,7 +18058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 305
     },
     {
      "name": "Autosoft DMS",
@@ -17104,7 +18117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 306
     },
     {
      "name": "Carmoola",
@@ -17163,7 +18176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 307
     },
     {
      "name": "CelLink",
@@ -17222,7 +18235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 308
     },
     {
      "name": "DSP Concepts",
@@ -17281,7 +18294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 309
     },
     {
      "name": "Sonatus",
@@ -17340,7 +18353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 310
     },
     {
      "name": "Vay",
@@ -17399,7 +18412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 311
     },
     {
      "name": "Clutch Canada",
@@ -17458,7 +18471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 312
     },
     {
      "name": "Divergent",
@@ -17517,7 +18530,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 313
+    },
+    {
+     "name": "Hesai Technology",
+     "slug": "hesai-technology",
+     "description": "Hesai Technology is a global leader in 3D LiDAR perception, designing and manufacturing high-performance lidar sensors for autonomous driving, advanced driver-assistance systems (ADAS), robotics, and industrial automation. Its sensors are deployed by major automotive OEMs and autonomous-vehicle companies across more than 40 countries. Hesai does not expose a public REST/HTTP API; its developer surface is source-distributed C++ SDKs, ROS and ROS2 drivers, and integration plugins (including an NVIDIA DriveWorks plugin) published on the HesaiTechnology GitHub organization, alongside a developer portal and downloadable firmware, manuals, and tools. This profile was surfaced as a portfolio company of Qiming and enriched by the API Evangelist pipeline from Hesai's public developer resources.",
+     "screenshot": "https://artifacts.apis.io/hesai-technology/screenshots/hesai-technology-2026-07-25T221048.png",
+     "score": 11.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 23.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 314
     },
     {
      "name": "Kardome Technology",
@@ -17576,7 +18648,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 315
     },
     {
      "name": "Mia",
@@ -17635,7 +18707,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 316
     },
     {
      "name": "Bitsensing",
@@ -17694,7 +18766,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 317
     },
     {
      "name": "Motorway",
@@ -17753,7 +18825,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 318
+    },
+    {
+     "name": "Xperi",
+     "slug": "xperi",
+     "description": "Xperi Inc. (NYSE: XPER) is an entertainment technology company whose licensed technologies power audio, video, and media discovery experiences across connected cars, consumer electronics, pay-TV, and streaming media platforms. Its brands include DTS immersive audio, HD Radio digital broadcast radio, IMAX Enhanced certification, and the TiVo video platform. Xperi ships its technologies to automakers, device makers, and video providers through commercial licensing and integration programs rather than a public developer API; no public developer portal or API documentation was found, though its TiVo engineering organization maintains an open-source presence on GitHub.",
+     "screenshot": "https://artifacts.apis.io/xperi/screenshots/xperi-2026-09-02T171146.png",
+     "score": 11.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 319
     },
     {
      "name": "Carpool Logistics",
@@ -17812,7 +18943,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 320
     },
     {
      "name": "MapleV",
@@ -17871,7 +19002,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 321
     },
     {
      "name": "Zero Motorcycles",
@@ -17930,7 +19061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 322
     },
     {
      "name": "Seurat Technologies",
@@ -17989,7 +19120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 323
     },
     {
      "name": "Super Retail Group",
@@ -18048,7 +19179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 324
     },
     {
      "name": "Cruz.com",
@@ -18106,7 +19237,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 325
     },
     {
      "name": "Custodian",
@@ -18165,7 +19296,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 326
     },
     {
      "name": "Lucid Motors",
@@ -18224,7 +19355,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 327
     },
     {
      "name": "MayMaan Research",
@@ -18283,7 +19414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 328
     },
     {
      "name": "Euler Motors",
@@ -18342,7 +19473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 329
     },
     {
      "name": "Guazi",
@@ -18401,7 +19532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 330
     },
     {
      "name": "PriceMyRepair",
@@ -18459,7 +19590,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 331
     },
     {
      "name": "Rivian Automotive",
@@ -18518,7 +19649,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 332
     },
     {
      "name": "AutoIPacket, LLC",
@@ -18576,7 +19707,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 333
     },
     {
      "name": "Cardekho",
@@ -18635,7 +19766,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 334
+    },
+    {
+     "name": "Mobileye",
+     "slug": "mobileye",
+     "description": "Mobileye is an Israel-headquartered ADAS and autonomous-driving technology company, majority-owned by Intel and publicly traded on NASDAQ as MBLY. Its flagship platform is the EyeQ family of purpose-built automotive systems-on-chip (EyeQ4, EyeQ5, EyeQ6L, EyeQ6H, EyeQ Ultra), shipped in over 175 million vehicles worldwide through partnerships with most major OEMs. Mobileye's solution portfolio spans entry-level ADAS, Mobileye SuperVision (eyes-on, hands-off highway and urban driving), Mobileye Chauffeur (eyes-off conditional autonomy), and Mobileye Drive (Level 4 full autonomy in robotaxi and goods-delivery applications). The company pioneered Responsibility- Sensitive Safety (RSS), a mathematical framework for AV decision safety contributed to IEEE standards work, and operates Road Experience Management (REM), a crowdsourced HD-mapping system that harvests anonymized road data from millions of consumer vehicles to build and update the Mobileye Roadbook. Mobileye does not publish a traditional public developer API; OEM and integration relationships are private B2B engagements.",
+     "screenshot": "https://artifacts.apis.io/mobileye/screenshots/mobileye-2026-06-20T185647.png",
+     "score": 11.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 335
     },
     {
      "name": "PitPro Automation",
@@ -18694,7 +19884,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 336
     },
     {
      "name": "Spartan Radar",
@@ -18753,7 +19943,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 337
     }
    ]
   },
@@ -18762,8 +19952,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 311,
-   "shown": 311,
+   "count": 318,
+   "shown": 318,
    "providers": [
     {
      "name": "Backlotcars",
@@ -18822,7 +20012,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 338
     },
     {
      "name": "CarSwitch",
@@ -18881,7 +20071,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 339
     },
     {
      "name": "Catena-X",
@@ -18940,7 +20130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 340
     },
     {
      "name": "Compredict",
@@ -18999,7 +20189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 341
     },
     {
      "name": "Turo",
@@ -19058,7 +20248,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 342
     },
     {
      "name": "Aiways",
@@ -19117,7 +20307,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 343
     },
     {
      "name": "Dealertrack",
@@ -19176,7 +20366,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 344
+    },
+    {
+     "name": "whatbreaks",
+     "slug": "whatbreaks-uk",
+     "description": "whatbreaks provides a used‑car risk analysis service for the UK market. It leverages Monte Carlo simulations on real MOT failure data from the DVSA to estimate repair costs and reliability for specific makes, models, mileage and price. Users can run a free analysis to receive cost projections and a buy/avoid verdict, helping them make informed purchasing decisions. The platform is run by an independent operator and offers its data and methodology openly via a public API.",
+     "score": 10.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 345
     },
     {
      "name": "CAR Group",
@@ -19235,7 +20483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 346
     },
     {
      "name": "Hertz",
@@ -19294,7 +20542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 347
     },
     {
      "name": "Lemonaide",
@@ -19353,7 +20601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 348
     },
     {
      "name": "NNG",
@@ -19412,7 +20660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 349
     },
     {
      "name": "SiTime",
@@ -19471,7 +20719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 350
     },
     {
      "name": "Best Car Finder",
@@ -19529,7 +20777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 351
     },
     {
      "name": "Carchex",
@@ -19588,7 +20836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 352
     },
     {
      "name": "ELEV8",
@@ -19647,7 +20895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 353
     },
     {
      "name": "Oshkosh",
@@ -19706,7 +20954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 354
     },
     {
      "name": "Leapmotor",
@@ -19765,7 +21013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 355
     },
     {
      "name": "CarWale",
@@ -19824,7 +21072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 356
     },
     {
      "name": "Edge Case Research",
@@ -19883,7 +21131,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 357
     },
     {
      "name": "Revisamos el coche",
@@ -19941,7 +21189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 358
     },
     {
      "name": "Voya",
@@ -20000,7 +21248,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 359
     },
     {
      "name": "Hugo",
@@ -20059,7 +21307,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 360
     },
     {
      "name": "PlotAPI",
@@ -20118,7 +21366,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 361
     },
     {
      "name": "Adasky",
@@ -20177,7 +21425,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 362
     },
     {
      "name": "Deepdrive",
@@ -20236,7 +21484,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 363
     },
     {
      "name": "PBS Systems",
@@ -20294,7 +21542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 364
     },
     {
      "name": "Via Rapida Services",
@@ -20352,7 +21600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 365
     },
     {
      "name": "Spinny",
@@ -20411,7 +21659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 366
     },
     {
      "name": "vAuto",
@@ -20470,7 +21718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 367
     },
     {
      "name": "Liberty Mutual",
@@ -20529,7 +21777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 368
     },
     {
      "name": "Motorq",
@@ -20588,7 +21836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 369
     },
     {
      "name": "Plug",
@@ -20647,7 +21895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 370
     },
     {
      "name": "Autotrader",
@@ -20706,7 +21954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 371
     },
     {
      "name": "Mitchell 1",
@@ -20764,7 +22012,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 372
     },
     {
      "name": "1hai",
@@ -20823,7 +22071,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 373
     },
     {
      "name": "Aiden Auto",
@@ -20882,7 +22130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 374
     },
     {
      "name": "Scan My Tesla",
@@ -20941,7 +22189,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 375
+    },
+    {
+     "name": "WeRide",
+     "slug": "weride",
+     "description": "WeRide (NASDAQ: WRD) is an autonomous driving technology company founded in 2017 and headquartered in Guangzhou, China. It develops Level 4 self-driving technology across a portfolio of five core products — Robotaxi, Robobus, Robovan, Robosweeper (autonomous sanitation) and advanced driver-assistance systems (ADAS) — and operates its fleets in more than 40 cities across 12 countries. WeRide does not publish a public developer API, SDK, or developer portal; this profile captures the company's public web presence and domain-security posture as surfaced by the API Evangelist enrichment pipeline.",
+     "screenshot": "https://artifacts.apis.io/weride/screenshots/weride-2026-09-02T170629.png",
+     "score": 9.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 376
     },
     {
      "name": "Capgridsolutions",
@@ -21000,7 +22307,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 377
     },
     {
      "name": "Arconic",
@@ -21059,7 +22366,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 378
     },
     {
      "name": "AutoZone",
@@ -21118,7 +22425,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 379
     },
     {
      "name": "CarOnSale",
@@ -21177,7 +22484,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 380
     },
     {
      "name": "OEConnection",
@@ -21235,7 +22542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 381
     },
     {
      "name": "Yoshi",
@@ -21294,7 +22601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 382
     },
     {
      "name": "Bliq",
@@ -21353,7 +22660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 383
     },
     {
      "name": "Goldcar",
@@ -21412,7 +22719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 384
     },
     {
      "name": "Schaeffler Group",
@@ -21477,7 +22784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 385
     },
     {
      "name": "Donut Media",
@@ -21536,7 +22843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 386
     },
     {
      "name": "Gamma Technologies",
@@ -21595,7 +22902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 387
     },
     {
      "name": "Kinetic",
@@ -21654,7 +22961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 388
     },
     {
      "name": "Pebble",
@@ -21713,7 +23020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 389
     },
     {
      "name": "Auction123",
@@ -21772,7 +23079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 390
     },
     {
      "name": "Oxa",
@@ -21831,7 +23138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 391
     },
     {
      "name": "Virtuo",
@@ -21890,7 +23197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 392
     },
     {
      "name": "Clickable",
@@ -21949,7 +23256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 393
     },
     {
      "name": "Tower International",
@@ -22008,7 +23315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 394
     },
     {
      "name": "Asbury Automotive Group",
@@ -22067,7 +23374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 395
     },
     {
      "name": "Physicsx",
@@ -22126,7 +23433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 396
     },
     {
      "name": "DealerCarSearch",
@@ -22184,7 +23491,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 397
     },
     {
      "name": "Japan Direct Trucks",
@@ -22243,7 +23550,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 398
+    },
+    {
+     "name": "KSL Cars",
+     "slug": "ksl",
+     "description": "KSL Cars operates an online marketplace for buying and selling new and used vehicles, primarily serving the Utah region. The platform offers searchable listings, AI‑assisted photo and spec generation, and tools for private sellers and dealers to list vehicles quickly. It includes features such as price filters, vehicle type categories, and integrated financing options through partners.",
+     "screenshot": "https://artifacts.apis.io/ksl/screenshots/ksl-2026-12-08T223518.png",
+     "score": 8.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 67.9,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 11.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 399
     },
     {
      "name": "Preteckt",
@@ -22302,7 +23668,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 400
     },
     {
      "name": "Lumotive",
@@ -22361,7 +23727,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 401
     },
     {
      "name": "WirStartenKI",
@@ -22419,7 +23785,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 402
     },
     {
      "name": "Autolink",
@@ -22478,7 +23844,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 403
     },
     {
      "name": "Sweater",
@@ -22537,7 +23903,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 404
     },
     {
      "name": "Corning",
@@ -22596,7 +23962,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 405
     },
     {
      "name": "Alchemy",
@@ -22655,7 +24021,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 406
     },
     {
      "name": "American Axle and Manufacturing",
@@ -22714,7 +24080,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 407
     },
     {
      "name": "Continental",
@@ -22773,7 +24139,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 408
     },
     {
      "name": "FrameAI",
@@ -22832,7 +24198,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 409
     },
     {
      "name": "Lamborghini",
@@ -22891,7 +24257,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 410
     },
     {
      "name": "ProLogium Technology",
@@ -22950,7 +24316,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 411
     },
     {
      "name": "Wrightspeed",
@@ -23009,7 +24375,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 412
     },
     {
      "name": "Commsignia",
@@ -23068,7 +24434,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 413
     },
     {
      "name": "Moj.io",
@@ -23127,7 +24493,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 414
     },
     {
      "name": "TireTutor",
@@ -23186,7 +24552,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 415
     },
     {
      "name": "Autograb",
@@ -23245,66 +24611,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
-    },
-    {
-     "name": "Nissan",
-     "slug": "nissan",
-     "description": "Nissan is a multinational automaker that designs, manufactures, and sells a wide range of vehicles, including cars, trucks, and SUVs. They are known for their innovative technology and commitment to sustainability, with a focus on producing electric and hybrid vehicles. In addition to their automotive business, Nissan also invests in research and development to create new products and services that cater to the changing needs of consumers.",
-     "screenshot": "https://artifacts.apis.io/nissan/screenshots/nissan-2026-06-20T190331.png",
-     "score": 7.8,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 7.1,
-      "developer_ergonomics": 11.6,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 0.0,
-      "matched_via": "fallback"
-     },
-     "agent_score": 2.5,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 394
+     "rank": 416
     },
     {
      "name": "Urban Science",
@@ -23362,7 +24669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 417
     },
     {
      "name": "Vision Menu",
@@ -23427,7 +24734,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 418
     },
     {
      "name": "Achates Power",
@@ -23486,7 +24793,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 419
     },
     {
      "name": "Classic Car Restoration Cost",
@@ -23538,7 +24845,7 @@
       "operation_distinctiveness": "na",
       "mcp_tool_quality": "na"
      },
-     "rank": 398
+     "rank": 420
     },
     {
      "name": "Corractions",
@@ -23597,7 +24904,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 421
     },
     {
      "name": "Atomic Industries",
@@ -23655,7 +24962,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 422
     },
     {
      "name": "Credit Acceptance",
@@ -23713,7 +25020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 423
     },
     {
      "name": "Honda",
@@ -23772,7 +25079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 424
     },
     {
      "name": "Insurance City",
@@ -23830,7 +25137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 425
     },
     {
      "name": "Apex.AI",
@@ -23889,7 +25196,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 426
     },
     {
      "name": "AUTO411",
@@ -23948,7 +25255,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 427
     },
     {
      "name": "StoneEagle F&I",
@@ -24007,7 +25314,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 428
     },
     {
      "name": "AutoLoop",
@@ -24066,7 +25373,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 429
     },
     {
      "name": "LG Magna e-Powertrain",
@@ -24125,7 +25432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 430
     },
     {
      "name": "PegaRex",
@@ -24183,7 +25490,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 431
     },
     {
      "name": "Gac Aion",
@@ -24242,7 +25549,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 432
     },
     {
      "name": "Modine Manufacturing",
@@ -24301,7 +25608,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 433
     },
     {
      "name": "AutoChilango",
@@ -24360,7 +25667,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 434
     },
     {
      "name": "Carsforsale.com®",
@@ -24418,7 +25725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 413
+     "rank": 435
     },
     {
      "name": "Insurify",
@@ -24476,7 +25783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 436
     },
     {
      "name": "Subaru of America",
@@ -24535,7 +25842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 415
+     "rank": 437
     },
     {
      "name": "7Invensun Technology",
@@ -24594,7 +25901,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 438
     },
     {
      "name": "ClearMotion",
@@ -24653,7 +25960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 417
+     "rank": 439
     },
     {
      "name": "ZF Friedrichshafen",
@@ -24712,7 +26019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 440
     },
     {
      "name": "Thor Industries",
@@ -24771,7 +26078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 441
     },
     {
      "name": "700 Credit",
@@ -24830,7 +26137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 442
     },
     {
      "name": "Dynatron Software",
@@ -24888,7 +26195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 421
+     "rank": 443
     },
     {
      "name": "Polestar",
@@ -24947,7 +26254,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 422
+     "rank": 444
     },
     {
      "name": "Boson Motors",
@@ -25006,7 +26313,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 423
+     "rank": 445
     },
     {
      "name": "Garage Kuhn AG",
@@ -25064,7 +26371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 424
+     "rank": 446
     },
     {
      "name": "Audi Connect / myAudi",
@@ -25123,7 +26430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 425
+     "rank": 447
     },
     {
      "name": "Bayworks",
@@ -25181,7 +26488,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 426
+     "rank": 448
     },
     {
      "name": "Ossia",
@@ -25240,7 +26547,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 427
+     "rank": 449
     },
     {
      "name": "DealersLink",
@@ -25298,7 +26605,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 428
+     "rank": 450
     },
     {
      "name": "Teradar",
@@ -25357,7 +26664,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 429
+     "rank": 451
     },
     {
      "name": "Upshift",
@@ -25416,7 +26723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 430
+     "rank": 452
     },
     {
      "name": "Bitauto",
@@ -25475,7 +26782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 431
+     "rank": 453
     },
     {
      "name": "Distance",
@@ -25534,7 +26841,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 432
+     "rank": 454
     },
     {
      "name": "Autocore",
@@ -25593,7 +26900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 433
+     "rank": 455
     },
     {
      "name": "Boruspanprecision",
@@ -25652,7 +26959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 434
+     "rank": 456
     },
     {
      "name": "Koenigsegg",
@@ -25711,7 +27018,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 435
+     "rank": 457
     },
     {
      "name": "MotorMia",
@@ -25770,7 +27077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 436
+     "rank": 458
     },
     {
      "name": "TRW Automotive Holdings",
@@ -25829,7 +27136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 459
     },
     {
      "name": "VinCue",
@@ -25887,7 +27194,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 438
+     "rank": 460
     },
     {
      "name": "Anywhere 2 Go",
@@ -25946,7 +27253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 461
     },
     {
      "name": "Auto1",
@@ -26005,7 +27312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 462
     },
     {
      "name": "Cooper Standard Holdings",
@@ -26064,7 +27371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 463
     },
     {
      "name": "Excelfore",
@@ -26122,7 +27429,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 464
     },
     {
      "name": "Valeo",
@@ -26181,7 +27488,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 465
     },
     {
      "name": "Voxcars",
@@ -26239,7 +27546,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 466
     },
     {
      "name": "Zeromatter",
@@ -26298,7 +27605,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 445
+     "rank": 467
     },
     {
      "name": "Automate",
@@ -26357,7 +27664,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 446
+     "rank": 468
     },
     {
      "name": "Bemycar",
@@ -26416,7 +27723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 469
     },
     {
      "name": "ConvenientPower",
@@ -26475,7 +27782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 470
     },
     {
      "name": "Eyeriss",
@@ -26534,7 +27841,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 449
+     "rank": 471
     },
     {
      "name": "Mips",
@@ -26593,7 +27900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 472
     },
     {
      "name": "iTAC Software",
@@ -26652,7 +27959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 451
+     "rank": 473
     },
     {
      "name": "EyeQ Lab",
@@ -26710,7 +28017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 452
+     "rank": 474
     },
     {
      "name": "Schaeffler",
@@ -26769,7 +28076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 453
+     "rank": 475
     },
     {
      "name": "BYD",
@@ -26828,7 +28135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 454
+     "rank": 476
     },
     {
      "name": "Humanising Autonomy",
@@ -26886,7 +28193,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 455
+     "rank": 477
     },
     {
      "name": "Joyride",
@@ -26928,7 +28235,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 456
+     "rank": 478
     },
     {
      "name": "Prodigy Software",
@@ -26970,7 +28277,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 457
+     "rank": 479
     },
     {
      "name": "Pep Boys-Manny, Moe & Jack",
@@ -27029,7 +28336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 458
+     "rank": 480
     },
     {
      "name": "Sonic Automotive",
@@ -27088,7 +28395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 459
+     "rank": 481
     },
     {
      "name": "Dirac",
@@ -27146,7 +28453,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 460
+     "rank": 482
     },
     {
      "name": "Nexu",
@@ -27205,7 +28512,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 461
+     "rank": 483
     },
     {
      "name": "Autoliv",
@@ -27264,7 +28571,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 462
+     "rank": 484
     },
     {
      "name": "StoreDot",
@@ -27323,7 +28630,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 463
+     "rank": 485
     },
     {
      "name": "TE Connectivity",
@@ -27382,7 +28689,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 464
+     "rank": 486
     },
     {
      "name": "Source.dev",
@@ -27441,7 +28748,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 465
+     "rank": 487
     },
     {
      "name": "VIP Cars",
@@ -27499,7 +28806,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 466
+     "rank": 488
     },
     {
      "name": "Aisin",
@@ -27558,7 +28865,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 467
+     "rank": 489
     },
     {
      "name": "Auto1",
@@ -27617,7 +28924,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 468
+     "rank": 490
     },
     {
      "name": "Forvia",
@@ -27676,7 +28983,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 469
+     "rank": 491
     },
     {
      "name": "Hutchinson",
@@ -27735,7 +29042,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 470
+     "rank": 492
     },
     {
      "name": "Magna International",
@@ -27794,7 +29101,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 471
+     "rank": 493
     },
     {
      "name": "Openbay",
@@ -27853,7 +29160,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 472
+     "rank": 494
     },
     {
      "name": "Yazaki",
@@ -27912,7 +29219,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 473
+     "rank": 495
     },
     {
      "name": "Bezahl",
@@ -27971,7 +29278,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 474
+     "rank": 496
     },
     {
      "name": "MisMar",
@@ -28030,7 +29337,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 475
+     "rank": 497
     },
     {
      "name": "DealerMine Corporation",
@@ -28088,7 +29395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 476
+     "rank": 498
     },
     {
      "name": "Numa",
@@ -28147,7 +29454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 477
+     "rank": 499
     },
     {
      "name": "Adient",
@@ -28206,7 +29513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 478
+     "rank": 500
     },
     {
      "name": "AutoIsto",
@@ -28264,7 +29571,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 479
+     "rank": 501
     },
     {
      "name": "Borqs",
@@ -28323,7 +29630,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 480
+     "rank": 502
     },
     {
      "name": "finern",
@@ -28382,7 +29689,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 481
+     "rank": 503
     },
     {
      "name": "Uxin",
@@ -28441,7 +29748,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 482
+     "rank": 504
     },
     {
      "name": "Wrench.Pro",
@@ -28499,7 +29806,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 483
+     "rank": 505
     },
     {
      "name": "BCI Seguros",
@@ -28558,7 +29865,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 484
+     "rank": 506
     },
     {
      "name": "Car Capital Technologies",
@@ -28617,7 +29924,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 485
+     "rank": 507
     },
     {
      "name": "Axera Tech",
@@ -28676,7 +29983,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 486
+     "rank": 508
     },
     {
      "name": "Denso",
@@ -28735,7 +30042,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 487
+     "rank": 509
     },
     {
      "name": "Gestamp",
@@ -28794,7 +30101,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 488
+     "rank": 510
     },
     {
      "name": "Helipaddy sites",
@@ -28853,7 +30160,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 489
+     "rank": 511
     },
     {
      "name": "Hyundai Mobis",
@@ -28912,7 +30219,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 490
+     "rank": 512
     },
     {
      "name": "MAHLE",
@@ -28971,7 +30278,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 491
+     "rank": 513
     },
     {
      "name": "Stillwater",
@@ -29030,7 +30337,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 492
+     "rank": 514
     },
     {
      "name": "Autonomic",
@@ -29089,7 +30396,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 493
+     "rank": 515
     },
     {
      "name": "Kaiser Aluminum",
@@ -29148,7 +30455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 494
+     "rank": 516
     },
     {
      "name": "onsemi",
@@ -29207,7 +30514,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 495
+     "rank": 517
     },
     {
      "name": "A1 Synthetic Oil",
@@ -29266,7 +30573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 496
+     "rank": 518
     },
     {
      "name": "Civil Maps",
@@ -29325,7 +30632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 497
+     "rank": 519
     },
     {
      "name": "Drivemate",
@@ -29384,7 +30691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 498
+     "rank": 520
     },
     {
      "name": "TrustedParts",
@@ -29442,7 +30749,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 499
+     "rank": 521
     },
     {
      "name": "Bridgestone",
@@ -29501,7 +30808,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 500
+     "rank": 522
     },
     {
      "name": "Cummins",
@@ -29560,7 +30867,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 501
+     "rank": 523
     },
     {
      "name": "Autobia",
@@ -29619,7 +30926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 502
+     "rank": 524
     },
     {
      "name": "Brazilian Vehicles and Prices",
@@ -29678,7 +30985,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 503
+     "rank": 525
     },
     {
      "name": "Cooper Tire & Rubber",
@@ -29737,7 +31044,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 504
+     "rank": 526
     },
     {
      "name": "NHTSA",
@@ -29796,7 +31103,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 505
+     "rank": 527
     },
     {
      "name": "Adaps Photonics",
@@ -29855,7 +31162,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 506
+     "rank": 528
     },
     {
      "name": "Cosemitech",
@@ -29914,7 +31221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 507
+     "rank": 529
     },
     {
      "name": "Aleris",
@@ -29973,7 +31280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 508
+     "rank": 530
     },
     {
      "name": "DeepWay 深向",
@@ -30032,7 +31339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 509
+     "rank": 531
     },
     {
      "name": "Harley-Davidson",
@@ -30091,7 +31398,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 510
+     "rank": 532
     },
     {
      "name": "Ola Electric",
@@ -30150,7 +31457,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 511
+     "rank": 533
     },
     {
      "name": "WeBuyCars",
@@ -30208,7 +31515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 512
+     "rank": 534
     },
     {
      "name": "AutoIsto",
@@ -30266,7 +31573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 513
+     "rank": 535
     },
     {
      "name": "Harman International",
@@ -30325,7 +31632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 514
+     "rank": 536
     },
     {
      "name": "LKQ",
@@ -30384,7 +31691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 515
+     "rank": 537
     },
     {
      "name": "Starling Foundries LLC",
@@ -30443,7 +31750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 516
+     "rank": 538
     },
     {
      "name": "Airtouch",
@@ -30502,7 +31809,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 517
+     "rank": 539
     },
     {
      "name": "Calterah",
@@ -30561,7 +31868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 518
+     "rank": 540
     },
     {
      "name": "Cvachip",
@@ -30620,7 +31927,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 519
+     "rank": 541
     },
     {
      "name": "LRP Autorecycling Leipzig",
@@ -30678,7 +31985,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 520
+     "rank": 542
     },
     {
      "name": "Autobutler",
@@ -30737,7 +32044,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 521
+     "rank": 543
     },
     {
      "name": "AutoTrader.com",
@@ -30796,7 +32103,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 522
+     "rank": 544
     },
     {
      "name": "Carsome",
@@ -30855,7 +32162,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 523
+     "rank": 545
     },
     {
      "name": "CIX Technology",
@@ -30914,7 +32221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 524
+     "rank": 546
     },
     {
      "name": "Dash4",
@@ -30972,7 +32279,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 525
+     "rank": 547
     },
     {
      "name": "Graham Holdings",
@@ -31030,7 +32337,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 526
+     "rank": 548
     },
     {
      "name": "KAR Auction Services (Historical)",
@@ -31089,7 +32396,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 527
+     "rank": 549
     },
     {
      "name": "Kavak",
@@ -31147,7 +32454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 528
+     "rank": 550
     },
     {
      "name": "Lear",
@@ -31206,7 +32513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 529
+     "rank": 551
     },
     {
      "name": "Padminivna",
@@ -31265,7 +32572,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 530
+     "rank": 552
     },
     {
      "name": "Parrot",
@@ -31324,7 +32631,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 531
+     "rank": 553
     },
     {
      "name": "roadster",
@@ -31383,7 +32690,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 532
+     "rank": 554
     },
     {
      "name": "roxmotor",
@@ -31442,7 +32749,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 533
+     "rank": 555
     },
     {
      "name": "Toyota Connected",
@@ -31501,7 +32808,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 534
+     "rank": 556
     },
     {
      "name": "Autotalks",
@@ -31560,7 +32867,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 535
+     "rank": 557
     },
     {
      "name": "Constat Auto",
@@ -31618,7 +32925,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 536
+     "rank": 558
     },
     {
      "name": "Guazi Used Car",
@@ -31677,7 +32984,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 537
+     "rank": 559
     },
     {
      "name": "P-1",
@@ -31736,7 +33043,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 538
+     "rank": 560
     },
     {
      "name": "Vontier",
@@ -31795,7 +33102,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 539
+     "rank": 561
     },
     {
      "name": "YardStock",
@@ -31853,7 +33160,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 540
+     "rank": 562
     },
     {
      "name": "Carota",
@@ -31912,7 +33219,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 541
+     "rank": 563
     },
     {
      "name": "Chery",
@@ -31971,7 +33278,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 542
+     "rank": 564
     },
     {
      "name": "Icahn Enterprises",
@@ -32029,7 +33336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 543
+     "rank": 565
     },
     {
      "name": "PurismEV",
@@ -32088,7 +33395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 544
+     "rank": 566
     },
     {
      "name": "Rote",
@@ -32147,7 +33454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 545
+     "rank": 567
     },
     {
      "name": "Bradesco Seguros",
@@ -32205,7 +33512,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 546
+     "rank": 568
     },
     {
      "name": "Baicai",
@@ -32264,7 +33571,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 547
+     "rank": 569
     },
     {
      "name": "Belanjaparts",
@@ -32323,7 +33630,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 548
+     "rank": 570
     },
     {
      "name": "Cazoo",
@@ -32382,7 +33689,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 549
+     "rank": 571
     },
     {
      "name": "Congruent",
@@ -32441,7 +33748,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 550
+     "rank": 572
     },
     {
      "name": "Exide Technologies",
@@ -32500,7 +33807,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 551
+     "rank": 573
+    },
+    {
+     "name": "Furonteer",
+     "slug": "furonteer",
+     "description": "Furonteer is a South Korean technology company specializing in autonomous sensing camera core solutions, offering equipment and FA component divisions. The firm provides advanced motion control algorithms, high‑precision imaging hardware, and semiconductor equipment, serving global customers across Mexico, Vietnam, and China. It emphasizes cutting‑edge AI and vision technologies, holds numerous patents, and publishes detailed corporate information, investor disclosures, and recruitment pages on its website.",
+     "screenshot": "https://artifacts.apis.io/furonteer/screenshots/furonteer-2026-12-08T211122.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 574
     },
     {
      "name": "Illinois Tool Works",
@@ -32559,7 +33925,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 552
+     "rank": 575
     },
     {
      "name": "Jjgmachining",
@@ -32618,7 +33984,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 553
+     "rank": 576
     },
     {
      "name": "Keno",
@@ -32677,7 +34043,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 554
+     "rank": 577
     },
     {
      "name": "Luxe",
@@ -32736,7 +34102,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 555
+     "rank": 578
     },
     {
      "name": "Luxvisions Innovation",
@@ -32795,7 +34161,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 556
+     "rank": 579
     },
     {
      "name": "Mekan",
@@ -32854,7 +34220,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 557
+     "rank": 580
     },
     {
      "name": "Metaldyne Performance Group",
@@ -32912,7 +34278,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 558
+     "rank": 581
     },
     {
      "name": "nasn-auto",
@@ -32970,7 +34336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 559
+     "rank": 582
     },
     {
      "name": "OneCommand",
@@ -33029,7 +34395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 560
+     "rank": 583
     },
     {
      "name": "OneSwoop",
@@ -33087,7 +34453,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 561
+     "rank": 584
     },
     {
      "name": "Penske",
@@ -33146,7 +34512,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 562
+     "rank": 585
     },
     {
      "name": "RedCap",
@@ -33205,7 +34571,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 563
+     "rank": 586
+    },
+    {
+     "name": "Riide",
+     "slug": "riide",
+     "description": "Riide manufactures connected electric bicycles combining a street-legal 500W ebike (the Riide 2) with built-in GPS tracking, 4G cellular connectivity, remote lock/disable theft prevention, and a removable battery with state-of-charge monitoring. The company pairs hardware with a mobile app and connected-vehicle services. Surfaced as a 500 Global portfolio company and added to the API Evangelist network; as of this pass the public site is a consumer product/pre-order page (\"coming soon\") with no documented developer, API, or documentation surface.",
+     "screenshot": "https://artifacts.apis.io/riide/screenshots/riide-2026-09-02T153820.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 587
     },
     {
      "name": "Rimac",
@@ -33264,7 +34689,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 564
+     "rank": 588
     },
     {
      "name": "RouteOne",
@@ -33322,7 +34747,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 565
+     "rank": 589
     },
     {
      "name": "Symbio Robotics",
@@ -33380,7 +34805,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 566
+     "rank": 590
     },
     {
      "name": "TRED",
@@ -33438,7 +34863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 567
+     "rank": 591
     },
     {
      "name": "tuhu",
@@ -33497,7 +34922,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 568
+     "rank": 592
+    },
+    {
+     "name": "Veniam",
+     "slug": "veniam",
+     "description": "Veniam builds intelligent networking software for the Internet of Moving Things, moving data automatically, securely, and cost-effectively between connected vehicles, mobile IoT devices, and the cloud across all available networks (cellular, Wi-Fi, and DSRC). Its platform serves video telematics, connected fleets, industrial IoT, and auto OEM/Tier 1 use cases, and reports processing 110M+ kilometers of mobile IoT data with 130+ granted patents. Founded by Joao Barros, Susana Sargento, Robin Chase, and Roy Russell, the company was acquired by Nexar in 2022. Surfaced as a portfolio company of Union Square Ventures. No public developer portal, API documentation, or OpenAPI surface was found during enrichment.",
+     "screenshot": "https://artifacts.apis.io/veniam/screenshots/veniam-2026-09-02T165637.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 593
     },
     {
      "name": "VR Motion",
@@ -33556,7 +35040,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 569
+     "rank": 594
     },
     {
      "name": "Carku",
@@ -33614,7 +35098,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 570
+     "rank": 595
     },
     {
      "name": "PACCAR",
@@ -33673,7 +35157,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 571
+     "rank": 596
     },
     {
      "name": "Bildata.io",
@@ -33731,7 +35215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 572
+     "rank": 597
     },
     {
      "name": "Bodyshopbids",
@@ -33790,7 +35274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 573
+     "rank": 598
     },
     {
      "name": "Carro",
@@ -33848,7 +35332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 574
+     "rank": 599
     },
     {
      "name": "AIAG",
@@ -33907,7 +35391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 575
+     "rank": 600
     },
     {
      "name": "Aracan",
@@ -33966,7 +35450,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 576
+     "rank": 601
     },
     {
      "name": "Atechautomotiveelectronics",
@@ -34025,7 +35509,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 577
+     "rank": 602
     },
     {
      "name": "Calmcarvehiclevision",
@@ -34084,7 +35568,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 578
+     "rank": 603
     },
     {
      "name": "Carang",
@@ -34143,7 +35627,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 579
+     "rank": 604
     },
     {
      "name": "Casstime",
@@ -34202,7 +35686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 580
+     "rank": 605
     },
     {
      "name": "Circulor",
@@ -34260,7 +35744,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 581
+     "rank": 606
     },
     {
      "name": "Compassjapan",
@@ -34319,7 +35803,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 582
+     "rank": 607
     },
     {
      "name": "Directinjectiontechnologies",
@@ -34377,7 +35861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 583
+     "rank": 608
     },
     {
      "name": "Eagers Automotive",
@@ -34436,7 +35920,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 584
+     "rank": 609
     },
     {
      "name": "Enjingtechnology",
@@ -34494,7 +35978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 585
+     "rank": 610
     },
     {
      "name": "FuelMaster",
@@ -34552,7 +36036,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 586
+     "rank": 611
     },
     {
      "name": "GALIA",
@@ -34610,7 +36094,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 587
+     "rank": 612
     },
     {
      "name": "Gestamp Automoción",
@@ -34668,7 +36152,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 588
+     "rank": 613
     },
     {
      "name": "Grammer AG",
@@ -34726,7 +36210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 589
+     "rank": 614
     },
     {
      "name": "Groupe La Centrale",
@@ -34784,7 +36268,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 590
+     "rank": 615
     },
     {
      "name": "Honda R&D Europe",
@@ -34842,7 +36326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 591
+     "rank": 616
     },
     {
      "name": "IAV Ingenieursgesellschaft",
@@ -34900,7 +36384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 592
+     "rank": 617
     },
     {
      "name": "Locomation",
@@ -34958,7 +36442,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 593
+     "rank": 618
     },
     {
      "name": "MG (SAIC Motor)",
@@ -35016,7 +36500,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 594
+     "rank": 619
     },
     {
      "name": "PHINIA",
@@ -35074,7 +36558,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 595
+     "rank": 620
     },
     {
      "name": "Renault SAS",
@@ -35132,7 +36616,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 596
+     "rank": 621
     },
     {
      "name": "Robert Bosch",
@@ -35190,7 +36674,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 597
+     "rank": 622
     },
     {
      "name": "Toyota",
@@ -35249,7 +36733,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 598
+     "rank": 623
     },
     {
      "name": "Genuine Parts Company",
@@ -35308,7 +36792,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 599
+     "rank": 624
     },
     {
      "name": "NIO",
@@ -35367,7 +36851,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 600
+     "rank": 625
     },
     {
      "name": "Penske Automotive",
@@ -35426,7 +36910,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 601
+     "rank": 626
     },
     {
      "name": "ADAC",
@@ -35484,7 +36968,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 602
+     "rank": 627
     },
     {
      "name": "Cars-Data.com",
@@ -35542,7 +37026,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 603
+     "rank": 628
     },
     {
      "name": "DataOne Software",
@@ -35600,7 +37084,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 604
+     "rank": 629
     },
     {
      "name": "Lithia Motors",
@@ -35658,7 +37142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 605
+     "rank": 630
     },
     {
      "name": "O'Reilly Automotive",
@@ -35717,7 +37201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 606
+     "rank": 631
     },
     {
      "name": "Winnebago Industries",
@@ -35776,7 +37260,59 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 607
+     "rank": 632
+    },
+    {
+     "name": "DAISCH",
+     "slug": "daisch",
+     "description": "DAISCH (Daisch Technology Co., Ltd.) is a Shanghai-based inertial sensing company founded in January 2015 that develops and manufactures high-precision IMU, GNSS/INS and AHRS sensors, motion-sensing modules, and the IFS3000 multi-vehicle networking ground-truth test system for ADAS and autonomous-vehicle validation. Its hardware is calibrated using the proprietary AutoCalix full-temperature calibration process, supported by DSX sensor-fusion software and the DS_RVision evaluation tool, and backed by IATF 16949, ISO 9001, ISO 26262 / ASIL D and Automotive SPICE certifications. Open-source ROS 1 and ROS 2 drivers for DAISCH IM1R sensors are published on the DaischSensor GitHub organization.",
+     "screenshot": "https://artifacts.apis.io/daisch/screenshots/daisch-2026-11-03T130014.png",
+     "score": 1.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 26.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-10-31",
+     "schema_version": "0.25.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 5.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na"
+     },
+     "rank": 633
     },
     {
      "name": "Jcar",
@@ -35835,7 +37371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 608
+     "rank": 634
     },
     {
      "name": "Allison Transmission Holdings",
@@ -35894,7 +37430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 609
+     "rank": 635
     },
     {
      "name": "REV Group",
@@ -35953,7 +37489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 610
+     "rank": 636
     },
     {
      "name": "Garrett Motion",
@@ -36012,7 +37548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 611
+     "rank": 637
     },
     {
      "name": "Polaris",
@@ -36071,7 +37607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 612
+     "rank": 638
     },
     {
      "name": "Wabash National",
@@ -36130,7 +37666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 613
+     "rank": 639
     },
     {
      "name": "2duche",
@@ -36188,7 +37724,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 614
+     "rank": 640
     },
     {
      "name": "A. Schulman",
@@ -36247,7 +37783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 615
+     "rank": 641
     },
     {
      "name": "AK Steel Holding",
@@ -36306,7 +37842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 616
+     "rank": 642
     },
     {
      "name": "Automatic",
@@ -36365,7 +37901,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 617
+     "rank": 643
     },
     {
      "name": "Carmera *",
@@ -36423,7 +37959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 618
+     "rank": 644
     },
     {
      "name": "CarServ",
@@ -36482,7 +38018,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 619
+     "rank": 645
     },
     {
      "name": "Cruise",
@@ -36541,7 +38077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 620
+     "rank": 646
     },
     {
      "name": "FlightCar",
@@ -36599,7 +38135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 621
+     "rank": 647
     },
     {
      "name": "Freescale Semiconductor",
@@ -36657,7 +38193,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 622
+     "rank": 648
     },
     {
      "name": "Frontier Car group",
@@ -36715,7 +38251,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 623
+     "rank": 649
     },
     {
      "name": "Garaji",
@@ -36774,7 +38310,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 624
+     "rank": 650
+    },
+    {
+     "name": "Getaround",
+     "slug": "getaround",
+     "description": "Getaround was a peer-to-peer and connected car-sharing marketplace (merged with France's Drivy in 2019) that let owners list personal or fleet vehicles fitted with Getaround Connect - a BLE/telematics smart-lock kit - for keyless, app-based rental. Getaround historically ran a documented Owner API and webhook program for fleet-management partners (CarSync, FleetWire, Invers Fleet Hawk) plus a native Connect Blueforce BLE SDK for lock/unlock. OPERATING STATUS (as of 2026-07-03) - the company is winding down - it shut down U.S. operations (including its HyreCar subsidiary) in February 2025, sold its European car-sharing business to Denmark's GoMore ApS effective April 30, 2026, and Getaround Inc.'s board voted June 5, 2026 to pursue formal Delaware dissolution and liquidation (stockholder vote July 29, 2026, no distribution expected). The api.getaround.com API host no longer resolves and its owner API documentation page is now empty, so the API described here is historical/discontinued rather than currently operable.",
+     "screenshot": "https://artifacts.apis.io/getaround/screenshots/getaround-2026-07-25T215717.png",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 27.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "paginated",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 651
     },
     {
      "name": "Local Motors",
@@ -36832,7 +38427,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 625
+     "rank": 652
     },
     {
      "name": "Sidecar",
@@ -36891,7 +38486,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 626
+     "rank": 653
     },
     {
      "name": "WayRay",
@@ -36950,7 +38545,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 627
+     "rank": 654
     },
     {
      "name": "Zendrive",
@@ -37009,7 +38604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 628
+     "rank": 655
     }
    ]
   },
@@ -37025,7 +38620,7 @@
      "name": "Engine Rebuild Cost",
      "slug": "enginerebuildcost-co-uk",
      "description": "Engine Rebuild Cost UK provides a free service that connects vehicle owners with engine rebuild specialists, offering transparent cost drivers and detailed quotes. The site explains why honest pricing requires a full engine strip-down, outlines the factors influencing rebuild costs, and compares rebuilds with reconditioned engines. It also offers FAQs, guides, and a data set on cost drivers, helping users understand the complexities of engine rebuild pricing in the UK.",
-     "rank": 629
+     "rank": 656
     }
    ]
   }

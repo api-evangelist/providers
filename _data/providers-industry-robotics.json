@@ -1,6 +1,6 @@
 {
- "total": 774,
- "shown": 774,
+ "total": 779,
+ "shown": 779,
  "limit": 1000,
  "bands": [
   {
@@ -2814,8 +2814,8 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 42,
-   "shown": 42,
+   "count": 43,
+   "shown": 43,
    "providers": [
     {
      "name": "RobotTraining.jobs",
@@ -3238,6 +3238,64 @@
      "rank": 54
     },
     {
+     "name": "Cerulion",
+     "slug": "cerulion",
+     "description": "Cerulion provides a unified robot API that enables software teams to integrate commercial robots—such as quadrupeds, mobile platforms, and robotic arms—into their products. The platform abstracts robot hardware complexities, offering standardized endpoints for robot control, telemetry, and data streaming, facilitating rapid development of robotics-enabled applications across industries.",
+     "score": 36.6,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 40.7,
+      "contract_governance": 79.1,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 37.2,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 12.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 25.7,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": "conformant",
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 55
+    },
+    {
      "name": "Point One Navigation",
      "slug": "point-one-navigation",
      "description": "Point One Navigation operates Polaris, a GNSS RTK corrections network delivering 1-3 cm (True RTK) and sub-10 cm (Virtual RTK) positioning across North America, Europe, the UK, Australia, New Zealand, Japan and South Korea, alongside FusionEngine, its GNSS/INS sensor-fusion positioning engine, and the Atlas and Standard Dev Kit hardware platforms. Developers reach the network three ways: a standards-based NTRIP interface that streams RTCM v3.2 MSM4 corrections to any compatible receiver, a native Polaris protocol with an API-key-to-bearer-token exchange, and a Personal Access Token-authenticated GraphQL platform API for device, tag, license, device-profile and reference station management with real-time subscriptions.",
@@ -3294,7 +3352,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 55
+     "rank": 56
     },
     {
      "name": "Khalifa University",
@@ -3353,7 +3411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 57
     },
     {
      "name": "Airspace Link",
@@ -3412,7 +3470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 58
     },
     {
      "name": "OpenMind",
@@ -3471,7 +3529,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 58
+     "rank": 59
     },
     {
      "name": "Opentrons",
@@ -3530,7 +3588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 60
     },
     {
      "name": "SALT19",
@@ -3588,7 +3646,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 61
     },
     {
      "name": "TOVREK",
@@ -3646,7 +3704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 62
     },
     {
      "name": "AI Habitat",
@@ -3705,7 +3763,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 62
+     "rank": 63
     },
     {
      "name": "Vention",
@@ -3764,7 +3822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 64
     },
     {
      "name": "Voltair",
@@ -3823,7 +3881,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 65
     },
     {
      "name": "Aarav Unmanned Systems (Aereo)",
@@ -3882,7 +3940,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 66
     },
     {
      "name": "Comma.ai",
@@ -3941,7 +3999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 67
     },
     {
      "name": "Santiago Santa María Morales",
@@ -3999,7 +4057,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 68
     },
     {
      "name": "Standard Bots",
@@ -4058,7 +4116,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 69
     },
     {
      "name": "Niantic",
@@ -4117,7 +4175,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 70
     },
     {
      "name": "Seyond",
@@ -4176,7 +4234,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 70
+     "rank": 71
     },
     {
      "name": "ABB Robotics",
@@ -4235,7 +4293,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 72
     },
     {
      "name": "Formant",
@@ -4294,7 +4352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 73
     },
     {
      "name": "Gaussian Robotics",
@@ -4353,7 +4411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 74
     },
     {
      "name": "Adjuvo Motion",
@@ -4412,7 +4470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 75
     },
     {
      "name": "Trilobio",
@@ -4471,7 +4529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 76
     },
     {
      "name": "Alloy Robotics",
@@ -4536,7 +4594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 77
     },
     {
      "name": "Saildrone",
@@ -4595,7 +4653,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 78
     },
     {
      "name": "RoboPartPicker",
@@ -4653,7 +4711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 79
     },
     {
      "name": "Horizon Robotics",
@@ -4712,7 +4770,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 79
+     "rank": 80
     },
     {
      "name": "Byteport",
@@ -4771,7 +4829,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 81
     },
     {
      "name": "AIDIN ROBOTICS",
@@ -4830,7 +4888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 82
     },
     {
      "name": "Sentera",
@@ -4889,7 +4947,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 83
     },
     {
      "name": "Virtual Incision",
@@ -4948,7 +5006,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 84
     },
     {
      "name": "Neuracore",
@@ -5007,7 +5065,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 84
+     "rank": 85
     },
     {
      "name": "Commonlands Optics",
@@ -5065,7 +5123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 86
     },
     {
      "name": "Sojo Industries",
@@ -5124,7 +5182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 87
     },
     {
      "name": "CloudMinds",
@@ -5183,7 +5241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 88
     },
     {
      "name": "DJI",
@@ -5242,7 +5300,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 89
     },
     {
      "name": "Wandelbots",
@@ -5301,7 +5359,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 89
+     "rank": 90
     }
    ]
   },
@@ -5370,7 +5428,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 90
+     "rank": 91
     },
     {
      "name": "Realtime Robotics",
@@ -5429,7 +5487,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 92
     },
     {
      "name": "ANELLO Photonics",
@@ -5488,7 +5546,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 92
+     "rank": 93
     },
     {
      "name": "GRIP",
@@ -5547,7 +5605,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 94
     },
     {
      "name": "Zebra Technologies",
@@ -5606,7 +5664,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 95
     },
     {
      "name": "Civil Aviation Safety Authority (CASA)",
@@ -5665,7 +5723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 96
     },
     {
      "name": "AirWise Solutions",
@@ -5724,7 +5782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 97
     },
     {
      "name": "Captia Technology",
@@ -5783,7 +5841,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 98
     },
     {
      "name": "Telekinesis.ai",
@@ -5842,7 +5900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 99
     },
     {
      "name": "Otis Worldwide",
@@ -5901,7 +5959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 100
     },
     {
      "name": "Destro",
@@ -5967,7 +6025,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 101
     },
     {
      "name": "Rerun",
@@ -6026,7 +6084,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 101
+     "rank": 102
     },
     {
      "name": "QikPod",
@@ -6085,7 +6143,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 102
+     "rank": 103
     },
     {
      "name": "OOBE Protocol",
@@ -6143,7 +6201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 104
     },
     {
      "name": "Real-Time Innovations",
@@ -6201,7 +6259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 105
     },
     {
      "name": "Aktoria Robotics",
@@ -6260,7 +6318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 106
     },
     {
      "name": "Apkudo",
@@ -6330,7 +6388,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 107
     },
     {
      "name": "Auterion",
@@ -6389,7 +6447,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 108
     },
     {
      "name": "Aescape",
@@ -6448,7 +6506,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 109
     },
     {
      "name": "FACTORY I/O",
@@ -6507,7 +6565,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 110
     },
     {
      "name": "Transport Canada",
@@ -6566,7 +6624,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 111
     },
     {
      "name": "Flyby Robotics",
@@ -6625,7 +6683,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 112
     },
     {
      "name": "Advanced Metal Research",
@@ -6684,7 +6742,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 113
     },
     {
      "name": "Weilliptic",
@@ -6743,7 +6801,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 114
     },
     {
      "name": "Fort Robotics",
@@ -6802,7 +6860,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 115
     },
     {
      "name": "Pointonenav",
@@ -6861,7 +6919,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 115
+     "rank": 116
     },
     {
      "name": "Boston Dynamics",
@@ -6920,7 +6978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 117
     },
     {
      "name": "Parallel Domain",
@@ -6979,7 +7037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 118
     },
     {
      "name": "Machina Labs",
@@ -7038,7 +7096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 119
     },
     {
      "name": "CircuitHub",
@@ -7097,7 +7155,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 120
     },
     {
      "name": "Strateos",
@@ -7156,7 +7214,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 120
+     "rank": 121
     },
     {
      "name": "Augmentus",
@@ -7215,7 +7273,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 122
     },
     {
      "name": "Newton",
@@ -7274,7 +7332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 123
     },
     {
      "name": "Selectron",
@@ -7333,7 +7391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 124
     },
     {
      "name": "ROBOTio.cz",
@@ -7391,7 +7449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 125
     },
     {
      "name": "AstroLab",
@@ -7450,7 +7508,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 126
     },
     {
      "name": "Heex Technologies",
@@ -7509,7 +7567,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 126
+     "rank": 127
     },
     {
      "name": "Locus Robotics",
@@ -7568,7 +7626,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 128
     },
     {
      "name": "Vecna Robotics",
@@ -7627,7 +7685,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 129
     },
     {
      "name": "Ecorobotix",
@@ -7686,7 +7744,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 130
     },
     {
      "name": "AI Clearing",
@@ -7745,7 +7803,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 131
     },
     {
      "name": "Neros",
@@ -7804,7 +7862,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 132
     },
     {
      "name": "Exotec",
@@ -7870,7 +7928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 133
     },
     {
      "name": "Nodar",
@@ -7929,7 +7987,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 133
+     "rank": 134
     },
     {
      "name": "Farmbot",
@@ -7987,7 +8045,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 135
     },
     {
      "name": "Instance",
@@ -8046,7 +8104,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 136
     },
     {
      "name": "Lunar Outpost",
@@ -8105,7 +8163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 137
     },
     {
      "name": "Braincorporation",
@@ -8164,7 +8222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 138
     },
     {
      "name": "Furhat Robotics",
@@ -8223,7 +8281,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 139
     },
     {
      "name": "Belden",
@@ -8282,7 +8340,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 140
     },
     {
      "name": "Infinitum",
@@ -8341,7 +8399,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 141
     },
     {
      "name": "Double Robotics",
@@ -8400,7 +8458,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 142
     },
     {
      "name": "Feather",
@@ -8459,7 +8517,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 142
+     "rank": 143
     },
     {
      "name": "Hadrian",
@@ -8518,7 +8576,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 144
     },
     {
      "name": "Imubit",
@@ -8584,7 +8642,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 145
     },
     {
      "name": "AI Build",
@@ -8643,7 +8701,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 146
     },
     {
      "name": "Applied Intuition",
@@ -8702,7 +8760,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 147
     },
     {
      "name": "Built Robotics",
@@ -8761,7 +8819,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 148
     },
     {
      "name": "Yaskawa / Motoman",
@@ -8820,7 +8878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 149
     },
     {
      "name": "Habitat Lab",
@@ -8879,7 +8937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 150
     },
     {
      "name": "Kiwibot",
@@ -8945,7 +9003,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 151
     },
     {
      "name": "SeekOps",
@@ -9004,7 +9062,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 152
     },
     {
      "name": "Clone",
@@ -9063,7 +9121,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 153
     },
     {
      "name": "Metalenz",
@@ -9122,7 +9180,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 154
     },
     {
      "name": "Avision",
@@ -9181,7 +9239,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 155
     },
     {
      "name": "Lucid Bots",
@@ -9240,7 +9298,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 156
     },
     {
      "name": "InOrbit",
@@ -9299,7 +9357,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 157
     },
     {
      "name": "Nickelytics",
@@ -9358,7 +9416,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 158
     },
     {
      "name": "Simbe Robotics",
@@ -9417,7 +9475,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 159
     },
     {
      "name": "General Intuition",
@@ -9476,7 +9534,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 160
     },
     {
      "name": "Wonder Workshop",
@@ -9535,7 +9593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 161
     },
     {
      "name": "Uhnder",
@@ -9594,7 +9652,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 162
     },
     {
      "name": "DroneShield",
@@ -9653,7 +9711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 163
     },
     {
      "name": "Illumix",
@@ -9712,7 +9770,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 164
     },
     {
      "name": "SCADA",
@@ -9771,7 +9829,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 165
     },
     {
      "name": "Tutor Intelligence",
@@ -9830,7 +9888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 166
     },
     {
      "name": "Gecko Robotics",
@@ -9889,7 +9947,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 167
     },
     {
      "name": "Universal Robots",
@@ -9948,7 +10006,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 168
     },
     {
      "name": "Matternet",
@@ -10007,7 +10065,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 169
     },
     {
      "name": "MoonLake AI",
@@ -10066,7 +10124,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 170
     },
     {
      "name": "Sea Machines Robotics",
@@ -10125,7 +10183,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 171
     },
     {
      "name": "TraceAir",
@@ -10184,7 +10242,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 172
     },
     {
      "name": "Burro develops",
@@ -10243,7 +10301,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 173
     },
     {
      "name": "Energy Robotics",
@@ -10309,7 +10367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 174
     },
     {
      "name": "XAG",
@@ -10368,7 +10426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 175
     },
     {
      "name": "Ambarella",
@@ -10427,7 +10485,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 176
     },
     {
      "name": "Nori",
@@ -10486,7 +10544,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 177
     },
     {
      "name": "Percepto",
@@ -10545,7 +10603,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 178
     },
     {
      "name": "Bifrost",
@@ -10603,7 +10661,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 179
     },
     {
      "name": "NATIX",
@@ -10662,7 +10720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 180
     },
     {
      "name": "OSARO",
@@ -10721,7 +10779,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 181
     },
     {
      "name": "Roborock",
@@ -10780,7 +10838,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 182
     },
     {
      "name": "Baraja",
@@ -10846,7 +10904,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 183
     },
     {
      "name": "Nuro",
@@ -10905,7 +10963,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 184
     },
     {
      "name": "Apptronik",
@@ -10964,7 +11022,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 185
     },
     {
      "name": "Crux OCM",
@@ -11023,7 +11081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 186
     },
     {
      "name": "Waymo",
@@ -11082,7 +11140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 187
     },
     {
      "name": "Cobalt Robotics",
@@ -11141,7 +11199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 188
     },
     {
      "name": "Kodiak AI",
@@ -11200,7 +11258,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 189
     },
     {
      "name": "Genesis AI",
@@ -11259,7 +11317,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 190
     },
     {
      "name": "Mech-Mind Robotics",
@@ -11318,7 +11376,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 191
     },
     {
      "name": "Aeva",
@@ -11377,7 +11435,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 192
     },
     {
      "name": "Impossible Metals",
@@ -11436,7 +11494,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 193
     },
     {
      "name": "Bluewhite",
@@ -11494,7 +11552,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 194
     },
     {
      "name": "Phaidra",
@@ -11553,7 +11611,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 195
     },
     {
      "name": "Udacity",
@@ -11612,7 +11670,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 196
     },
     {
      "name": "Dusty Robotics",
@@ -11671,7 +11729,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 197
     },
     {
      "name": "Cartwheel",
@@ -11730,7 +11788,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 198
     },
     {
      "name": "Brain Corp",
@@ -11789,7 +11847,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 199
     },
     {
      "name": "Mosaic Manufacturing",
@@ -11848,7 +11906,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 200
     },
     {
      "name": "Ambi Robotics",
@@ -11907,7 +11965,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 201
     },
     {
      "name": "Blue White Robotics",
@@ -11966,7 +12024,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 202
     },
     {
      "name": "Heven AeroTech",
@@ -12025,7 +12083,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 203
     },
     {
      "name": "Sanctuary AI",
@@ -12084,7 +12142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 204
     },
     {
      "name": "Applied Ev",
@@ -12143,7 +12201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 205
     },
     {
      "name": "Astrobotictechnology",
@@ -12202,7 +12260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 206
     },
     {
      "name": "Posha",
@@ -12261,7 +12319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 207
     },
     {
      "name": "True Anomaly",
@@ -12320,7 +12378,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 208
     },
     {
      "name": "3DR",
@@ -12379,7 +12437,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 209
     },
     {
      "name": "Avarobotics",
@@ -12438,7 +12496,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 210
     },
     {
      "name": "Zoox",
@@ -12497,7 +12555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 211
     },
     {
      "name": "Datumate",
@@ -12556,7 +12614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 212
     },
     {
      "name": "Juxta",
@@ -12615,7 +12673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 213
     },
     {
      "name": "Overview",
@@ -12674,7 +12732,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 214
     },
     {
      "name": "Robco",
@@ -12733,7 +12791,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 215
     },
     {
      "name": "Monarch Tractor",
@@ -12792,7 +12850,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 216
     },
     {
      "name": "Northrop Grumman",
@@ -12851,7 +12909,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 217
     },
     {
      "name": "Sphero",
@@ -12910,7 +12968,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 218
     },
     {
      "name": "Skyryse",
@@ -12969,7 +13027,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 219
     },
     {
      "name": "Verve Motion",
@@ -13028,7 +13086,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 220
     },
     {
      "name": "Bright Machines",
@@ -13087,7 +13145,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 221
     },
     {
      "name": "Silicann Systems GmbH",
@@ -13145,7 +13203,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 222
     },
     {
      "name": "Xpeng",
@@ -13204,7 +13262,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 223
     },
     {
      "name": "Beacon AI",
@@ -13262,7 +13320,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 224
     },
     {
      "name": "Cobalt AI",
@@ -13321,7 +13379,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 225
     },
     {
      "name": "TurbineOne",
@@ -13380,7 +13438,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 226
     },
     {
      "name": "Avatr Technology",
@@ -13439,7 +13497,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 227
     },
     {
      "name": "Capstan Medical",
@@ -13498,7 +13556,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 228
     },
     {
      "name": "Carbon Robotics",
@@ -13557,7 +13615,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 229
     },
     {
      "name": "Cepton Technologies",
@@ -13616,7 +13674,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 230
     },
     {
      "name": "GreyOrange",
@@ -13675,7 +13733,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 231
     },
     {
      "name": "Hai Robotics",
@@ -13734,7 +13792,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 232
     },
     {
      "name": "Adastec",
@@ -13793,7 +13851,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 233
     },
     {
      "name": "Coco Robotics",
@@ -13852,7 +13910,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 234
     },
     {
      "name": "Asimov",
@@ -13911,7 +13969,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 235
     },
     {
      "name": "Clarapath",
@@ -13970,7 +14028,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 236
     },
     {
      "name": "Miso Robotics",
@@ -14029,7 +14087,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 237
     },
     {
      "name": "NEURA Robotics",
@@ -14088,7 +14146,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 238
     },
     {
      "name": "SVT Robotics",
@@ -14147,7 +14205,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 239
     },
     {
      "name": "Whill",
@@ -14206,7 +14264,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 240
     },
     {
      "name": "Beewise",
@@ -14265,7 +14323,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 241
     },
     {
      "name": "DiffuseDrive",
@@ -14323,7 +14381,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 242
     },
     {
      "name": "Helm.ai",
@@ -14382,7 +14440,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 243
     },
     {
      "name": "MAGNT",
@@ -14441,7 +14499,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 244
     },
     {
      "name": "Niricson Software",
@@ -14500,7 +14558,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 245
     },
     {
      "name": "智匠云",
@@ -14559,7 +14617,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 246
     },
     {
      "name": "Atalanta",
@@ -14618,7 +14676,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 247
     },
     {
      "name": "Grandpa's AI",
@@ -14677,7 +14735,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 248
     },
     {
      "name": "Rise2 AI Labs",
@@ -14735,7 +14793,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 249
     },
     {
      "name": "Formic",
@@ -14794,7 +14852,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 250
     },
     {
      "name": "Hippo Harvest",
@@ -14853,7 +14911,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 251
     },
     {
      "name": "Ai²robotics",
@@ -14912,7 +14970,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 252
     },
     {
      "name": "Arrive AI",
@@ -14971,7 +15029,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 253
     },
     {
      "name": "Diligent Robotics",
@@ -15030,7 +15088,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 254
     },
     {
      "name": "Kodiak AI",
@@ -15089,7 +15147,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 255
     },
     {
      "name": "KUKA",
@@ -15148,7 +15206,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 256
     },
     {
      "name": "ECOVACS Robotics",
@@ -15207,7 +15265,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 257
     },
     {
      "name": "Geek+",
@@ -15266,7 +15324,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 258
     },
     {
      "name": "Plus One Robotics",
@@ -15325,7 +15383,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 259
     },
     {
      "name": "Re:Build",
@@ -15384,7 +15442,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 260
     },
     {
      "name": "Advanced Aircraft Company",
@@ -15443,7 +15501,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 261
     },
     {
      "name": "Bedrock Robotics",
@@ -15502,7 +15560,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 262
     },
     {
      "name": "BestRobotMower.co",
@@ -15560,7 +15618,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 262
+     "rank": 263
     },
     {
      "name": "Divergent",
@@ -15619,7 +15677,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 264
     },
     {
      "name": "Field AI",
@@ -15678,7 +15736,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 265
     },
     {
      "name": "Hesai Technology",
@@ -15737,7 +15795,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 266
     },
     {
      "name": "Intuition Robotics",
@@ -15796,7 +15854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 267
     },
     {
      "name": "Unitree Robotics",
@@ -15855,7 +15913,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 268
     },
     {
      "name": "Autoxing",
@@ -15914,7 +15972,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 269
     },
     {
      "name": "Botrista",
@@ -15973,7 +16031,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 270
     },
     {
      "name": "BrainCo",
@@ -16032,7 +16090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 271
     },
     {
      "name": "EndoQuest Robotics",
@@ -16090,7 +16148,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 272
     },
     {
      "name": "Flyzipline",
@@ -16149,7 +16207,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 273
     },
     {
      "name": "Wandercraft",
@@ -16208,7 +16266,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 274
     },
     {
      "name": "Agtonomy",
@@ -16267,7 +16325,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 275
     },
     {
      "name": "ARX Robotics",
@@ -16326,7 +16384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 276
     },
     {
      "name": "Berkshire Grey",
@@ -16385,7 +16443,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 277
     },
     {
      "name": "Glydways",
@@ -16444,7 +16502,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 278
     },
     {
      "name": "H Robotics",
@@ -16503,7 +16561,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 279
     },
     {
      "name": "Mendaera",
@@ -16562,7 +16620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 280
     },
     {
      "name": "Omnitron Sensors",
@@ -16621,7 +16679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 281
     },
     {
      "name": "Prenav",
@@ -16680,7 +16738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 282
     },
     {
      "name": "AIM Intelligent Machines",
@@ -16739,7 +16797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 283
     },
     {
      "name": "AMP Robotics",
@@ -16798,7 +16856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 284
     },
     {
      "name": "Nanotronics",
@@ -16857,7 +16915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 285
     },
     {
      "name": "Recycleye",
@@ -16916,7 +16974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 286
     },
     {
      "name": "SiMa",
@@ -16975,7 +17033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 287
     },
     {
      "name": "Sunday Robotics",
@@ -17034,7 +17092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 288
     },
     {
      "name": "Tennibot",
@@ -17093,7 +17151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 289
     },
     {
      "name": "TRIDITIVE",
@@ -17152,7 +17210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 290
     },
     {
      "name": "Blue Water Autonomy",
@@ -17211,7 +17269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 291
     },
     {
      "name": "Droid",
@@ -17269,7 +17327,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 292
     },
     {
      "name": "Emancro",
@@ -17328,7 +17386,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 293
     },
     {
      "name": "Noah Medical",
@@ -17387,7 +17445,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 294
     },
     {
      "name": "Presso",
@@ -17446,7 +17504,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 295
     },
     {
      "name": "Modular Robotics",
@@ -17505,7 +17563,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 296
     },
     {
      "name": "Verdant Robotics",
@@ -17564,7 +17622,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 297
     },
     {
      "name": "Aante",
@@ -17623,7 +17681,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 298
     },
     {
      "name": "Astrobotic",
@@ -17682,7 +17740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 299
     },
     {
      "name": "Corvus Robotics",
@@ -17741,7 +17799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 300
     },
     {
      "name": "REEV",
@@ -17800,7 +17858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 301
     },
     {
      "name": "Unspun",
@@ -17859,7 +17917,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 302
     },
     {
      "name": "Watney",
@@ -17918,7 +17976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 303
     },
     {
      "name": "Zeitview",
@@ -17977,7 +18035,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 304
     },
     {
      "name": "Aiper",
@@ -18036,7 +18094,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 305
     },
     {
      "name": "Mobileye",
@@ -18095,7 +18153,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 306
     },
     {
      "name": "PitPro Automation",
@@ -18154,7 +18212,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 307
     },
     {
      "name": "Ripcord",
@@ -18213,7 +18271,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 308
     },
     {
      "name": "Robotiq",
@@ -18272,7 +18330,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 309
     },
     {
      "name": "Spartan Radar",
@@ -18331,7 +18389,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 310
     },
     {
      "name": "Stack AV",
@@ -18390,7 +18448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 311
     },
     {
      "name": "TerraFirma",
@@ -18449,7 +18507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 312
     }
    ]
   },
@@ -18458,8 +18516,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 463,
-   "shown": 463,
+   "count": 467,
+   "shown": 467,
    "providers": [
     {
      "name": "Haber",
@@ -18518,7 +18576,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 313
     },
     {
      "name": "Open Bionics",
@@ -18577,7 +18635,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 314
     },
     {
      "name": "SwitchBot",
@@ -18636,7 +18694,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 315
     },
     {
      "name": "Atomic Machines",
@@ -18695,7 +18753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 316
     },
     {
      "name": "Drag Bot",
@@ -18754,7 +18812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 317
     },
     {
      "name": "Jaipur Robotics",
@@ -18813,7 +18871,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 318
     },
     {
      "name": "Lionsbot",
@@ -18872,7 +18930,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 319
     },
     {
      "name": "Merlin Labs",
@@ -18931,7 +18989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 320
     },
     {
      "name": "SmartMore",
@@ -18990,7 +19048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 321
     },
     {
      "name": "TreeX Robotics",
@@ -19049,7 +19107,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 322
     },
     {
      "name": "Westmag",
@@ -19108,7 +19166,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 323
     },
     {
      "name": "Aeterlink",
@@ -19167,7 +19225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 324
     },
     {
      "name": "Biobotsurgicalpteltd",
@@ -19233,7 +19291,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 325
     },
     {
      "name": "Farmwise",
@@ -19292,7 +19350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 326
     },
     {
      "name": "Forterra",
@@ -19351,7 +19409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 327
     },
     {
      "name": "Chemify",
@@ -19410,7 +19468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 328
     },
     {
      "name": "EndoQuest Robotics",
@@ -19469,7 +19527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 329
     },
     {
      "name": "Human Archive",
@@ -19528,7 +19586,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 330
     },
     {
      "name": "Reliable Robotics",
@@ -19587,7 +19645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 331
     },
     {
      "name": "CMR Surgical",
@@ -19646,7 +19704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 332
     },
     {
      "name": "D-Fend Solutions",
@@ -19704,7 +19762,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 333
     },
     {
      "name": "HavocAI",
@@ -19763,7 +19821,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 334
     },
     {
      "name": "Laelaps AI",
@@ -19822,7 +19880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 335
     },
     {
      "name": "Zipline",
@@ -19881,7 +19939,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 336
     },
     {
      "name": "blueflite",
@@ -19940,7 +19998,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 337
     },
     {
      "name": "Dexforce",
@@ -19999,7 +20057,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 338
     },
     {
      "name": "Edge Case Research",
@@ -20058,7 +20116,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 339
     },
     {
      "name": "Foretellix",
@@ -20117,7 +20175,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 340
     },
     {
      "name": "Thirdwave",
@@ -20176,7 +20234,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 341
     },
     {
      "name": "Agile Medical",
@@ -20235,7 +20293,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 342
     },
     {
      "name": "Avride",
@@ -20294,7 +20352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 343
     },
     {
      "name": "Humatics",
@@ -20353,7 +20411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 344
     },
     {
      "name": "Intrinsic",
@@ -20412,7 +20470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 345
     },
     {
      "name": "Reach",
@@ -20471,7 +20529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 346
     },
     {
      "name": "Segway-Ninebot",
@@ -20530,7 +20588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 347
     },
     {
      "name": "Xenex Disinfection Services",
@@ -20589,7 +20647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 348
     },
     {
      "name": "Adasky",
@@ -20648,7 +20706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 349
     },
     {
      "name": "Brightchamps",
@@ -20707,7 +20765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 350
     },
     {
      "name": "Freedom Robotics",
@@ -20766,7 +20824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 351
     },
     {
      "name": "Ocean Aero",
@@ -20825,7 +20883,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 352
     },
     {
      "name": "Theker",
@@ -20884,7 +20942,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 353
     },
     {
      "name": "Vita Inclinata",
@@ -20943,7 +21001,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 354
     },
     {
      "name": "Avidbots",
@@ -21002,7 +21060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 355
     },
     {
      "name": "Fetch Robotics",
@@ -21061,7 +21119,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 356
     },
     {
      "name": "Lila Sciences",
@@ -21120,7 +21178,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 357
     },
     {
      "name": "Robust.AI",
@@ -21179,7 +21237,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 358
     },
     {
      "name": "Scout",
@@ -21238,7 +21296,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 359
     },
     {
      "name": "Conceivable Life Sciences",
@@ -21297,7 +21355,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 360
     },
     {
      "name": "Cortica",
@@ -21356,7 +21414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 361
     },
     {
      "name": "Elroy Air",
@@ -21415,7 +21473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 362
     },
     {
      "name": "RightHand Robotics",
@@ -21474,7 +21532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 363
     },
     {
      "name": "Starship Technologies",
@@ -21533,7 +21591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 364
     },
     {
      "name": "The Bot Company",
@@ -21592,7 +21650,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 365
     },
     {
      "name": "Agile Robots",
@@ -21651,7 +21709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 366
     },
     {
      "name": "BRINC",
@@ -21710,7 +21768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 367
     },
     {
      "name": "Common Sense Machines",
@@ -21768,7 +21826,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 368
     },
     {
      "name": "Robocurve",
@@ -21827,7 +21885,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 368
+     "rank": 369
     },
     {
      "name": "ANYbotics",
@@ -21886,7 +21944,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 370
     },
     {
      "name": "Dominion Dynamics",
@@ -21945,7 +22003,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 371
     },
     {
      "name": "Insitu",
@@ -22004,7 +22062,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 372
     },
     {
      "name": "Mytra",
@@ -22063,7 +22121,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 373
     },
     {
      "name": "Dexory",
@@ -22122,7 +22180,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 374
     },
     {
      "name": "Scythe Robotics",
@@ -22181,7 +22239,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 375
     },
     {
      "name": "WeRide",
@@ -22240,7 +22298,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 376
     },
     {
      "name": "Andromeda",
@@ -22299,7 +22357,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 377
     },
     {
      "name": "Deepx",
@@ -22358,7 +22416,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 378
     },
     {
      "name": "Kewazo",
@@ -22417,7 +22475,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 378
+     "rank": 379
     },
     {
      "name": "MAIHEM",
@@ -22476,7 +22534,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 380
     },
     {
      "name": "Plus",
@@ -22535,7 +22593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 381
     },
     {
      "name": "Fuchsia",
@@ -22594,7 +22652,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 382
     },
     {
      "name": "Photoneo",
@@ -22653,7 +22711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 383
     },
     {
      "name": "Bedrock",
@@ -22712,7 +22770,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 384
     },
     {
      "name": "Iconbuild",
@@ -22771,7 +22829,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 385
     },
     {
      "name": "Wisk Aero",
@@ -22830,7 +22888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 386
     },
     {
      "name": "Zimmer Biomet",
@@ -22889,7 +22947,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 387
     },
     {
      "name": "Autonomousa2z",
@@ -22948,7 +23006,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 388
     },
     {
      "name": "Bliq",
@@ -23007,7 +23065,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 389
     },
     {
      "name": "Kinetic",
@@ -23066,7 +23124,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 390
     },
     {
      "name": "Oxa",
@@ -23125,7 +23183,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 391
     },
     {
      "name": "Puralink",
@@ -23184,7 +23242,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 392
     },
     {
      "name": "Sealed Air",
@@ -23243,7 +23301,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 393
     },
     {
      "name": "Agility Robotics",
@@ -23302,7 +23360,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 394
     },
     {
      "name": "Covariant",
@@ -23361,7 +23419,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 395
     },
     {
      "name": "Helsing",
@@ -23420,7 +23478,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 396
     },
     {
      "name": "Hexagon Manufacturing Intelligence",
@@ -23479,7 +23537,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 397
     },
     {
      "name": "Promise Robotics",
@@ -23538,7 +23596,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 398
     },
     {
      "name": "Armstrong Robotics",
@@ -23597,7 +23655,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 399
     },
     {
      "name": "Auris Health",
@@ -23656,7 +23714,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 400
     },
     {
      "name": "Flytrex",
@@ -23715,7 +23773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 401
     },
     {
      "name": "Gpr",
@@ -23774,7 +23832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 402
     },
     {
      "name": "EverestLabs",
@@ -23833,7 +23891,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 403
     },
     {
      "name": "Fox Robotics",
@@ -23892,7 +23950,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 404
     },
     {
      "name": "Lemsurgical",
@@ -23951,7 +24009,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 405
     },
     {
      "name": "Aseon Labs",
@@ -24010,7 +24068,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 406
     },
     {
      "name": "GrayMatter Robotics",
@@ -24069,7 +24127,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 407
     },
     {
      "name": "Fabric Israel",
@@ -24127,7 +24185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 408
     },
     {
      "name": "Aeronext",
@@ -24186,7 +24244,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 409
     },
     {
      "name": "Cyngn",
@@ -24245,7 +24303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 410
     },
     {
      "name": "Detect",
@@ -24304,7 +24362,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 411
     },
     {
      "name": "Lumotive",
@@ -24363,7 +24421,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 412
     },
     {
      "name": "Shield AI",
@@ -24422,7 +24480,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 413
     },
     {
      "name": "FANUC",
@@ -24481,7 +24539,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 413
+     "rank": 414
     },
     {
      "name": "Motional",
@@ -24540,7 +24598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 415
     },
     {
      "name": "Vermeer",
@@ -24599,7 +24657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 415
+     "rank": 416
     },
     {
      "name": "Gather AI",
@@ -24658,7 +24716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 417
     },
     {
      "name": "Hub",
@@ -24717,7 +24775,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 417
+     "rank": 418
     },
     {
      "name": "Norbert Health",
@@ -24776,7 +24834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 419
     },
     {
      "name": "Ritwik Joshi",
@@ -24834,7 +24892,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 420
     },
     {
      "name": "Symbotic",
@@ -24893,7 +24951,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 421
     },
     {
      "name": "Vatn Systems",
@@ -24952,7 +25010,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 421
+     "rank": 422
     },
     {
      "name": "Burnbot",
@@ -25011,7 +25069,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 422
+     "rank": 423
     },
     {
      "name": "Dronamics",
@@ -25070,7 +25128,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 423
+     "rank": 424
     },
     {
      "name": "Path Robotics",
@@ -25129,7 +25187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 424
+     "rank": 425
     },
     {
      "name": "Legmin",
@@ -25188,7 +25246,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 425
+     "rank": 426
     },
     {
      "name": "Acacus Group",
@@ -25247,7 +25305,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 426
+     "rank": 427
     },
     {
      "name": "Airforestry",
@@ -25306,7 +25364,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 427
+     "rank": 428
     },
     {
      "name": "Augustrobotics",
@@ -25365,7 +25423,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 428
+     "rank": 429
     },
     {
      "name": "Lightberry",
@@ -25424,7 +25482,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 429
+     "rank": 430
     },
     {
      "name": "Aigen",
@@ -25483,7 +25541,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 430
+     "rank": 431
     },
     {
      "name": "Allen Control Systems",
@@ -25542,7 +25600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 431
+     "rank": 432
     },
     {
      "name": "ChemTech AI",
@@ -25601,7 +25659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 432
+     "rank": 433
     },
     {
      "name": "Dotterel",
@@ -25660,7 +25718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 433
+     "rank": 434
     },
     {
      "name": "GridRaster",
@@ -25719,7 +25777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 434
+     "rank": 435
     },
     {
      "name": "Kingman Ag",
@@ -25778,7 +25836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 435
+     "rank": 436
     },
     {
      "name": "Pololu",
@@ -25837,7 +25895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 436
+     "rank": 437
     },
     {
      "name": "Comau",
@@ -25896,7 +25954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 438
     },
     {
      "name": "Pickle Robot Company",
@@ -25955,7 +26013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 438
+     "rank": 439
     },
     {
      "name": "RoboHub",
@@ -26013,7 +26071,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 440
     },
     {
      "name": "Sereact",
@@ -26072,7 +26130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 441
     },
     {
      "name": "SoftBank",
@@ -26131,7 +26189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 442
     },
     {
      "name": "Apex.AI",
@@ -26190,7 +26248,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 443
     },
     {
      "name": "Asylon",
@@ -26249,7 +26307,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 444
     },
     {
      "name": "Firestorm",
@@ -26308,7 +26366,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 445
     },
     {
      "name": "Lexxpluss",
@@ -26367,7 +26425,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 445
+     "rank": 446
     },
     {
      "name": "MeetFuture Technology",
@@ -26426,7 +26484,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 446
+     "rank": 447
     },
     {
      "name": "MVisionPro",
@@ -26484,7 +26542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 448
     },
     {
      "name": "Albacore Inc.",
@@ -26542,7 +26600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 449
     },
     {
      "name": "Aspoptoelectronics",
@@ -26600,7 +26658,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 449
+     "rank": 450
     },
     {
      "name": "Aurelius Systems",
@@ -26659,7 +26717,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 451
     },
     {
      "name": "Blendid",
@@ -26718,7 +26776,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 451
+     "rank": 452
     },
     {
      "name": "KEENON Robotics",
@@ -26777,7 +26835,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 452
+     "rank": 453
     },
     {
      "name": "Savion Aerospace",
@@ -26836,7 +26894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 453
+     "rank": 454
     },
     {
      "name": "Aerodyne",
@@ -26895,7 +26953,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 454
+     "rank": 455
     },
     {
      "name": "Brumby",
@@ -26954,7 +27012,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 455
+     "rank": 456
     },
     {
      "name": "Cognata",
@@ -27013,7 +27071,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 456
+     "rank": 457
     },
     {
      "name": "Connected Robotics",
@@ -27072,7 +27130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 457
+     "rank": 458
     },
     {
      "name": "Cornerstone Robotics",
@@ -27131,7 +27189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 458
+     "rank": 459
     },
     {
      "name": "Crewline",
@@ -27190,7 +27248,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 459
+     "rank": 460
     },
     {
      "name": "Cron Systems",
@@ -27249,7 +27307,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 460
+     "rank": 461
     },
     {
      "name": "Cx2",
@@ -27308,7 +27366,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 461
+     "rank": 462
     },
     {
      "name": "dopl technologies",
@@ -27367,7 +27425,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 462
+     "rank": 463
     },
     {
      "name": "Fernride",
@@ -27426,7 +27484,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 463
+     "rank": 464
     },
     {
      "name": "Forwardx",
@@ -27485,7 +27543,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 464
+     "rank": 465
     },
     {
      "name": "Kimera Technologies",
@@ -27544,7 +27602,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 465
+     "rank": 466
     },
     {
      "name": "Launchpad.build",
@@ -27603,7 +27661,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 466
+     "rank": 467
     },
     {
      "name": "Mach Industries",
@@ -27662,7 +27720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 467
+     "rank": 468
     },
     {
      "name": "Orqa",
@@ -27721,7 +27779,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 468
+     "rank": 469
     },
     {
      "name": "Overland AI",
@@ -27780,7 +27838,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 469
+     "rank": 470
     },
     {
      "name": "PopCom",
@@ -27839,7 +27897,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 470
+     "rank": 471
     },
     {
      "name": "Gatik",
@@ -27898,7 +27956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 471
+     "rank": 472
     },
     {
      "name": "Tera-ai",
@@ -27957,7 +28015,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 472
+     "rank": 473
     },
     {
      "name": "Ubiq (now NECTURE)",
@@ -28016,7 +28074,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 473
+     "rank": 474
     },
     {
      "name": "Aerialoop",
@@ -28075,7 +28133,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 474
+     "rank": 475
     },
     {
      "name": "Flexiv",
@@ -28134,7 +28192,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 475
+     "rank": 476
     },
     {
      "name": "Nomagic",
@@ -28193,7 +28251,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 476
+     "rank": 477
     },
     {
      "name": "Fabric",
@@ -28252,7 +28310,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 477
+     "rank": 478
     },
     {
      "name": "Kiva Systems (Amazon Robotics since 2012)",
@@ -28311,7 +28369,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 478
+     "rank": 479
     },
     {
      "name": "Boson Motors",
@@ -28370,7 +28428,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 479
+     "rank": 480
     },
     {
      "name": "Wing",
@@ -28429,7 +28487,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 480
+     "rank": 481
     },
     {
      "name": "Andustry",
@@ -28488,7 +28546,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 481
+     "rank": 482
     },
     {
      "name": "teaBOT",
@@ -28547,7 +28605,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 482
+     "rank": 483
     },
     {
      "name": "Changingtek",
@@ -28606,7 +28664,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 483
+     "rank": 484
     },
     {
      "name": "Teradar",
@@ -28665,7 +28723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 484
+     "rank": 485
     },
     {
      "name": "Aeon Industrial",
@@ -28724,7 +28782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 485
+     "rank": 486
     },
     {
      "name": "Agrist",
@@ -28783,7 +28841,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 486
+     "rank": 487
     },
     {
      "name": "Efference AI",
@@ -28842,7 +28900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 487
+     "rank": 488
     },
     {
      "name": "Isengard Industries",
@@ -28901,7 +28959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 488
+     "rank": 489
     },
     {
      "name": "SiLC",
@@ -28960,7 +29018,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 489
+     "rank": 490
     },
     {
      "name": "Addionics",
@@ -29019,7 +29077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 490
+     "rank": 491
     },
     {
      "name": "Atonarp",
@@ -29078,7 +29136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 491
+     "rank": 492
     },
     {
      "name": "Aurora Innovation",
@@ -29137,7 +29195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 492
+     "rank": 493
     },
     {
      "name": "Iktos",
@@ -29195,7 +29253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 493
+     "rank": 494
     },
     {
      "name": "newmo",
@@ -29254,7 +29312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 494
+     "rank": 495
     },
     {
      "name": "Sensmore",
@@ -29313,7 +29371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 495
+     "rank": 496
     },
     {
      "name": "Autocore",
@@ -29372,7 +29430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 496
+     "rank": 497
     },
     {
      "name": "Elementary",
@@ -29431,7 +29489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 497
+     "rank": 498
     },
     {
      "name": "Flexion",
@@ -29490,7 +29548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 498
+     "rank": 499
     },
     {
      "name": "RIVR",
@@ -29549,7 +29607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 499
+     "rank": 500
     },
     {
      "name": "Third Dimension AI",
@@ -29608,7 +29666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 500
+     "rank": 501
     },
     {
      "name": "Waabi",
@@ -29667,7 +29725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 501
+     "rank": 502
     },
     {
      "name": "CarbonSix",
@@ -29726,7 +29784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 502
+     "rank": 503
     },
     {
      "name": "Kraken Robotics",
@@ -29785,7 +29843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 503
+     "rank": 504
     },
     {
      "name": "Neocis",
@@ -29844,7 +29902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 504
+     "rank": 505
     },
     {
      "name": "Slip Robotics",
@@ -29903,7 +29961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 505
+     "rank": 506
     },
     {
      "name": "Autonomize AI",
@@ -29962,7 +30020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 506
+     "rank": 507
     },
     {
      "name": "Drone Racing League",
@@ -30020,7 +30078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 507
+     "rank": 508
     },
     {
      "name": "Zeromatter",
@@ -30079,7 +30137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 508
+     "rank": 509
     },
     {
      "name": "Carziqo",
@@ -30137,7 +30195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 509
+     "rank": 510
     },
     {
      "name": "Mecka AI",
@@ -30196,7 +30254,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 510
+     "rank": 511
     },
     {
      "name": "Peppermint Robotics",
@@ -30255,7 +30313,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 511
+     "rank": 512
     },
     {
      "name": "Pyka",
@@ -30314,7 +30372,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 512
+     "rank": 513
     },
     {
      "name": "Sunrise",
@@ -30373,7 +30431,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 513
+     "rank": 514
     },
     {
      "name": "TRIC Robotics",
@@ -30432,7 +30490,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 514
+     "rank": 515
     },
     {
      "name": "Climate Robotics",
@@ -30491,7 +30549,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 515
+     "rank": 516
     },
     {
      "name": "Levita Magnetics",
@@ -30550,7 +30608,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 516
+     "rank": 517
     },
     {
      "name": "Mighty Buildings",
@@ -30609,7 +30667,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 517
+     "rank": 518
     },
     {
      "name": "Fourier Intelligence",
@@ -30668,7 +30726,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 518
+     "rank": 519
     },
     {
      "name": "Mips",
@@ -30727,7 +30785,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 519
+     "rank": 520
     },
     {
      "name": "Roboterradar",
@@ -30785,7 +30843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 520
+     "rank": 521
     },
     {
      "name": "Birdstop",
@@ -30844,7 +30902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 521
+     "rank": 522
     },
     {
      "name": "Blue River Technology",
@@ -30903,7 +30961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 522
+     "rank": 523
     },
     {
      "name": "Bossa Nova Robotics",
@@ -30962,7 +31020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 523
+     "rank": 524
     },
     {
      "name": "Forsightrobotics",
@@ -31021,7 +31079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 524
+     "rank": 525
     },
     {
      "name": "Knightscope",
@@ -31080,7 +31138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 525
+     "rank": 526
     },
     {
      "name": "Nimble Robotics",
@@ -31139,7 +31197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 526
+     "rank": 527
     },
     {
      "name": "Urban Machine",
@@ -31198,7 +31256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 527
+     "rank": 528
     },
     {
      "name": "1X Technologies",
@@ -31257,7 +31315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 528
+     "rank": 529
     },
     {
      "name": "Doxel",
@@ -31316,7 +31374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 529
+     "rank": 530
     },
     {
      "name": "Mirana Toys",
@@ -31375,7 +31433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 530
+     "rank": 531
     },
     {
      "name": "Trucks Venture Fund I",
@@ -31434,7 +31492,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 531
+     "rank": 532
     },
     {
      "name": "Aitme",
@@ -31476,7 +31534,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 532
+     "rank": 533
     },
     {
      "name": "Citadel",
@@ -31518,7 +31576,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 533
+     "rank": 534
     },
     {
      "name": "Curious Ai",
@@ -31560,7 +31618,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 534
+     "rank": 535
     },
     {
      "name": "Keenon",
@@ -31619,7 +31677,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 535
+     "rank": 536
     },
     {
      "name": "Kindred Ai",
@@ -31661,7 +31719,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 536
+     "rank": 537
     },
     {
      "name": "Avea Robotics",
@@ -31720,7 +31778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 537
+     "rank": 538
     },
     {
      "name": "Axonnic",
@@ -31778,7 +31836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 538
+     "rank": 539
     },
     {
      "name": "Graybug Vision",
@@ -31836,7 +31894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 539
+     "rank": 540
     },
     {
      "name": "Iqinetics",
@@ -31895,7 +31953,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 540
+     "rank": 541
     },
     {
      "name": "iRobot",
@@ -31954,7 +32012,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 541
+     "rank": 542
     },
     {
      "name": "Physical AI Jobs",
@@ -32012,7 +32070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 542
+     "rank": 543
     },
     {
      "name": "Rollup AI",
@@ -32071,7 +32129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 543
+     "rank": 544
     },
     {
      "name": "ThayerMahan",
@@ -32130,7 +32188,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 544
+     "rank": 545
+    },
+    {
+     "name": "Charge Robotics",
+     "slug": "charge-robotics",
+     "description": "Charge Robotics builds the Sunrise™ factory, an automated, turnkey assembly line that constructs utility‑scale solar projects from raw materials to fully installed, operational solar bays. The platform integrates robotics, AI‑driven logistics, and advanced quality‑control to accelerate solar deployment, reduce labor costs, and improve reliability across the renewable energy supply chain.",
+     "score": 4.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 3.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 546
     },
     {
      "name": "Monumental",
@@ -32189,7 +32305,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 545
+     "rank": 547
     },
     {
      "name": "Skycatch",
@@ -32248,7 +32364,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 546
+     "rank": 548
     },
     {
      "name": "Infinadeck",
@@ -32307,7 +32423,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 547
+     "rank": 549
     },
     {
      "name": "Peer Robotics",
@@ -32366,7 +32482,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 548
+     "rank": 550
     },
     {
      "name": "Valinor",
@@ -32425,7 +32541,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 549
+     "rank": 551
     },
     {
      "name": "RedWing Aerospace Laboratories",
@@ -32484,7 +32600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 550
+     "rank": 552
     },
     {
      "name": "AICE",
@@ -32543,7 +32659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 551
+     "rank": 553
     },
     {
      "name": "Beyond Imagination",
@@ -32602,7 +32718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 552
+     "rank": 554
     },
     {
      "name": "Bossanovaroboticsinc",
@@ -32661,7 +32777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 553
+     "rank": 555
     },
     {
      "name": "AIMACH Automation",
@@ -32720,7 +32836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 554
+     "rank": 556
     },
     {
      "name": "Chef Robotics",
@@ -32779,7 +32895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 555
+     "rank": 557
     },
     {
      "name": "Gpsdome",
@@ -32838,7 +32954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 556
+     "rank": 558
     },
     {
      "name": "Sensemesh",
@@ -32897,7 +33013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 557
+     "rank": 559
     },
     {
      "name": "Vayu Robotics",
@@ -32956,7 +33072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 558
+     "rank": 560
     },
     {
      "name": "Amprius Technologies",
@@ -33015,7 +33131,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 559
+     "rank": 561
     },
     {
      "name": "Aqrose Technology",
@@ -33074,7 +33190,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 560
+     "rank": 562
     },
     {
      "name": "Boxbot",
@@ -33133,7 +33249,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 561
+     "rank": 563
     },
     {
      "name": "Cerrion",
@@ -33192,7 +33308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 562
+     "rank": 564
     },
     {
      "name": "finern",
@@ -33251,7 +33367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 563
+     "rank": 565
     },
     {
      "name": "Generalist AI",
@@ -33310,7 +33426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 564
+     "rank": 566
     },
     {
      "name": "Seeing Systems",
@@ -33369,7 +33485,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 565
+     "rank": 567
     },
     {
      "name": "Vitesse",
@@ -33428,7 +33544,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 566
+     "rank": 568
     },
     {
      "name": "Xwing",
@@ -33486,7 +33602,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 567
+     "rank": 569
     },
     {
      "name": "Aerospace Times Feipeng",
@@ -33545,7 +33661,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 568
+     "rank": 570
     },
     {
      "name": "Atimotors",
@@ -33604,7 +33720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 569
+     "rank": 571
     },
     {
      "name": "Benewake",
@@ -33663,7 +33779,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 570
+     "rank": 572
     },
     {
      "name": "Lincoln Electric Holdings",
@@ -33722,7 +33838,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 571
+     "rank": 573
     },
     {
      "name": "Shotwellai",
@@ -33781,7 +33897,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 572
+     "rank": 574
     },
     {
      "name": "AliciaBots",
@@ -33840,7 +33956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 573
+     "rank": 575
     },
     {
      "name": "AutoStore",
@@ -33899,7 +34015,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 574
+     "rank": 576
     },
     {
      "name": "COSY",
@@ -33958,7 +34074,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 575
+     "rank": 577
     },
     {
      "name": "Embotech AG",
@@ -34016,7 +34132,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 576
+     "rank": 578
     },
     {
      "name": "emergen",
@@ -34075,7 +34191,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 577
+     "rank": 579
     },
     {
      "name": "MOLG",
@@ -34134,7 +34250,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 578
+     "rank": 580
     },
     {
      "name": "6river",
@@ -34193,7 +34309,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 579
+     "rank": 581
     },
     {
      "name": "Advex AI",
@@ -34251,7 +34367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 580
+     "rank": 582
     },
     {
      "name": "Akara",
@@ -34310,7 +34426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 581
+     "rank": 583
     },
     {
      "name": "AMI Labs",
@@ -34369,7 +34485,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 582
+     "rank": 584
     },
     {
      "name": "Bioyond Robotics",
@@ -34428,7 +34544,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 583
+     "rank": 585
     },
     {
      "name": "Ganymedrobotics",
@@ -34487,7 +34603,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 584
+     "rank": 586
     },
     {
      "name": "IONA",
@@ -34546,7 +34662,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 585
+     "rank": 587
     },
     {
      "name": "TakeOff",
@@ -34604,7 +34720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 586
+     "rank": 588
     },
     {
      "name": "Exyntechnologies",
@@ -34662,7 +34778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 587
+     "rank": 589
     },
     {
      "name": "RoboDock",
@@ -34721,7 +34837,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 588
+     "rank": 590
     },
     {
      "name": "XtalPi",
@@ -34780,7 +34896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 589
+     "rank": 591
     },
     {
      "name": "6thSense",
@@ -34839,7 +34955,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 590
+     "rank": 592
     },
     {
      "name": "Agency Tool Company",
@@ -34898,7 +35014,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 591
+     "rank": 593
     },
     {
      "name": "Arlo Industries",
@@ -34957,7 +35073,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 592
+     "rank": 594
     },
     {
      "name": "Bigwaverobotics",
@@ -35016,7 +35132,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 593
+     "rank": 595
     },
     {
      "name": "Civil Maps",
@@ -35075,7 +35191,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 594
+     "rank": 596
     },
     {
      "name": "Fantasmo",
@@ -35134,7 +35250,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 595
+     "rank": 597
     },
     {
      "name": "Futurtec",
@@ -35193,7 +35309,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 596
+     "rank": 598
     },
     {
      "name": "Fyto",
@@ -35252,7 +35368,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 597
+     "rank": 599
     },
     {
      "name": "Heaviside Industries",
@@ -35311,7 +35427,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 598
+     "rank": 600
     },
     {
      "name": "Unmannd",
@@ -35370,7 +35486,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 599
+     "rank": 601
     },
     {
      "name": "Aerospace Kate",
@@ -35429,7 +35545,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 600
+     "rank": 602
     },
     {
      "name": "AutoX",
@@ -35488,7 +35604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 601
+     "rank": 603
     },
     {
      "name": "Cosmic Robotics",
@@ -35547,7 +35663,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 602
+     "rank": 604
     },
     {
      "name": "Darkhiveinc",
@@ -35606,7 +35722,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 603
+     "rank": 605
     },
     {
      "name": "Kyten Technologies",
@@ -35665,7 +35781,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 604
+     "rank": 606
     },
     {
      "name": "Libra Robotics",
@@ -35724,7 +35840,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 605
+     "rank": 607
     },
     {
      "name": "Synphony",
@@ -35783,7 +35899,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 606
+     "rank": 608
     },
     {
      "name": "Alba Robot",
@@ -35842,7 +35958,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 607
+     "rank": 609
     },
     {
      "name": "Andrenam",
@@ -35901,7 +36017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 608
+     "rank": 610
     },
     {
      "name": "Atlas Motion Systems",
@@ -35960,7 +36076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 609
+     "rank": 611
     },
     {
      "name": "Collaborative Robotics",
@@ -36019,7 +36135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 610
+     "rank": 612
     },
     {
      "name": "FIMI Technology",
@@ -36078,7 +36194,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 611
+     "rank": 613
     },
     {
      "name": "HaptX",
@@ -36137,7 +36253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 612
+     "rank": 614
     },
     {
      "name": "Medra",
@@ -36196,7 +36312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 613
+     "rank": 615
     },
     {
      "name": "One Robot",
@@ -36255,7 +36371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 614
+     "rank": 616
     },
     {
      "name": "Orchard Robotics",
@@ -36314,7 +36430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 615
+     "rank": 617
     },
     {
      "name": "Remedy Robotics",
@@ -36373,7 +36489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 616
+     "rank": 618
     },
     {
      "name": "Rhoda Ai",
@@ -36432,7 +36548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 617
+     "rank": 619
     },
     {
      "name": "VICTUS Technologies",
@@ -36491,7 +36607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 618
+     "rank": 620
     },
     {
      "name": "Algorized",
@@ -36550,7 +36666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 619
+     "rank": 621
     },
     {
      "name": "Aurmada",
@@ -36609,7 +36725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 620
+     "rank": 622
     },
     {
      "name": "Pony.ai",
@@ -36668,7 +36784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 621
+     "rank": 623
     },
     {
      "name": "9 Mothers",
@@ -36727,7 +36843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 622
+     "rank": 624
     },
     {
      "name": "Channel Robotics",
@@ -36786,7 +36902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 623
+     "rank": 625
     },
     {
      "name": "Deepblue Technology",
@@ -36844,7 +36960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 624
+     "rank": 626
     },
     {
      "name": "DeepWay 深向",
@@ -36903,7 +37019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 625
+     "rank": 627
     },
     {
      "name": "Lemnos Labs",
@@ -36962,7 +37078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 626
+     "rank": 628
     },
     {
      "name": "Lyte",
@@ -37021,7 +37137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 627
+     "rank": 629
     },
     {
      "name": "Optimotive",
@@ -37080,7 +37196,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 628
+     "rank": 630
     },
     {
      "name": "Pitch Aeronautics",
@@ -37139,7 +37255,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 629
+     "rank": 631
     },
     {
      "name": "Raphe Mphibr",
@@ -37198,7 +37314,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 630
+     "rank": 632
     },
     {
      "name": "Smacktechnologies",
@@ -37257,7 +37373,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 631
+     "rank": 633
     },
     {
      "name": "Target Arm",
@@ -37316,7 +37432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 632
+     "rank": 634
     },
     {
      "name": "Twolabs",
@@ -37375,7 +37491,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 633
+     "rank": 635
     },
     {
      "name": "Veo Robotics",
@@ -37434,7 +37550,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 634
+     "rank": 636
     },
     {
      "name": "Vimaan",
@@ -37493,7 +37609,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 635
+     "rank": 637
     },
     {
      "name": "Vsim",
@@ -37552,7 +37668,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 636
+     "rank": 638
     },
     {
      "name": "Bestmile",
@@ -37610,7 +37726,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 637
+     "rank": 639
     },
     {
      "name": "INDEX Robotics",
@@ -37669,7 +37785,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 638
+     "rank": 640
     },
     {
      "name": "Martin Sundal Aspås",
@@ -37728,7 +37844,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 639
+     "rank": 641
     },
     {
      "name": "NODA AI",
@@ -37787,7 +37903,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 640
+     "rank": 642
     },
     {
      "name": "Physical Intelligence",
@@ -37846,7 +37962,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 641
+     "rank": 643
     },
     {
      "name": "Quantum Systems",
@@ -37905,7 +38021,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 642
+     "rank": 644
     },
     {
      "name": "Rubén Jiménez Mejías",
@@ -37963,7 +38079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 643
+     "rank": 645
     },
     {
      "name": "Tekever",
@@ -38022,7 +38138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 644
+     "rank": 646
     },
     {
      "name": "Anyware Robotics",
@@ -38081,7 +38197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 645
+     "rank": 647
     },
     {
      "name": "Compusult Limited",
@@ -38140,7 +38256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 646
+     "rank": 648
     },
     {
      "name": "Aossci",
@@ -38199,7 +38315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 647
+     "rank": 649
     },
     {
      "name": "Bionaut Labs",
@@ -38258,7 +38374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 648
+     "rank": 650
     },
     {
      "name": "Coolant",
@@ -38317,7 +38433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 649
+     "rank": 651
     },
     {
      "name": "EraDrive",
@@ -38376,7 +38492,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 650
+     "rank": 652
     },
     {
      "name": "Fern Bot",
@@ -38435,7 +38551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 651
+     "rank": 653
     },
     {
      "name": "Firnas Aero",
@@ -38494,7 +38610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 652
+     "rank": 654
     },
     {
      "name": "Fortastra",
@@ -38553,7 +38669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 653
+     "rank": 655
     },
     {
      "name": "galbot",
@@ -38612,7 +38728,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 654
+     "rank": 656
     },
     {
      "name": "General Instinct",
@@ -38671,7 +38787,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 655
+     "rank": 657
     },
     {
      "name": "GITAI",
@@ -38730,7 +38846,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 656
+     "rank": 658
     },
     {
      "name": "Greypoint Industries",
@@ -38789,7 +38905,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 657
+     "rank": 659
     },
     {
      "name": "Hlabs",
@@ -38848,7 +38964,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 658
+     "rank": 660
     },
     {
      "name": "Microagi",
@@ -38907,7 +39023,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 659
+     "rank": 661
     },
     {
      "name": "MightyFly",
@@ -38966,7 +39082,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 660
+     "rank": 662
     },
     {
      "name": "Movel AI",
@@ -39025,7 +39141,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 661
+     "rank": 663
     },
     {
      "name": "Origami Robotics",
@@ -39084,7 +39200,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 662
+     "rank": 664
     },
     {
      "name": "Ornadyne",
@@ -39143,7 +39259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 663
+     "rank": 665
     },
     {
      "name": "QikPod",
@@ -39202,7 +39318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 664
+     "rank": 666
     },
     {
      "name": "Rise Robotics",
@@ -39261,7 +39377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 665
+     "rank": 667
     },
     {
      "name": "Savioke",
@@ -39320,7 +39436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 666
+     "rank": 668
     },
     {
      "name": "Terra Industries",
@@ -39379,7 +39495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 667
+     "rank": 669
     },
     {
      "name": "AgileX Robotics",
@@ -39438,7 +39554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 668
+     "rank": 670
     },
     {
      "name": "Attabotics",
@@ -39497,7 +39613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 669
+     "rank": 671
     },
     {
      "name": "Dyna Robotics",
@@ -39556,7 +39672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 670
+     "rank": 672
     },
     {
      "name": "Elorian AI",
@@ -39615,7 +39731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 671
+     "rank": 673
     },
     {
      "name": "QFactory",
@@ -39673,7 +39789,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 672
+     "rank": 674
     },
     {
      "name": "Ascend3dbe",
@@ -39732,7 +39848,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 673
+     "rank": 675
     },
     {
      "name": "Cencorp",
@@ -39791,7 +39907,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 674
+     "rank": 676
     },
     {
      "name": "Fleetzero",
@@ -39850,7 +39966,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 675
+     "rank": 677
     },
     {
      "name": "Foundation Robotics Labs",
@@ -39909,7 +40025,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 676
+     "rank": 678
     },
     {
      "name": "Philon",
@@ -39968,7 +40084,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 677
+     "rank": 679
     },
     {
      "name": "Azalea Robotics Corporation",
@@ -40026,7 +40142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 678
+     "rank": 680
     },
     {
      "name": "Boonray",
@@ -40085,7 +40201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 679
+     "rank": 681
     },
     {
      "name": "Chasinginnovation",
@@ -40144,7 +40260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 680
+     "rank": 682
     },
     {
      "name": "Forge Robotics",
@@ -40203,7 +40319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 681
+     "rank": 683
     },
     {
      "name": "Ghost Robotics",
@@ -40262,7 +40378,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 682
+     "rank": 684
     },
     {
      "name": "Iridium",
@@ -40321,7 +40437,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 683
+     "rank": 685
     },
     {
      "name": "L5 Automation",
@@ -40380,7 +40496,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 684
+     "rank": 686
     },
     {
      "name": "Aerodome",
@@ -40439,7 +40555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 685
+     "rank": 687
     },
     {
      "name": "American Aerospace Advisors",
@@ -40498,7 +40614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 686
+     "rank": 688
     },
     {
      "name": "AutoPallet Robotics",
@@ -40556,7 +40672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 687
+     "rank": 689
     },
     {
      "name": "Axon",
@@ -40615,7 +40731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 688
+     "rank": 690
     },
     {
      "name": "Bear Flag Robotics",
@@ -40674,7 +40790,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 689
+     "rank": 691
+    },
+    {
+     "name": "Boost Robotics",
+     "slug": "boost-robotics",
+     "description": "Boost Robotics builds autonomous robots for the inspection and maintenance of data centers, providing physical agents that ensure continuous operation of digital infrastructure. Backed by Y Combinator and NVIDIA Inception, the company offers AI‑driven robotics solutions that combine digital infrastructure with hardware to monitor, repair, and optimize critical facilities. Their platform enables remote monitoring, predictive maintenance, and scalable deployment of robots across enterprise environments, aiming to reduce downtime and operational costs for data center operators.",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 692
     },
     {
      "name": "Bumblebee Spaces",
@@ -40733,7 +40907,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 690
+     "rank": 693
     },
     {
      "name": "Calibrate Ventures",
@@ -40792,7 +40966,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 691
+     "rank": 694
     },
     {
      "name": "chowbotics",
@@ -40851,7 +41025,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 692
+     "rank": 695
     },
     {
      "name": "Congruent",
@@ -40910,7 +41084,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 693
+     "rank": 696
     },
     {
      "name": "CYGIA",
@@ -40968,7 +41142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 694
+     "rank": 697
     },
     {
      "name": "DeepMap",
@@ -41027,7 +41201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 695
+     "rank": 698
     },
     {
      "name": "Degla",
@@ -41086,7 +41260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 696
+     "rank": 699
     },
     {
      "name": "Distalmotion",
@@ -41145,7 +41319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 697
+     "rank": 700
     },
     {
      "name": "Drishti",
@@ -41203,7 +41377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 698
+     "rank": 701
     },
     {
      "name": "Earendil Robotics",
@@ -41262,7 +41436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 699
+     "rank": 702
     },
     {
      "name": "Eden Robotics",
@@ -41321,7 +41495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 700
+     "rank": 703
     },
     {
      "name": "Eka Robotics",
@@ -41380,7 +41554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 701
+     "rank": 704
     },
     {
      "name": "FireVisor",
@@ -41438,7 +41612,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 702
+     "rank": 705
     },
     {
      "name": "Fulfil",
@@ -41497,7 +41671,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 703
+     "rank": 706
     },
     {
      "name": "General Radar",
@@ -41556,7 +41730,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 704
+     "rank": 707
     },
     {
      "name": "Generalastro",
@@ -41615,7 +41789,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 705
+     "rank": 708
     },
     {
      "name": "Impossible Aerospace",
@@ -41673,7 +41847,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 706
+     "rank": 709
     },
     {
      "name": "Inloop Robotics",
@@ -41732,7 +41906,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 707
+     "rank": 710
     },
     {
      "name": "Intelligence Factory",
@@ -41791,7 +41965,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 708
+     "rank": 711
     },
     {
      "name": "IQI Inc (Beijing AIQI Technology)",
@@ -41850,7 +42024,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 709
+     "rank": 712
     },
     {
      "name": "Iris Automation",
@@ -41909,7 +42083,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 710
+     "rank": 713
     },
     {
      "name": "JAKA",
@@ -41968,7 +42142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 711
+     "rank": 714
     },
     {
      "name": "Lily Camera",
@@ -42027,7 +42201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 712
+     "rank": 715
     },
     {
      "name": "Lumina",
@@ -42086,7 +42260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 713
+     "rank": 716
     },
     {
      "name": "Maquoketa Research",
@@ -42145,7 +42319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 714
+     "rank": 717
     },
     {
      "name": "Mind Robotics",
@@ -42204,7 +42378,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 715
+     "rank": 718
     },
     {
      "name": "nasn-auto",
@@ -42262,7 +42436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 716
+     "rank": 719
     },
     {
      "name": "Octapulse",
@@ -42321,7 +42495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 717
+     "rank": 720
     },
     {
      "name": "Outrider",
@@ -42380,7 +42554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 718
+     "rank": 721
     },
     {
      "name": "Performance Drone Works",
@@ -42438,7 +42612,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 719
+     "rank": 722
     },
     {
      "name": "Sabanto",
@@ -42496,7 +42670,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 720
+     "rank": 723
     },
     {
      "name": "SE3 Labs",
@@ -42555,7 +42729,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 721
+     "rank": 724
     },
     {
      "name": "Seasats",
@@ -42614,7 +42788,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 722
+     "rank": 725
     },
     {
      "name": "Servo7",
@@ -42673,7 +42847,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 723
+     "rank": 726
     },
     {
      "name": "Skild AI",
@@ -42732,7 +42906,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 724
+     "rank": 727
     },
     {
      "name": "Stratim",
@@ -42790,7 +42964,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 725
+     "rank": 728
     },
     {
      "name": "supermag",
@@ -42849,7 +43023,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 726
+     "rank": 729
     },
     {
      "name": "Symbio Robotics",
@@ -42907,7 +43081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 727
+     "rank": 730
     },
     {
      "name": "TopXGun",
@@ -42966,7 +43140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 728
+     "rank": 731
     },
     {
      "name": "Vision Space",
@@ -43025,7 +43199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 729
+     "rank": 732
     },
     {
      "name": "Wayve",
@@ -43084,7 +43258,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 730
+     "rank": 733
     },
     {
      "name": "Zenos",
@@ -43143,7 +43317,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 731
+     "rank": 734
     },
     {
      "name": "AirQtel",
@@ -43201,7 +43375,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 732
+     "rank": 735
     },
     {
      "name": "Haryana Space Applications Centre (HARSAC)",
@@ -43260,7 +43434,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 733
+     "rank": 736
+    },
+    {
+     "name": "BotBuilt",
+     "slug": "botbuilt",
+     "description": "BotBuilt is a construction technology company that uses flexible robotic systems and advanced software to digitize building plans, fabricate components, and assemble homes with precision. Their platform aims to make construction faster, safer, more sustainable, and more affordable by reducing waste, eliminating weather delays, and improving quality control. The company is backed by Y Combinator and is headquartered in Durham, North Carolina.",
+     "score": 2.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 737
     },
     {
      "name": "Dagongtechnology",
@@ -43319,7 +43551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 734
+     "rank": 738
     },
     {
      "name": "Figure",
@@ -43378,7 +43610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 735
+     "rank": 739
     },
     {
      "name": "3S robotics",
@@ -43437,7 +43669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 736
+     "rank": 740
     },
     {
      "name": "Advanced Farm Technologies",
@@ -43495,7 +43727,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 737
+     "rank": 741
     },
     {
      "name": "AIForce Technology",
@@ -43554,7 +43786,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 738
+     "rank": 742
     },
     {
      "name": "Argoai",
@@ -43613,7 +43845,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 739
+     "rank": 743
     },
     {
      "name": "Asylumlabs",
@@ -43672,7 +43904,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 740
+     "rank": 744
+    },
+    {
+     "name": "Canvas",
+     "slug": "canvas-build",
+     "description": "Canvas is a drywall finishing robot product offered by JLG Industries. It provides an automated solution for drywall finishing, improving efficiency, consistency, and productivity on construction sites. The product is marketed as the RO2330 model and is part of JLG’s broader construction equipment lineup.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 745
     },
     {
      "name": "Contoro Robotics",
@@ -43731,7 +44021,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 741
+     "rank": 746
     },
     {
      "name": "Dimetor",
@@ -43789,7 +44079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 742
+     "rank": 747
     },
     {
      "name": "FarmWise",
@@ -43848,7 +44138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 743
+     "rank": 748
     },
     {
      "name": "Fruitcorerobotics",
@@ -43907,7 +44197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 744
+     "rank": 749
     },
     {
      "name": "Gatikai",
@@ -43966,7 +44256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 745
+     "rank": 750
     },
     {
      "name": "Ike Robotics",
@@ -44024,7 +44314,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 746
+     "rank": 751
     },
     {
      "name": "Inceptio Technology",
@@ -44083,7 +44373,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 747
+     "rank": 752
     },
     {
      "name": "Junyuanelectronics",
@@ -44142,7 +44432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 748
+     "rank": 753
     },
     {
      "name": "Lasseterrobotics",
@@ -44201,7 +44491,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 749
+     "rank": 754
     },
     {
      "name": "Linghourobotics",
@@ -44260,7 +44550,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 750
+     "rank": 755
     },
     {
      "name": "Mavarick AI",
@@ -44318,7 +44608,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 751
+     "rank": 756
     },
     {
      "name": "Babelflex",
@@ -44377,7 +44667,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 752
+     "rank": 757
     },
     {
      "name": "Agency Robotics",
@@ -44436,7 +44726,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 753
+     "rank": 758
     },
     {
      "name": "Aoshitechnology",
@@ -44495,7 +44785,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 754
+     "rank": 759
     },
     {
      "name": "DAISCH",
@@ -44547,7 +44837,7 @@
       "pagination_ratio": "na",
       "operation_distinctiveness": "na"
      },
-     "rank": 755
+     "rank": 760
     },
     {
      "name": "Jianjiarobot",
@@ -44606,7 +44896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 756
+     "rank": 761
     },
     {
      "name": "Lnrobotics",
@@ -44665,7 +44955,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 757
+     "rank": 762
     },
     {
      "name": "AirMap",
@@ -44724,7 +45014,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 758
+     "rank": 763
     },
     {
      "name": "Airware",
@@ -44782,7 +45072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 759
+     "rank": 764
     },
     {
      "name": "Anki",
@@ -44841,7 +45131,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 760
+     "rank": 765
     },
     {
      "name": "Briko Robotics",
@@ -44899,7 +45189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 761
+     "rank": 766
     },
     {
      "name": "Carmera *",
@@ -44957,7 +45247,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 762
+     "rank": 767
     },
     {
      "name": "Cruise",
@@ -45016,7 +45306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 763
+     "rank": 768
     },
     {
      "name": "Embark Trucks",
@@ -45075,7 +45365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 764
+     "rank": 769
     },
     {
      "name": "Flirtey",
@@ -45133,7 +45423,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 765
+     "rank": 770
     },
     {
      "name": "Iron Ox",
@@ -45192,7 +45482,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 766
+     "rank": 771
     },
     {
      "name": "Kespry",
@@ -45250,7 +45540,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 767
+     "rank": 772
     },
     {
      "name": "Local Motors",
@@ -45308,7 +45598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 768
+     "rank": 773
     },
     {
      "name": "Medrobotics",
@@ -45367,7 +45657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 769
+     "rank": 774
     },
     {
      "name": "Phantom Auto",
@@ -45425,7 +45715,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 770
+     "rank": 775
     },
     {
      "name": "Piestro",
@@ -45484,7 +45774,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 771
+     "rank": 776
     },
     {
      "name": "Rapid Robotics",
@@ -45542,7 +45832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 772
+     "rank": 777
     },
     {
      "name": "Ready Robotics",
@@ -45601,7 +45891,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 773
+     "rank": 778
     },
     {
      "name": "Vicarious",
@@ -45659,7 +45949,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 774
+     "rank": 779
     }
    ]
   }

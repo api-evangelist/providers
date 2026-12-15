@@ -1,6 +1,6 @@
 {
- "total": 960,
- "shown": 960,
+ "total": 967,
+ "shown": 967,
  "limit": 1000,
  "bands": [
   {
@@ -2702,8 +2702,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 117,
-   "shown": 117,
+   "count": 118,
+   "shown": 118,
    "providers": [
     {
      "name": "Balena",
@@ -9480,6 +9480,65 @@
      "rank": 159
     },
     {
+     "name": "GoJek",
+     "slug": "gojek",
+     "description": "Gojek (PT Aplikasi Karya Anak Bangsa, part of GoTo Group) is Indonesia's on-demand super app, running ride hailing (GoRide, GoCar), food delivery (GoFood), parcel and logistics (GoSend, GoBox), shopping (GoMart, GoShop) and payments (GoPay) across Indonesia, Singapore and Vietnam. Its developer-facing surface is not the consumer app but the GoBiz Platform - the merchant operating system Gojek runs its restaurants and small businesses on - which publishes the GoBiz Partner Integration API at developer.gobiz.com. That REST API lets POS vendors, online-food aggregators and enterprise merchants link outlets, sync GoFood catalogs, accept/reject and mark orders ready, create SKU-level promotions, take QRIS payment transactions, pull MokaPOS reporting and subscribe to webhook notifications. It is OAuth 2.0 only - client credentials for direct merchant integrations and authorization code with OpenID Connect for facilitators - across sandbox (api.partner-sandbox.gobiz.co.id) and production (api.gobiz.co.id) environments. Gojek Engineering also runs a substantial open-source organisation at github.com/gojek (Heimdall, Courier, Ziggurat, Weaver, Darkroom, Clickstream).",
+     "screenshot": "https://artifacts.apis.io/gojek/screenshots/gojek-2026-09-02T145618.png",
+     "score": 39.6,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 39.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 11.9,
+      "developer_ergonomics": 62.8,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 25.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 27.8,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "documented",
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 160
+    },
+    {
      "name": "MealMe",
      "slug": "mealme",
      "description": "MealMe provides the largest food ordering API, enabling developers to get menus, inventory, and send orders to the point of sale at over 1 million restaurants and grocery stores for pickup or delivery. Includes a Food Search API, Menu API, and Grocery Ordering API.",
@@ -9536,7 +9595,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 161
     },
     {
      "name": "Proemion",
@@ -9595,7 +9654,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 161
+     "rank": 162
     },
     {
      "name": "myenergi",
@@ -9653,7 +9712,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 163
     }
    ]
   },
@@ -9722,7 +9781,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 164
     },
     {
      "name": "Jerry",
@@ -9781,7 +9840,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 165
     },
     {
      "name": "Tesla",
@@ -9840,7 +9899,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 166
     },
     {
      "name": "Telenav",
@@ -9899,7 +9958,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 167
     },
     {
      "name": "GoTo Group (Gojek + Tokopedia)",
@@ -9958,7 +10017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 168
     },
     {
      "name": "Locus",
@@ -10017,7 +10076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 169
     },
     {
      "name": "LEEO Insurance Services",
@@ -10076,7 +10135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 170
     },
     {
      "name": "Delivery Hero",
@@ -10135,7 +10194,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 171
     },
     {
      "name": "Eaton",
@@ -10194,7 +10253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 172
     },
     {
      "name": "Geotab",
@@ -10253,7 +10312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 173
     },
     {
      "name": "Simpliroute",
@@ -10312,7 +10371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 174
     },
     {
      "name": "Fold Laundry",
@@ -10371,7 +10430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 175
     },
     {
      "name": "Didi",
@@ -10430,7 +10489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 176
     },
     {
      "name": "Wolt",
@@ -10489,7 +10548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 177
     },
     {
      "name": "Waze",
@@ -10548,7 +10607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 178
     },
     {
      "name": "Curri",
@@ -10607,7 +10666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 179
     },
     {
      "name": "By Mason",
@@ -10666,7 +10725,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 179
+     "rank": 180
     },
     {
      "name": "CNH",
@@ -10725,7 +10784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 181
     },
     {
      "name": "Bird",
@@ -10784,7 +10843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 182
     },
     {
      "name": "MoveInSync",
@@ -10843,7 +10902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 183
     },
     {
      "name": "High Mobility",
@@ -10902,7 +10961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 184
     },
     {
      "name": "Stuart",
@@ -10960,7 +11019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 185
     },
     {
      "name": "Avis Budget Group",
@@ -11019,7 +11078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 186
     },
     {
      "name": "MobilityData",
@@ -11077,7 +11136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 187
     },
     {
      "name": "Toit",
@@ -11136,7 +11195,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 187
+     "rank": 188
     },
     {
      "name": "Bikeep",
@@ -11194,7 +11253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 189
     },
     {
      "name": "Ryder System",
@@ -11253,7 +11312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 190
     },
     {
      "name": "Autopass",
@@ -11312,7 +11371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 191
     },
     {
      "name": "GoGet",
@@ -11371,7 +11430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 192
     },
     {
      "name": "Kurly",
@@ -11430,7 +11489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 193
     },
     {
      "name": "Deliverect",
@@ -11489,7 +11548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 194
     },
     {
      "name": "SpotHero",
@@ -11548,7 +11607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 195
     },
     {
      "name": "Damoov",
@@ -11606,7 +11665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 196
     },
     {
      "name": "char.gy",
@@ -11665,7 +11724,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 197
     },
     {
      "name": "CAT",
@@ -11724,7 +11783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 198
     },
     {
      "name": "Also",
@@ -11783,7 +11842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 199
     },
     {
      "name": "ParkWhiz",
@@ -11842,7 +11901,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 200
     },
     {
      "name": "Fleetworthy",
@@ -11901,7 +11960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 201
     },
     {
      "name": "Enode",
@@ -11960,7 +12019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 202
     },
     {
      "name": "OlaClick",
@@ -12019,7 +12078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 203
     },
     {
      "name": "Enapi",
@@ -12085,7 +12144,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 204
     },
     {
      "name": "Travelers",
@@ -12144,7 +12203,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 205
     },
     {
      "name": "Deliveroo",
@@ -12203,7 +12262,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 206
     },
     {
      "name": "Hypervolt",
@@ -12269,7 +12328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 207
     },
     {
      "name": "Lemonflow",
@@ -12328,7 +12387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 208
     },
     {
      "name": "1KOMMA5°",
@@ -12387,7 +12446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 209
     },
     {
      "name": "ChargePoint",
@@ -12446,7 +12505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 210
     },
     {
      "name": "Highland Electric Fleets",
@@ -12505,7 +12564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 211
     },
     {
      "name": "TravelCenters of America",
@@ -12564,7 +12623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 212
     },
     {
      "name": "Comma.ai",
@@ -12623,7 +12682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 213
     },
     {
      "name": "Chargetrip",
@@ -12682,7 +12741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 214
     },
     {
      "name": "BlaBlaCar Bus API",
@@ -12741,7 +12800,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 215
     },
     {
      "name": "Parkopedia",
@@ -12800,7 +12859,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 216
     },
     {
      "name": "Trimble Agriculture",
@@ -12859,7 +12918,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 217
     },
     {
      "name": "Toyota",
@@ -12918,7 +12977,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 218
     },
     {
      "name": "Flashparking",
@@ -12977,7 +13036,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 219
     },
     {
      "name": "ROOTE",
@@ -13036,7 +13095,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 220
     },
     {
      "name": "ItsaCheckmate",
@@ -13095,7 +13154,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 221
     },
     {
      "name": "Otonomo",
@@ -13154,7 +13213,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 222
     },
     {
      "name": "HopDrive",
@@ -13213,7 +13272,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 223
     },
     {
      "name": "Gaussian Robotics",
@@ -13272,7 +13331,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 224
     },
     {
      "name": "Southern California Edison",
@@ -13331,7 +13390,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 225
     },
     {
      "name": "ABM Industries",
@@ -13390,7 +13449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 226
     },
     {
      "name": "Cuboh",
@@ -13449,7 +13508,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 227
     },
     {
      "name": "Moovit",
@@ -13508,7 +13567,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 228
     },
     {
      "name": "Picker",
@@ -13567,7 +13626,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 229
     },
     {
      "name": "Sitetracker",
@@ -13626,7 +13685,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 230
     },
     {
      "name": "eWebinar",
@@ -13685,7 +13744,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 231
     },
     {
      "name": "Toro",
@@ -13743,7 +13802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 232
     },
     {
      "name": "FLO",
@@ -13802,7 +13861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 233
     },
     {
      "name": "Actwise",
@@ -13861,7 +13920,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 234
     },
     {
      "name": "Ford",
@@ -13920,7 +13979,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 235
     },
     {
      "name": "Fleetio",
@@ -13979,7 +14038,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 236
     },
     {
      "name": "Monta",
@@ -14038,7 +14097,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 237
     },
     {
      "name": "Voi",
@@ -14097,7 +14156,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 238
     },
     {
      "name": "GPS Insight",
@@ -14156,7 +14215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 239
     },
     {
      "name": "Volvo Cars",
@@ -14215,7 +14274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 240
     },
     {
      "name": "Shipday",
@@ -14274,7 +14333,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 241
     },
     {
      "name": "Blynk",
@@ -14333,7 +14392,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 242
     },
     {
      "name": "Upway",
@@ -14392,7 +14451,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 243
     },
     {
      "name": "Franklin Whole Home",
@@ -14451,7 +14510,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 244
     },
     {
      "name": "Motive",
@@ -14510,7 +14569,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 245
     },
     {
      "name": "Fleetbase",
@@ -14569,7 +14628,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 246
     },
     {
      "name": "Zego",
@@ -14628,7 +14687,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 247
     },
     {
      "name": "Chaldal",
@@ -14687,7 +14746,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 248
     },
     {
      "name": "Essential Energy",
@@ -14746,7 +14805,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 249
     },
     {
      "name": "CAA Insurance",
@@ -14805,7 +14864,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 250
     },
     {
      "name": "TaskRabbit",
@@ -14864,7 +14923,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 251
     },
     {
      "name": "Electra",
@@ -14923,7 +14982,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 252
     },
     {
      "name": "WorkWave",
@@ -14982,7 +15041,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 253
     },
     {
      "name": "Kevala",
@@ -15041,7 +15100,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 254
     },
     {
      "name": "Rad Power Bikes",
@@ -15100,7 +15159,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 255
     },
     {
      "name": "Chowly",
@@ -15159,7 +15218,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 256
     },
     {
      "name": "Pod Point",
@@ -15218,7 +15277,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 257
     },
     {
      "name": "Fleetsu",
@@ -15277,7 +15336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 258
     },
     {
      "name": "Rohlik",
@@ -15336,7 +15395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 259
     },
     {
      "name": "ShellRecharge",
@@ -15395,7 +15454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 260
     },
     {
      "name": "Stekker",
@@ -15454,7 +15513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 261
     },
     {
      "name": "HopSkipDrive",
@@ -15513,7 +15572,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 262
     },
     {
      "name": "Enterprise Mobility",
@@ -15572,7 +15631,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 263
     },
     {
      "name": "Presence API (Masterful Capital Technologies)",
@@ -15631,7 +15690,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 263
+     "rank": 264
     },
     {
      "name": "ServiceUp",
@@ -15690,7 +15749,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 265
     },
     {
      "name": "Voltaiq",
@@ -15756,7 +15815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 266
     },
     {
      "name": "4.screen",
@@ -15815,7 +15874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 267
     },
     {
      "name": "Super73",
@@ -15874,7 +15933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 268
     },
     {
      "name": "Bellhop",
@@ -15933,7 +15992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 269
     },
     {
      "name": "Markforged",
@@ -15992,7 +16051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 270
     },
     {
      "name": "TRONITY",
@@ -16051,7 +16110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 271
     },
     {
      "name": "ViaFrei",
@@ -16109,7 +16168,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 272
     },
     {
      "name": "EquipmentShare",
@@ -16168,7 +16227,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 273
     },
     {
      "name": "Vehicle Databases",
@@ -16227,7 +16286,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 274
     }
    ]
   },
@@ -16236,8 +16295,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 284,
-   "shown": 284,
+   "count": 289,
+   "shown": 289,
    "providers": [
     {
      "name": "Lugg",
@@ -16296,7 +16355,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 275
     },
     {
      "name": "FlixBus",
@@ -16355,7 +16414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 276
     },
     {
      "name": "Good Energy",
@@ -16414,7 +16473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 277
     },
     {
      "name": "Hawaiian Electric Industries",
@@ -16473,7 +16532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 278
     },
     {
      "name": "Autonomy",
@@ -16532,7 +16591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 279
     },
     {
      "name": "Budbee",
@@ -16591,7 +16650,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 280
     },
     {
      "name": "E.ON Next",
@@ -16650,7 +16709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 281
     },
     {
      "name": "Mudflap",
@@ -16709,7 +16768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 282
     },
     {
      "name": "Goodyear Tire & Rubber",
@@ -16768,7 +16827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 283
     },
     {
      "name": "Jedlix",
@@ -16827,7 +16886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 284
     },
     {
      "name": "Stellantis",
@@ -16886,7 +16945,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 285
     },
     {
      "name": "Jockey Delivery",
@@ -16945,7 +17004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 286
     },
     {
      "name": "Everlance",
@@ -17004,7 +17063,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 287
     },
     {
      "name": "EnergyHub",
@@ -17063,7 +17122,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 288
     },
     {
      "name": "Netradyne",
@@ -17122,7 +17181,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 289
     },
     {
      "name": "Ola",
@@ -17181,7 +17240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 290
     },
     {
      "name": "Urtopia",
@@ -17240,7 +17299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 291
     },
     {
      "name": "Auterion",
@@ -17299,7 +17358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 292
     },
     {
      "name": "Gearflow",
@@ -17358,7 +17417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 293
     },
     {
      "name": "EVCS",
@@ -17416,7 +17475,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 294
     },
     {
      "name": "Ather Energy",
@@ -17475,7 +17534,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 295
     },
     {
      "name": "Flash Express",
@@ -17534,7 +17593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 296
     },
     {
      "name": "Upstream Security",
@@ -17600,7 +17659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 297
     },
     {
      "name": "Tiptapp",
@@ -17666,7 +17725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 298
     },
     {
      "name": "Group14 Technologies",
@@ -17725,7 +17784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 299
     },
     {
      "name": "Aptera Motors",
@@ -17784,7 +17843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 300
     },
     {
      "name": "Connected Kerb",
@@ -17843,7 +17902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 301
     },
     {
      "name": "Harbinger",
@@ -17902,7 +17961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 302
     },
     {
      "name": "Adapted",
@@ -17961,7 +18020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 303
     },
     {
      "name": "Cambridge Mobile Telematics",
@@ -18027,7 +18086,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 304
     },
     {
      "name": "Aska Charge",
@@ -18086,7 +18145,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 305
     },
     {
      "name": "Boston Dynamics",
@@ -18145,7 +18204,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 306
     },
     {
      "name": "Zapmap",
@@ -18204,7 +18263,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 307
     },
     {
      "name": "By Miles",
@@ -18270,7 +18329,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 308
     },
     {
      "name": "Mobillis",
@@ -18329,7 +18388,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 309
     },
     {
      "name": "Trane Technologies",
@@ -18388,7 +18447,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 310
     },
     {
      "name": "Firefly",
@@ -18447,7 +18506,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 311
     },
     {
      "name": "Marshmallow",
@@ -18506,7 +18565,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 312
     },
     {
      "name": "appealgo-com",
@@ -18565,7 +18624,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 313
     },
     {
      "name": "Blink Charging",
@@ -18624,7 +18683,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 314
     },
     {
      "name": "Faraday Future",
@@ -18682,7 +18741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 315
     },
     {
      "name": "Open Vehicle Monitoring System (self-hosted)",
@@ -18741,7 +18800,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 315
+     "rank": 316
     },
     {
      "name": "Wonolo",
@@ -18800,7 +18859,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 317
     },
     {
      "name": "EV Connect",
@@ -18859,7 +18918,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 318
     },
     {
      "name": "Metropolis Technologies",
@@ -18918,7 +18977,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 319
     },
     {
      "name": "FleetPanda",
@@ -18977,7 +19036,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 320
     },
     {
      "name": "PetroApp",
@@ -19035,7 +19094,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 321
     },
     {
      "name": "Portside",
@@ -19101,7 +19160,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 322
     },
     {
      "name": "Leaf Logistics",
@@ -19160,7 +19219,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 323
     },
     {
      "name": "Nova Scotia Power",
@@ -19219,7 +19278,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 324
     },
     {
      "name": "ViaLoop",
@@ -19278,7 +19337,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 325
     },
     {
      "name": "Chargealong.io",
@@ -19337,7 +19396,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 326
     },
     {
      "name": "Platform Science",
@@ -19396,7 +19455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 327
     },
     {
      "name": "Uptake",
@@ -19455,7 +19514,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 328
     },
     {
      "name": "AutoPrint Studio",
@@ -19514,7 +19573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 329
     },
     {
      "name": "Rhythmos",
@@ -19573,7 +19632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 330
     },
     {
      "name": "Vanderhall Motor Works",
@@ -19632,7 +19691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 331
     },
     {
      "name": "Replica",
@@ -19691,7 +19750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 332
     },
     {
      "name": "Sixt",
@@ -19750,7 +19809,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 333
+    },
+    {
+     "name": "Heetch",
+     "slug": "heetch",
+     "description": "Heetch is a French ride‑hailing platform founded in 2013, offering on‑demand transportation services across multiple European markets. It connects passengers with professional drivers through a mobile app, emphasizing low commissions, 24/7 availability, and a focus on safety and reliability. The company provides APIs for driver onboarding, trip management, payments, and fleet operations, enabling partners to integrate Heetch services into their own applications and platforms.",
+     "screenshot": "https://artifacts.apis.io/heetch/screenshots/heetch-2026-12-08T214149.png",
+     "score": 19.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 30.2,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 25.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 334
     },
     {
      "name": "Airmart",
@@ -19809,7 +19927,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 335
+    },
+    {
+     "name": "Blacklane",
+     "slug": "blacklane",
+     "description": "Blacklane is a global chauffeur service offering on‑demand rides, hourly hires, and city‑to‑city journeys in over 64 countries. Founded in 2011, the company provides premium transportation for business travelers, corporate clients, and individuals, emphasizing punctuality, safety, and a seamless booking experience through its web platform and mobile apps. Blacklane’s services include airport transfers, hourly car service, and long‑distance trips, all backed by professional drivers and a commitment to sustainability and customer satisfaction.",
+     "screenshot": "https://artifacts.apis.io/blacklane/screenshots/blacklane-2026-11-03T121839.png",
+     "score": 19.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 28.6,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 336
     },
     {
      "name": "ACCURE Battery Intelligence",
@@ -19868,7 +20045,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 337
     },
     {
      "name": "Intangles",
@@ -19938,7 +20115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 338
     },
     {
      "name": "Chaevi",
@@ -19997,7 +20174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 339
     },
     {
      "name": "Doorstep",
@@ -20056,7 +20233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 340
     },
     {
      "name": "AUTOsist",
@@ -20115,7 +20292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 341
     },
     {
      "name": "EVgo",
@@ -20174,7 +20351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 342
     },
     {
      "name": "BC Hydro",
@@ -20233,7 +20410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 343
     },
     {
      "name": "Get Valet Parking",
@@ -20292,7 +20469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 344
     },
     {
      "name": "HDVI (High Definition Vehicle Insurance)",
@@ -20351,7 +20528,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 345
     },
     {
      "name": "Airwork",
@@ -20416,7 +20593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 346
     },
     {
      "name": "Hitachi Construction Machinery",
@@ -20475,7 +20652,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 347
     },
     {
      "name": "OVO Energy",
@@ -20534,7 +20711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 348
     },
     {
      "name": "Autofleet",
@@ -20604,7 +20781,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 349
     },
     {
      "name": "Fleet Leader Guide",
@@ -20663,7 +20840,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 350
     },
     {
      "name": "Flexe",
@@ -20722,7 +20899,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 351
     },
     {
      "name": "Double Robotics",
@@ -20781,7 +20958,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 352
     },
     {
      "name": "EV24",
@@ -20840,7 +21017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 353
     },
     {
      "name": "Via Transportation",
@@ -20899,7 +21076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 354
     },
     {
      "name": "go-e",
@@ -20958,7 +21135,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 352
+     "rank": 355
     },
     {
      "name": "Rynse",
@@ -21017,7 +21194,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 356
     },
     {
      "name": "Swvl",
@@ -21076,7 +21253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 357
     },
     {
      "name": "Bacon",
@@ -21135,7 +21312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 358
     },
     {
      "name": "Kovi",
@@ -21194,7 +21371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 359
     },
     {
      "name": "Synop",
@@ -21253,7 +21430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 360
     },
     {
      "name": "Clipboard Health",
@@ -21312,7 +21489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 361
     },
     {
      "name": "Webfleet",
@@ -21371,7 +21548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 362
     },
     {
      "name": "Kopperfield",
@@ -21430,7 +21607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 363
     },
     {
      "name": "Bettertrucks",
@@ -21489,7 +21666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 364
     },
     {
      "name": "Gearsnakes Field Operations",
@@ -21548,7 +21725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 365
     },
     {
      "name": "Hayden AI",
@@ -21618,7 +21795,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 366
     },
     {
      "name": "MyRouteOnline",
@@ -21676,7 +21853,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 367
     },
     {
      "name": "Ridecell",
@@ -21735,7 +21912,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 368
     },
     {
      "name": "Descartes Acquisition Corp.",
@@ -21793,7 +21970,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 369
     },
     {
      "name": "FortisBC",
@@ -21852,7 +22029,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 370
     },
     {
      "name": "Electrify America",
@@ -21911,7 +22088,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 371
     },
     {
      "name": "Kiwibot",
@@ -21977,7 +22154,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 372
     },
     {
      "name": "OnStar",
@@ -22036,7 +22213,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 373
     },
     {
      "name": "Nauto",
@@ -22095,7 +22272,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 374
     },
     {
      "name": "Hyundai Bluelink",
@@ -22154,7 +22331,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 375
     },
     {
      "name": "Zeew",
@@ -22213,7 +22390,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 376
     },
     {
      "name": "IHateIroning",
@@ -22272,7 +22449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 377
     },
     {
      "name": "InOrbit",
@@ -22331,7 +22508,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 378
     },
     {
      "name": "Nickelytics",
@@ -22390,7 +22567,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 379
     },
     {
      "name": "Postmates",
@@ -22449,7 +22626,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 380
     },
     {
      "name": "ValveRide Flow",
@@ -22507,7 +22684,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 381
     },
     {
      "name": "Beam",
@@ -22566,7 +22743,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 382
     },
     {
      "name": "HungryPanda",
@@ -22625,7 +22802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 383
     },
     {
      "name": "Driver",
@@ -22684,7 +22861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 384
     },
     {
      "name": "Paua",
@@ -22743,7 +22920,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 385
     },
     {
      "name": "Breathe Battery Technologies",
@@ -22802,7 +22979,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 386
     },
     {
      "name": "Chefaa",
@@ -22861,7 +23038,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 387
     },
     {
      "name": "Hive Power",
@@ -22920,7 +23097,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 388
     },
     {
      "name": "Ubitricity",
@@ -22979,7 +23156,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 389
     },
     {
      "name": "BorgWarner",
@@ -23038,7 +23215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 390
     },
     {
      "name": "Wialon",
@@ -23097,7 +23274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 391
     },
     {
      "name": "Flowbird",
@@ -23156,7 +23333,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 392
     },
     {
      "name": "General Motors",
@@ -23215,7 +23392,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 393
     },
     {
      "name": "JOLT",
@@ -23274,7 +23451,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 394
     },
     {
      "name": "Flexitricity",
@@ -23333,7 +23510,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 395
     },
     {
      "name": "Coast",
@@ -23392,7 +23569,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 396
     },
     {
      "name": "VanMoof",
@@ -23451,7 +23628,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 397
     },
     {
      "name": "Chargesini",
@@ -23510,7 +23687,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 398
     },
     {
      "name": "Cowboy",
@@ -23569,7 +23746,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 399
     },
     {
      "name": "Divine Services",
@@ -23628,7 +23805,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 400
     },
     {
      "name": "IntelliShift",
@@ -23687,7 +23864,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 401
     },
     {
      "name": "Upciti",
@@ -23753,7 +23930,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 402
     },
     {
      "name": "Rappi",
@@ -23812,7 +23989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 403
     },
     {
      "name": "Bikemap",
@@ -23871,7 +24048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 404
     },
     {
      "name": "Aperiatechnologies",
@@ -23930,7 +24107,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 405
     },
     {
      "name": "NoScrubs",
@@ -23989,7 +24166,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 406
     },
     {
      "name": "2ULaundry",
@@ -24048,7 +24225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 407
     },
     {
      "name": "MobiData BW",
@@ -24106,7 +24283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 408
     },
     {
      "name": "Nirvana Tech",
@@ -24165,7 +24342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 409
     },
     {
      "name": "Terex",
@@ -24224,7 +24401,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 410
     },
     {
      "name": "hampr",
@@ -24283,7 +24460,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 411
     },
     {
      "name": "Rinse",
@@ -24342,7 +24519,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 412
     },
     {
      "name": "Skootar",
@@ -24401,7 +24578,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 413
     },
     {
      "name": "SmartHop",
@@ -24460,7 +24637,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 414
     },
     {
      "name": "WeaveGrid",
@@ -24519,7 +24696,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 415
     },
     {
      "name": "Circuittransit",
@@ -24578,7 +24755,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 413
+     "rank": 416
     },
     {
      "name": "Glovo",
@@ -24637,7 +24814,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 417
     },
     {
      "name": "Twaice",
@@ -24696,7 +24873,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 415
+     "rank": 418
     },
     {
      "name": "Xirgo",
@@ -24754,7 +24931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 419
     },
     {
      "name": "Fueloyal",
@@ -24813,7 +24990,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 417
+     "rank": 420
     },
     {
      "name": "AtoB",
@@ -24872,7 +25049,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 421
     },
     {
      "name": "BuyNearby",
@@ -24930,7 +25107,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 422
     },
     {
      "name": "Roadsurfer",
@@ -24989,7 +25166,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 423
     },
     {
      "name": "Rush Enterprises",
@@ -25048,7 +25225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 421
+     "rank": 424
     },
     {
      "name": "Circle K",
@@ -25107,7 +25284,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 422
+     "rank": 425
+    },
+    {
+     "name": "Hitch",
+     "slug": "hitch",
+     "description": "Hitch is a city‑to‑city ridesharing platform that connects drivers and passengers for long‑distance trips across the United States. Offering both private and shared rides, Hitch provides door‑to‑door service, transparent pricing starting at $15, and a mobile app on iOS and Android. With over a million seats sold and a 4.3‑star rating, the company emphasizes safety through driver background checks and vehicle standards. It serves multiple states including Texas, Florida, and Oklahoma, and aims to simplify intercity travel for users seeking affordable, reliable transportation.",
+     "screenshot": "https://artifacts.apis.io/hitch/screenshots/hitch-2026-11-03T133413.png",
+     "score": 15.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 20.2,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.2,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 426
     },
     {
      "name": "WABCO Holdings",
@@ -25166,7 +25402,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 423
+     "rank": 427
     },
     {
      "name": "BeyondTrucks",
@@ -25225,7 +25461,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 424
+     "rank": 428
     },
     {
      "name": "Clutter",
@@ -25284,7 +25520,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 425
+     "rank": 429
     },
     {
      "name": "Drivio",
@@ -25343,7 +25579,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 426
+     "rank": 430
     },
     {
      "name": "Waymo",
@@ -25402,7 +25638,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 427
+     "rank": 431
     },
     {
      "name": "Corcentric",
@@ -25461,7 +25697,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 428
+     "rank": 432
     },
     {
      "name": "Spiffy",
@@ -25520,7 +25756,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 429
+     "rank": 433
     },
     {
      "name": "Honk",
@@ -25579,7 +25815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 430
+     "rank": 434
     },
     {
      "name": "LiveWire",
@@ -25638,7 +25874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 431
+     "rank": 435
     },
     {
      "name": "Astera Labs",
@@ -25697,7 +25933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 432
+     "rank": 436
     },
     {
      "name": "Helpling",
@@ -25756,7 +25992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 433
+     "rank": 437
     },
     {
      "name": "Moviation",
@@ -25815,7 +26051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 434
+     "rank": 438
     },
     {
      "name": "CloudTrucks",
@@ -25874,7 +26110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 435
+     "rank": 439
     },
     {
      "name": "Gophrapp",
@@ -25933,7 +26169,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 436
+     "rank": 440
     },
     {
      "name": "Ascend Elements",
@@ -25992,7 +26228,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 441
     },
     {
      "name": "Dance",
@@ -26051,7 +26287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 438
+     "rank": 442
     },
     {
      "name": "Loop",
@@ -26110,7 +26346,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 443
     },
     {
      "name": "OnTrac",
@@ -26169,7 +26405,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 444
     },
     {
      "name": "Verizon Connect",
@@ -26228,7 +26464,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 445
     },
     {
      "name": "Wallbox",
@@ -26287,7 +26523,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 446
+    },
+    {
+     "name": "BinaSmart",
+     "slug": "bina-et",
+     "description": "BinaSmart is an Ethiopian super‑app platform offering rides, hotels, food delivery, digital payments, cinema tickets, property management, job listings, tenders, and AI‑assisted services. Headquartered in Addis Ababa, it serves users in Ethiopia and the diaspora with Amharic and English interfaces, integrating government services, e‑commerce, and entertainment in a single app. The company focuses on simplifying everyday tasks through a unified digital ecosystem.",
+     "score": 14.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 86.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 10.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 9.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": "conformant",
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 447
     },
     {
      "name": "Grabr",
@@ -26345,7 +26639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 448
     },
     {
      "name": "Arrive",
@@ -26404,7 +26698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 449
     },
     {
      "name": "Cleanly",
@@ -26463,7 +26757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 445
+     "rank": 450
     },
     {
      "name": "Go To-U",
@@ -26522,7 +26816,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 446
+     "rank": 451
     },
     {
      "name": "Leta",
@@ -26581,7 +26875,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 452
     },
     {
      "name": "Weee",
@@ -26640,7 +26934,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 453
     },
     {
      "name": "Autocrypt",
@@ -26699,7 +26993,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 449
+     "rank": 454
     },
     {
      "name": "Fleet Complete",
@@ -26758,7 +27052,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 455
     },
     {
      "name": "Rimac Automobili",
@@ -26817,7 +27111,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 451
+     "rank": 456
     },
     {
      "name": "Slate Auto",
@@ -26876,7 +27170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 452
+     "rank": 457
     },
     {
      "name": "Finn",
@@ -26935,7 +27229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 453
+     "rank": 458
     },
     {
      "name": "Ambi Robotics",
@@ -26994,7 +27288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 454
+     "rank": 459
     },
     {
      "name": "Blue White Robotics",
@@ -27053,7 +27347,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 455
+     "rank": 460
     },
     {
      "name": "Diginn",
@@ -27112,7 +27406,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 456
+     "rank": 461
     },
     {
      "name": "EO Charging",
@@ -27170,7 +27464,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 457
+     "rank": 462
     },
     {
      "name": "Fuse",
@@ -27229,7 +27523,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 458
+     "rank": 463
     },
     {
      "name": "Gireve",
@@ -27288,7 +27582,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 459
+     "rank": 464
     },
     {
      "name": "LawnGuru",
@@ -27347,7 +27641,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 460
+     "rank": 465
     },
     {
      "name": "Lightship",
@@ -27406,7 +27700,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 461
+     "rank": 466
     },
     {
      "name": "Tiff's Treats",
@@ -27465,7 +27759,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 462
+     "rank": 467
     },
     {
      "name": "Applied Ev",
@@ -27524,7 +27818,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 463
+     "rank": 468
     },
     {
      "name": "BizzyCar",
@@ -27583,7 +27877,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 464
+     "rank": 469
     },
     {
      "name": "Big Yellow Box Delivery",
@@ -27641,7 +27935,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 465
+     "rank": 470
     },
     {
      "name": "Buncha",
@@ -27700,7 +27994,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 466
+     "rank": 471
     },
     {
      "name": "Charterup",
@@ -27759,7 +28053,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 467
+     "rank": 472
     },
     {
      "name": "Numina",
@@ -27818,7 +28112,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 468
+     "rank": 473
     },
     {
      "name": "Wecasa",
@@ -27877,7 +28171,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 469
+     "rank": 474
+    },
+    {
+     "name": "Zoox",
+     "slug": "zoox",
+     "description": "Zoox is an Amazon subsidiary developing a purpose-built, bidirectional, symmetrical robotaxi vehicle designed from the ground up for autonomous ride-hailing rather than retrofitted from a conventional car. The vehicle carries up to four riders in a carriage-style seating layout, has no steering wheel or pedals, and is engineered for dense urban operation. Zoox provides the autonomous driving stack, the vehicle hardware, and a consumer ride-hail app. Commercial robotaxi service has launched in Las Vegas and San Francisco, with expansion announced for Austin, Miami, Atlanta, and Los Angeles. Acquired by Amazon in 2020, Zoox does not publish a public developer API or open research dataset; its public surface is product, ride-experience, and safety content. This profile captures the company surface for API Evangelist reference.",
+     "screenshot": "https://artifacts.apis.io/zoox/screenshots/zoox-2026-06-20T201952.png",
+     "score": 13.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 475
     },
     {
      "name": "Calvis",
@@ -27936,7 +28289,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 470
+     "rank": 476
     },
     {
      "name": "Flease",
@@ -27995,7 +28348,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 471
+     "rank": 477
     },
     {
      "name": "Transfercar",
@@ -28054,7 +28407,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 472
+     "rank": 478
     },
     {
      "name": "Evie Networks",
@@ -28113,7 +28466,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 473
+     "rank": 479
     },
     {
      "name": "Monarch Tractor",
@@ -28172,7 +28525,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 474
+     "rank": 480
     },
     {
      "name": "Ara",
@@ -28231,7 +28584,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 475
+     "rank": 481
     },
     {
      "name": "bp pulse",
@@ -28289,7 +28642,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 476
+     "rank": 482
     },
     {
      "name": "Xpeng",
@@ -28348,7 +28701,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 477
+     "rank": 483
     },
     {
      "name": "Invygo",
@@ -28407,7 +28760,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 478
+     "rank": 484
     },
     {
      "name": "VCNC",
@@ -28466,7 +28819,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 479
+     "rank": 485
     },
     {
      "name": "Velocia",
@@ -28525,7 +28878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 480
+     "rank": 486
     },
     {
      "name": "Avatr Technology",
@@ -28584,7 +28937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 481
+     "rank": 487
     },
     {
      "name": "HAAS Alert",
@@ -28643,7 +28996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 482
+     "rank": 488
     },
     {
      "name": "Adastec",
@@ -28702,7 +29055,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 483
+     "rank": 489
     },
     {
      "name": "Coco Robotics",
@@ -28761,7 +29114,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 484
+     "rank": 490
     },
     {
      "name": "Electric Car Scheme",
@@ -28820,7 +29173,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 485
+     "rank": 491
     },
     {
      "name": "Indrive",
@@ -28879,7 +29232,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 486
+     "rank": 492
     },
     {
      "name": "Presto",
@@ -28938,7 +29291,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 487
+     "rank": 493
     },
     {
      "name": "Ampol",
@@ -28997,7 +29350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 488
+     "rank": 494
     },
     {
      "name": "Asaak",
@@ -29056,7 +29409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 489
+     "rank": 495
     },
     {
      "name": "Gridwise",
@@ -29115,7 +29468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 490
+     "rank": 496
     },
     {
      "name": "Scape",
@@ -29174,7 +29527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 491
+     "rank": 497
     },
     {
      "name": "Whill",
@@ -29233,7 +29586,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 492
+     "rank": 498
     },
     {
      "name": "A Better Route Planner (Iternio)",
@@ -29292,7 +29645,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 493
+     "rank": 499
     },
     {
      "name": "Automotus",
@@ -29351,7 +29704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 494
+     "rank": 500
     },
     {
      "name": "Bluwaveai",
@@ -29409,7 +29762,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 495
+     "rank": 501
     },
     {
      "name": "Exokinetics",
@@ -29467,7 +29820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 496
+     "rank": 502
     },
     {
      "name": "Booster Fuels",
@@ -29526,7 +29879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 497
+     "rank": 503
     },
     {
      "name": "FreshToHome",
@@ -29585,7 +29938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 498
+     "rank": 504
     },
     {
      "name": "Freterium",
@@ -29644,7 +29997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 499
+     "rank": 505
     },
     {
      "name": "SmartDrive Systems",
@@ -29703,7 +30056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 500
+     "rank": 506
     },
     {
      "name": "Carwow",
@@ -29762,7 +30115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 501
+     "rank": 507
     },
     {
      "name": "Papaya",
@@ -29821,7 +30174,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 502
+     "rank": 508
     },
     {
      "name": "Jack in the Box",
@@ -29880,7 +30233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 503
+     "rank": 509
     },
     {
      "name": "Bolt.Earth",
@@ -29939,7 +30292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 504
+     "rank": 510
     },
     {
      "name": "Explomar",
@@ -29998,7 +30351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 505
+     "rank": 511
     },
     {
      "name": "Iontra",
@@ -30057,7 +30410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 506
+     "rank": 512
     },
     {
      "name": "Kerf",
@@ -30116,7 +30469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 507
+     "rank": 513
     },
     {
      "name": "ShiftSouth",
@@ -30175,7 +30528,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 508
+     "rank": 514
     },
     {
      "name": "SOLS Energy",
@@ -30234,7 +30587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 509
+     "rank": 515
     },
     {
      "name": "swap",
@@ -30293,7 +30646,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 510
+     "rank": 516
     },
     {
      "name": "Transurban",
@@ -30351,7 +30704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 511
+     "rank": 517
     },
     {
      "name": "WiTricity",
@@ -30410,7 +30763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 512
+     "rank": 518
     },
     {
      "name": "Zum",
@@ -30469,7 +30822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 513
+     "rank": 519
     },
     {
      "name": "Atom Power",
@@ -30528,7 +30881,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 514
+     "rank": 520
     },
     {
      "name": "CelLink",
@@ -30587,7 +30940,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 515
+     "rank": 521
     },
     {
      "name": "Meshcrafts",
@@ -30646,7 +30999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 516
+     "rank": 522
     },
     {
      "name": "Sonatus",
@@ -30705,7 +31058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 517
+     "rank": 523
     },
     {
      "name": "Vay",
@@ -30764,7 +31117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 518
+     "rank": 524
     },
     {
      "name": "Fleetline",
@@ -30823,7 +31176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 519
+     "rank": 525
     },
     {
      "name": "Invenda Group",
@@ -30882,7 +31235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 520
+     "rank": 526
     },
     {
      "name": "AirGarage",
@@ -30941,7 +31294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 521
+     "rank": 527
     },
     {
      "name": "NIU",
@@ -31000,7 +31353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 522
+     "rank": 528
     },
     {
      "name": "Wandercraft",
@@ -31059,7 +31412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 523
+     "rank": 529
     },
     {
      "name": "Freshop",
@@ -31118,7 +31471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 524
+     "rank": 530
     },
     {
      "name": "Glydways",
@@ -31177,7 +31530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 525
+     "rank": 531
     },
     {
      "name": "HelperGo",
@@ -31236,7 +31589,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 526
+     "rank": 532
     },
     {
      "name": "Jollibee Foods Corporation",
@@ -31295,7 +31648,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 527
+     "rank": 533
     },
     {
      "name": "Justos",
@@ -31354,7 +31707,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 528
+     "rank": 534
     },
     {
      "name": "Kango",
@@ -31413,7 +31766,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 529
+     "rank": 535
     },
     {
      "name": "LawnStarter",
@@ -31472,7 +31825,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 530
+     "rank": 536
     },
     {
      "name": "Rapido",
@@ -31531,7 +31884,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 531
+     "rank": 537
     },
     {
      "name": "Saucey",
@@ -31590,7 +31943,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 532
+     "rank": 538
     },
     {
      "name": "Albemarle",
@@ -31649,7 +32002,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 533
+     "rank": 539
     },
     {
      "name": "Battery Smart",
@@ -31708,7 +32061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 534
+     "rank": 540
     },
     {
      "name": "Cropio",
@@ -31767,7 +32120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 535
+     "rank": 541
     },
     {
      "name": "GoOpti",
@@ -31826,7 +32179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 536
+     "rank": 542
     },
     {
      "name": "NOBIL (Enova)",
@@ -31885,7 +32238,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 537
+     "rank": 543
     },
     {
      "name": "Shohoz",
@@ -31944,7 +32297,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 538
+     "rank": 544
     },
     {
      "name": "Zero Motorcycles",
@@ -32003,7 +32356,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 539
+     "rank": 545
     },
     {
      "name": "Elevate Movement",
@@ -32061,7 +32414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 540
+     "rank": 546
     },
     {
      "name": "Poppy",
@@ -32120,7 +32473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 541
+     "rank": 547
     },
     {
      "name": "Standab",
@@ -32179,7 +32532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 542
+     "rank": 548
     },
     {
      "name": "Zonar Systems",
@@ -32238,7 +32591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 543
+     "rank": 549
     },
     {
      "name": "Biryanibykilo",
@@ -32297,7 +32650,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 544
+     "rank": 550
     },
     {
      "name": "Lawn Love",
@@ -32356,7 +32709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 545
+     "rank": 551
     },
     {
      "name": "Lucid Motors",
@@ -32415,7 +32768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 546
+     "rank": 552
     },
     {
      "name": "Optiwatt",
@@ -32474,7 +32827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 547
+     "rank": 553
     },
     {
      "name": "Tiger New Energy",
@@ -32533,7 +32886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 548
+     "rank": 554
     },
     {
      "name": "24M",
@@ -32592,7 +32945,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 549
+     "rank": 555
     },
     {
      "name": "ApniBus",
@@ -32651,7 +33004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 550
+     "rank": 556
     },
     {
      "name": "Euler Motors",
@@ -32710,7 +33063,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 551
+     "rank": 557
     },
     {
      "name": "Fleetmatics",
@@ -32769,7 +33122,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 552
+     "rank": 558
     },
     {
      "name": "Metro Africa Xpress",
@@ -32828,7 +33181,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 553
+     "rank": 559
     },
     {
      "name": "REEV",
@@ -32887,7 +33240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 554
+     "rank": 560
     },
     {
      "name": "Rivian Automotive",
@@ -32946,7 +33299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 555
+     "rank": 561
     },
     {
      "name": "WashLib",
@@ -33004,7 +33357,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 556
+     "rank": 562
     },
     {
      "name": "PitPro Automation",
@@ -33063,7 +33416,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 557
+     "rank": 563
     }
    ]
   },
@@ -33072,8 +33425,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 403,
-   "shown": 403,
+   "count": 404,
+   "shown": 404,
    "providers": [
     {
      "name": "Bayapay Sdn Bhd",
@@ -33132,7 +33485,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 558
+     "rank": 564
     },
     {
      "name": "Mottu",
@@ -33191,7 +33544,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 559
+     "rank": 565
     },
     {
      "name": "Pronto",
@@ -33250,7 +33603,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 560
+     "rank": 566
     },
     {
      "name": "Turo",
@@ -33309,7 +33662,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 561
+     "rank": 567
     },
     {
      "name": "Aiways",
@@ -33368,7 +33721,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 562
+     "rank": 568
     },
     {
      "name": "Brincdrones",
@@ -33427,7 +33780,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 563
+     "rank": 569
     },
     {
      "name": "Cakebikes",
@@ -33486,7 +33839,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 564
+     "rank": 570
     },
     {
      "name": "DeliveryCircle",
@@ -33544,7 +33897,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 565
+     "rank": 571
     },
     {
      "name": "Gridwiz",
@@ -33603,7 +33956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 566
+     "rank": 572
     },
     {
      "name": "Israel Flower",
@@ -33662,7 +34015,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 567
+     "rank": 573
     },
     {
      "name": "Rabbit Mobility",
@@ -33721,7 +34074,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 568
+     "rank": 574
     },
     {
      "name": "Swift Charge",
@@ -33780,7 +34133,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 569
+     "rank": 575
     },
     {
      "name": "eGreen Global Limited",
@@ -33838,7 +34191,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 570
+     "rank": 576
     },
     {
      "name": "Hertz",
@@ -33897,7 +34250,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 571
+     "rank": 577
     },
     {
      "name": "Jago Coffee",
@@ -33956,7 +34309,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 572
+     "rank": 578
     },
     {
      "name": "NNG",
@@ -34015,7 +34368,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 573
+     "rank": 579
     },
     {
      "name": "Drover AI",
@@ -34074,7 +34427,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 574
+     "rank": 580
     },
     {
      "name": "First Club",
@@ -34133,7 +34486,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 575
+     "rank": 581
     },
     {
      "name": "MagicBus",
@@ -34192,7 +34545,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 576
+     "rank": 582
     },
     {
      "name": "nextbike",
@@ -34251,7 +34604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 577
+     "rank": 583
     },
     {
      "name": "Zoopit",
@@ -34309,7 +34662,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 578
+     "rank": 584
     },
     {
      "name": "Faasos",
@@ -34367,7 +34720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 579
+     "rank": 585
     },
     {
      "name": "Leapmotor",
@@ -34426,7 +34779,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 580
+     "rank": 586
     },
     {
      "name": "rabot.energy",
@@ -34485,7 +34838,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 581
+     "rank": 587
     },
     {
      "name": "AutoTrac",
@@ -34544,7 +34897,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 582
+     "rank": 588
     },
     {
      "name": "blueflite",
@@ -34603,7 +34956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 583
+     "rank": 589
     },
     {
      "name": "Breather",
@@ -34662,7 +35015,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 584
+     "rank": 590
     },
     {
      "name": "Gravity",
@@ -34721,7 +35074,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 585
+     "rank": 591
     },
     {
      "name": "Pelikan Mobility",
@@ -34780,7 +35133,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 586
+     "rank": 592
     },
     {
      "name": "Voya",
@@ -34839,7 +35192,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 587
+     "rank": 593
     },
     {
      "name": "Zeel",
@@ -34898,7 +35251,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 588
+     "rank": 594
     },
     {
      "name": "Avride",
@@ -34957,7 +35310,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 589
+     "rank": 595
     },
     {
      "name": "Carnot Fleet",
@@ -35016,7 +35369,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 590
+     "rank": 596
     },
     {
      "name": "CurbStand",
@@ -35075,7 +35428,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 591
+     "rank": 597
     },
     {
      "name": "Happyfresh",
@@ -35134,7 +35487,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 592
+     "rank": 598
     },
     {
      "name": "Segway-Ninebot",
@@ -35193,7 +35546,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 593
+     "rank": 599
     },
     {
      "name": "Sherah",
@@ -35251,7 +35604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 594
+     "rank": 600
     },
     {
      "name": "Payment24",
@@ -35310,7 +35663,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 595
+     "rank": 601
     },
     {
      "name": "Enpal",
@@ -35369,7 +35722,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 596
+     "rank": 602
     },
     {
      "name": "EVBox",
@@ -35428,7 +35781,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 597
+     "rank": 603
     },
     {
      "name": "ORBCOMM",
@@ -35486,7 +35839,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 598
+     "rank": 604
     },
     {
      "name": "Motorq",
@@ -35545,7 +35898,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 599
+     "rank": 605
     },
     {
      "name": "Plug",
@@ -35604,7 +35957,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 600
+     "rank": 606
     },
     {
      "name": "Redwood Materials",
@@ -35663,7 +36016,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 601
+     "rank": 607
     },
     {
      "name": "КурьерHUB",
@@ -35722,7 +36075,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 602
+     "rank": 608
     },
     {
      "name": "Roost",
@@ -35781,7 +36134,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 603
+     "rank": 609
     },
     {
      "name": "1hai",
@@ -35840,7 +36193,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 604
+     "rank": 610
     },
     {
      "name": "Aiden Auto",
@@ -35899,7 +36252,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 605
+     "rank": 611
     },
     {
      "name": "Datakrew",
@@ -35958,7 +36311,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 606
+     "rank": 612
     },
     {
      "name": "LawCompany",
@@ -36017,7 +36370,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 607
+     "rank": 613
     },
     {
      "name": "Redcat",
@@ -36076,7 +36429,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 608
+     "rank": 614
     },
     {
      "name": "Scan My Tesla",
@@ -36135,7 +36488,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 609
+     "rank": 615
     },
     {
      "name": "Oto Capital",
@@ -36194,7 +36547,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 610
+     "rank": 616
     },
     {
      "name": "Passport",
@@ -36253,7 +36606,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 611
+     "rank": 617
     },
     {
      "name": "WeRide",
@@ -36312,7 +36665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 612
+     "rank": 618
     },
     {
      "name": "Wheelocity",
@@ -36371,7 +36724,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 613
+     "rank": 619
     },
     {
      "name": "Zolvers",
@@ -36430,7 +36783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 614
+     "rank": 620
     },
     {
      "name": "IONITY",
@@ -36489,7 +36842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 615
+     "rank": 621
     },
     {
      "name": "Metromile",
@@ -36547,7 +36900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 616
+     "rank": 622
     },
     {
      "name": "Wingstop",
@@ -36606,7 +36959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 617
+     "rank": 623
     },
     {
      "name": "Anexia Digital Engineering",
@@ -36665,7 +37018,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 618
+     "rank": 624
     },
     {
      "name": "Capgridsolutions",
@@ -36724,7 +37077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 619
+     "rank": 625
     },
     {
      "name": "Cycle",
@@ -36783,7 +37136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 620
+     "rank": 626
     },
     {
      "name": "Forum Mobility",
@@ -36842,7 +37195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 621
+     "rank": 627
     },
     {
      "name": "beU Delivery",
@@ -36900,7 +37253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 622
+     "rank": 628
     },
     {
      "name": "Cake",
@@ -36959,7 +37312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 623
+     "rank": 629
     },
     {
      "name": "Yoshi",
@@ -37018,7 +37371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 624
+     "rank": 630
     },
     {
      "name": "Zipcar",
@@ -37077,7 +37430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 625
+     "rank": 631
     },
     {
      "name": "Artin Energy",
@@ -37136,7 +37489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 626
+     "rank": 632
     },
     {
      "name": "Autonomousa2z",
@@ -37195,7 +37548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 627
+     "rank": 633
     },
     {
      "name": "Bliq",
@@ -37254,7 +37607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 628
+     "rank": 634
     },
     {
      "name": "Telgani",
@@ -37313,7 +37666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 629
+     "rank": 635
     },
     {
      "name": "EcoG",
@@ -37372,7 +37725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 630
+     "rank": 636
     },
     {
      "name": "Pebble",
@@ -37431,7 +37784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 631
+     "rank": 637
     },
     {
      "name": "ConnectDER",
@@ -37490,7 +37843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 632
+     "rank": 638
     },
     {
      "name": "Exotrail",
@@ -37548,7 +37901,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 633
+     "rank": 639
     },
     {
      "name": "Oxa",
@@ -37607,7 +37960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 634
+     "rank": 640
     },
     {
      "name": "Virtuo",
@@ -37666,7 +38019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 635
+     "rank": 641
     },
     {
      "name": "Cartrawler",
@@ -37725,7 +38078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 636
+     "rank": 642
     },
     {
      "name": "EkoPump",
@@ -37783,7 +38136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 637
+     "rank": 643
     },
     {
      "name": "MoveYou",
@@ -37842,7 +38195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 638
+     "rank": 644
     },
     {
      "name": "Agility Robotics",
@@ -37901,7 +38254,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 639
+     "rank": 645
     },
     {
      "name": "Chargerhelp",
@@ -37960,7 +38313,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 640
+     "rank": 646
     },
     {
      "name": "Safee",
@@ -38018,7 +38371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 641
+     "rank": 647
     },
     {
      "name": "Go To-U",
@@ -38084,7 +38437,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 642
+     "rank": 648
     },
     {
      "name": "Curb Mobility",
@@ -38142,7 +38495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 643
+     "rank": 649
     },
     {
      "name": "Intelcom",
@@ -38201,7 +38554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 644
+     "rank": 650
     },
     {
      "name": "Acme Markets",
@@ -38260,7 +38613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 645
+     "rank": 651
     },
     {
      "name": "Aseon Labs",
@@ -38319,7 +38672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 646
+     "rank": 652
     },
     {
      "name": "EVPassport – Enterprise EV Charging Solutions",
@@ -38377,7 +38730,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 647
+     "rank": 653
     },
     {
      "name": "Fixidu",
@@ -38435,7 +38788,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 648
+     "rank": 654
     },
     {
      "name": "Sedna",
@@ -38493,7 +38846,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 649
+     "rank": 655
     },
     {
      "name": "ChowNow",
@@ -38552,7 +38905,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 650
+     "rank": 656
     },
     {
      "name": "Invisible Urban Charging",
@@ -38611,7 +38964,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 651
+     "rank": 657
     },
     {
      "name": "Neuron Mobility",
@@ -38670,7 +39023,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 652
+     "rank": 658
     },
     {
      "name": "Omnitracs",
@@ -38729,7 +39082,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 653
+     "rank": 659
     },
     {
      "name": "Preteckt",
@@ -38788,7 +39141,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 654
+     "rank": 660
     },
     {
      "name": "UK Charging Solutions",
@@ -38846,7 +39199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 655
+     "rank": 661
     },
     {
      "name": "Wunder",
@@ -38905,7 +39258,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 656
+     "rank": 662
     },
     {
      "name": "Careem",
@@ -38964,7 +39317,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 657
+     "rank": 663
     },
     {
      "name": "Cyngn",
@@ -39023,7 +39376,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 658
+     "rank": 664
     },
     {
      "name": "Karnott",
@@ -39082,7 +39435,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 659
+     "rank": 665
     },
     {
      "name": "Parclick",
@@ -39140,7 +39493,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 660
+     "rank": 666
     },
     {
      "name": "Sweater",
@@ -39199,7 +39552,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 661
+     "rank": 667
     },
     {
      "name": "Dronamics",
@@ -39258,7 +39611,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 662
+     "rank": 668
     },
     {
      "name": "Everest Fleet",
@@ -39316,7 +39669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 663
+     "rank": 669
     },
     {
      "name": "PermitEV",
@@ -39374,7 +39727,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 664
+     "rank": 670
     },
     {
      "name": "Spin",
@@ -39432,7 +39785,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 665
+     "rank": 671
     },
     {
      "name": "Teletrac Navman",
@@ -39491,7 +39844,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 666
+     "rank": 672
     },
     {
      "name": "Candela",
@@ -39550,7 +39903,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 667
+     "rank": 673
     },
     {
      "name": "Line Man",
@@ -39609,7 +39962,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 668
+     "rank": 674
     },
     {
      "name": "Parkhub",
@@ -39668,7 +40021,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 669
+     "rank": 675
     },
     {
      "name": "ProLogium Technology",
@@ -39727,7 +40080,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 670
+     "rank": 676
     },
     {
      "name": "Wrightspeed",
@@ -39786,7 +40139,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 671
+     "rank": 677
     },
     {
      "name": "Wunder",
@@ -39845,7 +40198,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 672
+     "rank": 678
     },
     {
      "name": "Acacus Group",
@@ -39904,7 +40257,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 673
+     "rank": 679
     },
     {
      "name": "EVident Battery",
@@ -39962,7 +40315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 674
+     "rank": 680
     },
     {
      "name": "iCabbi",
@@ -40021,7 +40374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 675
+     "rank": 681
     },
     {
      "name": "Moj.io",
@@ -40080,7 +40433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 676
+     "rank": 682
     },
     {
      "name": "Terawatt Infrastructure",
@@ -40139,7 +40492,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 677
+     "rank": 683
     },
     {
      "name": "Air Trunk",
@@ -40198,7 +40551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 678
+     "rank": 684
     },
     {
      "name": "REGENT Craft",
@@ -40257,7 +40610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 679
+     "rank": 685
     },
     {
      "name": "Tugende",
@@ -40316,7 +40669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 680
+     "rank": 686
     },
     {
      "name": "Wise Systems",
@@ -40375,7 +40728,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 681
+     "rank": 687
     },
     {
      "name": "Ohme",
@@ -40433,7 +40786,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 682
+     "rank": 688
     },
     {
      "name": "ParkPow",
@@ -40492,7 +40845,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 683
+     "rank": 689
     },
     {
      "name": "Konga",
@@ -40551,7 +40904,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 684
+     "rank": 690
     },
     {
      "name": "LocalHelpNow",
@@ -40610,7 +40963,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 685
+     "rank": 691
     },
     {
      "name": "Breadfast",
@@ -40669,7 +41022,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 686
+     "rank": 692
     },
     {
      "name": "Parcel Monitor",
@@ -40728,7 +41081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 687
+     "rank": 693
     },
     {
      "name": "Hyperflyer",
@@ -40787,7 +41140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 688
+     "rank": 694
     },
     {
      "name": "LG Magna e-Powertrain",
@@ -40846,7 +41199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 689
+     "rank": 695
     },
     {
      "name": "Bluedot",
@@ -40904,7 +41257,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 690
+     "rank": 696
     },
     {
      "name": "Gac Aion",
@@ -40963,7 +41316,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 691
+     "rank": 697
     },
     {
      "name": "Camion",
@@ -41022,7 +41375,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 692
+     "rank": 698
     },
     {
      "name": "Evreka",
@@ -41081,7 +41434,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 693
+     "rank": 699
     },
     {
      "name": "Fernride",
@@ -41140,7 +41493,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 694
+     "rank": 700
     },
     {
      "name": "Flix",
@@ -41199,7 +41552,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 695
+     "rank": 701
     },
     {
      "name": "Go X",
@@ -41258,7 +41611,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 696
+     "rank": 702
     },
     {
      "name": "Lyten",
@@ -41317,7 +41670,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 697
+     "rank": 703
     },
     {
      "name": "Onramp Payments",
@@ -41376,7 +41729,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 698
+     "rank": 704
     },
     {
      "name": "Parklio",
@@ -41435,7 +41788,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 699
+     "rank": 705
     },
     {
      "name": "Shift EV",
@@ -41494,7 +41847,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 700
+     "rank": 706
     },
     {
      "name": "Subaru of America",
@@ -41553,7 +41906,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 701
+     "rank": 707
     },
     {
      "name": "Techmate",
@@ -41612,7 +41965,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 702
+     "rank": 708
     },
     {
      "name": "ClearMotion",
@@ -41671,7 +42024,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 703
+     "rank": 709
     },
     {
      "name": "ISAAC Instruments",
@@ -41730,7 +42083,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 704
+     "rank": 710
     },
     {
      "name": "LocationMind株式会社",
@@ -41789,7 +42142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 705
+     "rank": 711
     },
     {
      "name": "Ubiq (now NECTURE)",
@@ -41848,7 +42201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 706
+     "rank": 712
     },
     {
      "name": "Culdesac",
@@ -41907,7 +42260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 707
+     "rank": 713
     },
     {
      "name": "Aerialoop",
@@ -41966,7 +42319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 708
+     "rank": 714
     },
     {
      "name": "Polestar",
@@ -42025,7 +42378,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 709
+     "rank": 715
     },
     {
      "name": "Boson Motors",
@@ -42084,7 +42437,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 710
+     "rank": 716
     },
     {
      "name": "Nickel Industries",
@@ -42143,7 +42496,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 711
+     "rank": 717
     },
     {
      "name": "Poplin",
@@ -42202,7 +42555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 712
+     "rank": 718
     },
     {
      "name": "Sleek EV",
@@ -42261,7 +42614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 713
+     "rank": 719
     },
     {
      "name": "Audi Connect / myAudi",
@@ -42320,7 +42673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 714
+     "rank": 720
     },
     {
      "name": "Bayworks",
@@ -42378,7 +42731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 715
+     "rank": 721
     },
     {
      "name": "CHINT",
@@ -42437,7 +42790,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 716
+     "rank": 722
     },
     {
      "name": "Awfar Market",
@@ -42496,7 +42849,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 717
+     "rank": 723
     },
     {
      "name": "Fetchpackage",
@@ -42554,7 +42907,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 718
+     "rank": 724
     },
     {
      "name": "Mitra Chem",
@@ -42613,7 +42966,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 719
+     "rank": 725
     },
     {
      "name": "Upshift",
@@ -42672,7 +43025,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 720
+     "rank": 726
     },
     {
      "name": "Addionics",
@@ -42731,7 +43084,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 721
+     "rank": 727
     },
     {
      "name": "ApnaMart",
@@ -42790,7 +43143,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 722
+     "rank": 728
     },
     {
      "name": "newmo",
@@ -42849,7 +43202,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 723
+     "rank": 729
     },
     {
      "name": "Northvolt",
@@ -42908,7 +43261,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 724
+     "rank": 730
     },
     {
      "name": "Volteum",
@@ -42967,7 +43320,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 725
+     "rank": 731
     },
     {
      "name": "AREP",
@@ -43026,7 +43379,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 726
+     "rank": 732
     },
     {
      "name": "McDonald's",
@@ -43085,7 +43438,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 727
+     "rank": 733
     },
     {
      "name": "Moove",
@@ -43144,7 +43497,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 728
+     "rank": 734
     },
     {
      "name": "RIVR",
@@ -43203,7 +43556,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 729
+     "rank": 735
     },
     {
      "name": "BlaBlaCar",
@@ -43262,7 +43615,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 730
+     "rank": 736
     },
     {
      "name": "Bounce",
@@ -43321,7 +43674,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 731
+     "rank": 737
     },
     {
      "name": "NEO TECH MOBILITY HOLDINGS LIMITED",
@@ -43380,7 +43733,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 732
+     "rank": 738
     },
     {
      "name": "EnviroSpark",
@@ -43438,7 +43791,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 733
+     "rank": 739
     },
     {
      "name": "Bemycar",
@@ -43497,7 +43850,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 734
+     "rank": 740
     },
     {
      "name": "Carziqo",
@@ -43555,7 +43908,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 735
+     "rank": 741
     },
     {
      "name": "Dayjob",
@@ -43614,7 +43967,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 736
+     "rank": 742
     },
     {
      "name": "Kubota",
@@ -43673,7 +44026,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 737
+     "rank": 743
     },
     {
      "name": "REEF",
@@ -43732,7 +44085,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 738
+     "rank": 744
     },
     {
      "name": "J&T Express",
@@ -43791,7 +44144,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 739
+     "rank": 745
     },
     {
      "name": "Elmenus",
@@ -43849,7 +44202,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 740
+     "rank": 746
     },
     {
      "name": "Chemix",
@@ -43908,7 +44261,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 741
+     "rank": 747
     },
     {
      "name": "RWE Mobility",
@@ -43967,7 +44320,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 742
+     "rank": 748
     },
     {
      "name": "BentoBox",
@@ -44026,7 +44379,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 743
+     "rank": 749
     },
     {
      "name": "Car2go",
@@ -44085,7 +44438,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 744
+     "rank": 750
     },
     {
      "name": "CTR",
@@ -44144,7 +44497,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 745
+     "rank": 751
     },
     {
      "name": "Eastron Electronic Co., Ltd.",
@@ -44202,7 +44555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 746
+     "rank": 752
     },
     {
      "name": "Pocket Drives",
@@ -44260,7 +44613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 747
+     "rank": 753
     },
     {
      "name": "Trucks Venture Fund I",
@@ -44319,7 +44672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 748
+     "rank": 754
     },
     {
      "name": "BYD",
@@ -44378,7 +44731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 749
+     "rank": 755
     },
     {
      "name": "Car IQ",
@@ -44437,7 +44790,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 750
+     "rank": 756
     },
     {
      "name": "Dolly",
@@ -44479,7 +44832,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 751
+     "rank": 757
     },
     {
      "name": "FREE NOW",
@@ -44538,7 +44891,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 752
+     "rank": 758
     },
     {
      "name": "Humanising Autonomy",
@@ -44596,7 +44949,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 753
+     "rank": 759
     },
     {
      "name": "MyTeslaMate",
@@ -44654,7 +45007,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 754
+     "rank": 760
     },
     {
      "name": "OpenEyes Insurance",
@@ -44713,7 +45066,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 755
+     "rank": 761
     },
     {
      "name": "AssetWorks",
@@ -44772,7 +45125,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 756
+     "rank": 762
     },
     {
      "name": "Tezbor",
@@ -44831,7 +45184,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 757
+     "rank": 763
     },
     {
      "name": "Xtract",
@@ -44889,7 +45242,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 758
+     "rank": 764
     },
     {
      "name": "Yassir",
@@ -44948,7 +45301,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 759
+     "rank": 765
     },
     {
      "name": "Bykea",
@@ -45006,7 +45359,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 760
+     "rank": 766
     },
     {
      "name": "openWB (self-hosted)",
@@ -45065,7 +45418,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 761
+     "rank": 767
     },
     {
      "name": "Papa John's International",
@@ -45124,7 +45477,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 762
+     "rank": 768
     },
     {
      "name": "Pure Energies",
@@ -45182,7 +45535,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 763
+     "rank": 769
     },
     {
      "name": "StoreDot",
@@ -45241,7 +45594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 764
+     "rank": 770
     },
     {
      "name": "EQUIPTAL",
@@ -45300,7 +45653,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 765
+     "rank": 771
     },
     {
      "name": "XING Mobility",
@@ -45359,7 +45712,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 766
+     "rank": 772
     },
     {
      "name": "AFAQY",
@@ -45418,7 +45771,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 767
+     "rank": 773
     },
     {
      "name": "Exnaton",
@@ -45477,7 +45830,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 768
+     "rank": 774
     },
     {
      "name": "ParkenDD",
@@ -45535,7 +45888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 769
+     "rank": 775
     },
     {
      "name": "Dada",
@@ -45594,7 +45947,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 770
+     "rank": 776
     },
     {
      "name": "MisMar",
@@ -45653,7 +46006,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 771
+     "rank": 777
     },
     {
      "name": "Vayu Robotics",
@@ -45712,7 +46065,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 772
+     "rank": 778
     },
     {
      "name": "Amprius Technologies",
@@ -45771,7 +46124,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 773
+     "rank": 779
+    },
+    {
+     "name": "Carchain93c1",
+     "slug": "carchain93c1",
+     "description": "Carchain93c1 is a blockchain-based platform that aims to facilitate the buying, selling, and sharing of cars. It proposes a decentralized ride‑hailing ecosystem where transactions are recorded on a distributed ledger, offering transparency, smart‑contract‑driven agreements, and scalable server infrastructure. The service targets both individual users and fleet operators, promising collaborative benefits and secure, immutable records of vehicle ownership and usage.",
+     "screenshot": "https://artifacts.apis.io/carchain93c1/screenshots/carchain93c1-2026-11-03T123312.png",
+     "score": 4.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 53.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 5.8,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 780
     },
     {
      "name": "Wenco Mining Systems",
@@ -45829,7 +46241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 774
+     "rank": 781
     },
     {
      "name": "Comdata",
@@ -45887,7 +46299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 775
+     "rank": 782
     },
     {
      "name": "Esar",
@@ -45946,7 +46358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 776
+     "rank": 783
     },
     {
      "name": "Ideal Power Converters",
@@ -46005,7 +46417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 777
+     "rank": 784
     },
     {
      "name": "Spotangels",
@@ -46064,7 +46476,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 778
+     "rank": 785
     },
     {
      "name": "Autonomic",
@@ -46123,7 +46535,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 779
+     "rank": 786
     },
     {
      "name": "Battlemotors",
@@ -46182,7 +46594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 780
+     "rank": 787
     },
     {
      "name": "Drivezy",
@@ -46241,7 +46653,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 781
+     "rank": 788
     },
     {
      "name": "IONA",
@@ -46300,7 +46712,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 782
+     "rank": 789
     },
     {
      "name": "Bidgely",
@@ -46359,7 +46771,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 783
+     "rank": 790
     },
     {
      "name": "Bonnet",
@@ -46418,7 +46830,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 784
+     "rank": 791
     },
     {
      "name": "RoboDock",
@@ -46477,7 +46889,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 785
+     "rank": 792
     },
     {
      "name": "TeraWatt Technology",
@@ -46536,7 +46948,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 786
+     "rank": 793
     },
     {
      "name": "Agency Tool Company",
@@ -46595,7 +47007,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 787
+     "rank": 794
     },
     {
      "name": "Drivemate",
@@ -46654,7 +47066,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 788
+     "rank": 795
     },
     {
      "name": "Fantasmo",
@@ -46713,7 +47125,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 789
+     "rank": 796
     },
     {
      "name": "Cosmic Robotics",
@@ -46772,7 +47184,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 790
+     "rank": 797
     },
     {
      "name": "Hexing Electrical",
@@ -46831,7 +47243,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 791
+     "rank": 798
     },
     {
      "name": "Ion Mobility",
@@ -46890,7 +47302,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 792
+     "rank": 799
     },
     {
      "name": "SparkCharge",
@@ -46949,7 +47361,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 793
+     "rank": 800
     },
     {
      "name": "SUNWODA",
@@ -47008,7 +47420,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 794
+     "rank": 801
     },
     {
      "name": "Wheels Up",
@@ -47067,7 +47479,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 795
+     "rank": 802
     },
     {
      "name": "Alba Robot",
@@ -47126,7 +47538,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 796
+     "rank": 803
     },
     {
      "name": "Anda",
@@ -47185,7 +47597,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 797
+     "rank": 804
     },
     {
      "name": "Aora",
@@ -47244,7 +47656,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 798
+     "rank": 805
     },
     {
      "name": "City Bikes",
@@ -47303,7 +47715,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 799
+     "rank": 806
     },
     {
      "name": "Enel X",
@@ -47362,7 +47774,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 800
+     "rank": 807
     },
     {
      "name": "Floward",
@@ -47421,7 +47833,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 801
+     "rank": 808
     },
     {
      "name": "Gorillas",
@@ -47480,7 +47892,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 802
+     "rank": 809
     },
     {
      "name": "JCDecaux Bike",
@@ -47539,7 +47951,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 803
+     "rank": 810
     },
     {
      "name": "JD Logistics",
@@ -47598,7 +48010,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 804
+     "rank": 811
     },
     {
      "name": "Jingle",
@@ -47657,7 +48069,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 805
+     "rank": 812
     },
     {
      "name": "Jinsheng New Energy",
@@ -47716,7 +48128,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 806
+     "rank": 813
     },
     {
      "name": "Nanogrid",
@@ -47775,7 +48187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 807
+     "rank": 814
     },
     {
      "name": "omio",
@@ -47834,7 +48246,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 808
+     "rank": 815
     },
     {
      "name": "Axalta Coating Systems",
@@ -47893,7 +48305,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 809
+     "rank": 816
     },
     {
      "name": "Flock",
@@ -47952,7 +48364,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 810
+     "rank": 817
     },
     {
      "name": "Biryaniblues",
@@ -48011,7 +48423,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 811
+     "rank": 818
     },
     {
      "name": "Coreshell",
@@ -48070,7 +48482,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 812
+     "rank": 819
     },
     {
      "name": "DeepWay 深向",
@@ -48129,7 +48541,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 813
+     "rank": 820
     },
     {
      "name": "GreenQ",
@@ -48187,7 +48599,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 814
+     "rank": 821
     },
     {
      "name": "Moment Energy",
@@ -48246,7 +48658,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 815
+     "rank": 822
     },
     {
      "name": "Ola Electric",
@@ -48305,7 +48717,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 816
+     "rank": 823
     },
     {
      "name": "Quantumscape",
@@ -48364,7 +48776,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 817
+     "rank": 824
     },
     {
      "name": "SnapShyft",
@@ -48423,7 +48835,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 818
+     "rank": 825
     },
     {
      "name": "Volt14",
@@ -48482,7 +48894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 819
+     "rank": 826
     },
     {
      "name": "VOO (now SideUp)",
@@ -48541,7 +48953,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 820
+     "rank": 827
     },
     {
      "name": "Bestmile",
@@ -48599,7 +49011,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 821
+     "rank": 828
     },
     {
      "name": "Citymapper",
@@ -48658,7 +49070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 822
+     "rank": 829
     },
     {
      "name": "Swiftmile",
@@ -48717,7 +49129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 823
+     "rank": 830
     },
     {
      "name": "Eaze",
@@ -48776,7 +49188,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 824
+     "rank": 831
     },
     {
      "name": "Hassle",
@@ -48835,7 +49247,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 825
+     "rank": 832
     },
     {
      "name": "MightyFly",
@@ -48894,7 +49306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 826
+     "rank": 833
     },
     {
      "name": "mobike",
@@ -48953,7 +49365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 827
+     "rank": 834
     },
     {
      "name": "Movel AI",
@@ -49012,7 +49424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 828
+     "rank": 835
     },
     {
      "name": "Quickshipper",
@@ -49071,7 +49483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 829
+     "rank": 836
     },
     {
      "name": "roxmotor",
@@ -49130,7 +49542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 830
+     "rank": 837
     },
     {
      "name": "Rubicon",
@@ -49189,7 +49601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 831
+     "rank": 838
     },
     {
      "name": "Toyota Connected",
@@ -49248,7 +49660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 832
+     "rank": 839
     },
     {
      "name": "Tractable",
@@ -49307,7 +49719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 833
+     "rank": 840
     },
     {
      "name": "Datbike",
@@ -49366,7 +49778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 834
+     "rank": 841
     },
     {
      "name": "Vontier",
@@ -49425,7 +49837,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 835
+     "rank": 842
     },
     {
      "name": "ACT-ion",
@@ -49484,7 +49896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 836
+     "rank": 843
     },
     {
      "name": "Advano",
@@ -49543,7 +49955,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 837
+     "rank": 844
     },
     {
      "name": "Chery",
@@ -49602,7 +50014,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 838
+     "rank": 845
     },
     {
      "name": "dstzc",
@@ -49661,7 +50073,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 839
+     "rank": 846
     },
     {
      "name": "Estes Energy",
@@ -49720,7 +50132,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 840
+     "rank": 847
     },
     {
      "name": "In Charge One",
@@ -49778,7 +50190,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 841
+     "rank": 848
     },
     {
      "name": "Ion Storage Systems",
@@ -49837,7 +50249,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 842
+     "rank": 849
     },
     {
      "name": "Proterra",
@@ -49896,7 +50308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 843
+     "rank": 850
     },
     {
      "name": "PurismEV",
@@ -49955,7 +50367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 844
+     "rank": 851
     },
     {
      "name": "Quick Ride",
@@ -50014,7 +50426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 845
+     "rank": 852
     },
     {
      "name": "Resilient Power Systems",
@@ -50072,7 +50484,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 846
+     "rank": 853
     },
     {
      "name": "Tibo Energy",
@@ -50131,7 +50543,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 847
+     "rank": 854
     },
     {
      "name": "VLTA",
@@ -50190,7 +50602,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 848
+     "rank": 855
     },
     {
      "name": "Easyaerospace",
@@ -50249,7 +50661,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 849
+     "rank": 856
     },
     {
      "name": "Pipedream",
@@ -50308,7 +50720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 850
+     "rank": 857
     },
     {
      "name": "Sion Power",
@@ -50367,7 +50779,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 851
+     "rank": 858
     },
     {
      "name": "Alibaba Local Services",
@@ -50425,7 +50837,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 852
+     "rank": 859
     },
     {
      "name": "Anycart",
@@ -50484,7 +50896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 853
+     "rank": 860
     },
     {
      "name": "Bite Squad",
@@ -50542,7 +50954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 854
+     "rank": 861
     },
     {
      "name": "Bostaldrugdelivery",
@@ -50601,7 +51013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 855
+     "rank": 862
     },
     {
      "name": "Caviar",
@@ -50660,7 +51072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 856
+     "rank": 863
     },
     {
      "name": "Damon Motorcycles",
@@ -50719,7 +51131,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 857
+     "rank": 864
     },
     {
      "name": "Dingdong",
@@ -50777,7 +51189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 858
+     "rank": 865
     },
     {
      "name": "dstzc",
@@ -50836,7 +51248,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 859
+     "rank": 866
     },
     {
      "name": "Gotiger",
@@ -50895,7 +51307,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 860
+     "rank": 867
     },
     {
      "name": "HeartyyFresh",
@@ -50953,7 +51365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 861
+     "rank": 868
     },
     {
      "name": "Iomob",
@@ -51012,7 +51424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 862
+     "rank": 869
     },
     {
      "name": "Keno",
@@ -51071,7 +51483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 863
+     "rank": 870
     },
     {
      "name": "Lumina",
@@ -51130,7 +51542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 864
+     "rank": 871
     },
     {
      "name": "Luxe",
@@ -51189,7 +51601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 865
+     "rank": 872
     },
     {
      "name": "Manicube (Elizabeth Arden Red Door)",
@@ -51247,7 +51659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 866
+     "rank": 873
     },
     {
      "name": "Meridianfleetservices",
@@ -51306,7 +51718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 867
+     "rank": 874
     },
     {
      "name": "Motricity",
@@ -51364,7 +51776,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 868
+     "rank": 875
     },
     {
      "name": "Nizthewiz",
@@ -51422,7 +51834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 869
+     "rank": 876
     },
     {
      "name": "Parkway Corp",
@@ -51481,7 +51893,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 870
+     "rank": 877
     },
     {
      "name": "Penske",
@@ -51540,7 +51952,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 871
+     "rank": 878
     },
     {
      "name": "Riide",
@@ -51599,7 +52011,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 872
+     "rank": 879
     },
     {
      "name": "Rimac",
@@ -51658,7 +52070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 873
+     "rank": 880
     },
     {
      "name": "Ruedata",
@@ -51717,7 +52129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 874
+     "rank": 881
     },
     {
      "name": "Spider Fleet",
@@ -51775,7 +52187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 875
+     "rank": 882
     },
     {
      "name": "Stratim",
@@ -51833,7 +52245,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 876
+     "rank": 883
     },
     {
      "name": "Taskty",
@@ -51892,7 +52304,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 877
+     "rank": 884
     },
     {
      "name": "Three Wheels United",
@@ -51951,7 +52363,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 878
+     "rank": 885
     },
     {
      "name": "TruckLabs",
@@ -52010,7 +52422,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 879
+     "rank": 886
     },
     {
      "name": "Veniam",
@@ -52069,7 +52481,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 880
+     "rank": 887
     },
     {
      "name": "VR Motion",
@@ -52128,7 +52540,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 881
+     "rank": 888
     },
     {
      "name": "Wonder",
@@ -52187,7 +52599,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 882
+     "rank": 889
     },
     {
      "name": "Chargelab",
@@ -52246,7 +52658,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 883
+     "rank": 890
     },
     {
      "name": "Contemporary Amperex Technology Co., Limited",
@@ -52304,7 +52716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 884
+     "rank": 891
     },
     {
      "name": "Easycharger",
@@ -52362,7 +52774,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 885
+     "rank": 892
     },
     {
      "name": "Procket",
@@ -52420,7 +52832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 886
+     "rank": 893
     },
     {
      "name": "Kobo360",
@@ -52478,7 +52890,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 887
+     "rank": 894
     },
     {
      "name": "Amodo",
@@ -52537,7 +52949,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 888
+     "rank": 895
     },
     {
      "name": "Gigmile",
@@ -52596,7 +53008,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 889
+     "rank": 896
     },
     {
      "name": "Koffie Financial",
@@ -52654,7 +53066,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 890
+     "rank": 897
     },
     {
      "name": "AIForce Technology",
@@ -52713,7 +53125,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 891
+     "rank": 898
     },
     {
      "name": "Aracan",
@@ -52772,7 +53184,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 892
+     "rank": 899
     },
     {
      "name": "Armadaaeronauticsinc",
@@ -52831,7 +53243,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 893
+     "rank": 900
     },
     {
      "name": "Azizexpress",
@@ -52890,7 +53302,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 894
+     "rank": 901
     },
     {
      "name": "Blusmartmobility",
@@ -52948,7 +53360,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 895
+     "rank": 902
     },
     {
      "name": "Boxed",
@@ -53007,7 +53419,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 896
+     "rank": 903
     },
     {
      "name": "Buyk",
@@ -53066,7 +53478,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 897
+     "rank": 904
     },
     {
      "name": "Carang",
@@ -53125,7 +53537,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 898
+     "rank": 905
     },
     {
      "name": "Chargezone",
@@ -53184,7 +53596,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 899
+     "rank": 906
     },
     {
      "name": "Chenhanintelligent",
@@ -53243,7 +53655,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 900
+     "rank": 907
     },
     {
      "name": "Ctpparking",
@@ -53302,7 +53714,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 901
+     "rank": 908
     },
     {
      "name": "DriveU",
@@ -53360,7 +53772,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 902
+     "rank": 909
     },
     {
      "name": "EverREST",
@@ -53418,7 +53830,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 903
+     "rank": 910
     },
     {
      "name": "Floward UK Limited",
@@ -53477,7 +53889,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 904
+     "rank": 911
     },
     {
      "name": "Gatikai",
@@ -53536,7 +53948,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 905
+     "rank": 912
     },
     {
      "name": "GroundMetrics",
@@ -53595,7 +54007,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 906
+     "rank": 913
     },
     {
      "name": "Hi Parking",
@@ -53653,7 +54065,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 907
+     "rank": 914
     },
     {
      "name": "Honda R&D Europe",
@@ -53711,7 +54123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 908
+     "rank": 915
     },
     {
      "name": "indiGOtech",
@@ -53770,7 +54182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 909
+     "rank": 916
     },
     {
      "name": "Instacar",
@@ -53829,7 +54241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 910
+     "rank": 917
     },
     {
      "name": "Insungdata",
@@ -53888,7 +54300,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 911
+     "rank": 918
     },
     {
      "name": "Leoparda Electric",
@@ -53947,7 +54359,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 912
+     "rank": 919
     },
     {
      "name": "Locomation",
@@ -54005,7 +54417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 913
+     "rank": 920
     },
     {
      "name": "Ravela Insights",
@@ -54064,7 +54476,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 914
+     "rank": 921
     },
     {
      "name": "Renault SAS",
@@ -54122,7 +54534,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 915
+     "rank": 922
     },
     {
      "name": "supercharge.bingo",
@@ -54180,7 +54592,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 916
+     "rank": 923
     },
     {
      "name": "Toyota",
@@ -54239,7 +54651,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 917
+     "rank": 924
     },
     {
      "name": "Webvan",
@@ -54297,7 +54709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 918
+     "rank": 925
     },
     {
      "name": "Goodwrx",
@@ -54356,7 +54768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 919
+     "rank": 926
     },
     {
      "name": "NIO",
@@ -54415,7 +54827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 920
+     "rank": 927
     },
     {
      "name": "ADAC",
@@ -54473,7 +54885,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 921
+     "rank": 928
     },
     {
      "name": "Pluto Mobility",
@@ -54531,7 +54943,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 922
+     "rank": 929
     },
     {
      "name": "Goggo Network",
@@ -54590,7 +55002,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 923
+     "rank": 930
     },
     {
      "name": "Jcar",
@@ -54649,7 +55061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 924
+     "rank": 931
     },
     {
      "name": "Zifty",
@@ -54708,7 +55120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 925
+     "rank": 932
     },
     {
      "name": "FREE NOW",
@@ -54767,7 +55179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 926
+     "rank": 933
     },
     {
      "name": "Lula",
@@ -54817,7 +55229,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 927
+     "rank": 934
     },
     {
      "name": "Ahlijasa",
@@ -54876,7 +55288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 928
+     "rank": 935
     },
     {
      "name": "ARIVE",
@@ -54935,7 +55347,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 929
+     "rank": 936
     },
     {
      "name": "Automatic",
@@ -54994,7 +55406,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 930
+     "rank": 937
     },
     {
      "name": "AVO",
@@ -55053,7 +55465,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 931
+     "rank": 938
     },
     {
      "name": "Carmera *",
@@ -55111,7 +55523,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 932
+     "rank": 939
     },
     {
      "name": "Carpooling",
@@ -55169,7 +55581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 933
+     "rank": 940
     },
     {
      "name": "Cruise",
@@ -55228,7 +55640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 934
+     "rank": 941
     },
     {
      "name": "Dunzo",
@@ -55286,7 +55698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 935
+     "rank": 942
     },
     {
      "name": "Enevate",
@@ -55345,7 +55757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 936
+     "rank": 943
     },
     {
      "name": "FlightCar",
@@ -55403,7 +55815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 937
+     "rank": 944
     },
     {
      "name": "Fluid Truck",
@@ -55461,7 +55873,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 938
+     "rank": 945
     },
     {
      "name": "Garaji",
@@ -55520,7 +55932,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 939
+     "rank": 946
     },
     {
      "name": "Getaround",
@@ -55579,7 +55991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 940
+     "rank": 947
     },
     {
      "name": "HomeJoy",
@@ -55637,7 +56049,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 941
+     "rank": 948
     },
     {
      "name": "Imara",
@@ -55695,7 +56107,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 942
+     "rank": 949
     },
     {
      "name": "Kaodim",
@@ -55754,7 +56166,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 943
+     "rank": 950
     },
     {
      "name": "Kitchensurfing",
@@ -55813,7 +56225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 944
+     "rank": 951
     },
     {
      "name": "Kitchit",
@@ -55871,7 +56283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 945
+     "rank": 952
     },
     {
      "name": "Kyte",
@@ -55930,7 +56342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 946
+     "rank": 953
     },
     {
      "name": "Local Motors",
@@ -55988,7 +56400,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 947
+     "rank": 954
     },
     {
      "name": "Moxion Power Co",
@@ -56047,7 +56459,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 948
+     "rank": 955
     },
     {
      "name": "Nanno",
@@ -56105,7 +56517,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 949
+     "rank": 956
     },
     {
      "name": "Ofo",
@@ -56163,7 +56575,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 950
+     "rank": 957
     },
     {
      "name": "Packfleet",
@@ -56222,7 +56634,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 951
+     "rank": 958
     },
     {
      "name": "Phantom Auto",
@@ -56280,7 +56692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 952
+     "rank": 959
     },
     {
      "name": "Pure Watercraft",
@@ -56339,7 +56751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 953
+     "rank": 960
     },
     {
      "name": "Sidecar",
@@ -56398,7 +56810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 954
+     "rank": 961
     },
     {
      "name": "Skip Scooters",
@@ -56456,7 +56868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 955
+     "rank": 962
     },
     {
      "name": "SpoonRocket",
@@ -56514,7 +56926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 956
+     "rank": 963
     },
     {
      "name": "Superpedestrian",
@@ -56572,7 +56984,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 957
+     "rank": 964
     },
     {
      "name": "TakeWheels",
@@ -56631,7 +57043,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 958
+     "rank": 965
     },
     {
      "name": "Zagster",
@@ -56690,7 +57102,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 959
+     "rank": 966
     },
     {
      "name": "Zendrive",
@@ -56749,7 +57161,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 960
+     "rank": 967
     }
    ]
   }

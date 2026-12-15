@@ -1,6 +1,6 @@
 {
- "total": 793,
- "shown": 793,
+ "total": 796,
+ "shown": 796,
  "limit": 1000,
  "bands": [
   {
@@ -2558,8 +2558,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 219,
-   "shown": 219,
+   "count": 220,
+   "shown": 220,
    "providers": [
     {
      "name": "Juvenescence",
@@ -4681,6 +4681,64 @@
      "rank": 76
     },
     {
+     "name": "Cellbyte",
+     "slug": "cellbyte",
+     "description": "Cellbyte is an AI-native platform and expert service provider focused on pharmaceutical pricing and market access. Founded in 2024 in Munich, Germany, the company leverages large language models and domain experts to transform weeks of manual research into actionable answers within minutes. It serves pricing and market access teams with data-driven insights, compliance support, and strategic recommendations, aiming to accelerate decision‑making in the pharma industry.",
+     "score": 19.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 17.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 77
+    },
+    {
      "name": "Neomorph",
      "slug": "neomorph",
      "description": "Neomorph, Inc. is a venture-backed, clinical-stage biotechnology company headquartered at 5590 Morehouse Drive in San Diego, California, founded in 2020 to design molecular glue degraders — small molecules that bind an E3 ubiquitin ligase, reshape it into a new \"neomorphic\" surface, and recruit disease-causing proteins to the proteasome for destruction. The approach targets the roughly 85% of the human proteome considered undruggable by conventional small molecules because it needs no traditional binding pocket. Neomorph's platform reaches beyond cereblon to hundreds of E3 ligases and multiple proprietary degrons, which the company describes as the largest proprietary molecular glue target space in the field. Its lead programme, NEO-811, targets ARNT/HIF-1β in clear cell renal cell carcinoma and entered a Phase 1/2 trial in February 2026; the rest of the pipeline spans undisclosed solid tumors plus partnered oncology/immunology, neurology and cardiometabolic/rare disease targets. The company closed a $109 million Series A in December 2020 and a $100 million Series B in April 2026, and runs multi-target discovery collaborations with Novo Nordisk (February 2024), Biogen (October 2024) and AbbVie (January 2025). Philip Chamberlain, DPhil is CEO and Robert J. Hugin was appointed Chairman of the Board in May 2026. Neomorph runs no developer program and publishes no product API, developer portal, API reference, SDK or pricing. The only machine-readable surface reachable without credentials is the WordPress REST content API behind neomorph.com, catalogued here.",
@@ -4737,7 +4795,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 78
     },
     {
      "name": "iECURE",
@@ -4796,7 +4854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 79
     },
     {
      "name": "MOMA Therapeutics",
@@ -4855,7 +4913,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 80
     },
     {
      "name": "PraxisPro AI",
@@ -4914,7 +4972,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 81
     },
     {
      "name": "Latent",
@@ -4980,7 +5038,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 82
     },
     {
      "name": "Flare Therapeutics",
@@ -5039,7 +5097,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 83
     },
     {
      "name": "Antares Therapeutics",
@@ -5098,7 +5156,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 84
     },
     {
      "name": "Boundless Bio",
@@ -5157,7 +5215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 85
     },
     {
      "name": "Saama",
@@ -5216,7 +5274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 86
     },
     {
      "name": "Veradermics",
@@ -5275,7 +5333,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 87
     },
     {
      "name": "Apprentice",
@@ -5341,7 +5399,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 88
     },
     {
      "name": "House Rx",
@@ -5400,7 +5458,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 89
     },
     {
      "name": "Memo Therapeutics",
@@ -5459,7 +5517,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 90
     },
     {
      "name": "Chronicled",
@@ -5518,7 +5576,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 91
     },
     {
      "name": "GSK",
@@ -5577,7 +5635,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 92
     },
     {
      "name": "Matchpoint Therapeutics",
@@ -5636,7 +5694,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 93
     },
     {
      "name": "CVS Health",
@@ -5695,7 +5753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 94
     },
     {
      "name": "FineRx",
@@ -5753,7 +5811,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 95
     },
     {
      "name": "ACTO",
@@ -5819,7 +5877,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 96
     },
     {
      "name": "Veratrak",
@@ -5885,7 +5943,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 97
     },
     {
      "name": "Ascend Advanced Therapies",
@@ -5944,7 +6002,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 98
     },
     {
      "name": "Orionis Biosciences",
@@ -6003,7 +6061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 99
     },
     {
      "name": "Pathalys Pharma",
@@ -6062,7 +6120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 100
     },
     {
      "name": "NiKang Therapeutics",
@@ -6121,7 +6179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 101
     },
     {
      "name": "Belharra Therapeutics",
@@ -6180,7 +6238,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 102
     },
     {
      "name": "Centrexion Therapeutics",
@@ -6239,7 +6297,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 103
     },
     {
      "name": "Jnana Therapeutics",
@@ -6298,7 +6356,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 104
     },
     {
      "name": "9am Health",
@@ -6357,7 +6415,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 105
     },
     {
      "name": "Beaconcure",
@@ -6416,7 +6474,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 106
     },
     {
      "name": "MBrace Therapeutics",
@@ -6475,7 +6533,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 107
     },
     {
      "name": "Star Therapeutics",
@@ -6534,7 +6592,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 108
     },
     {
      "name": "Artios",
@@ -6600,7 +6658,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 109
     },
     {
      "name": "BrightSpring Health Services",
@@ -6659,7 +6717,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 110
     },
     {
      "name": "Botco.ai",
@@ -6718,7 +6776,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 111
     },
     {
      "name": "Bristol Myers Squibb",
@@ -6777,7 +6835,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 112
     },
     {
      "name": "Allay Therapeutics",
@@ -6836,7 +6894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 113
     },
     {
      "name": "Leal Health (fka TrialJectory)",
@@ -6902,7 +6960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 114
     },
     {
      "name": "Parsyl",
@@ -6961,7 +7019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 115
     },
     {
      "name": "Forus",
@@ -7020,7 +7078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 116
     },
     {
      "name": "Chefaa",
@@ -7079,7 +7137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 117
     },
     {
      "name": "Docquity",
@@ -7138,7 +7196,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 118
     },
     {
      "name": "Genscript Probio",
@@ -7197,7 +7255,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 119
     },
     {
      "name": "Qualifyze",
@@ -7256,7 +7314,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 120
     },
     {
      "name": "Machinify",
@@ -7315,7 +7373,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 121
     },
     {
      "name": "Nacuity Pharmaceuticals",
@@ -7374,7 +7432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 122
     },
     {
      "name": "32 Biosciences",
@@ -7433,7 +7491,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 123
     },
     {
      "name": "Comprehensive Pharmacy Services",
@@ -7492,7 +7550,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 124
     },
     {
      "name": "Latent Labs",
@@ -7551,7 +7609,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 125
     },
     {
      "name": "aceRNA Technologies",
@@ -7610,7 +7668,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 126
     },
     {
      "name": "Caidya",
@@ -7684,7 +7742,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 127
     },
     {
      "name": "DalCor Pharmaceuticals",
@@ -7743,7 +7801,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 128
     },
     {
      "name": "Intrepid Labs",
@@ -7802,7 +7860,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 129
     },
     {
      "name": "Wugen",
@@ -7861,7 +7919,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 130
     },
     {
      "name": "Faks",
@@ -7920,7 +7978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 131
     },
     {
      "name": "MedRecPro",
@@ -7979,7 +8037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 132
     },
     {
      "name": "Weno Exchange",
@@ -8038,7 +8096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 133
     },
     {
      "name": "Kalderos",
@@ -8104,7 +8162,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 134
     },
     {
      "name": "Asepha",
@@ -8163,7 +8221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 135
     },
     {
      "name": "Kriya Therapeutics",
@@ -8222,7 +8280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 136
     },
     {
      "name": "insurewith-ai",
@@ -8281,7 +8339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 137
     },
     {
      "name": "Axsome Therapeutics",
@@ -8340,7 +8398,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 138
     },
     {
      "name": "RocSite, Inc",
@@ -8398,7 +8456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 139
     },
     {
      "name": "Arincare",
@@ -8457,7 +8515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 140
     },
     {
      "name": "Dragonfly Therapeutics",
@@ -8516,7 +8574,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 141
     },
     {
      "name": "Kartos Therapeutics",
@@ -8575,7 +8633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 142
     },
     {
      "name": "VetSource",
@@ -8634,7 +8692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 143
     },
     {
      "name": "Covetrus",
@@ -8693,7 +8751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 144
     },
     {
      "name": "AAVantgarde Bio",
@@ -8752,7 +8810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 145
     },
     {
      "name": "GRIN Therapeutics",
@@ -8811,7 +8869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 146
     },
     {
      "name": "Pharmeasy",
@@ -8870,7 +8928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 147
     },
     {
      "name": "Rite Aid",
@@ -8929,7 +8987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 148
     },
     {
      "name": "Elemeno Health",
@@ -8987,7 +9045,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 149
     },
     {
      "name": "Neurelis",
@@ -9046,7 +9104,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 150
     },
     {
      "name": "Phil",
@@ -9105,7 +9163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 151
     },
     {
      "name": "Kallyope",
@@ -9164,7 +9222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 152
     },
     {
      "name": "Alzheon",
@@ -9223,7 +9281,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 153
     },
     {
      "name": "Argon AI",
@@ -9281,7 +9339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 154
     },
     {
      "name": "Courier Health",
@@ -9347,7 +9405,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 155
     },
     {
      "name": "Enjamb Labs",
@@ -9406,7 +9464,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 156
     },
     {
      "name": "Ro",
@@ -9464,7 +9522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 157
     },
     {
      "name": "DXY",
@@ -9523,7 +9581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 158
     },
     {
      "name": "Walgreens Boots Alliance",
@@ -9582,7 +9640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 159
     },
     {
      "name": "Sigma Healthcare",
@@ -9641,7 +9699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 160
     },
     {
      "name": "Takeda Pharmaceutical Company",
@@ -9700,7 +9758,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 161
     },
     {
      "name": "IgGenix",
@@ -9759,7 +9817,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 162
     },
     {
      "name": "Vedanta Biosciences",
@@ -9818,7 +9876,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 163
     },
     {
      "name": "Sable Bio",
@@ -9877,7 +9935,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 164
     },
     {
      "name": "Verisian",
@@ -9936,7 +9994,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 165
     },
     {
      "name": "Cardinal Health",
@@ -9995,7 +10053,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 166
     },
     {
      "name": "Dot Compliance",
@@ -10054,7 +10112,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 167
     },
     {
      "name": "Pharming Group",
@@ -10113,7 +10171,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 168
     },
     {
      "name": "Amgen",
@@ -10172,7 +10230,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 169
     },
     {
      "name": "Catalent",
@@ -10231,7 +10289,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 170
     },
     {
      "name": "Bluejay Therapeutics",
@@ -10290,7 +10348,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 171
     },
     {
      "name": "Dawaai",
@@ -10349,7 +10407,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 172
     },
     {
      "name": "Numan",
@@ -10408,7 +10466,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 173
     },
     {
      "name": "TandemAI",
@@ -10467,7 +10525,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 174
     },
     {
      "name": "Actym Therapeutics",
@@ -10526,7 +10584,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 175
     },
     {
      "name": "Plenful",
@@ -10585,7 +10643,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 176
     },
     {
      "name": "Kymera Therapeutics",
@@ -10644,7 +10702,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 177
     },
     {
      "name": "X4 Pharmaceuticals",
@@ -10703,7 +10761,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 178
     },
     {
      "name": "Healthera",
@@ -10762,7 +10820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 179
     },
     {
      "name": "Converge Bio",
@@ -10821,7 +10879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 180
     },
     {
      "name": "CaaMTech",
@@ -10880,7 +10938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 181
     },
     {
      "name": "Imbria Pharmaceuticals",
@@ -10939,7 +10997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 182
     },
     {
      "name": "QurAlis",
@@ -10998,7 +11056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 183
     },
     {
      "name": "Terremoto Biosciences",
@@ -11057,7 +11115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 184
     },
     {
      "name": "Blink Health",
@@ -11116,7 +11174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 185
     },
     {
      "name": "Diagonal Therapeutics",
@@ -11175,7 +11233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 186
     },
     {
      "name": "OncoC4",
@@ -11234,7 +11292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 187
     },
     {
      "name": "Ring Therapeutics",
@@ -11293,7 +11351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 188
     },
     {
      "name": "Adlai Nortye",
@@ -11352,7 +11410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 189
     },
     {
      "name": "Antheia",
@@ -11411,7 +11469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 190
     },
     {
      "name": "Axtria",
@@ -11481,7 +11539,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 191
     },
     {
      "name": "Nawah Scientific",
@@ -11540,7 +11598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 192
     },
     {
      "name": "Photys Therapeutics",
@@ -11599,7 +11657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 193
     },
     {
      "name": "AbbVie",
@@ -11658,7 +11716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 194
     },
     {
      "name": "Adicet Bio",
@@ -11717,7 +11775,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 195
     },
     {
      "name": "Alloy Therapeutics",
@@ -11776,7 +11834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 196
     },
     {
      "name": "Connect Biopharma",
@@ -11835,7 +11893,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 197
     },
     {
      "name": "Opna Bio",
@@ -11894,7 +11952,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 198
     },
     {
      "name": "Telix Pharmaceuticals",
@@ -11953,7 +12011,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 199
     },
     {
      "name": "TrueBinding",
@@ -12012,7 +12070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 200
     },
     {
      "name": "Apnimed",
@@ -12071,7 +12129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 201
     },
     {
      "name": "Biosplice Therapeutics",
@@ -12130,7 +12188,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 202
     },
     {
      "name": "Nura Bio",
@@ -12189,7 +12247,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 203
     },
     {
      "name": "Inductive",
@@ -12248,7 +12306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 204
     },
     {
      "name": "Affinia Therapeutics",
@@ -12307,7 +12365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 205
     },
     {
      "name": "City Therapeutics",
@@ -12366,7 +12424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 206
     },
     {
      "name": "Dewpoint Therapeutics",
@@ -12425,7 +12483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 207
     },
     {
      "name": "Escient Pharmaceuticals",
@@ -12484,7 +12542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 208
     },
     {
      "name": "Ideaya Biosciences",
@@ -12543,7 +12601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 209
     },
     {
      "name": "Nuvig Therapeutics",
@@ -12602,7 +12660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 210
     },
     {
      "name": "Obsidian Therapeutics",
@@ -12661,7 +12719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 211
     },
     {
      "name": "Ostro",
@@ -12720,7 +12778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 212
     },
     {
      "name": "Terray Therapeutics",
@@ -12779,7 +12837,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 213
     },
     {
      "name": "Vividion Therapeutics",
@@ -12838,7 +12896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 214
     },
     {
      "name": "Zag Bio",
@@ -12897,7 +12955,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 215
     },
     {
      "name": "Day One Biopharmaceuticals",
@@ -12956,7 +13014,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 216
     },
     {
      "name": "Kyrok",
@@ -13015,7 +13073,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 217
     },
     {
      "name": "Scimplify",
@@ -13074,7 +13132,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 218
     },
     {
      "name": "TRexBio",
@@ -13133,7 +13191,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 219
     },
     {
      "name": "Aardvark Therapeutics",
@@ -13192,7 +13250,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 220
     },
     {
      "name": "Angitia Biopharmaceuticals",
@@ -13251,7 +13309,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 221
     },
     {
      "name": "Attralus",
@@ -13310,7 +13368,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 222
     },
     {
      "name": "Casma Therapeutics",
@@ -13369,7 +13427,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 223
     },
     {
      "name": "Evommune",
@@ -13428,7 +13486,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 224
     },
     {
      "name": "Lycia Therapeutics",
@@ -13487,7 +13545,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 225
     },
     {
      "name": "Newleos Therapeutics",
@@ -13546,7 +13604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 226
     },
     {
      "name": "OnKure Therapeutics",
@@ -13605,7 +13663,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 227
     },
     {
      "name": "Syntis Bio",
@@ -13664,7 +13722,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 228
     },
     {
      "name": "Vetic",
@@ -13723,7 +13781,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 229
     },
     {
      "name": "Albemarle",
@@ -13782,7 +13840,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 230
     },
     {
      "name": "Truemeds",
@@ -13841,7 +13899,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 231
     },
     {
      "name": "Alcresta Therapeutics",
@@ -13900,7 +13958,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 232
     },
     {
      "name": "asieris",
@@ -13959,7 +14017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 233
     },
     {
      "name": "BlossomHill Therapeutics",
@@ -14018,7 +14076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 234
     },
     {
      "name": "Cardurion Pharmaceuticals",
@@ -14077,7 +14135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 235
     },
     {
      "name": "Cerevance",
@@ -14136,7 +14194,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 236
     },
     {
      "name": "Editas Medicine",
@@ -14195,7 +14253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 237
     },
     {
      "name": "Hemab Therapeutics",
@@ -14254,7 +14312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 238
     },
     {
      "name": "Impelpharma",
@@ -14313,7 +14371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 239
     },
     {
      "name": "Insmed",
@@ -14372,7 +14430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 240
     },
     {
      "name": "Kailera Therapeutics",
@@ -14431,7 +14489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 241
     },
     {
      "name": "Nimblerx",
@@ -14490,7 +14548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 242
     },
     {
      "name": "Orasis Pharmaceuticals",
@@ -14549,7 +14607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 243
     },
     {
      "name": "POMS",
@@ -14608,7 +14666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 244
     },
     {
      "name": "Rallybio",
@@ -14667,7 +14725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 245
     },
     {
      "name": "Tyra Biosciences",
@@ -14726,7 +14784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 246
     },
     {
      "name": "Upstream Bio",
@@ -14785,7 +14843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 247
     },
     {
      "name": "Vir",
@@ -14844,7 +14902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 248
     },
     {
      "name": "Zai Lab",
@@ -14903,7 +14961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 249
     },
     {
      "name": "Rivus Pharmaceuticals",
@@ -14962,7 +15020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 250
     },
     {
      "name": "Roche",
@@ -15021,7 +15079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 251
     },
     {
      "name": "Bayer",
@@ -15080,7 +15138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 252
     },
     {
      "name": "Gilead Sciences",
@@ -15139,7 +15197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 253
     },
     {
      "name": "Infinant Health",
@@ -15198,7 +15256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 254
     },
     {
      "name": "Kirilys Therapeutics",
@@ -15257,7 +15315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 255
     },
     {
      "name": "ltztherapeutics",
@@ -15316,7 +15374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 256
     },
     {
      "name": "Peel Therapeutics",
@@ -15375,7 +15433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 257
     },
     {
      "name": "Protagonist Therapeutics",
@@ -15434,7 +15492,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 258
     },
     {
      "name": "Adimab",
@@ -15493,7 +15551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 259
     },
     {
      "name": "Electra Therapeutics",
@@ -15552,7 +15610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 260
     },
     {
      "name": "Vera Therapeutics",
@@ -15611,7 +15669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 261
     }
    ]
   },
@@ -15620,8 +15678,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 533,
-   "shown": 533,
+   "count": 535,
+   "shown": 535,
    "providers": [
     {
      "name": "Aer Therapeutics",
@@ -15680,7 +15738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 262
     },
     {
      "name": "Aktis Oncology",
@@ -15739,7 +15797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 263
     },
     {
      "name": "At-Home-Doc",
@@ -15798,7 +15856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 264
     },
     {
      "name": "Avalynpharma",
@@ -15857,7 +15915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 265
     },
     {
      "name": "CRISPR Therapeutics",
@@ -15916,7 +15974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 266
     },
     {
      "name": "Flex Pharma",
@@ -15975,7 +16033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 267
     },
     {
      "name": "Frontage Laboratories",
@@ -16034,7 +16092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 268
     },
     {
      "name": "SwipeRx",
@@ -16093,7 +16151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 269
     },
     {
      "name": "AIRNA",
@@ -16152,7 +16210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 270
     },
     {
      "name": "antengene",
@@ -16211,7 +16269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 271
     },
     {
      "name": "Auron Therapeutics",
@@ -16270,7 +16328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 272
     },
     {
      "name": "Bitterroot Bio",
@@ -16329,7 +16387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 273
     },
     {
      "name": "Deer Supply & Research",
@@ -16387,7 +16445,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 274
     },
     {
      "name": "Erasca",
@@ -16446,7 +16504,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 275
     },
     {
      "name": "Radionetics Oncology",
@@ -16505,7 +16563,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 276
     },
     {
      "name": "Remedial Health",
@@ -16564,7 +16622,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 277
     },
     {
      "name": "Roivant",
@@ -16623,7 +16681,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 278
     },
     {
      "name": "Script Health",
@@ -16682,7 +16740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 279
     },
     {
      "name": "Within3",
@@ -16741,7 +16799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 280
     },
     {
      "name": "Condorsoftware",
@@ -16800,7 +16858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 281
     },
     {
      "name": "Prudentia Sciences",
@@ -16859,7 +16917,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 282
     },
     {
      "name": "Rezo Therapeutics",
@@ -16918,7 +16976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 283
     },
     {
      "name": "TJM Labs",
@@ -16977,7 +17035,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 284
     },
     {
      "name": "Actio Biosciences",
@@ -17036,7 +17094,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 285
     },
     {
      "name": "Empirico",
@@ -17095,7 +17153,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 286
     },
     {
      "name": "Transposon Therapeutics",
@@ -17154,7 +17212,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 287
     },
     {
      "name": "AbelZeta Pharma",
@@ -17213,7 +17271,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 288
     },
     {
      "name": "Apreciapharmaceuticals",
@@ -17272,7 +17330,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 289
     },
     {
      "name": "HotSpot Therapeutics",
@@ -17331,7 +17389,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 290
     },
     {
      "name": "Metagenomi",
@@ -17390,7 +17448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 291
     },
     {
      "name": "RxFinder.ai",
@@ -17448,7 +17506,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 292
     },
     {
      "name": "Accent Therapeutics",
@@ -17507,7 +17565,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 293
     },
     {
      "name": "AdvanCell",
@@ -17566,7 +17624,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 294
     },
     {
      "name": "Alterome Therapeutics",
@@ -17625,7 +17683,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 295
     },
     {
      "name": "Cour Pharmaceuticals Development",
@@ -17684,7 +17742,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 296
     },
     {
      "name": "Expert Intelligence",
@@ -17743,7 +17801,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 297
     },
     {
      "name": "LEAF4Life",
@@ -17802,7 +17860,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 298
     },
     {
      "name": "Mariana Oncology",
@@ -17861,7 +17919,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 299
     },
     {
      "name": "PAQ Therapeutics",
@@ -17920,7 +17978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 300
     },
     {
      "name": "Parabilis Medicines",
@@ -17979,7 +18037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 301
     },
     {
      "name": "Switch Therapeutics",
@@ -18038,7 +18096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 302
     },
     {
      "name": "Acadia Pharmaceuticals",
@@ -18097,7 +18155,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 303
     },
     {
      "name": "Arvinas",
@@ -18156,7 +18214,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 304
     },
     {
      "name": "Carezone",
@@ -18215,7 +18273,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 305
     },
     {
      "name": "Enlaza Therapeutics",
@@ -18274,7 +18332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 306
     },
     {
      "name": "Lifemed",
@@ -18333,7 +18391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 307
     },
     {
      "name": "Ollin Bio",
@@ -18392,7 +18450,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 308
     },
     {
      "name": "Sapio Sciences",
@@ -18451,7 +18509,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 309
     },
     {
      "name": "Solu Therapeutics",
@@ -18510,7 +18568,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 310
     },
     {
      "name": "Structure Therapeutics",
@@ -18569,7 +18627,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 311
     },
     {
      "name": "4D Molecular Therapeutics (4DMT)",
@@ -18628,7 +18686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 312
     },
     {
      "name": "Addex Therapeutics",
@@ -18687,7 +18745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 313
     },
     {
      "name": "Twill",
@@ -18746,7 +18804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 314
     },
     {
      "name": "Alkeuspharmaceuticals",
@@ -18805,7 +18863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 315
     },
     {
      "name": "Alto Pharmacy",
@@ -18864,7 +18922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 316
     },
     {
      "name": "CoRegen",
@@ -18923,7 +18981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 317
     },
     {
      "name": "Neurona Therapeutics",
@@ -18982,7 +19040,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 318
     },
     {
      "name": "Rondo Therapeutics",
@@ -19041,7 +19099,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 319
     },
     {
      "name": "Aerska",
@@ -19100,7 +19158,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 320
     },
     {
      "name": "ARTBIO",
@@ -19159,7 +19217,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 321
     },
     {
      "name": "Latigo Bio",
@@ -19218,7 +19276,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 322
     },
     {
      "name": "LENZ Therapeutics",
@@ -19277,7 +19335,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 323
     },
     {
      "name": "Linc'well",
@@ -19336,7 +19394,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 324
     },
     {
      "name": "W. R. Grace",
@@ -19395,7 +19453,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 325
     },
     {
      "name": "Bright Peak Therapeutics",
@@ -19454,7 +19512,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 326
     },
     {
      "name": "Fundly",
@@ -19513,7 +19571,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 327
     },
     {
      "name": "Pelage Pharmaceuticals",
@@ -19572,7 +19630,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 328
     },
     {
      "name": "Rapport Therapeutics",
@@ -19631,7 +19689,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 329
     },
     {
      "name": "RayzeBio",
@@ -19690,7 +19748,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 330
     },
     {
      "name": "Seaport Therapeutics",
@@ -19749,7 +19807,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 331
     },
     {
      "name": "Sionna Therapeutics",
@@ -19808,7 +19866,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 332
     },
     {
      "name": "Sirum",
@@ -19867,7 +19925,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 333
     },
     {
      "name": "CSL",
@@ -19926,7 +19984,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 334
     },
     {
      "name": "Juleb",
@@ -19985,7 +20043,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 335
     },
     {
      "name": "API Holdings",
@@ -20043,7 +20101,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 336
     },
     {
      "name": "Lindus Health",
@@ -20102,7 +20160,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 337
     },
     {
      "name": "Modicus Prime",
@@ -20161,7 +20219,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 338
     },
     {
      "name": "PharmaCCX",
@@ -20220,7 +20278,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 339
     },
     {
      "name": "Pretzel Therapeutics",
@@ -20279,7 +20337,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 340
     },
     {
      "name": "Rgenix",
@@ -20338,7 +20396,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 341
     },
     {
      "name": "Tigermed",
@@ -20397,7 +20455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 342
     },
     {
      "name": "Vertex Pharmaceuticals",
@@ -20456,7 +20514,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 343
     },
     {
      "name": "ADC Therapeutics",
@@ -20515,7 +20573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 344
     },
     {
      "name": "Evergreen Theragnostics",
@@ -20574,7 +20632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 345
     },
     {
      "name": "Pedestal Health (formerly Target RWE)",
@@ -20633,7 +20691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 346
     },
     {
      "name": "Valo Health",
@@ -20692,7 +20750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 347
     },
     {
      "name": "Abogen Biosciences",
@@ -20751,7 +20809,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 348
     },
     {
      "name": "Brightree",
@@ -20810,7 +20868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 349
     },
     {
      "name": "E-3 Tech",
@@ -20869,7 +20927,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 350
     },
     {
      "name": "iRemedy Healthcare",
@@ -20928,7 +20986,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 351
     },
     {
      "name": "insitro",
@@ -20987,7 +21045,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 352
     },
     {
      "name": "Liquidia",
@@ -21045,7 +21103,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 353
     },
     {
      "name": "Tuli",
@@ -21104,7 +21162,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 354
     },
     {
      "name": "Zencore Biologics",
@@ -21163,7 +21221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 355
     },
     {
      "name": "AVEO Oncology",
@@ -21222,7 +21280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 356
     },
     {
      "name": "ODAIA",
@@ -21281,7 +21339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 357
     },
     {
      "name": "Sware (fka BTR)",
@@ -21340,7 +21398,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 358
     },
     {
      "name": "Ashland",
@@ -21399,7 +21457,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 359
     },
     {
      "name": "AstraZeneca",
@@ -21458,7 +21516,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 360
     },
     {
      "name": "LeonaBio",
@@ -21517,7 +21575,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 361
     },
     {
      "name": "Prognyx",
@@ -21575,7 +21633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 362
     },
     {
      "name": "Rénibus Therapeutics",
@@ -21634,7 +21692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 363
     },
     {
      "name": "Leucine",
@@ -21693,7 +21751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 364
     },
     {
      "name": "Numerion Labs",
@@ -21752,7 +21810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 365
     },
     {
      "name": "Triveni Bio",
@@ -21811,7 +21869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 366
     },
     {
      "name": "Acme Markets",
@@ -21870,7 +21928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 367
     },
     {
      "name": "Astatechinc",
@@ -21929,7 +21987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 368
     },
     {
      "name": "Deepintelligentpharma",
@@ -21988,7 +22046,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 369
     },
     {
      "name": "MEI Pharma",
@@ -22047,7 +22105,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 370
     },
     {
      "name": "RxInfo.ai",
@@ -22105,7 +22163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 371
     },
     {
      "name": "Crystalys Therapeutics",
@@ -22163,7 +22221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 372
     },
     {
      "name": "Lanovamedicines",
@@ -22222,7 +22280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 373
     },
     {
      "name": "Esperion Therapeutics",
@@ -22280,7 +22338,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 374
     },
     {
      "name": "Leucine",
@@ -22339,7 +22397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 375
     },
     {
      "name": "Inovia Bio",
@@ -22398,7 +22456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 376
     },
     {
      "name": "Experic",
@@ -22457,7 +22515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 377
     },
     {
      "name": "Pharmaron",
@@ -22516,7 +22574,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 378
     },
     {
      "name": "Treadwell Therapeutics",
@@ -22575,7 +22633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 379
     },
     {
      "name": "VeriSIM Life",
@@ -22634,7 +22692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 380
     },
     {
      "name": "Rakuten Medical",
@@ -22693,7 +22751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 381
     },
     {
      "name": "Sail Biomedicines",
@@ -22752,7 +22810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 382
     },
     {
      "name": "Bluenote",
@@ -22811,7 +22869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 383
     },
     {
      "name": "LowerScript",
@@ -22870,7 +22928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 384
     },
     {
      "name": "Qlaris Bio",
@@ -22929,7 +22987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 385
     },
     {
      "name": "Strand Therapeutics",
@@ -22988,7 +23046,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 386
     },
     {
      "name": "GATC Health",
@@ -23047,7 +23105,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 387
     },
     {
      "name": "Via Global Health",
@@ -23106,7 +23164,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 388
     },
     {
      "name": "Cambrian Bio",
@@ -23165,7 +23223,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 389
     },
     {
      "name": "Eikon",
@@ -23224,7 +23282,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 390
     },
     {
      "name": "Intas Pharmaceuticals",
@@ -23283,7 +23341,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 391
     },
     {
      "name": "Model N",
@@ -23342,7 +23400,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 392
     },
     {
      "name": "SwipeRx",
@@ -23401,7 +23459,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 393
     },
     {
      "name": "Cajal Neuroscience",
@@ -23460,7 +23518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 394
     },
     {
      "name": "Aculys",
@@ -23519,7 +23577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 395
     },
     {
      "name": "Adagio Therapeutics",
@@ -23578,7 +23636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 396
     },
     {
      "name": "Alchemab Therapeutics",
@@ -23637,7 +23695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 397
     },
     {
      "name": "Amicus Therapeutics",
@@ -23696,7 +23754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 398
     },
     {
      "name": "Convergent Therapeutics",
@@ -23755,7 +23813,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 399
     },
     {
      "name": "Grey Wolf Therapeutics",
@@ -23814,7 +23872,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 400
     },
     {
      "name": "LB Pharmaceuticals",
@@ -23873,7 +23931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 401
     },
     {
      "name": "Levicept",
@@ -23932,7 +23990,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 402
     },
     {
      "name": "Loyal",
@@ -23991,7 +24049,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 403
     },
     {
      "name": "Octant Bio",
@@ -24050,7 +24108,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 404
     },
     {
      "name": "Pheon Therapeutics",
@@ -24109,7 +24167,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 405
     },
     {
      "name": "Sepracor",
@@ -24167,7 +24225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 406
     },
     {
      "name": "Ventus Therapeutics",
@@ -24226,7 +24284,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 407
     },
     {
      "name": "Antabio",
@@ -24285,7 +24343,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 408
     },
     {
      "name": "Candel Therapeutics",
@@ -24344,7 +24402,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 409
     },
     {
      "name": "Qnovia",
@@ -24403,7 +24461,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 410
     },
     {
      "name": "Ashvattha Therapeutics",
@@ -24462,7 +24520,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 411
     },
     {
      "name": "Botamedi",
@@ -24521,7 +24579,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 412
     },
     {
      "name": "Ionis Pharmaceuticals",
@@ -24580,7 +24638,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 413
     },
     {
      "name": "Leyden Labs",
@@ -24639,7 +24697,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 413
+     "rank": 414
     },
     {
      "name": "Primmune Therapeutics",
@@ -24698,7 +24756,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 415
     },
     {
      "name": "Rgenta Therapeutics",
@@ -24757,7 +24815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 415
+     "rank": 416
     },
     {
      "name": "Varda",
@@ -24816,7 +24874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 417
     },
     {
      "name": "Brightspec",
@@ -24875,7 +24933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 417
+     "rank": 418
     },
     {
      "name": "Formation Bio",
@@ -24934,7 +24992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 419
     },
     {
      "name": "Kakehashi",
@@ -24993,7 +25051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 420
     },
     {
      "name": "Körber Pharma (PAS-X MES)",
@@ -25052,7 +25110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 421
     },
     {
      "name": "Aspen RxHealth",
@@ -25111,7 +25169,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 421
+     "rank": 422
     },
     {
      "name": "dMed Global (Caidya)",
@@ -25170,7 +25228,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 422
+     "rank": 423
     },
     {
      "name": "Draig Therapeutics",
@@ -25229,7 +25287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 423
+     "rank": 424
     },
     {
      "name": "Aster DM Healthcare",
@@ -25287,7 +25345,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 424
+     "rank": 425
     },
     {
      "name": "1ST Biotherapeutics",
@@ -25346,7 +25404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 425
+     "rank": 426
     },
     {
      "name": "Arcus Biosciences",
@@ -25405,7 +25463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 426
+     "rank": 427
     },
     {
      "name": "Avistone",
@@ -25464,7 +25522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 427
+     "rank": 428
     },
     {
      "name": "Convoke",
@@ -25523,7 +25581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 428
+     "rank": 429
     },
     {
      "name": "Golden State Medical Supply",
@@ -25582,7 +25640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 429
+     "rank": 430
     },
     {
      "name": "Jazz Pharmaceuticals",
@@ -25641,7 +25699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 430
+     "rank": 431
     },
     {
      "name": "PharmaCCX",
@@ -25700,7 +25758,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 431
+     "rank": 432
     },
     {
      "name": "Lakemedelsverket (Swedish Medical Products Agency)",
@@ -25759,7 +25817,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 432
+     "rank": 433
     },
     {
      "name": "Abgenomics",
@@ -25818,7 +25876,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 433
+     "rank": 434
     },
     {
      "name": "Halia Therapeutics",
@@ -25877,7 +25935,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 434
+     "rank": 435
     },
     {
      "name": "Beacon Therapeutics",
@@ -25936,7 +25994,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 435
+     "rank": 436
     },
     {
      "name": "BioAge Labs",
@@ -25995,7 +26053,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 436
+     "rank": 437
     },
     {
      "name": "CANbridge Pharmaceuticals",
@@ -26054,7 +26112,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 438
     },
     {
      "name": "Carrick Therapeutics",
@@ -26113,7 +26171,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 438
+     "rank": 439
     },
     {
      "name": "Delphia Therapeutics",
@@ -26172,7 +26230,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 440
     },
     {
      "name": "Mandolin",
@@ -26231,7 +26289,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 441
     },
     {
      "name": "Model Medicines",
@@ -26290,7 +26348,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 442
     },
     {
      "name": "Nabla Bio",
@@ -26349,7 +26407,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 443
     },
     {
      "name": "Relation Rx",
@@ -26408,7 +26466,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 444
     },
     {
      "name": "Hims",
@@ -26467,7 +26525,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 445
     },
     {
      "name": "AusperBio",
@@ -26526,7 +26584,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 445
+     "rank": 446
     },
     {
      "name": "McKesson",
@@ -26585,7 +26643,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 446
+     "rank": 447
     },
     {
      "name": "35Pharma",
@@ -26644,7 +26702,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 448
     },
     {
      "name": "Abpro",
@@ -26703,7 +26761,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 449
     },
     {
      "name": "Adcendo",
@@ -26762,7 +26820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 449
+     "rank": 450
     },
     {
      "name": "Aegle Therapeutics",
@@ -26821,7 +26879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 451
     },
     {
      "name": "Atonarp",
@@ -26880,7 +26938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 451
+     "rank": 452
     },
     {
      "name": "Avaranormanpharmaceuticalservices",
@@ -26939,7 +26997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 452
+     "rank": 453
     },
     {
      "name": "Iktos",
@@ -26997,7 +27055,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 453
+     "rank": 454
     },
     {
      "name": "ILiAD Biotechnologies",
@@ -27056,7 +27114,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 454
+     "rank": 455
     },
     {
      "name": "Prokarium",
@@ -27115,7 +27173,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 455
+     "rank": 456
     },
     {
      "name": "Pulmocide",
@@ -27174,7 +27232,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 456
+     "rank": 457
     },
     {
      "name": "Satellite Bio",
@@ -27233,7 +27291,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 457
+     "rank": 458
     },
     {
      "name": "Alumis",
@@ -27292,7 +27350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 458
+     "rank": 459
     },
     {
      "name": "Corsair Pharma",
@@ -27351,7 +27409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 459
+     "rank": 460
     },
     {
      "name": "Rani Therapeutics",
@@ -27410,7 +27468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 460
+     "rank": 461
     },
     {
      "name": "Boshengji",
@@ -27469,7 +27527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 461
+     "rank": 462
     },
     {
      "name": "Candid Therapeutics",
@@ -27528,7 +27586,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 462
+     "rank": 463
     },
     {
      "name": "Inventiva Pharma",
@@ -27587,7 +27645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 463
+     "rank": 464
     },
     {
      "name": "Medeor Therapeutics",
@@ -27646,7 +27704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 464
+     "rank": 465
     },
     {
      "name": "Ratio Therapeutics",
@@ -27705,7 +27763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 465
+     "rank": 466
     },
     {
      "name": "Sorriso Pharmaceuticals",
@@ -27764,7 +27822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 466
+     "rank": 467
     },
     {
      "name": "BioNTech",
@@ -27823,7 +27881,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 467
+     "rank": 468
     },
     {
      "name": "Clinflash",
@@ -27882,7 +27940,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 468
+     "rank": 469
     },
     {
      "name": "Gilgamesh Pharma",
@@ -27941,7 +27999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 469
+     "rank": 470
     },
     {
      "name": "NextPoint Therapeutics",
@@ -28000,7 +28058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 470
+     "rank": 471
     },
     {
      "name": "Regeneron",
@@ -28059,7 +28117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 471
+     "rank": 472
     },
     {
      "name": "Spark Therapeutics",
@@ -28118,7 +28176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 472
+     "rank": 473
     },
     {
      "name": "Thirty Madison",
@@ -28177,7 +28235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 473
+     "rank": 474
     },
     {
      "name": "Aumet",
@@ -28236,7 +28294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 474
+     "rank": 475
     },
     {
      "name": "HepaRegeniX",
@@ -28295,7 +28353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 475
+     "rank": 476
     },
     {
      "name": "Hummingbird Bioscience",
@@ -28354,7 +28412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 476
+     "rank": 477
     },
     {
      "name": "Viatris",
@@ -28413,7 +28471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 477
+     "rank": 478
     },
     {
      "name": "DermBiont",
@@ -28472,7 +28530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 478
+     "rank": 479
     },
     {
      "name": "Enable Injections",
@@ -28530,7 +28588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 479
+     "rank": 480
     },
     {
      "name": "Ten63 Therapeutics",
@@ -28589,7 +28647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 480
+     "rank": 481
     },
     {
      "name": "Alimera Sciences",
@@ -28648,7 +28706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 481
+     "rank": 482
     },
     {
      "name": "Korro Bio",
@@ -28707,7 +28765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 482
+     "rank": 483
     },
     {
      "name": "Revolution Medicines",
@@ -28766,7 +28824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 483
+     "rank": 484
     },
     {
      "name": "858 Therapeutics",
@@ -28825,7 +28883,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 484
+     "rank": 485
     },
     {
      "name": "Eureka Therapeutics",
@@ -28884,7 +28942,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 485
+     "rank": 486
     },
     {
      "name": "Revagenix",
@@ -28943,7 +29001,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 486
+     "rank": 487
     },
     {
      "name": "Reven Pharmaceuticals",
@@ -29002,7 +29060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 487
+     "rank": 488
     },
     {
      "name": "Blacksmith Medicines",
@@ -29061,7 +29119,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 488
+     "rank": 489
     },
     {
      "name": "Elevation Pharmaceuticals",
@@ -29103,7 +29161,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 489
+     "rank": 490
     },
     {
      "name": "Sanofi",
@@ -29162,7 +29220,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 490
+     "rank": 491
     },
     {
      "name": "Medzoomer",
@@ -29221,7 +29279,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 491
+     "rank": 492
     },
     {
      "name": "Profarma",
@@ -29279,7 +29337,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 492
+     "rank": 493
     },
     {
      "name": "Novartis",
@@ -29338,7 +29396,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 493
+     "rank": 494
     },
     {
      "name": "Orchestra",
@@ -29397,7 +29455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 494
+     "rank": 495
     },
     {
      "name": "Nectero Therapeutics",
@@ -29456,7 +29514,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 495
+     "rank": 496
     },
     {
      "name": "OrsoBio",
@@ -29515,7 +29573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 496
+     "rank": 497
     },
     {
      "name": "Vedana Therapeutics",
@@ -29574,7 +29632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 497
+     "rank": 498
     },
     {
      "name": "Merck",
@@ -29633,7 +29691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 498
+     "rank": 499
     },
     {
      "name": "SonoThera",
@@ -29692,7 +29750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 499
+     "rank": 500
     },
     {
      "name": "Alpha Biopharma",
@@ -29751,7 +29809,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 500
+     "rank": 501
     },
     {
      "name": "Arrakis",
@@ -29810,7 +29868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 501
+     "rank": 502
     },
     {
      "name": "Athos Therapeutics",
@@ -29869,7 +29927,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 502
+     "rank": 503
     },
     {
      "name": "Auransa",
@@ -29928,7 +29986,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 503
+     "rank": 504
     },
     {
      "name": "Cencora",
@@ -29987,7 +30045,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 504
+     "rank": 505
     },
     {
      "name": "CytomX Therapeutics",
@@ -30046,7 +30104,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 505
+     "rank": 506
     },
     {
      "name": "InventisBio",
@@ -30105,7 +30163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 506
+     "rank": 507
     },
     {
      "name": "Mevo",
@@ -30164,7 +30222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 507
+     "rank": 508
     },
     {
      "name": "Ndata",
@@ -30223,7 +30281,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 508
+     "rank": 509
     },
     {
      "name": "Rubedo Life Sciences",
@@ -30282,7 +30340,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 509
+     "rank": 510
     },
     {
      "name": "Tessera Therapeutics",
@@ -30341,7 +30399,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 510
+     "rank": 511
     },
     {
      "name": "Arzeda",
@@ -30400,7 +30458,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 511
+     "rank": 512
     },
     {
      "name": "Atropos Health",
@@ -30459,7 +30517,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 512
+     "rank": 513
     },
     {
      "name": "Insilico Medicine",
@@ -30518,7 +30576,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 513
+     "rank": 514
     },
     {
      "name": "Isomorphic Labs",
@@ -30577,7 +30635,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 514
+     "rank": 515
     },
     {
      "name": "Nöbetçi Eczane",
@@ -30635,7 +30693,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 515
+     "rank": 516
     },
     {
      "name": "Organon",
@@ -30694,7 +30752,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 516
+     "rank": 517
     },
     {
      "name": "Ankyra Therapeutics",
@@ -30753,7 +30811,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 517
+     "rank": 518
     },
     {
      "name": "BeiGene",
@@ -30812,7 +30870,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 518
+     "rank": 519
     },
     {
      "name": "BioTheryX",
@@ -30871,7 +30929,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 519
+     "rank": 520
     },
     {
      "name": "Mosanna",
@@ -30930,7 +30988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 520
+     "rank": 521
     },
     {
      "name": "TRIANA Biomedicines",
@@ -30989,7 +31047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 521
+     "rank": 522
     },
     {
      "name": "Acelot",
@@ -31048,7 +31106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 522
+     "rank": 523
     },
     {
      "name": "Arrivobioventuresllc",
@@ -31107,7 +31165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 523
+     "rank": 524
     },
     {
      "name": "Exscientia",
@@ -31166,7 +31224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 524
+     "rank": 525
     },
     {
      "name": "Relay Therapeutics",
@@ -31225,7 +31283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 525
+     "rank": 526
     },
     {
      "name": "ArrePath",
@@ -31284,7 +31342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 526
+     "rank": 527
     },
     {
      "name": "BociMed",
@@ -31343,7 +31401,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 527
+     "rank": 528
+    },
+    {
+     "name": "Circumvent Pharmaceuticals",
+     "slug": "circumvent",
+     "description": "Circumvent Pharmaceuticals develops precision medicines targeting neurodegenerative diseases, focusing on rare conditions such as Batten Disease. Founded to accelerate disease-modifying treatments, the company combines advanced scientific research with clinical development to address unmet medical needs in neurology.",
+     "score": 4.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 62.5,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 9.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 529
     },
     {
      "name": "Nouscom",
@@ -31402,7 +31518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 528
+     "rank": 530
     },
     {
      "name": "ABM Therapeutics",
@@ -31461,7 +31577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 529
+     "rank": 531
     },
     {
      "name": "AbTis",
@@ -31520,7 +31636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 530
+     "rank": 532
     },
     {
      "name": "Allorion Therapeutics",
@@ -31579,7 +31695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 531
+     "rank": 533
     },
     {
      "name": "Beijingcimccoldchain",
@@ -31638,7 +31754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 532
+     "rank": 534
     },
     {
      "name": "Chiral Quest",
@@ -31697,7 +31813,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 533
+     "rank": 535
     },
     {
      "name": "Cirius Therapeutics",
@@ -31756,7 +31872,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 534
+     "rank": 536
     },
     {
      "name": "Dvlp Medicines",
@@ -31815,7 +31931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 535
+     "rank": 537
     },
     {
      "name": "MAYD",
@@ -31874,7 +31990,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 536
+     "rank": 538
     },
     {
      "name": "Panacea",
@@ -31933,7 +32049,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 537
+     "rank": 539
     },
     {
      "name": "SpyBiotech",
@@ -31992,7 +32108,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 538
+     "rank": 540
     },
     {
      "name": "Alexion Pharmaceuticals",
@@ -32051,7 +32167,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 539
+     "rank": 541
     },
     {
      "name": "Recursion Pharmaceuticals",
@@ -32110,7 +32226,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 540
+     "rank": 542
     },
     {
      "name": "Scorpion Therapeutics",
@@ -32168,7 +32284,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 541
+     "rank": 543
     },
     {
      "name": "Asymchem",
@@ -32227,7 +32343,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 542
+     "rank": 544
     },
     {
      "name": "BioOrbit",
@@ -32286,7 +32402,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 543
+     "rank": 545
     },
     {
      "name": "Decibel Therapeutics *",
@@ -32345,7 +32461,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 544
+     "rank": 546
     },
     {
      "name": "Kronos Bio *",
@@ -32404,7 +32520,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 545
+     "rank": 547
     },
     {
      "name": "Medir",
@@ -32463,7 +32579,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 546
+     "rank": 548
     },
     {
      "name": "Nurx",
@@ -32522,7 +32638,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 547
+     "rank": 549
     },
     {
      "name": "Olema",
@@ -32581,7 +32697,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 548
+     "rank": 550
     },
     {
      "name": "Orna Therapeutics",
@@ -32640,7 +32756,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 549
+     "rank": 551
     },
     {
      "name": "Quris",
@@ -32699,7 +32815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 550
+     "rank": 552
     },
     {
      "name": "Semnur Pharmaceuticals",
@@ -32758,7 +32874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 551
+     "rank": 553
     },
     {
      "name": "The Pill Club",
@@ -32817,7 +32933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 552
+     "rank": 554
     },
     {
      "name": "Vivace Therapeutics",
@@ -32876,7 +32992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 553
+     "rank": 555
     },
     {
      "name": "Accutar Biotechnology",
@@ -32935,7 +33051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 554
+     "rank": 556
     },
     {
      "name": "AI Therapeutics",
@@ -32994,7 +33110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 555
+     "rank": 557
     },
     {
      "name": "Apoteket",
@@ -33053,7 +33169,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 556
+     "rank": 558
     },
     {
      "name": "Celgene",
@@ -33112,7 +33228,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 557
+     "rank": 559
     },
     {
      "name": "Denali Therapeutics",
@@ -33171,7 +33287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 558
+     "rank": 560
     },
     {
      "name": "General Proximity",
@@ -33230,7 +33346,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 559
+     "rank": 561
     },
     {
      "name": "IMS Health Holdings",
@@ -33288,7 +33404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 560
+     "rank": 562
     },
     {
      "name": "Neuron23",
@@ -33347,7 +33463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 561
+     "rank": 563
     },
     {
      "name": "Novo Nordisk",
@@ -33406,7 +33522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 562
+     "rank": 564
     },
     {
      "name": "Pathios Therapeutics",
@@ -33465,7 +33581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 563
+     "rank": 565
     },
     {
      "name": "Waltz Health",
@@ -33524,7 +33640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 564
+     "rank": 566
     },
     {
      "name": "Acceleron",
@@ -33583,7 +33699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 565
+     "rank": 567
     },
     {
      "name": "Akston Biosciences",
@@ -33642,7 +33758,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 566
+     "rank": 568
     },
     {
      "name": "Alume Biosciences",
@@ -33701,7 +33817,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 567
+     "rank": 569
     },
     {
      "name": "Antiva Biosciences",
@@ -33760,7 +33876,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 568
+     "rank": 570
     },
     {
      "name": "Ark Biopharmaceutical",
@@ -33819,7 +33935,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 569
+     "rank": 571
     },
     {
      "name": "Atara Bio",
@@ -33878,7 +33994,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 570
+     "rank": 572
     },
     {
      "name": "ChronicleBio",
@@ -33937,7 +34053,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 571
+     "rank": 573
     },
     {
      "name": "cn",
@@ -33996,7 +34112,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 572
+     "rank": 574
     },
     {
      "name": "Covance (Fortrea)",
@@ -34055,7 +34171,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 573
+     "rank": 575
     },
     {
      "name": "Cullgen",
@@ -34114,7 +34230,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 574
+     "rank": 576
     },
     {
      "name": "Dizal Pharma",
@@ -34173,7 +34289,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 575
+     "rank": 577
     },
     {
      "name": "Elektrofi",
@@ -34232,7 +34348,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 576
+     "rank": 578
     },
     {
      "name": "Encoded Therapeutics",
@@ -34291,7 +34407,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 577
+     "rank": 579
     },
     {
      "name": "Forty Seven *",
@@ -34350,7 +34466,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 578
+     "rank": 580
     },
     {
      "name": "Gate Bioscience",
@@ -34409,7 +34525,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 579
+     "rank": 581
     },
     {
      "name": "Genesis Therapeutics",
@@ -34468,7 +34584,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 580
+     "rank": 582
     },
     {
      "name": "Innovent",
@@ -34527,7 +34643,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 581
+     "rank": 583
     },
     {
      "name": "Iolyx Therapeutics",
@@ -34586,7 +34702,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 582
+     "rank": 584
     },
     {
      "name": "Jacobio Pharma",
@@ -34645,7 +34761,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 583
+     "rank": 585
     },
     {
      "name": "Loyalfordogs",
@@ -34704,7 +34820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 584
+     "rank": 586
     },
     {
      "name": "Mendra",
@@ -34763,7 +34879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 585
+     "rank": 587
     },
     {
      "name": "Monte Rosa Therapeutics *",
@@ -34822,7 +34938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 586
+     "rank": 588
     },
     {
      "name": "Novotech",
@@ -34881,7 +34997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 587
+     "rank": 589
     },
     {
      "name": "OMass Therapeutics",
@@ -34940,7 +35056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 588
+     "rank": 590
     },
     {
      "name": "oricell",
@@ -34999,7 +35115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 589
+     "rank": 591
     },
     {
      "name": "Ouro Medicines",
@@ -35058,7 +35174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 590
+     "rank": 592
     },
     {
      "name": "Pharmazz",
@@ -35117,7 +35233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 591
+     "rank": 593
     },
     {
      "name": "PillPack",
@@ -35176,7 +35292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 592
+     "rank": 594
     },
     {
      "name": "RAPT Therapeutics",
@@ -35235,7 +35351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 593
+     "rank": 595
     },
     {
      "name": "Resilience",
@@ -35294,7 +35410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 594
+     "rank": 596
     },
     {
      "name": "Sayre Therapeutics",
@@ -35353,7 +35469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 595
+     "rank": 597
     },
     {
      "name": "Shasqi",
@@ -35412,7 +35528,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 596
+     "rank": 598
     },
     {
      "name": "Tizona Therapeutics",
@@ -35471,7 +35587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 597
+     "rank": 599
     },
     {
      "name": "Trishula Therapeutics",
@@ -35530,7 +35646,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 598
+     "rank": 600
     },
     {
      "name": "Unnatural Products",
@@ -35589,7 +35705,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 599
+     "rank": 601
     },
     {
      "name": "Virtuoso Therapeutics",
@@ -35648,7 +35764,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 600
+     "rank": 602
     },
     {
      "name": "Zenasbio",
@@ -35707,7 +35823,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 601
+     "rank": 603
     },
     {
      "name": "AbCellera",
@@ -35766,7 +35882,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 602
+     "rank": 604
     },
     {
      "name": "Aneira Pharma",
@@ -35825,7 +35941,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 603
+     "rank": 605
     },
     {
      "name": "Apotea",
@@ -35884,7 +36000,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 604
+     "rank": 606
     },
     {
      "name": "Be Biopharma",
@@ -35942,7 +36058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 605
+     "rank": 607
     },
     {
      "name": "CatalYm",
@@ -36001,7 +36117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 606
+     "rank": 608
     },
     {
      "name": "Elion Therapeutics",
@@ -36059,7 +36175,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 607
+     "rank": 609
     },
     {
      "name": "Tearclear",
@@ -36118,7 +36234,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 608
+     "rank": 610
     },
     {
      "name": "Cerexa",
@@ -36167,7 +36283,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 609
+     "rank": 611
     },
     {
      "name": "Labrys Biologics",
@@ -36216,7 +36332,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 610
+     "rank": 612
     },
     {
      "name": "Plantner",
@@ -36275,7 +36391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 611
+     "rank": 613
     },
     {
      "name": "Accro Bioscience",
@@ -36334,7 +36450,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 612
+     "rank": 614
     },
     {
      "name": "Allergan",
@@ -36393,7 +36509,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 613
+     "rank": 615
     },
     {
      "name": "Aviceda Therapeutics",
@@ -36452,7 +36568,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 614
+     "rank": 616
     },
     {
      "name": "Botanical Solution",
@@ -36511,7 +36627,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 615
+     "rank": 617
     },
     {
      "name": "CTRL Therapeutics",
@@ -36570,7 +36686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 616
+     "rank": 618
     },
     {
      "name": "Eli Lilly",
@@ -36629,7 +36745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 617
+     "rank": 619
     },
     {
      "name": "Elixiron Immunotherapeutics",
@@ -36688,7 +36804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 618
+     "rank": 620
     },
     {
      "name": "Kinaset Therapeutics",
@@ -36747,7 +36863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 619
+     "rank": 621
     },
     {
      "name": "Mozart Therapeutics",
@@ -36806,7 +36922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 620
+     "rank": 622
     },
     {
      "name": "Mynvax",
@@ -36865,7 +36981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 621
+     "rank": 623
     },
     {
      "name": "PineTree Therapeutics",
@@ -36924,7 +37040,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 622
+     "rank": 624
     },
     {
      "name": "Publix Super Markets",
@@ -36983,7 +37099,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 623
+     "rank": 625
     },
     {
      "name": "SCIWIND",
@@ -37042,7 +37158,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 624
+     "rank": 626
     },
     {
      "name": "SURGE Therapeutics",
@@ -37101,7 +37217,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 625
+     "rank": 627
     },
     {
      "name": "Ångström AI",
@@ -37159,7 +37275,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 626
+     "rank": 628
     },
     {
      "name": "Aiolos Bio",
@@ -37218,7 +37334,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 627
+     "rank": 629
     },
     {
      "name": "Mesoblast",
@@ -37277,7 +37393,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 628
+     "rank": 630
     },
     {
      "name": "Quanta Therapeutics",
@@ -37336,7 +37452,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 629
+     "rank": 631
     },
     {
      "name": "aceatherapeutics",
@@ -37395,7 +37511,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 630
+     "rank": 632
     },
     {
      "name": "Acesion Pharma",
@@ -37454,7 +37570,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 631
+     "rank": 633
     },
     {
      "name": "Adcentrx Therapeutics",
@@ -37513,7 +37629,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 632
+     "rank": 634
     },
     {
      "name": "Ai Vivo",
@@ -37572,7 +37688,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 633
+     "rank": 635
     },
     {
      "name": "Allena Pharmaceuticals",
@@ -37630,7 +37746,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 634
+     "rank": 636
     },
     {
      "name": "AMPLY Discovery",
@@ -37689,7 +37805,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 635
+     "rank": 637
     },
     {
      "name": "Aria Pharmaceuticals",
@@ -37748,7 +37864,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 636
+     "rank": 638
     },
     {
      "name": "Arsanis *",
@@ -37806,7 +37922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 637
+     "rank": 639
     },
     {
      "name": "Babylon Bio",
@@ -37865,7 +37981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 638
+     "rank": 640
     },
     {
      "name": "Bestcomm",
@@ -37923,7 +38039,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 639
+     "rank": 641
     },
     {
      "name": "Bipar Sciences",
@@ -37981,7 +38097,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 640
+     "rank": 642
     },
     {
      "name": "BlackThorn Therapeutics *",
@@ -38040,7 +38156,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 641
+     "rank": 643
     },
     {
      "name": "Cabinet Health",
@@ -38099,7 +38215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 642
+     "rank": 644
     },
     {
      "name": "Centreherbs (Beijing Shengtaier Biotechnology)",
@@ -38158,7 +38274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 643
+     "rank": 645
     },
     {
      "name": "Chimerix",
@@ -38217,7 +38333,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 644
+     "rank": 646
     },
     {
      "name": "Diplomat Pharmacy",
@@ -38276,7 +38392,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 645
+     "rank": 647
     },
     {
      "name": "Endo International",
@@ -38335,7 +38451,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 646
+     "rank": 648
     },
     {
      "name": "Envisia",
@@ -38393,7 +38509,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 647
+     "rank": 649
     },
     {
      "name": "Eon Laboratories",
@@ -38452,7 +38568,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 648
+     "rank": 650
     },
     {
      "name": "Epiodyne",
@@ -38511,7 +38627,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 649
+     "rank": 651
     },
     {
      "name": "Epizyme",
@@ -38569,7 +38685,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 650
+     "rank": 652
     },
     {
      "name": "Exo Therapeutics",
@@ -38628,7 +38744,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 651
+     "rank": 653
     },
     {
      "name": "Gan & Lee Pharmaceuticals",
@@ -38687,7 +38803,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 652
+     "rank": 654
     },
     {
      "name": "i-Incubator Healthcare",
@@ -38745,7 +38861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 653
+     "rank": 655
     },
     {
      "name": "IDEC Pharmaceuticals",
@@ -38803,7 +38919,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 654
+     "rank": 656
     },
     {
      "name": "immune-path",
@@ -38862,7 +38978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 655
+     "rank": 657
     },
     {
      "name": "Immunos Therapeutics",
@@ -38921,7 +39037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 656
+     "rank": 658
     },
     {
      "name": "jfkbio",
@@ -38980,7 +39096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 657
+     "rank": 659
     },
     {
      "name": "kechowpharma",
@@ -39039,7 +39155,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 658
+     "rank": 660
     },
     {
      "name": "Kelun-Biotech",
@@ -39098,7 +39214,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 659
+     "rank": 661
     },
     {
      "name": "Kenvue",
@@ -39157,7 +39273,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 660
+     "rank": 662
     },
     {
      "name": "LongBio Pharma",
@@ -39216,7 +39332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 661
+     "rank": 663
     },
     {
      "name": "Lonza",
@@ -39275,7 +39391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 662
+     "rank": 664
     },
     {
      "name": "Marinus Pharmaceuticals",
@@ -39333,7 +39449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 663
+     "rank": 665
     },
     {
      "name": "Matrix Pharmaceutical",
@@ -39391,7 +39507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 664
+     "rank": 666
     },
     {
      "name": "Maxion Therapeutics",
@@ -39450,7 +39566,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 665
+     "rank": 667
     },
     {
      "name": "Metsera *",
@@ -39508,7 +39624,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 666
+     "rank": 668
     },
     {
      "name": "Millennium Pharma",
@@ -39566,7 +39682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 667
+     "rank": 669
     },
     {
      "name": "Millennium Pharmaceuticals",
@@ -39624,7 +39740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 668
+     "rank": 670
     },
     {
      "name": "Minghui Pharmaceutical",
@@ -39682,7 +39798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 669
+     "rank": 671
     },
     {
      "name": "Minova Pharma",
@@ -39741,7 +39857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 670
+     "rank": 672
     },
     {
      "name": "MWI Veterinary Supply",
@@ -39800,7 +39916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 671
+     "rank": 673
     },
     {
      "name": "Nested Therapeutics",
@@ -39859,7 +39975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 672
+     "rank": 674
     },
     {
      "name": "Neumora",
@@ -39918,7 +40034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 673
+     "rank": 675
     },
     {
      "name": "Nilo Therapeutics",
@@ -39977,7 +40093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 674
+     "rank": 676
     },
     {
      "name": "Nimbus Therapeutics",
@@ -40036,7 +40152,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 675
+     "rank": 677
     },
     {
      "name": "Normunity",
@@ -40095,7 +40211,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 676
+     "rank": 678
     },
     {
      "name": "novamab",
@@ -40154,7 +40270,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 677
+     "rank": 679
     },
     {
      "name": "Novast Laboratories",
@@ -40213,7 +40329,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 678
+     "rank": 680
     },
     {
      "name": "Novome",
@@ -40271,7 +40387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 679
+     "rank": 681
     },
     {
      "name": "Orapharma",
@@ -40330,7 +40446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 680
+     "rank": 682
     },
     {
      "name": "Orbital Therapeutics",
@@ -40389,7 +40505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 681
+     "rank": 683
     },
     {
      "name": "Peninsula Pharmaceuticals",
@@ -40447,7 +40563,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 682
+     "rank": 684
     },
     {
      "name": "Pliant Therapeutics",
@@ -40506,7 +40622,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 683
+     "rank": 685
     },
     {
      "name": "Pozen",
@@ -40564,7 +40680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 684
+     "rank": 686
     },
     {
      "name": "Ricerca Biosciences",
@@ -40622,7 +40738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 685
+     "rank": 687
     },
     {
      "name": "Ritivel",
@@ -40681,7 +40797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 686
+     "rank": 688
     },
     {
      "name": "Rodin Therapeutics *",
@@ -40740,7 +40856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 687
+     "rank": 689
     },
     {
      "name": "Shanghai Desano Pharmaceutical Group",
@@ -40799,7 +40915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 688
+     "rank": 690
     },
     {
      "name": "Silicon Therapeutics",
@@ -40857,7 +40973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 689
+     "rank": 691
     },
     {
      "name": "Sinotau",
@@ -40916,7 +41032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 690
+     "rank": 692
     },
     {
      "name": "Sirtris Pharmaceuticals",
@@ -40974,7 +41090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 691
+     "rank": 693
     },
     {
      "name": "Soufflé Therapeutics",
@@ -41033,7 +41149,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 692
+     "rank": 694
     },
     {
      "name": "Sunshine Lake Pharma",
@@ -41092,7 +41208,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 693
+     "rank": 695
     },
     {
      "name": "Syremis Therapeutics",
@@ -41151,7 +41267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 694
+     "rank": 696
     },
     {
      "name": "Taysha Gene Therapies *",
@@ -41210,7 +41326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 695
+     "rank": 697
     },
     {
      "name": "Teligene",
@@ -41269,7 +41385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 696
+     "rank": 698
     },
     {
      "name": "ThirtyFiveBio",
@@ -41328,7 +41444,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 697
+     "rank": 699
     },
     {
      "name": "Tokaido Health",
@@ -41387,7 +41503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 698
+     "rank": 700
     },
     {
      "name": "tripod-glp",
@@ -41446,7 +41562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 699
+     "rank": 701
     },
     {
      "name": "Verastem",
@@ -41505,7 +41621,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 700
+     "rank": 702
     },
     {
      "name": "Verve Therapeutics",
@@ -41564,7 +41680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 701
+     "rank": 703
     },
     {
      "name": "Vicinitas Therapeutics",
@@ -41623,7 +41739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 702
+     "rank": 704
     },
     {
      "name": "Vincentage",
@@ -41681,7 +41797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 703
+     "rank": 705
     },
     {
      "name": "Visterra",
@@ -41740,7 +41856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 704
+     "rank": 706
     },
     {
      "name": "Arkuda Therapeutics",
@@ -41799,7 +41915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 705
+     "rank": 707
     },
     {
      "name": "Entact Bio",
@@ -41858,7 +41974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 706
+     "rank": 708
     },
     {
      "name": "Icahn Enterprises",
@@ -41916,7 +42032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 707
+     "rank": 709
     },
     {
      "name": "Omnicare",
@@ -41975,7 +42091,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 708
+     "rank": 710
     },
     {
      "name": "yuanxinjituan",
@@ -42034,7 +42150,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 709
+     "rank": 711
     },
     {
      "name": "Costco Wholesale",
@@ -42093,7 +42209,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 710
+     "rank": 712
     },
     {
      "name": "1200 Pharma",
@@ -42151,7 +42267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 711
+     "rank": 713
     },
     {
      "name": "Abdera Therapeutics",
@@ -42209,7 +42325,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 712
+     "rank": 714
     },
     {
      "name": "ACELYRIN",
@@ -42268,7 +42384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 713
+     "rank": 715
     },
     {
      "name": "Actavis",
@@ -42327,7 +42443,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 714
+     "rank": 716
     },
     {
      "name": "ADEL, Inc.",
@@ -42386,7 +42502,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 715
+     "rank": 717
     },
     {
      "name": "AheadGene",
@@ -42445,7 +42561,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 716
+     "rank": 718
     },
     {
      "name": "ARS Pharmaceuticals",
@@ -42504,7 +42620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 717
+     "rank": 719
     },
     {
      "name": "Arthrosi Therapeutics",
@@ -42563,7 +42679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 718
+     "rank": 720
     },
     {
      "name": "Arthurpharmaceuticals",
@@ -42622,7 +42738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 719
+     "rank": 721
     },
     {
      "name": "Atombiosciencepharmaceutical",
@@ -42681,7 +42797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 720
+     "rank": 722
     },
     {
      "name": "Bambusa Therapeutics",
@@ -42740,7 +42856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 721
+     "rank": 723
     },
     {
      "name": "Beimeipharmaceutical",
@@ -42799,7 +42915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 722
+     "rank": 724
     },
     {
      "name": "Bexionpharmaceuticals",
@@ -42858,7 +42974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 723
+     "rank": 725
     },
     {
      "name": "Biothea Pharmaceuticals",
@@ -42917,7 +43033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 724
+     "rank": 726
     },
     {
      "name": "Bostaldrugdelivery",
@@ -42976,7 +43092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 725
+     "rank": 727
     },
     {
      "name": "Boyuan Pharm",
@@ -43035,7 +43151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 726
+     "rank": 728
     },
     {
      "name": "Burningpointmedical",
@@ -43094,7 +43210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 727
+     "rank": 729
     },
     {
      "name": "Capstan Therapeutics",
@@ -43153,7 +43269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 728
+     "rank": 730
     },
     {
      "name": "Cascadeec3e",
@@ -43212,7 +43328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 729
+     "rank": 731
     },
     {
      "name": "Concentric Analgesics",
@@ -43271,7 +43387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 730
+     "rank": 732
     },
     {
      "name": "Enkang Pharmaceutical Technology",
@@ -43329,7 +43445,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 731
+     "rank": 733
     },
     {
      "name": "ESP Pharma",
@@ -43387,7 +43503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 732
+     "rank": 734
     },
     {
      "name": "Fable Therapeutics",
@@ -43446,7 +43562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 733
+     "rank": 735
     },
     {
      "name": "Good Manufacturing Practices",
@@ -43505,7 +43621,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 734
+     "rank": 736
     },
     {
      "name": "Harmonicarepharmaceuticals",
@@ -43564,7 +43680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 735
+     "rank": 737
     },
     {
      "name": "Janssen Pharmaceuticals",
@@ -43623,7 +43739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 736
+     "rank": 738
     },
     {
      "name": "Kangpubiopharma",
@@ -43682,7 +43798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 737
+     "rank": 739
     },
     {
      "name": "Mirum Pharmaceuticals",
@@ -43740,7 +43856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 738
+     "rank": 740
     },
     {
      "name": "Myrtelle",
@@ -43799,7 +43915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 739
+     "rank": 741
     },
     {
      "name": "Novira Therapeutics",
@@ -43857,7 +43973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 740
+     "rank": 742
     },
     {
      "name": "SCG Cell Therapy",
@@ -43916,7 +44032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 741
+     "rank": 743
     },
     {
      "name": "Selkirk Pharma",
@@ -43974,7 +44090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 742
+     "rank": 744
     },
     {
      "name": "sinocelltech",
@@ -44033,7 +44149,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 743
+     "rank": 745
     },
     {
      "name": "TRACON Pharmaceuticals",
@@ -44092,7 +44208,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 744
+     "rank": 746
     },
     {
      "name": "Vascular Therapies",
@@ -44150,7 +44266,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 745
+     "rank": 747
     },
     {
      "name": "Vita Therapeutics",
@@ -44208,7 +44324,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 746
+     "rank": 748
     },
     {
      "name": "Zurex Pharma",
@@ -44266,7 +44382,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 747
+     "rank": 749
     },
     {
      "name": "南京朗博特动物药业有限公司",
@@ -44324,7 +44440,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 748
+     "rank": 750
     },
     {
      "name": "Angshismart",
@@ -44383,7 +44499,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 749
+     "rank": 751
     },
     {
      "name": "ARMO BioSciences *",
@@ -44432,7 +44548,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 750
+     "rank": 752
     },
     {
      "name": "Beihaibiotech",
@@ -44491,7 +44607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 751
+     "rank": 753
     },
     {
      "name": "Calixa Therapeutics",
@@ -44540,7 +44656,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 752
+     "rank": 754
     },
     {
      "name": "Changsenpharmaceutical",
@@ -44599,7 +44715,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 753
+     "rank": 755
     },
     {
      "name": "Civitas Therapeutics",
@@ -44648,7 +44764,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 754
+     "rank": 756
     },
     {
      "name": "Dermira",
@@ -44697,7 +44813,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 755
+     "rank": 757
     },
     {
      "name": "FerGene",
@@ -44755,7 +44871,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 756
+     "rank": 758
     },
     {
      "name": "Flexus Biosciences",
@@ -44804,7 +44920,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 757
+     "rank": 759
     },
     {
      "name": "Halda Therapeutics",
@@ -44853,7 +44969,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 758
+     "rank": 760
     },
     {
      "name": "Lynkpharmaceuticals",
@@ -44912,7 +45028,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 759
+     "rank": 761
     },
     {
      "name": "Oration *",
@@ -44961,7 +45077,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 760
+     "rank": 762
     },
     {
      "name": "Teneobio",
@@ -45010,7 +45126,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 761
+     "rank": 763
     },
     {
      "name": "Abinitio Bio",
@@ -45069,7 +45185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 762
+     "rank": 764
     },
     {
      "name": "colandpharma",
@@ -45127,7 +45243,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 763
+     "rank": 765
     },
     {
      "name": "Hospira",
@@ -45185,7 +45301,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 764
+     "rank": 766
     },
     {
      "name": "AIOS",
@@ -45244,7 +45360,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 765
+     "rank": 767
     },
     {
      "name": "Dechert",
@@ -45303,7 +45419,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 766
+     "rank": 768
     },
     {
      "name": "Inventerapharmaceuticals",
@@ -45361,7 +45477,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 767
+     "rank": 769
     },
     {
      "name": "Joyopharma",
@@ -45420,7 +45536,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 768
+     "rank": 770
     },
     {
      "name": "Salix",
@@ -45479,7 +45595,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 769
+     "rank": 771
+    },
+    {
+     "name": "Chemist Direct",
+     "slug": "chemist-direct",
+     "description": "Chemist Direct is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by atomico) and added to the network as a stub for full-pipeline profiling.",
+     "score": 1.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 35.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 772
     },
     {
      "name": "Henry Schein",
@@ -45538,7 +45712,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 770
+     "rank": 773
     },
     {
      "name": "Moderna",
@@ -45597,7 +45771,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 771
+     "rank": 774
     },
     {
      "name": "Pfizer",
@@ -45655,7 +45829,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 772
+     "rank": 775
     },
     {
      "name": "Gexval",
@@ -45714,7 +45888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 773
+     "rank": 776
     },
     {
      "name": "Incyte",
@@ -45773,7 +45947,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 774
+     "rank": 777
     },
     {
      "name": "Acureon Pharmaceuticals",
@@ -45831,7 +46005,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 775
+     "rank": 778
     },
     {
      "name": "Areteia Therapeutics",
@@ -45890,7 +46064,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 776
+     "rank": 779
     },
     {
      "name": "Cell Pathways",
@@ -45949,7 +46123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 777
+     "rank": 780
     },
     {
      "name": "Combinatorx",
@@ -46008,7 +46182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 778
+     "rank": 781
     },
     {
      "name": "Durata Therapeutics",
@@ -46066,7 +46240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 779
+     "rank": 782
     },
     {
      "name": "EQRx",
@@ -46124,7 +46298,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 780
+     "rank": 783
     },
     {
      "name": "Evelo Biosciences *",
@@ -46183,7 +46357,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 781
+     "rank": 784
     },
     {
      "name": "Faraday Pharmaceuticals",
@@ -46242,7 +46416,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 782
+     "rank": 785
     },
     {
      "name": "Intarcia Therapeutics",
@@ -46300,7 +46474,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 783
+     "rank": 786
     },
     {
      "name": "Iterum Therapeutics",
@@ -46359,7 +46533,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 784
+     "rank": 787
     },
     {
      "name": "Legit Patents",
@@ -46417,7 +46591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 785
+     "rank": 788
     },
     {
      "name": "Medly Pharmacy",
@@ -46476,7 +46650,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 786
+     "rank": 789
     },
     {
      "name": "Metacrine",
@@ -46535,7 +46709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 787
+     "rank": 790
     },
     {
      "name": "NowRx",
@@ -46594,7 +46768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 788
+     "rank": 791
     },
     {
      "name": "Pardes Bio",
@@ -46652,7 +46826,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 789
+     "rank": 792
     },
     {
      "name": "PRA Health Sciences",
@@ -46711,7 +46885,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 790
+     "rank": 793
     },
     {
      "name": "Shoreline Biosciences",
@@ -46769,7 +46943,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 791
+     "rank": 794
     },
     {
      "name": "Tobira Therapeutics",
@@ -46827,7 +47001,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 792
+     "rank": 795
     },
     {
      "name": "Vineti",
@@ -46885,7 +47059,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 793
+     "rank": 796
     }
    ]
   }

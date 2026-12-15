@@ -9,6 +9,57 @@
   tags:
   - healthcare
   - health tech
+  - medical
+  - hospitals
+  - health systems
+  - clinics
+  - patient care
+  - nursing
+  - population health
+  - public health
+  - care management
+  - chronic care
+  - radiology
+  - surgery
+  - cardiology
+  - orthopedics
+  - pediatrics
+  - psychiatry
+  - diabetes
+  - fertility
+  - ivf
+  - reproductive health
+  - femtech
+  - medicaid
+  - medicare
+  - medicare advantage
+  - health plans
+  - payers
+  - prior authorization
+  - medical billing
+  - medical coding
+  - revenue cycle
+  - clinical documentation
+  - medical records
+  - clinical decision support
+  - provider directory
+  - care navigation
+  - patient access
+  - rehabilitation
+  - gastroenterology
+  - pregnancy
+  - orthodontics
+  - ultrasound
+  - clinical laboratory
+  - lab testing
+  - in vitro diagnostics
+  - medical technology
+  - health benefits
+  - pharmacy benefits
+  - therapy
+  - clinical
+  - nhs
+  - metabolic health
 - slug: financial-services
   name: Financial Services
   icon: /industries/assets/icons/financial-services.png
@@ -21,6 +72,25 @@
   description: ''
   tags:
   - retail
+  - shopping
+  - grocery
+  - convenience stores
+  - direct to consumer
+  - retail technology
+  - merchandising
+  - home goods
+  - secondhand
+  - coupons
+  - deals
+  - discounts
+  - cashback
+  - price comparison
+  - gifts
+  - flowers
+  - gift cards
+  - quick commerce
+  - mobile commerce
+  - social commerce
 - slug: life-sciences
   name: Life Sciences
   icon: /industries/assets/icons/life-sciences.png
@@ -33,6 +103,36 @@
   description: ''
   tags:
   - energy
+  - electricity
+  - power generation
+  - grid
+  - smart grid
+  - smart meter
+  - smart metering
+  - energy markets
+  - energy data
+  - energy management
+  - energy efficiency
+  - demand response
+  - der
+  - distributed energy resources
+  - virtual power plant
+  - battery storage
+  - hydrogen
+  - nuclear
+  - geothermal
+  - solar energy
+  - photovoltaics
+  - electrification
+  - energy transition
+  - electric utility
+  - green button
+  - energy infrastructure
+  - renewables
+  - oil and gas
+  - natural gas
+  - batteries
+  - battery
 - slug: insurance
   name: Insurance
   icon: /industries/assets/icons/insurance.png
@@ -41,12 +141,42 @@
   - insurance
   - insurtech
   - insurance technology
+  - health insurance
+  - life insurance
+  - property and casualty
+  - auto insurance
+  - home insurance
+  - commercial insurance
+  - cyber insurance
+  - pet insurance
+  - travel insurance
+  - specialty insurance
+  - business insurance
+  - workers compensation
+  - reinsurance
+  - embedded insurance
+  - annuities
+  - policy administration
+  - claims management
+  - acord
+  - mga
+  - claims
 - slug: logistics
   name: Logistics
   icon: /industries/assets/icons/logistics.png
   description: ''
   tags:
   - logistics
+  - shipping
+  - parcel
+  - air cargo
+  - ltl
+  - cold chain
+  - postal
+  - freight
+  - fulfillment
+  - warehousing
+  - 3pl
 - slug: real-estate
   name: Real Estate
   icon: /industries/assets/icons/real-estate.png
@@ -54,6 +184,21 @@
   tags:
   - real-estate
   - proptech
+  - commercial real estate
+  - multifamily
+  - property listings
+  - property data
+  - housing
+  - home buying
+  - idx
+  - reso
+  - reit
+  - tenant screening
+  - conveyancing
+  - land registry
+  - avm
+  - co-working
+  - self storage
 - slug: media
   name: Media
   icon: /industries/assets/icons/media.png
@@ -62,12 +207,25 @@
   - media
   - news
   - broadcasting
+  - television
+  - radio
+  - journalism
+  - digital media
+  - media and entertainment
+  - broadcast
+  - newsletters
+  - media monitoring
 - slug: entertainment
   name: Entertainment
   icon: /industries/assets/icons/entertainment.png
   description: ''
   tags:
   - entertainment
+  - movies
+  - film
+  - anime
+  - comics
+  - media and entertainment
 - slug: transportation
   name: Transportation
   icon: /industries/assets/icons/transportation.png
@@ -75,6 +233,9 @@
   tags:
   - transportation
   - transport
+  - transit
+  - ride hailing
+  - car rental
 - slug: automotive
   name: Automotive
   icon: /industries/assets/icons/automotive.png
@@ -86,12 +247,22 @@
   - vehicles
   - vehicle
   - auto
+  - used cars
+  - dealership
+  - vehicle data
+  - connected vehicles
+  - adas
 - slug: defense
   name: Defense
   icon: /industries/assets/icons/defense.png
   description: ''
   tags:
   - defense
+  - defence
+  - military
+  - defense technology
+  - aerospace and defense
+  - counter-uas
 - slug: construction
   name: Construction
   icon: /industries/assets/icons/construction.png
@@ -100,6 +271,15 @@
   - construction
   - construction technology
   - contech
+  - bim
+  - aec
+  - building materials
+  - building products
+  - estimating
+  - civil engineering
+  - prefabrication
+  - roofing
+  - homebuilding
 - slug: hospitality
   name: Hospitality
   icon: /industries/assets/icons/hospitality.png
@@ -113,6 +293,9 @@
   tags:
   - aerospace
   - aviation
+  - aerospace and defense
+  - propulsion
+  - evtol
 - slug: enterprise-software
   name: Enterprise Software
   icon: /industries/assets/icons/enterprise-software.png
@@ -128,18 +311,44 @@
   - agtech
   - agriculture technology
   - farming
+  - precision agriculture
+  - farm management
+  - livestock
+  - aquaculture
+  - irrigation
+  - crop protection
+  - dairy
 - slug: utilities
   name: Utilities
   icon: /industries/assets/icons/utilities.png
   description: ''
   tags:
   - utilities
+  - water
+  - water treatment
+  - water management
+  - electric utility
+  - utility
+  - smart meter
+  - smart metering
+  - green button
 - slug: sports
   name: Sports
   icon: /industries/assets/icons/sports.png
   description: ''
   tags:
   - sports
+  - sports data
+  - live scores
+  - fantasy sports
+  - soccer
+  - basketball
+  - cricket
+  - tennis
+  - golf
+  - cycling
+  - sports technology
+  - fan engagement
 - slug: industrial
   name: Industrial
   icon: /industries/assets/icons/industrial.png
@@ -150,12 +359,27 @@
   - industrial automation
   - industrial iot
   - factory automation
+  - advanced manufacturing
+  - mes
+  - plm
+  - cnc machining
+  - industrial equipment
+  - heavy equipment
+  - contract manufacturing
+  - mro
+  - predictive maintenance
+  - steel
+  - machine vision
+  - industrial ai
 - slug: food-delivery
   name: Food Delivery
   icon: /industries/assets/icons/food-delivery.png
   description: ''
   tags:
   - food delivery
+  - meal delivery
+  - grocery delivery
+  - quick commerce
 - slug: technology
   name: Technology
   icon: /industries/assets/icons/technology.png
@@ -177,6 +401,10 @@
   description: ''
   tags:
   - mining
+  - critical minerals
+  - lithium
+  - battery materials
+  - natural resources
 - slug: professional-services
   name: Professional Services
   icon: /industries/assets/icons/professional-services.png
@@ -184,12 +412,18 @@
   tags:
   - professional services
   - consulting
+  - digital agency
+  - outsourcing
+  - it services
+  - consultancy
+  - custom software
 - slug: maritime
   name: Maritime
   icon: /industries/assets/icons/maritime.png
   description: ''
   tags:
   - maritime
+  - marine
 - slug: food-service
   name: Food Service
   icon: /industries/assets/icons/food-service.png
@@ -198,18 +432,28 @@
   - food service
   - restaurant
   - restaurants
+  - restaurant technology
+  - quick service restaurant
+  - online ordering
+  - catering
+  - cloud kitchen
 - slug: pet-care
   name: Pet Care
   icon: /industries/assets/icons/pet-care.png
   description: ''
   tags:
   - pet care
+  - pets
+  - animal health
+  - pet insurance
 - slug: waste-management
   name: Waste Management
   icon: /industries/assets/icons/waste-management.png
   description: ''
   tags:
   - waste management
+  - recycling
+  - waste
 - slug: rail
   name: Rail
   icon: /industries/assets/icons/rail.png
@@ -225,12 +469,15 @@
   description: ''
   tags:
   - cannabis
+  - hemp
 - slug: travel-technology
   name: Travel Technology
   icon: /industries/assets/icons/travel-technology.png
   description: ''
   tags:
   - travel technology
+  - channel manager
+  - booking engine
   include:
   - akia
   - amenitiz
@@ -275,24 +522,34 @@
   description: ''
   tags:
   - video streaming
+  - ott
+  - svod
+  - video on demand
 - slug: environmental-services
   name: Environmental Services
   icon: /industries/assets/icons/environmental-services.png
   description: ''
   tags:
   - environmental services
+  - environmental monitoring
+  - water treatment
+  - food waste
 - slug: cloud-data-platform
   name: Cloud Data Platform
   icon: /industries/assets/icons/cloud-data-platform.png
   description: ''
   tags:
   - cloud data platform
+  - data warehouse
+  - lakehouse
 - slug: cruise-lines
   name: Cruise Lines
   icon: /industries/assets/icons/cruise-lines.png
   description: ''
   tags:
   - cruise lines
+  - cruise
+  - cruises
 - slug: artificial-intelligence
   name: Artificial Intelligence
   icon: smart_toy
@@ -337,6 +594,31 @@
   - chatbots
   - code generation
   - data science
+  - voice agents
+  - llmops
+  - llm observability
+  - llm gateway
+  - ai gateway
+  - model routing
+  - fine-tuning
+  - model training
+  - data labeling
+  - data annotation
+  - training data
+  - prompt engineering
+  - prompt management
+  - ai video
+  - voice cloning
+  - speech-to-text
+  - transcription
+  - sentiment analysis
+  - image recognition
+  - ai safety
+  - llm security
+  - llm evaluation
+  - ai research
+  - autonomous agents
+  - multi-agent
 - slug: developer-tools
   name: Developer Tools & DevOps
   icon: terminal
@@ -379,6 +661,44 @@
   - repository
   - distributed systems
   - multi-cloud
+  - continuous integration
+  - continuous delivery
+  - gitops
+  - terraform
+  - feature flags
+  - code review
+  - static analysis
+  - code quality
+  - error tracking
+  - apm
+  - application performance monitoring
+  - distributed tracing
+  - tracing
+  - log management
+  - logging
+  - uptime
+  - sre
+  - platform engineering
+  - developer portal
+  - api documentation
+  - sdk generation
+  - mocking
+  - ide
+  - test automation
+  - load testing
+  - performance testing
+  - mobile testing
+  - api monitoring
+  - ai coding agents
+  - coding agents
+  - backend-as-a-service
+  - container orchestration
+  - service mesh
+  - ebpf
+  - package management
+  - compilers
+  - webassembly
+  - developer productivity
 - slug: data-analytics
   name: Data & Analytics
   icon: insights
@@ -416,6 +736,21 @@
   - knowledge graph
   - web scraping
   - statistics
+  - product analytics
+  - web analytics
+  - embedded analytics
+  - real-time analytics
+  - data lake
+  - lakehouse
+  - data observability
+  - data lineage
+  - data discovery
+  - semantic layer
+  - change data capture
+  - elt
+  - olap
+  - stream processing
+  - data marketplace
 - slug: cybersecurity
   name: Cybersecurity & Identity
   icon: security
@@ -455,6 +790,56 @@
   - kyc
   - kyb
   - aml
+  - email security
+  - penetration testing
+  - red teaming
+  - offensive security
+  - attack surface management
+  - exposure management
+  - vulnerability scanning
+  - privileged access management
+  - identity security
+  - identity governance
+  - mfa
+  - multi-factor authentication
+  - passkeys
+  - passwordless
+  - secrets management
+  - key management
+  - pki
+  - firewall
+  - waf
+  - web application firewall
+  - sase
+  - xdr
+  - endpoint detection and response
+  - soar
+  - managed detection and response
+  - data loss prevention
+  - dspm
+  - container security
+  - runtime security
+  - saas security
+  - supply chain security
+  - software supply chain
+  - sbom
+  - software composition analysis
+  - sast
+  - dast
+  - osint
+  - phishing
+  - anti-phishing
+  - ransomware
+  - anti malware
+  - bot detection
+  - account takeover
+  - deepfake detection
+  - dmarc
+  - ot security
+  - digital identity
+  - verifiable credentials
+  - document verification
+  - trust and safety
 - slug: digital-health
   name: Digital Health & Telehealth
   icon: monitor_heart
@@ -495,6 +880,14 @@
   - dental
   - veterinary
   - nutrition
+  - smart on fhir
+  - openehr
+  - dicom
+  - e-prescribing
+  - digital therapeutics
+  - clinical ai
+  - medication management
+  - point of care
 - slug: blockchain-crypto
   name: Blockchain, Crypto & Web3
   icon: currency_bitcoin
@@ -539,6 +932,18 @@
   - national security
   - census
   - smart city
+  - national government
+  - municipal government
+  - government agency
+  - law enforcement
+  - elections
+  - civic tech
+  - smart cities
+  - public records
+  - regulator
+  - land registry
+  - emergency response
+  - urban planning
 - slug: creator-economy
   name: Music, Audio & Creator Economy
   icon: graphic_eq
@@ -558,6 +963,13 @@
   - live streaming
   - broadcasting
   - photography
+  - creator tools
+  - user generated content
+  - ugc
+  - link-in-bio
+  - audiobooks
+  - music production
+  - artists
 - slug: investing
   name: Investing & Venture Capital
   renamed_from:
@@ -584,6 +996,31 @@
   - hedge fund
   - family office
   - crowdfunding
+  - stock market
+  - etfs
+  - mutual funds
+  - fixed income
+  - futures
+  - alternative investments
+  - alternative assets
+  - private markets
+  - private credit
+  - robo-advisor
+  - wealthtech
+  - financial advisors
+  - pensions
+  - retirement
+  - investment research
+  - investment banking
+  - mergers and acquisitions
+  - cap table
+  - pre-ipo
+  - securities
+  - algorithmic trading
+  - backtesting
+  - fund administration
+  - investment platform
+  - hedge funds
 - slug: telecommunications
   name: Telecommunications & Connectivity
   icon: cell_tower
@@ -612,6 +1049,23 @@
   - satellite communications
   - dns
   - cdn
+  - voip
+  - unified communications
+  - sip
+  - mobile network operator
+  - esim
+  - camara
+  - open gateway
+  - fiber
+  - optical networking
+  - internet service provider
+  - sd-wan
+  - wi-fi
+  - mobile data
+  - rcs
+  - bss
+  - ccaas
+  - fiber optics
 - slug: education
   name: Education & EdTech
   icon: school
@@ -638,6 +1092,23 @@
   - coaching
   - curriculum
   - credentials
+  - online courses
+  - courses
+  - course catalog
+  - language learning
+  - tutoring
+  - test preparation
+  - schools
+  - stem
+  - lti
+  - corporate training
+  - learning and development
+  - professional development
+  - public research university
+  - private research university
+  - technical university
+  - russell group
+  - learning platform
 - slug: legal-compliance
   name: Legal & Compliance Tech
   icon: gavel
@@ -659,6 +1130,25 @@
   - intellectual property
   - patents
   - litigation
+  - law firms
+  - legal services
+  - legal research
+  - legal ai
+  - contract lifecycle management
+  - ediscovery
+  - trademarks
+  - grc
+  - governance risk and compliance
+  - regulatory compliance
+  - regulatory reporting
+  - sanctions screening
+  - financial crime
+  - transaction monitoring
+  - third-party risk management
+  - consent management
+  - estate planning
+  - immigration
+  - conveyancing
 - slug: supply-chain
   name: Supply Chain & Procurement
   icon: inventory_2
@@ -904,6 +1394,51 @@
   - sales enablement
   - sales intelligence
   - growth
+  - digital marketing
+  - programmatic advertising
+  - affiliate marketing
+  - retail media
+  - performance marketing
+  - content marketing
+  - account based marketing
+  - marketing technology
+  - marketing analytics
+  - marketing intelligence
+  - media buying
+  - digital advertising
+  - video advertising
+  - mobile advertising
+  - ctv
+  - supply side platform
+  - openrtb
+  - ppc
+  - google ads
+  - keyword research
+  - backlinks
+  - aso
+  - generative engine optimization
+  - answer engine optimization
+  - ai visibility
+  - social listening
+  - brand monitoring
+  - reputation management
+  - direct mail
+  - digital out of home
+  - audience targeting
+  - intent data
+  - lead management
+  - leads
+  - lead capture
+  - prospecting
+  - outbound
+  - outreach
+  - sales engagement
+  - promotions
+  - landing pages
+  - conversion optimization
+  - coupons
+  - cashback
+  - social media management
 - slug: semiconductors-hardware
   name: Semiconductors & Hardware
   icon: memory
@@ -919,6 +1454,12 @@
   - consumer electronics
   - electronics
   - materials science
+  - chip design
+  - eda
+  - fpga
+  - silicon
+  - silicon photonics
+  - photonics
   exclude:
   - ace-hardware
   - also
@@ -987,6 +1528,13 @@
   - climate data
   - earth observation
   - remote sensing
+  - carbon removal
+  - carbon credits
+  - carbon markets
+  - carbon capture
+  - clean technology
+  - climate risk
+  - energy transition
 - slug: banking
   name: Banking & Open Banking
   icon: savings
@@ -1011,6 +1559,15 @@
   - credit
   - deposits
   - treasury
+  - business banking
+  - digital bank
+  - digital banking
+  - mobile banking
+  - regional bank
+  - mutual bank
+  - consumer-driven banking
+  - virtual accounts
+  - cash management
 - slug: human-capital-management
   name: Human Resources & Payroll
   icon: groups
@@ -1036,6 +1593,33 @@
   - time tracking
   - gig economy
   - employer of record
+  - job
+  - job board
+  - job search
+  - careers
+  - remote jobs
+  - applicant tracking
+  - employment
+  - hcm
+  - hr technology
+  - talent management
+  - performance management
+  - employee engagement
+  - employee experience
+  - employee recognition
+  - people analytics
+  - benefits administration
+  - time and attendance
+  - timesheets
+  - background checks
+  - freelance
+  - talent marketplace
+  - resume
+  - resume builder
+  - earned wage access
+  - workforce development
+  - leadership development
+  - employee management
 - slug: iot
   name: IoT & Connected Devices
   icon: sensors
@@ -1054,6 +1638,10 @@
   - edge computing
   - asset tracking
   - smart building
+  - rfid
+  - bluetooth
+  - mqtt
+  - gps tracking
 - slug: gaming
   name: Gaming & Interactive
   icon: sports_esports
@@ -1092,6 +1680,14 @@
   - cartography
   - elevation
   - air quality
+  - meteorology
+  - gnss
+  - gps
+  - geolocation
+  - location intelligence
+  - location data
+  - ogc
+  - geoscience
 - slug: mobility
   name: Mobility & Fleet
   icon: directions_car
@@ -1111,6 +1707,7 @@
   - delivery
   - on-demand
   - telematics
+  - ride hailing
 - slug: space
   name: Space & Satellite
   icon: rocket_launch
@@ -1128,6 +1725,7 @@
   - orbital
   - ground station
   - space situational awareness
+  - launch services
 - slug: nutrition
   name: Nutrition
   icon: nutrition
@@ -1272,6 +1870,13 @@
   - headless commerce
   - shopping cart
   - online store
+  - storefront
+  - product information management
+  - b2b commerce
+  - mobile commerce
+  - social commerce
+  - digital products
+  - digital goods
 - slug: pharmaceutical
   name: Pharmaceutical
   icon: medication
@@ -1290,6 +1895,15 @@
   - project management
   - task management
   - note taking
+  - notes
+  - meeting notes
+  - whiteboard
+  - spreadsheets
+  - kanban
+  - okrs
+  - work management
+  - presentations
+  - team collaboration
 - slug: customer-relationship-management-crm
   name: Customer Relationship Management (CRM)
   icon: support_agent
@@ -1304,6 +1918,11 @@
   - cpaas
   - sms
   - telephony
+  - transactional email
+  - smtp
+  - rcs
+  - sip
+  - voip
 - slug: fitness-wellness
   name: Fitness & Wellness
   icon: fitness_center
@@ -1312,6 +1931,10 @@
   - fitness
   - wellness
   - sports and fitness
+  - workouts
+  - meditation
+  - wellbeing
+  - health and wellness
 - slug: tax-compliance-software
   name: Tax & Compliance Software
   icon: receipt_long
@@ -1329,6 +1952,11 @@
   - event management
   - ticketing
   - tickets
+  - conferences
+  - live events
+  - venues
+  - virtual events
+  - webinars
   exclude:
   - catch-that-bus
   - crossenagage
@@ -1379,6 +2007,26 @@
   - buy now pay later
   - currency exchange
   - foreign exchange
+  - card payments
+  - real-time payments
+  - bill pay
+  - bill payments
+  - money movement
+  - disbursements
+  - prepaid cards
+  - virtual cards
+  - mobile money
+  - upi
+  - pix
+  - sepa
+  - qr payments
+  - embedded payments
+  - chargebacks
+  - refunds
+  - merchant of record
+  - account-to-account
+  - bank transfers
+  - exchange rates
 - slug: accounting-finance-ops
   name: Accounting & Finance Operations
   icon: calculate
@@ -1400,6 +2048,16 @@
   - revenue operations
   - financial planning
   - personal finance
+  - fp&a
+  - financial reporting
+  - revenue recognition
+  - reconciliation
+  - expense tracking
+  - financial operations
+  - cash flow
+  - usage-based billing
+  - recurring billing
+  - e-invoicing
   exclude:
   - alayacare
   - august-health
@@ -1429,6 +2087,11 @@
   - contact center
   - call center
   - live chat
+  - itsm
+  - customer success
+  - voice of customer
+  - ccaas
+  - customer communication
 - slug: content-management
   name: Content Management & Digital Experience
   icon: web
@@ -1452,6 +2115,11 @@
   - field service
   - field service management
   - field-service
+  - cleaning
+  - laundry
+  - plumbing
+  - moving
+  - local services
   exclude:
   - circuit
   - hypertrack
@@ -1469,6 +2137,7 @@
   - personal care
   - haircare
   - salon
+  - fragrance
   exclude:
   - bon-ton-stores
   - highstock
@@ -1486,6 +2155,8 @@
   - philanthropy
   - charity
   - volunteering
+  - social impact
+  - donor management
   exclude:
   - clerky
   - crowdcube
@@ -1498,3 +2169,321 @@
   - vector-legal
   - wefunder
   - zidisha
+- slug: travel-tourism
+  name: Travel & Tourism
+  icon: luggage
+  description: Airlines, hotels and short-term rentals, online travel agencies and metasearch, tours and activities, car rental and corporate travel — the companies travelers actually book with.
+  tags:
+  - travel
+  - tourism
+  - tours
+  - flights
+  - airlines
+  - hotels
+  - accommodation
+  - vacation rentals
+  - short-term rental
+  - trip planning
+  - corporate travel
+  - business travel
+  - car rental
+  - airports
+  - ndc
+- slug: cloud-infrastructure-hosting
+  name: Cloud, Hosting & Data Centers
+  icon: cloud
+  description: Where software runs — public cloud compute, web hosting and VPS, bare metal and colocation, object and file storage, backup and disaster recovery, and domains.
+  tags:
+  - hosting
+  - web hosting
+  - cloud hosting
+  - vps
+  - bare metal
+  - data center
+  - colocation
+  - compute
+  - cloud computing
+  - cloud infrastructure
+  - infrastructure-as-a-service
+  - platform-as-a-service
+  - virtual machines
+  - virtualization
+  - hybrid cloud
+  - object storage
+  - cloud storage
+  - file storage
+  - enterprise storage
+  - s3 compatible
+  - backup
+  - disaster recovery
+  - load balancing
+  - hpc
+  - high performance computing
+  - cloud cost management
+  - finops
+  - domains
+- slug: lending-credit
+  name: Lending & Credit
+  icon: request_quote
+  description: Borrowing — mortgages, consumer and personal loans, small-business and invoice financing, loan origination and servicing, credit scoring and credit building, and debt collection.
+  tags:
+  - lending
+  - loans
+  - mortgage
+  - consumer lending
+  - consumer credit
+  - personal loans
+  - student loans
+  - home equity
+  - loan origination
+  - credit scoring
+  - credit risk
+  - credit building
+  - invoice financing
+  - trade finance
+  - supply chain finance
+  - working capital
+  - financing
+  - consumer finance
+  - debt collection
+  - nbfc
+  - income verification
+- slug: financial-market-data
+  name: Financial & Market Data
+  icon: candlestick_chart
+  description: The data finance runs on — real-time and historical market data, company fundamentals and filings, reference and economic data, and the alternative datasets sold to investors.
+  tags:
+  - market data
+  - financial data
+  - sec filings
+  - fundamentals
+  - alternative data
+  - economic data
+  - stock data
+  - order book
+  - financial data api
+- slug: oil-gas
+  name: Oil & Gas
+  icon: oil_barrel
+  description: Upstream exploration and production, midstream pipelines and storage, refining and petroleum products, natural gas, and the fuel distribution and data businesses around them.
+  tags:
+  - oil and gas
+  - natural gas
+  - petroleum
+  - midstream
+  - upstream
+  - refining
+  - fuel
+  - lng
+- slug: food-beverage
+  name: Food & Beverage
+  icon: local_cafe
+  description: The companies that make what people eat and drink — packaged food and snacks, coffee, wine, beer and spirits, plant-based and alternative protein, ingredients, and the food-safety and food-tech businesses serving them.
+  tags:
+  - food and beverage
+  - food
+  - beverages
+  - food technology
+  - food tech
+  - coffee
+  - wine
+  - spirits
+  - alcohol
+  - beer
+  - snacks
+  - plant-based
+  - alternative protein
+  - precision fermentation
+  - ingredients
+  - food safety
+  - dairy
+- slug: fashion-apparel
+  name: Fashion & Apparel
+  icon: checkroom
+  description: Clothing, footwear, jewelry, eyewear and luxury brands, resale and secondhand fashion, and the fit, try-on and merchandising technology sold into them.
+  tags:
+  - fashion
+  - apparel
+  - clothing
+  - footwear
+  - jewelry
+  - eyewear
+  - accessories
+  - streetwear
+- slug: scheduling-booking
+  name: Scheduling & Booking
+  icon: calendar_month
+  description: Appointment scheduling, calendars and availability, online booking and reservations — the booking layer that salons, clinics, restaurants, studios and service businesses take customers through.
+  tags:
+  - scheduling
+  - appointment scheduling
+  - appointment booking
+  - appointments
+  - calendar
+  - reservations
+  - booking
+  - online booking
+- slug: document-processing
+  name: Documents, PDF & E-Signature
+  icon: description
+  description: Creating, converting, reading and signing documents — PDF generation and conversion, OCR and intelligent document processing, forms, e-signature, and document management.
+  tags:
+  - pdf
+  - pdf generation
+  - ocr
+  - document ai
+  - document intelligence
+  - intelligent document processing
+  - document processing
+  - document parsing
+  - document extraction
+  - document generation
+  - document conversion
+  - file conversion
+  - documents
+  - digital signature
+  - e-signature
+  - esignature
+  - forms
+  - form builder
+  - document management
+  - document automation
+- slug: translation-localization
+  name: Translation & Localization
+  icon: translate
+  description: Machine and human translation, localization and internationalization platforms, and the multilingual language data behind them.
+  tags:
+  - translation
+  - localization
+  - machine translation
+  - internationalization
+  - dictionaries
+- slug: design-creative
+  name: Design & Creative Tools
+  icon: palette
+  description: The tools designers and creative teams work in — graphic and UI design, prototyping, photo, video and image editing, animation and rendering, CAD, and design systems.
+  tags:
+  - design
+  - graphic design
+  - design tools
+  - creative tools
+  - prototyping
+  - image editing
+  - photo editing
+  - video editing
+  - animation
+  - cad
+  - icons
+  - diagramming
+  - web design
+  - design systems
+  - ui design
+- slug: gambling-betting
+  name: Gambling & Betting
+  icon: casino
+  description: Sportsbooks and odds, online casinos and iGaming, lotteries, and prediction markets — plus the data and compliance providers serving them.
+  tags:
+  - betting
+  - sports betting
+  - igaming
+  - casinos
+  - lottery
+  - odds
+  - prediction markets
+  - prediction-market
+  - gambling
+- slug: arts-culture
+  name: Arts, Culture & Collectibles
+  icon: museum
+  description: Museums, archives and cultural-heritage collections, the art market and auctions, and collectibles from trading cards to fine art.
+  tags:
+  - art
+  - museums
+  - cultural heritage
+  - archives
+  - collectibles
+  - trading cards
+- slug: home-living
+  name: Home & Living
+  icon: chair
+  description: Furniture and home goods, home improvement and hardware, interior design, gardening, and the products and marketplaces people furnish and fix their homes with.
+  tags:
+  - home improvement
+  - furniture
+  - home goods
+  - interior design
+  - gardening
+  - home decor
+- slug: additive-manufacturing
+  name: 3D Printing & Additive Manufacturing
+  icon: view_in_ar
+  description: 3D printers, print-on-demand manufacturing services, model repositories and slicing software, and the materials behind additive manufacturing.
+  tags:
+  - 3d printing
+- slug: astrology-spirituality
+  name: Astrology & Spirituality
+  icon: auto_awesome
+  description: Astrology, horoscopes, tarot and numerology, and faith and spiritual-practice platforms — a large consumer market that has quietly become programmable.
+  tags:
+  - astrology
+  - horoscope
+  - tarot
+  - numerology
+  - vedic
+  - faith
+  - bible
+  - religion
+  - spirituality
+- slug: dating-relationships
+  name: Dating & Relationships
+  icon: favorite
+  description: Dating apps and matchmaking services, and the social-discovery platforms people meet each other through.
+  tags:
+  - dating
+  - online dating
+  - relationships
+- slug: family-childcare
+  name: Family, Parenting & Childcare
+  icon: family_restroom
+  description: Childcare and early education, parenting and family apps, kids' products and content.
+  tags:
+  - childcare
+  - parenting
+  - kids
+  - children
+  - baby
+- slug: senior-care
+  name: Senior Care & Aging
+  icon: elderly
+  description: Home care, senior living and long-term care, caregiving and the aging-in-place technology older adults and their families rely on.
+  tags:
+  - senior care
+  - elder care
+  - senior living
+  - caregiving
+  - long-term care
+  - home care
+  - post-acute care
+- slug: physical-security
+  name: Physical Security
+  icon: videocam
+  description: Video surveillance, access control and door entry, alarms and monitoring — securing buildings and sites rather than networks.
+  tags:
+  - physical security
+  - video surveillance
+  - video security
+  - security cameras
+  - alarm monitoring
+- slug: laboratory-research
+  name: Laboratory & Scientific Research
+  icon: labs
+  description: Lab instruments and automation, LIMS and electronic lab notebooks, scientific and research computing, and the open-science infrastructure researchers publish through.
+  tags:
+  - laboratory
+  - lims
+  - laboratory automation
+  - laboratory instruments
+  - scientific instruments
+  - scientific computing
+  - open science
+  - electronic lab notebook

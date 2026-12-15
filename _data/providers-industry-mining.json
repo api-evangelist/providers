@@ -1,15 +1,85 @@
 {
- "total": 161,
- "shown": 161,
+ "total": 198,
+ "shown": 198,
  "limit": 1000,
  "bands": [
+  {
+   "band": "exemplar",
+   "label": "Exemplar",
+   "range": "66.5+",
+   "blurb": "Reference-quality API operations across every facet.",
+   "count": 1,
+   "shown": 1,
+   "providers": [
+    {
+     "name": "Khoros",
+     "slug": "khoros-ai",
+     "description": "Khoros is the enterprise online-community and social-customer-engagement platform formed when Lithium Technologies merged with Spredfast in 2018; the combined company rebranded as Khoros in 2019 and is today operated by IgniteTech. This record was listed as Lithium until 2026-09-24, and it also carries the Spredfast product line (Khoros Marketing). The Lithium name is still load-bearing in the live platform: the Khoros Care APIs are served from *.response.lithium.com and api.app.lithium.com, the Community plugin SDK and CLI ship on npm as lithium-sdk (the `li` command), and the public GitHub organization is still github.com/lithiumtech. The platform exposes four public developer surfaces documented at developer.khoros.com — Khoros Care (agent, author, conversation, bot, work-queue, analytics and GDPR APIs on the Lithium hosts), Khoros Marketing (the Spredfast-lineage Conversations, CRM, Stream, label-set and notification APIs on api.spredfast.com), Khoros Flow (the flow.ai bot and messaging REST API), and Khoros Community (the LiQL-powered Community v2 API plus the legacy v1 REST API), with the newer Aurora community platform adding a GraphQL API behind a login.",
+     "screenshot": "https://artifacts.apis.io/khoros-ai/screenshots/lithium-2026-07-25T225335.png",
+     "score": 68.0,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 89.3,
+      "contract_quality": 60.4,
+      "contract_governance": 31.8,
+      "operational_transparency": 78.6,
+      "developer_ergonomics": 55.2,
+      "access_clarity": 63.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "AI & Biometrics",
+      "regime_id": "ai_biometrics",
+      "score": 45.1,
+      "matched_via": "residual_tags"
+     },
+     "agent_score": 37.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "negotiable",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "documented",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": "documented",
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "quarter"
+     },
+     "rank": 1
+    }
+   ],
+   "open": true
+  },
   {
    "band": "developing",
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 3,
-   "shown": 3,
+   "count": 4,
+   "shown": 4,
    "providers": [
     {
      "name": "Benchmark Minerals",
@@ -68,7 +138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 1
+     "rank": 2
     },
     {
      "name": "Caterpillar",
@@ -127,7 +197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 2
+     "rank": 3
     },
     {
      "name": "Bureau of Land Management",
@@ -186,7 +256,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 3
+     "rank": 4
+    },
+    {
+     "name": "U.S. Geological Survey",
+     "slug": "u-s-geological-survey",
+     "description": "The U.S. Geological Survey (USGS) is a scientific agency of the U.S. government that conducts research and provides data on the natural resources and hazards of the United States. The USGS is known for its work in mapping and monitoring earthquakes, volcanoes, and landslides to help mitigate risks and protect communities. USGS also studies water resources including streamflow, groundwater, and water quality through a nationwide network of monitoring stations. Their public APIs provide programmatic access to real-time earthquake data, water monitoring observations, seismic design parameters, and geospatial data products.",
+     "screenshot": "https://artifacts.apis.io/u-s-geological-survey/screenshots/u-s-geological-survey-2026-06-20T195914.png",
+     "score": 40.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 76.3,
+      "contract_governance": 31.8,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 34.9,
+      "access_clarity": 4.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 22.5,
+      "matched_via": "tags"
+     },
+     "agent_score": 34.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": "na",
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 5
     }
    ],
    "open": true
@@ -196,8 +325,8 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 10,
-   "shown": 10,
+   "count": 11,
+   "shown": 11,
    "providers": [
     {
      "name": "BackPoW",
@@ -255,7 +384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 4
+     "rank": 6
     },
     {
      "name": "Dyno Nobel",
@@ -314,7 +443,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 5
+     "rank": 7
     },
     {
      "name": "CAT",
@@ -373,7 +502,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 6
+     "rank": 8
+    },
+    {
+     "name": "Geomacro",
+     "slug": "geomacro-live",
+     "description": "Geomacro is a global intelligence platform delivering geopolitical, macroeconomic, foreign‑exchange and critical‑minerals risk insights. It provides structured data and analysis for human decision‑making and AI agents, enabling users to explore trends, ask questions and integrate findings into applications. The service aims to surface what changed in the world and why it matters, supporting risk‑aware strategies across finance, policy and industry.",
+     "screenshot": "https://artifacts.apis.io/geomacro-live/screenshots/geomacro-live-2026-12-08T211804.png",
+     "score": 34.4,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 83.9,
+      "contract_quality": 48.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 18.0,
+      "access_clarity": 34.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 16.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 32.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "partial",
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "partial",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": "conformant",
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": "self",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 9
     },
     {
      "name": "Aarav Unmanned Systems (Aereo)",
@@ -432,7 +620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 7
+     "rank": 10
     },
     {
      "name": "Propeller Aero",
@@ -491,7 +679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 8
+     "rank": 11
     },
     {
      "name": "Deswik",
@@ -549,7 +737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 9
+     "rank": 12
     },
     {
      "name": "VRIFY",
@@ -608,7 +796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 13
     },
     {
      "name": "Cleveland-Cliffs",
@@ -667,7 +855,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 11
+     "rank": 14
     },
     {
      "name": "Alliance Resource Partners",
@@ -726,7 +914,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 15
     },
     {
      "name": "United States Steel",
@@ -785,18 +973,17 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 16
     }
-   ],
-   "open": true
+   ]
   },
   {
    "band": "emerging",
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 41,
-   "shown": 41,
+   "count": 47,
+   "shown": 47,
    "providers": [
     {
      "name": "Tronox Holdings",
@@ -855,7 +1042,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 17
     },
     {
      "name": "Minerstat",
@@ -914,7 +1101,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 18
     },
     {
      "name": "Monero",
@@ -973,7 +1160,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 19
     },
     {
      "name": "Westgold Resources",
@@ -1032,7 +1219,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 20
     },
     {
      "name": "Tari",
@@ -1091,7 +1278,66 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 18
+     "rank": 21
+    },
+    {
+     "name": "Natural Resources Conservation Service",
+     "slug": "natural-resources-conservation-service",
+     "description": "The Natural Resources Conservation Service (NRCS) is a federal agency under the United States Department of Agriculture that works to help farmers, ranchers, and landowners conserve and protect natural resources. They provide technical assistance, financial assistance, and conservation planning to help individuals and communities implement conservation practices that improve soil health, water quality, and wildlife habitat.",
+     "screenshot": "https://artifacts.apis.io/natural-resources-conservation-service/screenshots/natural-resources-conservation-service-2026-06-20T190054.png",
+     "score": 24.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 51.6,
+      "contract_governance": 13.6,
+      "operational_transparency": 11.9,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 16.8,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 22
     },
     {
      "name": "A-Mark Precious Metals",
@@ -1150,7 +1396,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 23
     },
     {
      "name": "GlobalData",
@@ -1209,7 +1455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 24
     },
     {
      "name": "SmartData",
@@ -1268,7 +1514,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 25
+    },
+    {
+     "name": "Nusano",
+     "slug": "nusano",
+     "description": "Nusano is a privately held physics company headquartered in West Valley City, Utah, that is rebuilding radioisotope production around a proprietary high-current ion source and linear accelerator platform. Founded by nuclear cardiologist Dr. Howard Lewin and nuclear physicist Dr. Glenn Rosenthal and led by CEO Chris Lowe, the company cut the ribbon in August 2025 on a custom-built 190,000-square-foot production facility capable of producing more than 40 different radioisotopes, and has raised over $115M in a Series C to commercialize them. Its platform can generate up to twelve isotopes simultaneously and serves three markets: medical radioisotopes as active pharmaceutical ingredients for radiotherapeutic and diagnostic oncology (with multi-isotope supply agreements signed with Ratio Therapeutics, Ariceum Therapeutics and Clarity Pharmaceuticals), high-assay low-enriched uranium (HALEU) for next-generation nuclear fuel, and long-lived radioisotope nuclear batteries for aerospace, maritime and terrestrial use, alongside mass-separation work on North American critical mineral refining. Nusano is a manufacturer of physical radioisotope products, not a software vendor: it operates no developer program, publishes no product API, SDK or developer portal, and the only machine-readable surfaces on nusano.com are a published llms.txt and the WordPress content REST API (wp/v2) that serves the newsroom, Nu Blog, pages and media library as JSON, plus a WordPress MCP Adapter endpoint that is live but authentication-gated.",
+     "screenshot": "https://artifacts.apis.io/nusano/screenshots/nusano-2026-09-02T150818.png",
+     "score": 22.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 68.3,
+      "contract_quality": 7.8,
+      "contract_governance": 4.5,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 29.7,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 14.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 9.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "documented",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 26
+    },
+    {
+     "name": "Group14 Technologies",
+     "slug": "group14-technologies",
+     "description": "Group14 Technologies is a battery materials manufacturer headquartered in Woodinville, Washington, founded in 2015 by Rick Luebbe, Dr. Rick Costantino and Aaron Feaver as a spinout of EnerG2. It produces SCC55, a silicon-carbon composite anode material that replaces graphite in lithium-ion cells to raise energy density, shorten charge times and extend cycle life for electric mobility, grid-scale storage and consumer electronics. Manufacturing runs through its BAM (battery active materials) factory network — BAM-1 and the silane factory in Washington State, BAM-2 in Moses Lake, and BAM-3 operated by the SK materials Group14 joint venture in Sangju, South Korea — and the company reports more than 170 issued patents worldwide. Group14 is a materials manufacturer rather than a software vendor: it publishes no developer program, no API documentation, no SDKs and no pricing for machine access. The only machine-readable interfaces it exposes are the anonymously readable WordPress REST content API behind group14.technology, captured here for discovery purposes and read-only without credentials, and a WordPress MCP Adapter endpoint on the same host that is registered but authentication-gated.",
+     "screenshot": "https://artifacts.apis.io/group14-technologies/screenshots/group14-technologies-2026-09-02T145641.png",
+     "score": 21.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 68.3,
+      "contract_quality": 8.7,
+      "contract_governance": 4.5,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 25.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 19.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 29.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": "documented",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 27
     },
     {
      "name": "CONSOL Energy",
@@ -1327,7 +1691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 28
     },
     {
      "name": "BitDeer",
@@ -1386,7 +1750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 29
     },
     {
      "name": "Mineral Forecast",
@@ -1445,7 +1809,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 30
     },
     {
      "name": "Adionics",
@@ -1504,7 +1868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 31
     },
     {
      "name": "EnergyIA",
@@ -1562,7 +1926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 32
     },
     {
      "name": "VNISH Global",
@@ -1620,7 +1984,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 33
     },
     {
      "name": "RuhAN",
@@ -1679,7 +2043,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 34
     },
     {
      "name": "Percepto",
@@ -1738,7 +2102,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 35
     },
     {
      "name": "Arch Coal",
@@ -1797,7 +2161,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 36
     },
     {
      "name": "EnergyX",
@@ -1856,7 +2220,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 37
+    },
+    {
+     "name": "MiningBridge",
+     "slug": "miningbridge-in",
+     "description": "MiningBridge provides critical mineral intelligence, mapping supply chains from mine to machine. The platform tracks 65 minerals, offers AI‑driven analytics, trade‑desk modeling, and real‑time data for investors, manufacturers, and policymakers. Free tier available; paid plans add deeper insights and API access.",
+     "score": 14.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 69.6,
+      "contract_quality": 28.6,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 5.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 33.8,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 38
     },
     {
      "name": "IMDEX",
@@ -1915,7 +2337,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 39
     },
     {
      "name": "Alcoa",
@@ -1974,7 +2396,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 40
     },
     {
      "name": "Impossible Metals",
@@ -2033,7 +2455,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 41
+    },
+    {
+     "name": "Ascend Elements",
+     "slug": "ascend-elements",
+     "description": "Ascend Elements is a Westborough, Massachusetts battery materials company that manufactures engineered lithium-ion battery materials from valuable elements reclaimed from spent lithium-ion batteries and gigafactory manufacturing scrap. Founded in 2015 as Battery Resourcers out of MIT-affiliated research by Eric Gratz and Professor Yan Wang, it recovers up to 98% of the critical battery metals in end-of-life cells and uses its patented Hydro-to-Cathode direct cathode precursor (pCAM) synthesis process to produce cathode precursor and battery-grade lithium carbonate, reducing the carbon footprint of new EV battery cathode material by up to 90%. Its Base 1 facility in Covington, Georgia is North America's largest electric-vehicle battery recycling plant, and Apex 1 in Hopkinsville, Kentucky is its commercial pCAM plant. Ascend Elements publishes no public developer API for its materials, recycling or logistics business; the only machine-readable surface observed on its own hosts is the WordPress REST API at ascendelements.com/wp-json, which serves the corporate website's content, media-coverage, jobs and supplier sourcing-event collections.",
+     "screenshot": "https://artifacts.apis.io/ascend-elements/screenshots/ascend-elements-2026-10-11T180455.png",
+     "score": 14.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 2.0,
+      "contract_governance": 4.5,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 23.8,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 5.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 42
     },
     {
      "name": "Glencore",
@@ -2092,7 +2573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 43
     },
     {
      "name": "Seequent",
@@ -2150,7 +2631,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 44
     },
     {
      "name": "Fluor",
@@ -2209,7 +2690,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 45
     },
     {
      "name": "Aurizon",
@@ -2268,7 +2749,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 46
     },
     {
      "name": "Sirius",
@@ -2327,7 +2808,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 47
     },
     {
      "name": "Maptek",
@@ -2386,7 +2867,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 48
     },
     {
      "name": "Nth Cycle",
@@ -2445,7 +2926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 49
     },
     {
      "name": "Wood Mackenzie",
@@ -2503,7 +2984,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 50
     },
     {
      "name": "Bitmain",
@@ -2562,7 +3043,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 51
     },
     {
      "name": "KoBold Metals",
@@ -2621,7 +3102,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 52
     },
     {
      "name": "Minersai",
@@ -2680,7 +3161,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 53
+    },
+    {
+     "name": "Controlled Thermal Resources",
+     "slug": "controlled-thermal-resources",
+     "description": "Controlled Thermal Resources develops the Hell’s Kitchen project, an integrated geothermal power plant that generates renewable baseload electricity and extracts critical minerals such as lithium carbonate, zinc, manganese and potash. The company refines these minerals on‑site into battery‑grade products and supplies clean energy to advanced manufacturers, data centers and battery producers. Its vertically integrated model aims to reduce U.S. supply‑chain risk and support domestic energy and mineral needs.",
+     "screenshot": "https://artifacts.apis.io/controlled-thermal-resources/screenshots/controlled-thermal-resources-2026-11-03T125221.png",
+     "score": 12.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 60.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 13.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 54
     },
     {
      "name": "5B Australia",
@@ -2739,7 +3279,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 55
     },
     {
      "name": "Whitehaven Coal",
@@ -2798,7 +3338,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 56
     },
     {
      "name": "Allonnia",
@@ -2857,7 +3397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 57
     },
     {
      "name": "AIM Intelligent Machines",
@@ -2916,7 +3456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 58
     },
     {
      "name": "Albemarle",
@@ -2975,7 +3515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 59
     },
     {
      "name": "Jetti Resources",
@@ -3034,7 +3574,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 60
     },
     {
      "name": "Vulcan Materials Company",
@@ -3093,7 +3633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 61
     },
     {
      "name": "Alta Resource Technologies",
@@ -3152,7 +3692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 62
     },
     {
      "name": "IGO Limited",
@@ -3211,7 +3751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 63
     }
    ]
   },
@@ -3220,8 +3760,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 107,
-   "shown": 107,
+   "count": 135,
+   "shown": 135,
    "providers": [
     {
      "name": "Minerals Technologies",
@@ -3280,7 +3820,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 64
+    },
+    {
+     "name": "Aether Biomachines",
+     "slug": "aetherbio",
+     "description": "Aether Biomachines, Inc. (trading as Aether Bio) is a Menlo Park, California protein engineering and advanced materials company founded in 2017 by Pavle Jeremic, which operates a proprietary robotic high-throughput screening laboratory and trains a Protein Function Model on millions of micro-scale enzyme experiments in order to discover novel proteins with novel functions. The company converts that discovery platform into physical products rather than software: the RapidPrint series of reinforced nylon 3D printing filaments and the Ultra series of carbon fiber-loaded filaments for aerospace and defense additive manufacturing, with aluminum-replacing super materials and AI-designed proteins for selective extraction of lithium, nickel and rare earth elements from low-concentration brines in development. It raised a $49M Series A in 2023 and a $15M round led by Tribe Capital in December 2025. Aether Bio runs no developer program and publishes no public API, SDK, webhook surface or machine-readable API contract on any host it operates; its platform and machine learning work is internal to the company.",
+     "screenshot": "https://artifacts.apis.io/aetherbio/screenshots/aetherbio-2026-10-11T093007.png",
+     "score": 10.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 65
+    },
+    {
+     "name": "Natural Resources Canada",
+     "slug": "natural-resources-canada",
+     "description": "Natural Resources Canada (NRCan) is the federal department responsible for the sustainable development, management and use of Canada’s natural resources, including energy, minerals, forests, and water. It provides data, research, tools, and services to support industry, government, and the public in making informed decisions about resource stewardship, environmental protection, and economic growth. NRCan’s digital platforms offer APIs for accessing geospatial data, energy statistics, forest resources, and more, enabling developers to integrate authoritative Canadian resource information into applications and analyses.",
+     "screenshot": "https://artifacts.apis.io/natural-resources-canada/screenshots/natural-resources-canada-2026-11-03T140022.png",
+     "score": 10.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 14.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 15.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 66
     },
     {
      "name": "Sandfire Resources",
@@ -3339,7 +3997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 67
     },
     {
      "name": "Champion Iron",
@@ -3398,7 +4056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 68
     },
     {
      "name": "Ceibo",
@@ -3457,7 +4115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 69
     },
     {
      "name": "Commercial Metals Company",
@@ -3516,7 +4174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 70
     },
     {
      "name": "Liontown Ltd",
@@ -3575,7 +4233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 71
     },
     {
      "name": "Fortescue",
@@ -3634,7 +4292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 72
     },
     {
      "name": "Earth AI",
@@ -3693,7 +4351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 73
     },
     {
      "name": "Electra",
@@ -3752,7 +4410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 74
     },
     {
      "name": "Evolution Mining",
@@ -3811,7 +4469,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 75
+    },
+    {
+     "name": "Redwood Materials",
+     "slug": "redwood-materials",
+     "description": "Redwood Materials is a Carson City, Nevada battery materials company founded in 2017 by former Tesla CTO JB Straubel. It operates a domestic circular supply chain for lithium-ion batteries: collecting and recycling end-of-life EV, consumer, micromobility and stationary-storage batteries, refining the recovered lithium, nickel, cobalt and copper, and remanufacturing anode copper foil and cathode active material for North American cell producers. Through Redwood Energy it also deploys second-life battery energy storage systems for data centers and the grid. Redwood runs the Tahoe Campus in Northern Nevada, the Carolina Campus outside Charleston, South Carolina, and an R&D center in San Francisco, and works with Panasonic, Toyota, GM, BMW, VW/Audi, Rivian, Caterpillar, Isuzu and Lime. Redwood publishes no public developer API, OpenAPI, SDK or MCP server; its only machine-facing surface is a gated AWS Cognito partner portal used by automotive dismantlers to price and sell end-of-life battery packs.",
+     "screenshot": "https://artifacts.apis.io/redwood-materials/screenshots/redwood-materials-2026-09-02T153207.png",
+     "score": 10.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 3.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 76
     },
     {
      "name": "Anglo American",
@@ -3870,7 +4587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 77
     },
     {
      "name": "Codelco",
@@ -3928,7 +4645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 78
     },
     {
      "name": "Perseus Mining",
@@ -3987,7 +4704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 79
     },
     {
      "name": "USA Rare Earth",
@@ -4046,7 +4763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 80
     },
     {
      "name": "Plotlogic",
@@ -4105,7 +4822,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 81
+    },
+    {
+     "name": "45-8 ENERGY",
+     "slug": "458energy",
+     "description": "45-8 ENERGY is a French exploration and production company, founded in 2017 and headquartered in Metz with offices in Lyon, dedicated to helium and natural (native) hydrogen in Europe. It is the first company in France and Western Europe specialised in the exploration and production of these two low-carbon subsurface gases, covering the full value chain from geoscientific exploration through production, distribution and recycling. In 2024 it delivered the first helium produced on Western European soil, and it operates RECYCL'He, Europe's first mobile helium recovery and recycling unit. Its exploration and production portfolio spans France (Fonts-Bouillants, Avant-Monts, Marensin, Beauvoir), Germany (Guhlen, Brimir), the Balkans and the United States (Humboldt, Fayette). In April 2026 Ad Terra took a majority stake in the company. 45-8 ENERGY is a physical-resources operator and publishes no developer program, public API, SDK or machine-readable data surface.",
+     "screenshot": "https://artifacts.apis.io/458energy/screenshots/458energy-2026-10-11T092111.png",
+     "score": 9.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 6.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 82
     },
     {
      "name": "Antofagasta PLC",
@@ -4164,7 +4940,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 83
     },
     {
      "name": "BHP",
@@ -4223,7 +4999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 84
     },
     {
      "name": "Puralink",
@@ -4282,7 +5058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 85
     },
     {
      "name": "Komatsu",
@@ -4341,7 +5117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 86
     },
     {
      "name": "Modular Mining",
@@ -4399,7 +5175,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 87
     },
     {
      "name": "Steel Dynamics",
@@ -4458,7 +5234,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 88
     },
     {
      "name": "Metalshub",
@@ -4517,7 +5293,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 89
     },
     {
      "name": "Alkane Resources",
@@ -4576,7 +5352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 90
     },
     {
      "name": "Reliance Steel & Aluminum",
@@ -4635,7 +5411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 91
     },
     {
      "name": "RPMGlobal",
@@ -4693,7 +5469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 92
     },
     {
      "name": "Alliance Holdings",
@@ -4752,7 +5528,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 93
     },
     {
      "name": "Rio Tinto",
@@ -4811,7 +5587,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 94
+    },
+    {
+     "name": "6K",
+     "slug": "6k",
+     "description": "6K Inc is a North Andover, Massachusetts advanced-materials company that produces engineered powders and battery materials with UniMelt, its patented microwave-based production-scale plasma system. Named for the roughly 6,000 K plasma temperature it operates at — the temperature of the surface of the sun — UniMelt uses tightly controlled thermal plasma beams to melt or vaporize precursor feedstock into particles with precise size distribution and crystalline phase, in seconds rather than the days conventional processes require, while cutting energy use and eliminating wastewater. The company operates through two divisions. 6K Additive, with production in Burgettstown, Pennsylvania, makes sustainably sourced metal powders for additive manufacturing — titanium Ti-6Al-4V, nickel superalloys Ni625 and Ni718, stainless SS316L, refractory tungsten, niobium C103, copper C18150 and the HEA1000 refractory alloy — reclaiming CNC scrap and revert metal into premium AM powder. 6K Energy produces domestically sourced lithium-ion battery cathode and solid-state materials including NMC, LFP, LLZO, LMO, LTO and LNMO. Additional applications span semiconductor CMP, specialty ceramics, advanced coatings, lighting and display materials, nano-engineered powders, and federal/defense programs; 6K has received US Department of Defense and Department of Energy awards for domestic critical-materials capacity. 6K is a privately held company whose shares trade on secondary markets. Enrichment probing on 2026-07-31 found no public developer API, OpenAPI/AsyncAPI/GraphQL contract, developer portal, SDK, MCP server, agent card, or event surface — 6K is a materials manufacturer, not an API provider.",
+     "screenshot": "https://artifacts.apis.io/6k/screenshots/6k-2026-08-07T160706.png",
+     "score": 8.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 3.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 95
     },
     {
      "name": "I-Pulse",
@@ -4870,7 +5705,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 96
     },
     {
      "name": "Mineral Resources",
@@ -4929,7 +5764,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 97
     },
     {
      "name": "247Solar",
@@ -4988,7 +5823,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 98
     },
     {
      "name": "Bellevue Gold",
@@ -5047,7 +5882,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 99
     },
     {
      "name": "Hut 8",
@@ -5106,7 +5941,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 100
     },
     {
      "name": "Northern Star Resources",
@@ -5165,7 +6000,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 101
     },
     {
      "name": "NACCO Industries",
@@ -5224,7 +6059,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 102
     },
     {
      "name": "Sandvik",
@@ -5283,7 +6118,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 103
     },
     {
      "name": "Teck Resources",
@@ -5341,7 +6176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 104
     },
     {
      "name": "Ora Banda Mining",
@@ -5400,7 +6235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 105
     },
     {
      "name": "Biosqueeze",
@@ -5459,7 +6294,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 106
+    },
+    {
+     "name": "Lilac Solutions",
+     "slug": "lilac-solutions",
+     "description": "Lilac Solutions is an Oakland, California climate-technology company founded in 2016 that develops direct lithium extraction (DLE) technology built on proprietary ion exchange media. Its ion exchange beads and modular brine processing systems pull battery-grade lithium from high-grade, low-grade and complex brines without evaporation ponds, cutting water use and shrinking the land footprint and time-to-production of conventional lithium operations. Lilac operates mini-pilot, field-pilot and commercial deployments across the Great Salt Lake in Utah, Nevada, Argentina, Chile, Germany and Indonesia, and manufactures its ion exchange media on a dedicated production line in Nevada. The company is venture-backed with roughly $350M raised, employs about 200 people, and sells industrial hardware and process technology to lithium producers — it publishes no public developer platform, API, or machine-readable API contract.",
+     "screenshot": "https://artifacts.apis.io/lilac-solutions/screenshots/lilac-solutions-2026-08-07T171700.png",
+     "score": 7.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 3.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 107
+    },
+    {
+     "name": "Lithium de France",
+     "slug": "lithiumdefrance",
+     "description": "Lithium de France is a French mission-driven company founded in 2020, focused on accelerating the energy transition by providing geothermal heat to businesses, farmers, and local authorities, and producing lithium for electric vehicle batteries. As a member of Arverne and an independent operator, it develops geothermal projects in Alsace du Nord, conducting both terrestrial and aerial exploration campaigns, and promotes sustainable development through its values and community engagement.",
+     "screenshot": "https://artifacts.apis.io/lithiumdefrance/screenshots/lithiumdefrance-2026-12-08T224936.png",
+     "score": 7.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 6.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 108
     },
     {
      "name": "1849 bio",
@@ -5518,7 +6471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 109
     },
     {
      "name": "Regis Resources",
@@ -5577,7 +6530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 110
     },
     {
      "name": "Yancoal Australia",
@@ -5636,7 +6589,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 111
+    },
+    {
+     "name": "Brimstone",
+     "slug": "brimstone",
+     "description": "Brimstone is a materials technology company decarbonizing heavy industry through a single-rock co-production process it calls the Rock Refinery. From ordinary calcium silicate rock it extracts multiple high-value materials at once - carbon-negative Portland cement and supplementary cementitious materials, alumina and aluminum, magnesium, titanium, iron/steel feedstock and critical minerals - aiming to use 100% of the feed rock and eliminate tailings while cutting process emissions. The company uses commercially available equipment for a low-cost, market-ready approach, and has secured commitments including Amazon as a buyer of low-carbon cement from its first commercial plant. Brimstone is a private heavy-industry / climate-tech company backed by DCVC and Fifth Wall; it operates no public developer API.",
+     "screenshot": "https://artifacts.apis.io/brimstone/screenshots/brimstone-2026-07-25T203905.png",
+     "score": 6.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 112
     },
     {
      "name": "Deterra Royalties",
@@ -5695,7 +6707,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 113
     },
     {
      "name": "Warrior Met Coal",
@@ -5754,7 +6766,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 114
     },
     {
      "name": "Genesis Minerals",
@@ -5813,7 +6825,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 115
     },
     {
      "name": "Nickel Industries",
@@ -5872,7 +6884,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 116
     },
     {
      "name": "Ramelius Resources",
@@ -5931,7 +6943,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 117
     },
     {
      "name": "Boliden",
@@ -5990,7 +7002,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 118
     },
     {
      "name": "Cliffs Natural Resources",
@@ -6049,7 +7061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 119
     },
     {
      "name": "EnviCore",
@@ -6108,7 +7120,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 120
+    },
+    {
+     "name": "Mitra Chem",
+     "slug": "mitra-chem",
+     "description": "Mitra Chem is an AI-enabled innovator and manufacturer of battery and critical materials for energy, AI infrastructure and defense applications, founded in 2021 and headquartered in Mountain View, California. Its first commercial product is iron-based lithium iron phosphate (LFP) and lithium manganese iron phosphate (LMFP) cathode active material produced for Western battery cell makers and energy-storage OEMs as a non-China supply source. The company operates The Foundry, an instrumented shared pilot manufacturing facility spanning wet chemistry, hydrometallurgy, particle sizing, drying and heat treatment, and runs an internal full-stack AI platform of physics-based models, digital twins and engineering co-pilots used to compress materials scale-up cost and timelines. The AI platform is internal tooling for Mitra Chem's own manufacturing operations; it is not sold or exposed as a software product, and the company publishes no public API, developer portal, SDK or machine-readable interface.",
+     "screenshot": "https://artifacts.apis.io/mitra-chem/screenshots/mitra-chem-2026-10-11T191432.png",
+     "score": 6.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 3.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 121
     },
     {
      "name": "Paladin Energy",
@@ -6167,7 +7238,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 122
     },
     {
      "name": "Celsius",
@@ -6226,7 +7297,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 123
+    },
+    {
+     "name": "Cyclic Materials",
+     "slug": "cyclic-materials",
+     "description": "Cyclic Materials is a Kingston, Ontario cleantech company founded in 2021 that is building a circular supply chain for rare earth elements and other critical materials. It recovers neodymium-praseodymium (NdPr), samarium, gadolinium, terbium and dysprosium from end-of-life magnet-containing products — electric-vehicle motors, wind-turbine generators, MRI machines and e-waste — using its proprietary MagCycle magnet-separation and REEPure refining processes, and supplies recycled mixed rare earth oxide (rMREO) and recycled copper back into automotive, data-centre, defence and energy manufacturing. The company operates a REEPure commercial demonstration plant and a MagCycle pilot in Kingston, with a Centre of Excellence under construction there and campuses planned in Arizona and South Carolina. It is a materials producer, not a software vendor: it publishes no API, SDK, developer portal or machine-readable specification, and its only public application surface is an Auth0-gated supplier portal for recyclers, aggregators and core buyers.",
+     "screenshot": "https://artifacts.apis.io/cyclic-materials/screenshots/cyclic-materials-2026-09-02T145208.png",
+     "score": 6.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 124
     },
     {
      "name": "Genesis Digital Assets",
@@ -6285,7 +7415,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 125
+    },
+    {
+     "name": "GeoConnections - Natural Resources Canada",
+     "slug": "geoconnections-natural-resources-canada",
+     "description": "GeoConnections - Natural Resources Canada is a government entity focused on ensuring Canada’s abundant natural resources are developed sustainably, competitively and inclusively. It provides geospatial data and services to support environmental stewardship, resource management, and economic development across the country.",
+     "screenshot": "https://artifacts.apis.io/geoconnections-natural-resources-canada/screenshots/geoconnections-natural-resources-canada-2026-11-03T132605.png",
+     "score": 6.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 14.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 126
     },
     {
      "name": "Sensmore",
@@ -6344,7 +7533,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 127
     },
     {
      "name": "Hades",
@@ -6403,7 +7592,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 128
+    },
+    {
+     "name": "Sila Nanotechnologies",
+     "slug": "sila-nanotechnologies",
+     "description": "Sila Nanotechnologies is a next-generation battery materials company founded in 2011 and headquartered in Alameda, California, with a commercial-scale manufacturing plant in Moses Lake, Washington. Sila develops silicon-based anode materials — marketed as Titan Silicon — that replace conventional graphite anodes to increase the energy density of lithium-ion batteries used in consumer electronics, electric vehicles, and other applications. The company was surfaced as a portfolio company of 8VC and Bessemer Venture Partners and added to the API Evangelist network. Sila is a physical materials and manufacturing company and does not publish a public developer API, SDK, or documentation surface; this profile captures its public web and security posture only.",
+     "screenshot": "https://artifacts.apis.io/sila-nanotechnologies/screenshots/sila-nanotechnologies-2026-09-02T155445.png",
+     "score": 6.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 9.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 129
     },
     {
      "name": "Capricorn Metals",
@@ -6462,7 +7710,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 130
     },
     {
      "name": "Monadelphous",
@@ -6521,7 +7769,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 131
     },
     {
      "name": "Stanmore Resources",
@@ -6580,7 +7828,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 132
     },
     {
      "name": "Sadbhav Engineering",
@@ -6639,7 +7887,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 133
     },
     {
      "name": "CRU Group",
@@ -6697,7 +7945,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 134
     },
     {
      "name": "Perenti",
@@ -6756,7 +8004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 135
     },
     {
      "name": "Cowin",
@@ -6815,7 +8063,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 136
     },
     {
      "name": "Barrick Mining",
@@ -6873,7 +8121,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 137
+    },
+    {
+     "name": "Boston Metal",
+     "slug": "boston-metal",
+     "description": "Boston Metal is an industrial metals and materials company founded in 2013 and headquartered in Woburn, Massachusetts, with a wholly owned subsidiary and commercial plant in Brazil. The company commercializes Molten Oxide Electrolysis (MOE), a one-step electrochemical process that uses clean electricity rather than fossil fuels to reduce iron ore into liquid metal, producing steel with no direct CO2 emissions, and to recover high-value critical metals such as niobium and tantalum from low-grade ore and mining waste. Boston Metal commissioned a multi-inert-anode industrial MOE cell at its Woburn facility and has raised over $500 million from investors including Tata Steel. Boston Metal is a physical process-technology and manufacturing company; it publishes no public developer API, SDK, OpenAPI definition, developer portal, or machine-readable contract of any kind. This profile captures its public web, corporate, and domain-security posture only.",
+     "screenshot": "https://artifacts.apis.io/boston-metal/screenshots/boston-metal-2026-08-07T162723.png",
+     "score": 5.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 53.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 138
     },
     {
      "name": "Iluka Resources",
@@ -6932,7 +8239,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 139
     },
     {
      "name": "Vale",
@@ -6990,7 +8297,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 140
     },
     {
      "name": "Element Zero",
@@ -7049,7 +8356,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 141
     },
     {
      "name": "Skycatch",
@@ -7108,7 +8415,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 142
     },
     {
      "name": "Exploration Maps",
@@ -7166,7 +8473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 143
     },
     {
      "name": "Alpha Natural Resources",
@@ -7225,7 +8532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 144
     },
     {
      "name": "Long Wall",
@@ -7284,7 +8591,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 145
+    },
+    {
+     "name": "Ateios",
+     "slug": "ateios",
+     "description": "Ateios Systems is an Indianapolis-based advanced battery manufacturer that produces high-energy, recyclable, PFA-free battery electrodes for global battery makers. Its proprietary RaiCure platform is a solvent-free, cure-on-command coating process using energy-curable polymers instead of solvent-based thermal drying, enabling thicker electrodes (>10 mAh/cm2), higher energy density, and roughly 5x faster coating throughput at lower cost and emissions. Ateios targets medical device, IoT, mobility, and defense markets. Founded in 2017 and backed by Techstars, TitletownTech, Good Growth Capital and others, the company is a materials/hardware manufacturer and publishes no developer API, SDK, or programmatic developer platform.",
+     "screenshot": "https://artifacts.apis.io/ateios/screenshots/ateios-2026-07-25T201526.png",
+     "score": 4.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 146
     },
     {
      "name": "Ideon Technologies",
@@ -7343,7 +8709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 147
     },
     {
      "name": "Wenco Mining Systems",
@@ -7401,7 +8767,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 148
+    },
+    {
+     "name": "AstroForge",
+     "slug": "astroforge",
+     "description": "AstroForge is a commercial space startup founded in 2022 and based in Huntington Beach, California, focused on asteroid mining and the in-space extraction and refining of platinum group metals and other critical minerals. Backed by Initialized Capital and a Y Combinator alum, the company designs low-cost, autonomous, replicable interplanetary spacecraft to prospect and mine near-Earth asteroids, with its DeepSpace-2 mission targeting the first commercial rendezvous with a body outside Earth's gravity well. AstroForge does not currently publish a public developer API, SDK, or documentation surface; this API Evangelist profile tracks the company as a frontier-tech lead and will be enriched further if and when a developer program appears.",
+     "screenshot": "https://artifacts.apis.io/astroforge/screenshots/astroforge-2026-07-25T201511.png",
+     "score": 4.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 149
     },
     {
      "name": "Deep Yellow",
@@ -7460,7 +8885,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 150
+    },
+    {
+     "name": "Li Industries",
+     "slug": "li-industries",
+     "description": "Li Industries is a critical battery materials company developing next-generation lithium-ion battery recycling and closed-loop materials production technology. Its patented direct recycling process separates and purifies electrode components from spent lithium-ion batteries — including lithium iron phosphate (LFP) chemistries — to produce commercial-grade cathode active material without the environmental cost and poor economics of conventional smelting or hydrometallurgical routes. The company serves battery manufacturers, cathode producers, recyclers and battery collection operations, and in 2024 was selected for a $55 million U.S. Department of Energy award under the Bipartisan Infrastructure Law to advance closed-loop LFP recycling and manufacturing. Li Industries is headquartered in Pineville, North Carolina, with an engineering center in Charlotte, North Carolina and an R&D center in Blacksburg, Virginia. It is a materials and manufacturing company: it ships physical battery material, not software, and publishes no public API, SDK or developer program.",
+     "screenshot": "https://artifacts.apis.io/li-industries/screenshots/li-industries-2026-09-02T150247.png",
+     "score": 4.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 151
+    },
+    {
+     "name": "Molten Salt Solutions",
+     "slug": "molten-salt-solutions",
+     "description": "Molten Salt Solutions provides lithium isotope enrichment technology for advanced nuclear power applications, leveraging molten salt processes to produce high-purity isotopes for next‑generation reactors and energy solutions.",
+     "screenshot": "https://artifacts.apis.io/molten-salt-solutions/screenshots/molten-salt-solutions-2026-11-03T135819.png",
+     "score": 4.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 152
     },
     {
      "name": "Asante Gold",
@@ -7518,7 +9061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 153
     },
     {
      "name": "Kaiser Aluminum",
@@ -7577,7 +9120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 154
     },
     {
      "name": "Nucor",
@@ -7636,7 +9179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 155
     },
     {
      "name": "Exyntechnologies",
@@ -7694,7 +9237,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 156
+    },
+    {
+     "name": "Barrelllithium",
+     "slug": "barrelllithium",
+     "description": "Barrelllithium, operating under Barrell Energy Inc., focuses on diversified energy solutions including oil, natural gas, lithium brine extraction, solar power, data centers, battery storage, and carbon sequestration. The company aims to meet U.S. energy needs through expansion and diversification of energy sources, leveraging extensive projects and investments across the energy sector.",
+     "screenshot": "https://artifacts.apis.io/barrelllithium/screenshots/barrelllithium-2026-10-11T101603.png",
+     "score": 3.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 157
     },
     {
      "name": "African Rainbow Minerals",
@@ -7753,7 +9355,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 158
+    },
+    {
+     "name": "Electroflow",
+     "slug": "electroflow",
+     "description": "Electroflow Technologies is a United States deep-tech company (founded 2023, headquartered in San Bruno, California) developing an electrochemical direct lithium extraction (DLE) process that pulls lithium from dilute North American brines containing under 200ppm lithium using renewable electricity and minimal chemicals. Its cell uses anodes that absorb lithium ions from brine on one pass and release them into a carbonate solution on the reverse pass, producing battery-grade lithium carbonate that is reacted with iron and phosphate to make lithium iron phosphate (LFP) cathode powder domestically — a three-step route versus the traditional ten-step process, targeting LFP material at roughly 40% below Chinese producers. The company raised a $10M seed round in October 2025 led by Union Square Ventures with Voyager Ventures, Fifty Years, and Harpoon Ventures, and counts Breakthrough Energy among its backers. Electroflow is a hardware and battery-materials company; it publishes no public API, SDK, or developer documentation, so this profile carries identity and domain-security signal only.",
+     "screenshot": "https://artifacts.apis.io/electroflow/screenshots/electroflow-2026-07-25T213106.png",
+     "score": 3.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 159
+    },
+    {
+     "name": "ACE Green Recycling",
+     "slug": "ace-green-recycling",
+     "description": "ACE Green Recycling, Inc. is a US-headquartered battery recycling technology company that develops and licenses electrified, hydrometallurgical processes for recovering critical materials from end-of-life lead-acid and lithium-ion batteries. Its proprietary GREENLEAD process produces battery-grade lead, and its LithiumFirst process recovers lithium carbonate, graphite, NMC and MHP precursors, cobalt, nickel and copper salts from LFP, NMC and LTO chemistries, all at zero Scope 1 emissions. ACE operates commercial lead and lithium plants in India and Taiwan, licenses its technology to existing recyclers internationally, and is building its own advanced recycling operations in the United States. The company announced a NASDAQ listing and $32M in PIPE funding in 2026. ACE is an industrial process and materials technology company; it publishes no public API, developer portal, SDK or machine-readable specification.",
+     "screenshot": "https://artifacts.apis.io/ace-green-recycling/screenshots/ace-green-recycling-2026-10-11T092606.png",
+     "score": 3.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 160
     },
     {
      "name": "Coinmine",
@@ -7812,7 +9532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 161
     },
     {
      "name": "Marianaminerals",
@@ -7871,7 +9591,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 162
+    },
+    {
+     "name": "MDU Resources Group",
+     "slug": "mdu-resources-group",
+     "description": "MDU Resources Group is a diversified natural resources company with operations in regulated energy delivery, construction materials, and construction services. No public developer APIs are currently documented.",
+     "screenshot": "https://artifacts.apis.io/mdu-resources-group/screenshots/mdu-resources-group-2026-06-20T185115.png",
+     "score": 3.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 163
     },
     {
      "name": "Optimotive",
@@ -7930,7 +9709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 164
     },
     {
      "name": "Atomionics",
@@ -7989,7 +9768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 165
     },
     {
      "name": "BANIQL",
@@ -8048,7 +9827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 166
     },
     {
      "name": "Phoenix Tailings",
@@ -8107,7 +9886,242 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 167
+    },
+    {
+     "name": "Vulcan Elements",
+     "slug": "vulcan-elements",
+     "description": "Vulcan Elements is a United States manufacturer of sintered permanent neodymium-iron-boron (NdFeB) rare earth magnets, founded in 2023 and headquartered in Research Triangle Park, North Carolina. The company produces high-performance rare earth magnets domestically for defense and commercial applications — the components that convert electricity into motion in motors, drones, robotics, vehicles and consumer electronics — as an alternative to a supply chain concentrated in China. In 2025 it announced a $65 million Series A, a $620 million loan from the Pentagon's Office of Strategic Capital, and a $1.4 billion partnership with the U.S. government and ReElement Technologies to build a vertically integrated domestic magnet supply chain, including a nearly $1 billion, 1,000-job magnet factory in Benson, Johnston County, North Carolina. Vulcan Elements is a physical-goods manufacturer: it publishes no public API, developer portal, SDK or machine-readable specification.",
+     "screenshot": "https://artifacts.apis.io/vulcan-elements/screenshots/vulcan-elements-2026-09-02T170323.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 168
+    },
+    {
+     "name": "ACT-ion",
+     "slug": "act-ion",
+     "description": "ACT-ion Battery Technologies, Inc. is an advanced battery materials company founded in Dallas, Texas and spun out of Hunt Energy Enterprises, now running an advanced cathode pilot plant in Carrollton, Texas. It manufactures surface-engineered single-crystal cathode active materials (CAM) for lithium-ion batteries across LFP, LMFP, NMC and lithium-manganese-rich chemistries, marketed as ACT-ion LXP+, using a chemistry-agnostic high-throughput continuous synthesis process that deposits a protective, conductive shell during particle growth to cut CAM cost and plant footprint. It raised a $7.5M pre-Series A led by BASF Venture Capital, extended to $11.5M, won a 2024 R&D 100 Award, and named Mark McGough CEO in August 2026. ACT-ion is a materials manufacturer, not a software vendor: it publishes no API, developer portal, SDK or machine-readable contract.",
+     "screenshot": "https://artifacts.apis.io/act-ion/screenshots/act-ion-2026-10-11T092712.png",
+     "score": 2.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 169
+    },
+    {
+     "name": "Advano",
+     "slug": "advano",
+     "description": "Advano is a New Orleans, Louisiana battery-materials company that develops silicon-based anode materials for lithium-ion batteries. Spun out of Tulane University in 2016 and backed by 25+ patents, its flagship REALSi silicon-carbon composite is engineered as a drop-in replacement for graphite anodes, delivering up to 9x the energy density of graphite for electric vehicles, consumer electronics, defense, and grid energy storage. Advano's process avoids hazardous silane gas, uses abundant metallurgical-grade silicon, and runs on existing manufacturing equipment. The company operates a pilot plant in New Orleans East and is scaling toward 3,000 tons of REALSi in 2026 and 20,000 tons by 2030. This is a physical deep-tech manufacturer with no public API or developer platform; it is catalogued in the API Evangelist network as a VC portfolio company profile.",
+     "screenshot": "https://artifacts.apis.io/advano/screenshots/advano-2026-07-25T181706.png",
+     "score": 2.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 170
+    },
+    {
+     "name": "BTR New Material Group",
+     "slug": "btrchina",
+     "description": "BTR New Material Group Co., Ltd. (贝特瑞新材料集团股份有限公司) is a globally leading supplier of lithium-ion battery materials headquartered in China. The company produces anode materials for high-capacity batteries across soft-pack, aluminum-shell, and cylindrical formats; cathode materials for consumer electronics, power tools, energy storage, and electric vehicles; and advanced new materials used in smartphones, tablets, PCs, and displays. BTR operates a central research institute of roughly 50,000 square meters staffed by about 900 researchers. It is a portfolio company of Qiming Venture Partners. BTR is a materials manufacturer and publishes no developer API, documentation portal, or SDK surface; this profile captures its public web and domain-security footprint.",
+     "score": 2.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 171
     },
     {
      "name": "Epiroc",
@@ -8166,7 +10180,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 172
     },
     {
      "name": "Linear Labs",
@@ -8225,7 +10239,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 173
     },
     {
      "name": "Terra AI",
@@ -8284,7 +10298,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 174
     },
     {
      "name": "Emerald Resources",
@@ -8343,7 +10357,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 175
     },
     {
      "name": "HPY Sorting",
@@ -8402,7 +10416,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 176
     },
     {
      "name": "Micromine",
@@ -8460,7 +10474,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 177
+    },
+    {
+     "name": "CNANO",
+     "slug": "cnano",
+     "description": "CNANO (Jiangsu Cnano Technology Co., Ltd., Shanghai STAR Market 688116) is a carbon nanotube and graphene materials manufacturer founded in 2011 and headquartered in Zhenjiang, China, with a US arm (Cnano USA) in Santa Clara, California. It develops and mass-produces multi-wall and single-wall carbon nanotube powders, conductive pastes, graphene composite pastes, and conductive masterbatches used as additives in lithium-ion batteries, conductive polymer composites, antistatic coatings, and tire rubber reinforcement. It is one of the largest global producers of multi-wall carbon nanotubes for battery applications. Backed by IDG Capital. This is a physical-materials manufacturer with no public developer API, documentation portal, or SDK surface.",
+     "screenshot": "https://artifacts.apis.io/cnano/screenshots/cnano-2026-07-25T205803.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 178
     },
     {
      "name": "Freeport-McMoRan",
@@ -8519,7 +10592,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 179
     },
     {
      "name": "GMR",
@@ -8578,7 +10651,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 180
+    },
+    {
+     "name": "Tidal Metals",
+     "slug": "tidal-metals",
+     "description": "Tidal Metals is a deep-tech materials company that extracts decarbonized magnesium directly from seawater and desalination brine using only electricity from renewable sources, without mining, chemical additives, or brine waste. The company's patented process concentrates and extracts magnesium salt to address a critical supply-chain vulnerability: the United States currently produces no primary magnesium while China controls roughly 91% of global supply. Founded by Ph.D. physicists and engineers with backgrounds in nuclear engineering and plasma physics from MIT, Princeton, and Wisconsin-Madison, and backed by DCVC, Tidal Metals aims for carbon-neutral, domestically scalable magnesium production. Surfaced as a portfolio company of DCVC and added to the API Evangelist network; the company publishes no public API, developer portal, or machine-readable surface at this time.",
+     "screenshot": "https://artifacts.apis.io/tidal-metals/screenshots/tidal-metals-2026-09-02T163712.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 181
     },
     {
      "name": "VerAI",
@@ -8637,7 +10769,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 182
     },
     {
      "name": "Jiulinglithiumindustry",
@@ -8696,7 +10828,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 183
+    },
+    {
+     "name": "Octavia",
+     "slug": "octavia",
+     "description": "Octavia provides an end‑to‑end agentic platform that uses advanced geophysics and proprietary AI models to discover, expand and drill critical mineral deposits, focusing on gold, copper and uranium. The platform delivers surface drillable targets, identifies missed resources at existing sites, and creates precise drilling programs for mineral exploration projects.",
+     "screenshot": "https://artifacts.apis.io/octavia/screenshots/octavia-2026-11-03T140431.png",
+     "score": 2.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 184
     },
     {
      "name": "Peabody Energy",
@@ -8755,7 +10946,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 185
     },
     {
      "name": "Lynas Rare Earths",
@@ -8814,7 +11005,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 186
     },
     {
      "name": "PLS Group",
@@ -8873,7 +11064,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 187
     },
     {
      "name": "South32",
@@ -8932,7 +11123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 188
     },
     {
      "name": "Vault Minerals",
@@ -8991,7 +11182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 189
     },
     {
      "name": "Joy Global (Komatsu Mining)",
@@ -9050,7 +11241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 190
     },
     {
      "name": "Ametrine",
@@ -9109,7 +11300,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 191
     },
     {
      "name": "Mine Health and Safety Administration",
@@ -9168,7 +11359,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 192
     },
     {
      "name": "Alpha Metallurgical Resources",
@@ -9227,7 +11418,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 193
     },
     {
      "name": "Arch Resources",
@@ -9286,7 +11477,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 194
     },
     {
      "name": "Newmont",
@@ -9345,7 +11536,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 195
     },
     {
      "name": "Cloud Peak Energy",
@@ -9404,7 +11595,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 196
     },
     {
      "name": "Descartes Labs",
@@ -9463,7 +11654,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 197
     },
     {
      "name": "Kespry",
@@ -9521,7 +11712,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 198
     }
    ]
   }

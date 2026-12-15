@@ -1,6 +1,6 @@
 {
- "total": 573,
- "shown": 573,
+ "total": 574,
+ "shown": 574,
  "limit": 1000,
  "bands": [
   {
@@ -175,22 +175,7 @@
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
       "score": 41.8,
-      "matched_via": "fallback",
-      "jurisdictions_satisfied": 2,
-      "jurisdictions": [
-       {
-        "standard": "gdpr",
-        "jurisdiction": "EU"
-       },
-       {
-        "standard": "fedramp",
-        "jurisdiction": "US"
-       },
-       {
-        "standard": "hipaa",
-        "jurisdiction": "US"
-       }
-      ]
+      "matched_via": "fallback"
      },
      "agent_score": 52.1,
      "agent_band": "agent-ready",
@@ -8201,8 +8186,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 110,
-   "shown": 110,
+   "count": 111,
+   "shown": 111,
    "providers": [
     {
      "name": "Indraft",
@@ -9048,6 +9033,64 @@
      "rank": 148
     },
     {
+     "name": "Clearline",
+     "slug": "clearline",
+     "description": "Clearline is an AI-native CRM platform designed specifically for car dealerships. It leverages artificial intelligence to handle inbound calls, web chats, and follow‑up communications via phone, text, and email. The AI agent Luna automates lead nurturing and books sales and service appointments directly into dealership DMS and calendars, streamlining the sales funnel and improving customer engagement.",
+     "score": 53.0,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 61.9,
+      "contract_governance": 79.1,
+      "operational_transparency": 31.0,
+      "developer_ergonomics": 51.2,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 22.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 41.5,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": "documented",
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 149
+    },
+    {
      "name": "Aveco",
      "slug": "aveco-app",
      "description": "Aveco finds the people who need your offer, writes to and calls them by email, in messengers and by phone, helps you reply, and creates deals on its own. No subscriptions: you pay for contacts you work with.",
@@ -9104,7 +9147,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 149
+     "rank": 150
     },
     {
      "name": "involve.me",
@@ -9163,7 +9206,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 151
     },
     {
      "name": "Astranexo",
@@ -9222,7 +9265,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 152
     },
     {
      "name": "Nimble",
@@ -9281,7 +9324,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 153
     },
     {
      "name": "Tamloot",
@@ -9339,7 +9382,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 154
     },
     {
      "name": "Aptly",
@@ -9398,7 +9441,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 155
     },
     {
      "name": "Dealboard",
@@ -9457,7 +9500,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 156
     },
     {
      "name": "Uncodie (now Makinari)",
@@ -9516,7 +9559,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 156
+     "rank": 157
     },
     {
      "name": "Devrev",
@@ -9575,7 +9618,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 157
+     "rank": 158
     },
     {
      "name": "WoowUp",
@@ -9634,7 +9677,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 159
     },
     {
      "name": "Reevo",
@@ -9693,7 +9736,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 160
     },
     {
      "name": "Homebot",
@@ -9763,7 +9806,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 161
     },
     {
      "name": "Customermates",
@@ -9822,7 +9865,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 162
     },
     {
      "name": "Revinate",
@@ -9881,7 +9924,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 163
     },
     {
      "name": "VaultRE",
@@ -9940,7 +9983,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 164
     },
     {
      "name": "Prodantix",
@@ -10005,7 +10048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 165
     },
     {
      "name": "Lone Wolf Technologies",
@@ -10064,7 +10107,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 166
     },
     {
      "name": "Phonely",
@@ -10123,7 +10166,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 167
     },
     {
      "name": "Luxury Presence",
@@ -10182,7 +10225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 168
     },
     {
      "name": "Hilos",
@@ -10241,7 +10284,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 169
     },
     {
      "name": "Chatinbox",
@@ -10300,7 +10343,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 170
     },
     {
      "name": "Copper",
@@ -10359,7 +10402,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 171
     },
     {
      "name": "PersistIQ",
@@ -10418,7 +10461,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 172
     },
     {
      "name": "Salesforce Knowledge Management",
@@ -10477,7 +10520,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 173
     },
     {
      "name": "EasyWebinar",
@@ -10543,7 +10586,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 174
     },
     {
      "name": "PestPro Smart CRM",
@@ -10601,7 +10644,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 175
     },
     {
      "name": "Salesforce Einstein",
@@ -10660,7 +10703,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 176
     },
     {
      "name": "Avify",
@@ -10719,7 +10762,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 177
     },
     {
      "name": "Pega",
@@ -10793,7 +10836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 178
     },
     {
      "name": "Poggio Labs",
@@ -10852,7 +10895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 179
     },
     {
      "name": "Eutexa",
@@ -10910,7 +10953,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 180
     },
     {
      "name": "TradepilotUSA",
@@ -10968,7 +11011,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 181
     },
     {
      "name": "creator-api-com",
@@ -11026,7 +11069,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 182
     },
     {
      "name": "Thoughtly",
@@ -11085,7 +11128,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 183
     },
     {
      "name": "DealerMAX",
@@ -11143,7 +11186,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 184
     },
     {
      "name": "Roofr",
@@ -11202,7 +11245,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 185
     },
     {
      "name": "YouSpot",
@@ -11260,7 +11303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 186
     },
     {
      "name": "Daylite",
@@ -11319,7 +11362,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 187
     },
     {
      "name": "Salesforce Flow",
@@ -11378,7 +11421,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 188
     },
     {
      "name": "Reform",
@@ -11444,7 +11487,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 189
     },
     {
      "name": "Udesk",
@@ -11503,7 +11546,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 190
     },
     {
      "name": "Fxiaoke",
@@ -11562,7 +11605,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 191
     },
     {
      "name": "Heffl",
@@ -11621,7 +11664,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 192
     },
     {
      "name": "Inboxapp",
@@ -11680,7 +11723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 193
     },
     {
      "name": "SharpSpring",
@@ -11739,7 +11782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 194
     },
     {
      "name": "Z League",
@@ -11798,7 +11841,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 195
     },
     {
      "name": "CRM Bonus",
@@ -11857,7 +11900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 196
     },
     {
      "name": "leadfriendly-com",
@@ -11916,7 +11959,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 196
+     "rank": 197
     },
     {
      "name": "Conversica",
@@ -11975,7 +12018,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 198
     },
     {
      "name": "Assembly",
@@ -12034,7 +12077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 199
     },
     {
      "name": "Follow Up Boss",
@@ -12093,7 +12136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 200
     },
     {
      "name": "Buildertrend",
@@ -12152,7 +12195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 201
     },
     {
      "name": "Seam AI",
@@ -12211,7 +12254,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 202
     },
     {
      "name": "BIK",
@@ -12269,7 +12312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 203
     },
     {
      "name": "AgencyZoom",
@@ -12328,7 +12371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 204
     },
     {
      "name": "Kommo",
@@ -12387,7 +12430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 205
     },
     {
      "name": "AXL",
@@ -12446,7 +12489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 206
     },
     {
      "name": "Magic Moment",
@@ -12505,7 +12548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 207
     },
     {
      "name": "Teachworks",
@@ -12564,7 +12607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 208
     },
     {
      "name": "waspytech-com",
@@ -12622,7 +12665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 209
     },
     {
      "name": "Apache OFBiz",
@@ -12681,7 +12724,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 210
     },
     {
      "name": "Boostup",
@@ -12740,7 +12783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 211
     },
     {
      "name": "Ledgo CRM",
@@ -12799,7 +12842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 212
     },
     {
      "name": "Tofu",
@@ -12858,7 +12901,7 @@
       "oss_agent_tooling": "na",
       "cli": "full"
      },
-     "rank": 212
+     "rank": 213
     },
     {
      "name": "Kasar",
@@ -12917,7 +12960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 214
     },
     {
      "name": "Stagwell",
@@ -12976,7 +13019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 215
     },
     {
      "name": "EVERJUST.APP",
@@ -13034,7 +13077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 216
     },
     {
      "name": "Bonterra (fka EveryAction)",
@@ -13093,7 +13136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 217
     },
     {
      "name": "DOS AI",
@@ -13158,7 +13201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 218
     },
     {
      "name": "Proton.ai",
@@ -13217,7 +13260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 219
     },
     {
      "name": "Spun",
@@ -13275,7 +13318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 220
     },
     {
      "name": "ASAP",
@@ -13333,7 +13376,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 221
     },
     {
      "name": "meni-ge",
@@ -13392,7 +13435,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 222
     },
     {
      "name": "Pixieset",
@@ -13451,7 +13494,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 223
     },
     {
      "name": "LeadsApp",
@@ -13521,7 +13564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 224
     },
     {
      "name": "SAP Business One",
@@ -13580,7 +13623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 225
     },
     {
      "name": "Accord",
@@ -13639,7 +13682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 226
     },
     {
      "name": "Truto",
@@ -13698,7 +13741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 227
     },
     {
      "name": "Reonic",
@@ -13757,7 +13800,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 228
     },
     {
      "name": "TaskLite",
@@ -13815,7 +13858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 229
     },
     {
      "name": "Moonscale",
@@ -13874,7 +13917,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 230
     },
     {
      "name": "Twenty",
@@ -13933,7 +13976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 231
     },
     {
      "name": "11x",
@@ -14003,7 +14046,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 232
     },
     {
      "name": "Configo",
@@ -14061,7 +14104,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 233
     },
     {
      "name": "FrazzleCRM",
@@ -14120,7 +14163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 234
     },
     {
      "name": "Historis",
@@ -14179,7 +14222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 235
     },
     {
      "name": "SAP Business ByDesign",
@@ -14238,7 +14281,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 236
     },
     {
      "name": "CDK Global",
@@ -14297,7 +14340,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 236
+     "rank": 237
     },
     {
      "name": "Relaticle, Inc.",
@@ -14355,7 +14398,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 238
     },
     {
      "name": "AppLovin",
@@ -14421,7 +14464,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 238
+     "rank": 239
     },
     {
      "name": "FavCRM",
@@ -14479,7 +14522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 240
     },
     {
      "name": "Rasayel",
@@ -14538,7 +14581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 241
     },
     {
      "name": "BuildOps",
@@ -14597,7 +14640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 242
     },
     {
      "name": "Scratchpad",
@@ -14656,7 +14699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 243
     },
     {
      "name": "EZR",
@@ -14715,7 +14758,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 244
     },
     {
      "name": "Freshsales",
@@ -14774,7 +14817,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 245
     }
    ]
   },
@@ -14843,7 +14886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 246
     },
     {
      "name": "Impartner",
@@ -14902,7 +14945,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 246
+     "rank": 247
     },
     {
      "name": "Folk",
@@ -14961,7 +15004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 248
     },
     {
      "name": "Goodays",
@@ -15027,7 +15070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 249
     },
     {
      "name": "Rox",
@@ -15086,7 +15129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 250
     },
     {
      "name": "Affinity",
@@ -15145,7 +15188,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 251
     },
     {
      "name": "Kapture CX",
@@ -15204,7 +15247,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 252
     },
     {
      "name": "Backstory",
@@ -15263,7 +15306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 253
     },
     {
      "name": "LotsCRM",
@@ -15322,7 +15365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 254
     },
     {
      "name": "Podio",
@@ -15381,7 +15424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 255
     },
     {
      "name": "BizAPI",
@@ -15440,7 +15483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 256
     },
     {
      "name": "Import2",
@@ -15510,7 +15553,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 257
     },
     {
      "name": "Wazapi",
@@ -15568,7 +15611,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 258
     },
     {
      "name": "Dapta",
@@ -15627,7 +15670,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 259
     },
     {
      "name": "AlterEstate",
@@ -15686,7 +15729,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 260
     },
     {
      "name": "Keller Williams",
@@ -15745,7 +15788,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 261
     },
     {
      "name": "Webmecanik",
@@ -15803,7 +15846,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 262
     },
     {
      "name": "Bullhorn",
@@ -15869,7 +15912,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 262
+     "rank": 263
     },
     {
      "name": "SugarCRM",
@@ -15928,7 +15971,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 264
     },
     {
      "name": "Builder Prime",
@@ -15987,7 +16030,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 265
     },
     {
      "name": "Cavyro",
@@ -16052,7 +16095,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 266
     },
     {
      "name": "RadiusOS",
@@ -16117,7 +16160,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 267
     },
     {
      "name": "Clevra",
@@ -16175,7 +16218,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 268
     },
     {
      "name": "Inside Real Estate (kvCORE / BoldTrail)",
@@ -16234,7 +16277,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 269
     },
     {
      "name": "FloGPT",
@@ -16300,7 +16343,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 270
     },
     {
      "name": "Funnel Leasing",
@@ -16359,7 +16402,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 271
     },
     {
      "name": "TBit",
@@ -16417,7 +16460,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 272
     },
     {
      "name": "Connect The Dots",
@@ -16487,7 +16530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 273
     },
     {
      "name": "Streak",
@@ -16546,7 +16589,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 274
     },
     {
      "name": "Apex27",
@@ -16605,7 +16648,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 275
     },
     {
      "name": "Rapidi",
@@ -16664,7 +16707,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 276
     },
     {
      "name": "Heimster",
@@ -16723,7 +16766,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 277
     },
     {
      "name": "Sloose",
@@ -16781,7 +16824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 278
     },
     {
      "name": "Agora Real Estate",
@@ -16847,7 +16890,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 279
     },
     {
      "name": "Capable",
@@ -16906,7 +16949,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 280
     },
     {
      "name": "Winn.ai",
@@ -16965,7 +17008,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 281
     },
     {
      "name": "Vtiger",
@@ -17024,7 +17067,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 282
     },
     {
      "name": "ERPNext",
@@ -17083,7 +17126,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 283
     },
     {
      "name": "SuiteCRM",
@@ -17142,7 +17185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 284
     },
     {
      "name": "RecurringStack",
@@ -17200,7 +17243,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 285
     },
     {
      "name": "Wealthbox",
@@ -17259,7 +17302,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 286
     },
     {
      "name": "Alfred",
@@ -17325,7 +17368,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 287
     },
     {
      "name": "Exact Online",
@@ -17384,7 +17427,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 288
     },
     {
      "name": "Monday.com",
@@ -17443,7 +17486,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 289
     },
     {
      "name": "CRM Agency",
@@ -17495,7 +17538,7 @@
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na"
      },
-     "rank": 289
+     "rank": 290
     },
     {
      "name": "ListPlus",
@@ -17554,7 +17597,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 291
     },
     {
      "name": "OpsHub",
@@ -17613,7 +17656,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 292
     },
     {
      "name": "WATI",
@@ -17672,7 +17715,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 293
     },
     {
      "name": "SmartMoving",
@@ -17731,7 +17774,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 294
     },
     {
      "name": "Teletype",
@@ -17789,7 +17832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 295
     },
     {
      "name": "Pocus",
@@ -17848,7 +17891,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 295
+     "rank": 296
     },
     {
      "name": "TalkPush",
@@ -17907,7 +17950,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 297
     },
     {
      "name": "weclapp",
@@ -17966,7 +18009,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 298
     },
     {
      "name": "Insightly",
@@ -18025,7 +18068,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 299
     },
     {
      "name": "NexaLink",
@@ -18083,7 +18126,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 300
     },
     {
      "name": "MemberClicks",
@@ -18142,7 +18185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 301
     },
     {
      "name": "PlusThis",
@@ -18201,7 +18244,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 302
     },
     {
      "name": "Capsule CRM",
@@ -18260,7 +18303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 303
     },
     {
      "name": "ConnectMachine",
@@ -18318,7 +18361,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 304
     },
     {
      "name": "Giveffect",
@@ -18377,7 +18420,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 305
     },
     {
      "name": "InsightEra",
@@ -18436,7 +18479,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 306
     },
     {
      "name": "Less Annoying CRM",
@@ -18495,7 +18538,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 307
     },
     {
      "name": "InsideSales (XANT / InsideSales.com)",
@@ -18561,7 +18604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 308
     },
     {
      "name": "CRM for Trades",
@@ -18613,7 +18656,7 @@
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na"
      },
-     "rank": 308
+     "rank": 309
     },
     {
      "name": "Enrich-CRM",
@@ -18671,7 +18714,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 310
     },
     {
      "name": "Neon One",
@@ -18730,7 +18773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 311
     },
     {
      "name": "Zomentum",
@@ -18789,7 +18832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 312
     },
     {
      "name": "FutureSense AI",
@@ -18848,7 +18891,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 313
     },
     {
      "name": "Phano",
@@ -18913,7 +18956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 314
     },
     {
      "name": "Accelo",
@@ -18972,7 +19015,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 315
     },
     {
      "name": "Alloy",
@@ -19031,7 +19074,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 316
     },
     {
      "name": "D50 AI",
@@ -19089,7 +19132,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 317
     },
     {
      "name": "Tommos",
@@ -19147,7 +19190,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 318
     },
     {
      "name": "Kepler CRM",
@@ -19206,7 +19249,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 319
     },
     {
      "name": "Aircall",
@@ -19265,7 +19308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 320
     },
     {
      "name": "WizeB",
@@ -19323,7 +19366,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 321
     },
     {
      "name": "Bushel",
@@ -19382,7 +19425,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 322
     },
     {
      "name": "Steerd",
@@ -19440,7 +19483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 323
     },
     {
      "name": "Replyr.ai",
@@ -19499,7 +19542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 324
     },
     {
      "name": "SevenRooms",
@@ -19558,7 +19601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 325
     },
     {
      "name": "EZLynx",
@@ -19617,7 +19660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 326
     },
     {
      "name": "Coffee",
@@ -19676,7 +19719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 327
     },
     {
      "name": "Custodo",
@@ -19734,7 +19777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 328
     },
     {
      "name": "Travefy",
@@ -19792,7 +19835,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 329
     },
     {
      "name": "Yesware",
@@ -19851,7 +19894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 330
     },
     {
      "name": "Groupthink",
@@ -19910,7 +19953,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 331
     },
     {
      "name": "Odoo",
@@ -19969,7 +20012,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 332
     },
     {
      "name": "Arrows",
@@ -20035,7 +20078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 333
     },
     {
      "name": "Kustomer",
@@ -20094,7 +20137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 334
     },
     {
      "name": "OPC Suite",
@@ -20152,7 +20195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 335
     },
     {
      "name": "Elead",
@@ -20211,7 +20254,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 336
     },
     {
      "name": "Getro",
@@ -20270,7 +20313,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 337
     },
     {
      "name": "Macro",
@@ -20329,7 +20372,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 338
     },
     {
      "name": "sendifai",
@@ -20387,7 +20430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 339
     },
     {
      "name": "Zocks",
@@ -20446,7 +20489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 340
     },
     {
      "name": "DealerSocket",
@@ -20505,7 +20548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 341
     },
     {
      "name": "samdesk-nl",
@@ -20564,7 +20607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 342
     },
     {
      "name": "Singleflo",
@@ -20622,7 +20665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 343
     },
     {
      "name": "Push",
@@ -20681,7 +20724,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 344
     },
     {
      "name": "Joblogic",
@@ -20740,7 +20783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 345
     },
     {
      "name": "Glueup",
@@ -20799,7 +20842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 346
     },
     {
      "name": "Cheerfy",
@@ -20865,7 +20908,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 347
     },
     {
      "name": "Aurasell",
@@ -20924,7 +20967,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 348
     },
     {
      "name": "Bonsai",
@@ -20983,7 +21026,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 349
     },
     {
      "name": "Thankster",
@@ -21041,7 +21084,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 350
     },
     {
      "name": "Revenue Orbit",
@@ -21099,7 +21142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 351
     },
     {
      "name": "GoSite",
@@ -21158,7 +21201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 352
     },
     {
      "name": "Variafy",
@@ -21216,7 +21259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 353
     },
     {
      "name": "LeadDelta",
@@ -21275,7 +21318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 354
     },
     {
      "name": "Rattle",
@@ -21341,7 +21384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 355
     },
     {
      "name": "Chatty Analytics",
@@ -21400,7 +21443,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 356
     },
     {
      "name": "Data Parrot",
@@ -21458,7 +21501,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 357
     }
    ]
   },
@@ -21527,7 +21570,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 358
     },
     {
      "name": "graph8",
@@ -21586,7 +21629,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 358
+     "rank": 359
     },
     {
      "name": "Workiz",
@@ -21645,7 +21688,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 360
     },
     {
      "name": "Nevent",
@@ -21710,7 +21753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 361
     },
     {
      "name": "Brevian",
@@ -21769,7 +21812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 362
     },
     {
      "name": "FreeAgent CRM",
@@ -21835,7 +21878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 363
     },
     {
      "name": "Introhive",
@@ -21894,7 +21937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 364
     },
     {
      "name": "Revert",
@@ -21952,7 +21995,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 365
     },
     {
      "name": "Signpost",
@@ -22018,7 +22061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 366
     },
     {
      "name": "LiveCRM",
@@ -22077,7 +22120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 367
     },
     {
      "name": "Fluentive",
@@ -22143,7 +22186,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 368
     },
     {
      "name": "Stone Project",
@@ -22201,7 +22244,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 369
     },
     {
      "name": "Ematic Solutions",
@@ -22260,7 +22303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 370
     },
     {
      "name": "Membrain",
@@ -22319,7 +22362,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 371
     },
     {
      "name": "Tebi",
@@ -22378,7 +22421,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 372
     },
     {
      "name": "DonorPerfect",
@@ -22437,7 +22480,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 373
     },
     {
      "name": "Chatwik",
@@ -22496,7 +22539,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 374
     },
     {
      "name": "Agentbox",
@@ -22555,7 +22598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 375
     },
     {
      "name": "QuintaDB",
@@ -22613,7 +22656,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 376
     },
     {
      "name": "Kordic",
@@ -22672,7 +22715,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 377
     },
     {
      "name": "Car Dealer Tracker",
@@ -22730,7 +22773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 378
     },
     {
      "name": "Dominion DMS",
@@ -22788,7 +22831,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 379
     },
     {
      "name": "Groupboss",
@@ -22847,7 +22890,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 380
     },
     {
      "name": "Virtuous",
@@ -22906,7 +22949,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 381
     },
     {
      "name": "Upsales",
@@ -22965,7 +23008,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 382
     },
     {
      "name": "Efficy",
@@ -23023,7 +23066,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 383
     },
     {
      "name": "Mediawork",
@@ -23082,7 +23125,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 384
     },
     {
      "name": "Tessitura",
@@ -23141,7 +23184,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 385
     },
     {
      "name": "Gigonom",
@@ -23200,7 +23243,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 386
     },
     {
      "name": "Incwo",
@@ -23259,7 +23302,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 387
     },
     {
      "name": "Plero",
@@ -23317,7 +23360,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 388
     },
     {
      "name": "CiviCRM",
@@ -23376,7 +23419,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 388
+     "rank": 389
     },
     {
      "name": "mobcrm-au",
@@ -23435,7 +23478,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 390
     },
     {
      "name": "Studiohaus",
@@ -23493,7 +23536,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 391
     },
     {
      "name": "Workflow Associates LLC",
@@ -23558,7 +23601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 392
     },
     {
      "name": "Choco Communications",
@@ -23617,7 +23660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 393
     },
     {
      "name": "QuintaDB",
@@ -23675,7 +23718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 394
     },
     {
      "name": "HireSweet",
@@ -23734,7 +23777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 395
     },
     {
      "name": "propertybase",
@@ -23800,7 +23843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 396
     },
     {
      "name": "Donna",
@@ -23870,7 +23913,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 397
     },
     {
      "name": "Maroo",
@@ -23929,7 +23972,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 398
     },
     {
      "name": "InterWevae Smart Solutions",
@@ -23988,7 +24031,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 399
     },
     {
      "name": "Privyr",
@@ -24047,7 +24090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 400
     },
     {
      "name": "Polimorphic",
@@ -24106,7 +24149,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 401
     },
     {
      "name": "Measure Tech PRO",
@@ -24165,7 +24208,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 402
     },
     {
      "name": "Applied Systems",
@@ -24231,7 +24274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 403
     },
     {
      "name": "SUNAGO Matrix",
@@ -24289,7 +24332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 404
     },
     {
      "name": "Civic Roundtable",
@@ -24348,7 +24391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 405
     },
     {
      "name": "SetSail",
@@ -24418,7 +24461,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 406
     },
     {
      "name": "Von",
@@ -24477,7 +24520,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 407
     },
     {
      "name": "Accordo",
@@ -24536,7 +24579,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 408
     },
     {
      "name": "EliseAI",
@@ -24595,7 +24638,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 409
     },
     {
      "name": "Omatic Software",
@@ -24654,7 +24697,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 410
     },
     {
      "name": "Handoff",
@@ -24713,7 +24756,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 411
     },
     {
      "name": "PLACE",
@@ -24772,7 +24815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 412
     },
     {
      "name": "Lavender",
@@ -24842,7 +24885,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 413
     },
     {
      "name": "Acumatica",
@@ -24901,7 +24944,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 413
+     "rank": 414
     },
     {
      "name": "Charles Co",
@@ -24960,7 +25003,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 415
     },
     {
      "name": "Plixana",
@@ -25018,7 +25061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 415
+     "rank": 416
     },
     {
      "name": "EspoCRM",
@@ -25077,7 +25120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 417
     },
     {
      "name": "Broadly",
@@ -25136,7 +25179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 417
+     "rank": 418
     },
     {
      "name": "Lobster",
@@ -25195,7 +25238,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 419
     },
     {
      "name": "Beside",
@@ -25254,7 +25297,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 420
     },
     {
      "name": "Chimelabs",
@@ -25313,7 +25356,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 421
     },
     {
      "name": "Everyday Software",
@@ -25371,7 +25414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 421
+     "rank": 422
     },
     {
      "name": "Habiteo",
@@ -25430,7 +25473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 422
+     "rank": 423
     },
     {
      "name": "People.ai",
@@ -25489,7 +25532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 423
+     "rank": 424
     },
     {
      "name": "Advisr",
@@ -25548,7 +25591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 424
+     "rank": 425
     },
     {
      "name": "ATLASS OS",
@@ -25607,7 +25650,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 425
+     "rank": 426
     },
     {
      "name": "Lea CRM",
@@ -25666,7 +25709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 426
+     "rank": 427
     },
     {
      "name": "Coheed",
@@ -25725,7 +25768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 427
+     "rank": 428
     },
     {
      "name": "GetHal.ai",
@@ -25784,7 +25827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 428
+     "rank": 429
     },
     {
      "name": "OEN",
@@ -25843,7 +25886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 429
+     "rank": 430
     },
     {
      "name": "First Bite",
@@ -25902,7 +25945,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 430
+     "rank": 431
     },
     {
      "name": "Intellectible",
@@ -25961,7 +26004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 431
+     "rank": 432
     },
     {
      "name": "Meridian Trace",
@@ -26020,7 +26063,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 432
+     "rank": 433
     },
     {
      "name": "Ctrl",
@@ -26079,7 +26122,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 433
+     "rank": 434
     },
     {
      "name": "HELP",
@@ -26138,7 +26181,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 434
+     "rank": 435
     },
     {
      "name": "Linker Finance",
@@ -26197,7 +26240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 435
+     "rank": 436
     },
     {
      "name": "pandy-cloud",
@@ -26256,7 +26299,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 436
+     "rank": 437
     },
     {
      "name": "Quad/Graphics",
@@ -26315,7 +26358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 438
     },
     {
      "name": "ToolsPad",
@@ -26373,7 +26416,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 438
+     "rank": 439
     },
     {
      "name": "Nuboo",
@@ -26431,7 +26474,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 440
     },
     {
      "name": "Easol",
@@ -26490,7 +26533,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 441
     },
     {
      "name": "RaiseKit",
@@ -26548,7 +26591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 442
     },
     {
      "name": "Indigov",
@@ -26607,7 +26650,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 443
     },
     {
      "name": "Axonaut",
@@ -26666,7 +26709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 444
     },
     {
      "name": "Mosaic",
@@ -26725,7 +26768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 445
     },
     {
      "name": "0nMCP",
@@ -26784,7 +26827,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 445
+     "rank": 446
     },
     {
      "name": "LocalTry",
@@ -26843,7 +26886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 446
+     "rank": 447
     },
     {
      "name": "Boardroom AI",
@@ -26901,7 +26944,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 448
     },
     {
      "name": "GetCourse",
@@ -26967,7 +27010,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 449
     },
     {
      "name": "Chasi",
@@ -27026,7 +27069,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 449
+     "rank": 450
     },
     {
      "name": "Sage Care",
@@ -27085,7 +27128,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 451
     },
     {
      "name": "FranConnect",
@@ -27144,7 +27187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 451
+     "rank": 452
     },
     {
      "name": "Savana",
@@ -27210,7 +27253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 452
+     "rank": 453
     },
     {
      "name": "RS-Techie",
@@ -27268,7 +27311,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 453
+     "rank": 454
     },
     {
      "name": "JobNimbus",
@@ -27327,7 +27370,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 454
+     "rank": 455
     },
     {
      "name": "Whelp",
@@ -27386,7 +27429,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 455
+     "rank": 456
     },
     {
      "name": "Runik AI",
@@ -27444,7 +27487,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 456
+     "rank": 457
     },
     {
      "name": "MyFavorito",
@@ -27503,7 +27546,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 457
+     "rank": 458
     },
     {
      "name": "pfx",
@@ -27561,7 +27604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 458
+     "rank": 459
     },
     {
      "name": "Paperplane",
@@ -27620,7 +27663,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 459
+     "rank": 460
     },
     {
      "name": "Recursyv",
@@ -27679,7 +27722,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 460
+     "rank": 461
     },
     {
      "name": "Ciro",
@@ -27738,7 +27781,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 461
+     "rank": 462
     },
     {
      "name": "Dealpad",
@@ -27797,7 +27840,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 462
+     "rank": 463
     },
     {
      "name": "Tungee",
@@ -27856,7 +27899,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 463
+     "rank": 464
     },
     {
      "name": "Loft",
@@ -27915,7 +27958,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 464
+     "rank": 465
     },
     {
      "name": "Humanitru",
@@ -27974,7 +28017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 465
+     "rank": 466
     },
     {
      "name": "Numero",
@@ -28033,7 +28076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 466
+     "rank": 467
     },
     {
      "name": "Salesape",
@@ -28092,7 +28135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 467
+     "rank": 468
     },
     {
      "name": "Dolibarr",
@@ -28151,7 +28194,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 468
+     "rank": 469
     },
     {
      "name": "Housewhisper",
@@ -28210,7 +28253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 469
+     "rank": 470
     },
     {
      "name": "Anvil CRM",
@@ -28269,7 +28312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 470
+     "rank": 471
     },
     {
      "name": "Cecilian Partners",
@@ -28328,7 +28371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 471
+     "rank": 472
     },
     {
      "name": "LeadProof",
@@ -28386,7 +28429,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 472
+     "rank": 473
     },
     {
      "name": "Goomp Inc, Kalendar AI",
@@ -28445,7 +28488,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 473
+     "rank": 474
     },
     {
      "name": "Assemble",
@@ -28504,7 +28547,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 474
+     "rank": 475
     },
     {
      "name": "Runbooks",
@@ -28563,7 +28606,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 475
+     "rank": 476
     },
     {
      "name": "swivl",
@@ -28622,7 +28665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 476
+     "rank": 477
     },
     {
      "name": "Grid Squid",
@@ -28681,7 +28724,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 477
+     "rank": 478
     },
     {
      "name": "Instil",
@@ -28740,7 +28783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 478
+     "rank": 479
     },
     {
      "name": "Branch8",
@@ -28799,7 +28842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 479
+     "rank": 480
     },
     {
      "name": "Buzz360",
@@ -28858,7 +28901,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 480
+     "rank": 481
     },
     {
      "name": "FORTVISION",
@@ -28917,7 +28960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 481
+     "rank": 482
     },
     {
      "name": "UnifiedCRM",
@@ -28976,7 +29019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 482
+     "rank": 483
     },
     {
      "name": "VinSolutions",
@@ -29034,7 +29077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 483
+     "rank": 484
     },
     {
      "name": "Autosoft DMS",
@@ -29093,7 +29136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 484
+     "rank": 485
     },
     {
      "name": "Dinii",
@@ -29152,7 +29195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 485
+     "rank": 486
     },
     {
      "name": "Customer Database",
@@ -29211,7 +29254,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 486
+     "rank": 487
     },
     {
      "name": "Hokan",
@@ -29270,7 +29313,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 487
+     "rank": 488
     },
     {
      "name": "Clubessential",
@@ -29329,7 +29372,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 488
+     "rank": 489
     },
     {
      "name": "Breezy",
@@ -29388,7 +29431,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 489
+     "rank": 490
     },
     {
      "name": "Marand",
@@ -29447,7 +29490,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 490
+     "rank": 491
     },
     {
      "name": "Arzana",
@@ -29506,7 +29549,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 491
+     "rank": 492
     },
     {
      "name": "Odichat",
@@ -29564,7 +29607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 492
+     "rank": 493
     },
     {
      "name": "Oracle NetSuite",
@@ -29623,7 +29666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 493
+     "rank": 494
     },
     {
      "name": "Avantos",
@@ -29682,7 +29725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 494
+     "rank": 495
     },
     {
      "name": "Boulevard",
@@ -29741,7 +29784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 495
+     "rank": 496
     }
    ]
   },
@@ -29810,7 +29853,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 496
+     "rank": 497
     },
     {
      "name": "Useretainer",
@@ -29868,7 +29911,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 497
+     "rank": 498
     },
     {
      "name": "HAVN",
@@ -29927,7 +29970,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 498
+     "rank": 499
     },
     {
      "name": "Notsy",
@@ -29985,7 +30028,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 499
+     "rank": 500
     },
     {
      "name": "Panora",
@@ -30044,7 +30087,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 500
+     "rank": 501
     },
     {
      "name": "TriSys",
@@ -30102,7 +30145,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 501
+     "rank": 502
     },
     {
      "name": "MHub",
@@ -30161,7 +30204,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 502
+     "rank": 503
     },
     {
      "name": "Altvia",
@@ -30220,7 +30263,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 503
+     "rank": 504
     },
     {
      "name": "Flusia",
@@ -30279,7 +30322,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 504
+     "rank": 505
     },
     {
      "name": "Initus",
@@ -30338,7 +30381,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 505
+     "rank": 506
     },
     {
      "name": "Sankun",
@@ -30397,7 +30440,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 506
+     "rank": 507
     },
     {
      "name": "Escala",
@@ -30455,7 +30498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 507
+     "rank": 508
     },
     {
      "name": "Cabal",
@@ -30514,7 +30557,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 508
+     "rank": 509
     },
     {
      "name": "Item",
@@ -30573,7 +30616,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 509
+     "rank": 510
     },
     {
      "name": "Rakuda Co.",
@@ -30631,7 +30674,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 510
+     "rank": 511
     },
     {
      "name": "KWI",
@@ -30690,7 +30733,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 511
+     "rank": 512
     },
     {
      "name": "Lead Alpes",
@@ -30749,7 +30792,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 512
+     "rank": 513
     },
     {
      "name": "ConversionPoint Technologies",
@@ -30808,7 +30851,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 513
+     "rank": 514
     },
     {
      "name": "Personify",
@@ -30867,7 +30910,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 514
+     "rank": 515
     },
     {
      "name": "Gringo Funnels",
@@ -30926,7 +30969,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 515
+     "rank": 516
     },
     {
      "name": "Realtor.com",
@@ -30985,7 +31028,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 516
+     "rank": 517
     },
     {
      "name": "Apparta",
@@ -31044,7 +31087,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 517
+     "rank": 518
     },
     {
      "name": "Vymo",
@@ -31103,7 +31146,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 518
+     "rank": 519
     },
     {
      "name": "rank1",
@@ -31161,7 +31204,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 519
+     "rank": 520
     },
     {
      "name": "Sansan",
@@ -31220,7 +31263,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 520
+     "rank": 521
     },
     {
      "name": "Awfar Market",
@@ -31279,7 +31322,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 521
+     "rank": 522
     },
     {
      "name": "Aisle Planner",
@@ -31338,7 +31381,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 522
+     "rank": 523
     },
     {
      "name": "Inhabit",
@@ -31397,7 +31440,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 523
+     "rank": 524
     },
     {
      "name": "Givecampus",
@@ -31456,7 +31499,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 524
+     "rank": 525
     },
     {
      "name": "MoveitPro",
@@ -31515,7 +31558,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 525
+     "rank": 526
     },
     {
      "name": "Vlocity",
@@ -31557,7 +31600,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 526
+     "rank": 527
     },
     {
      "name": "Calvi Systems SL",
@@ -31616,7 +31659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 527
+     "rank": 528
     },
     {
      "name": "Ekmob",
@@ -31674,7 +31717,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 528
+     "rank": 529
     },
     {
      "name": "Altitude Software",
@@ -31733,7 +31776,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 529
+     "rank": 530
     },
     {
      "name": "Atrium",
@@ -31792,7 +31835,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 530
+     "rank": 531
     },
     {
      "name": "Dominal Tech Pvt Ltd",
@@ -31850,7 +31893,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 531
+     "rank": 532
     },
     {
      "name": "CloudCraze",
@@ -31909,7 +31952,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 532
+     "rank": 533
     },
     {
      "name": "SmartAgent",
@@ -31967,7 +32010,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 533
+     "rank": 534
     },
     {
      "name": "Superb",
@@ -32026,7 +32069,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 534
+     "rank": 535
     },
     {
      "name": "Tillpoint",
@@ -32085,7 +32128,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 535
+     "rank": 536
     },
     {
      "name": "Widgera",
@@ -32144,7 +32187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 536
+     "rank": 537
     },
     {
      "name": "Ciridae",
@@ -32203,7 +32246,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 537
+     "rank": 538
     },
     {
      "name": "Fondatoria",
@@ -32262,7 +32305,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 538
+     "rank": 539
     },
     {
      "name": "Placester",
@@ -32321,7 +32364,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 539
+     "rank": 540
     },
     {
      "name": "Applix",
@@ -32379,7 +32422,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 540
+     "rank": 541
     },
     {
      "name": "Adsoup",
@@ -32437,7 +32480,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 541
+     "rank": 542
     },
     {
      "name": "Boostr",
@@ -32496,7 +32539,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 542
+     "rank": 543
     },
     {
      "name": "Cirqll",
@@ -32554,7 +32597,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 543
+     "rank": 544
     },
     {
      "name": "Dataro",
@@ -32612,7 +32655,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 544
+     "rank": 545
     },
     {
      "name": "Lumific",
@@ -32671,7 +32714,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 545
+     "rank": 546
     },
     {
      "name": "Soff",
@@ -32730,7 +32773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 546
+     "rank": 547
     },
     {
      "name": "Dexyp",
@@ -32789,7 +32832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 547
+     "rank": 548
     },
     {
      "name": "Seneca Systems",
@@ -32848,7 +32891,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 548
+     "rank": 549
     },
     {
      "name": "EduCtrl CRM",
@@ -32906,7 +32949,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 549
+     "rank": 550
     },
     {
      "name": "MatFlow",
@@ -32964,7 +33007,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 550
+     "rank": 551
     },
     {
      "name": "Naranga",
@@ -33022,7 +33065,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 551
+     "rank": 552
     },
     {
      "name": "OneCommand",
@@ -33081,7 +33124,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 552
+     "rank": 553
     },
     {
      "name": "Partnered",
@@ -33140,7 +33183,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 553
+     "rank": 554
     },
     {
      "name": "Vantus",
@@ -33198,7 +33241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 554
+     "rank": 555
     },
     {
      "name": "CallPro CRM",
@@ -33256,7 +33299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 555
+     "rank": 556
     },
     {
      "name": "Banksight",
@@ -33315,7 +33358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 556
+     "rank": 557
     },
     {
      "name": "ChalkBooks",
@@ -33374,7 +33417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 557
+     "rank": 558
     },
     {
      "name": "Agillion",
@@ -33432,7 +33475,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 558
+     "rank": 559
     },
     {
      "name": "AnswerSoft",
@@ -33491,7 +33534,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 559
+     "rank": 560
     },
     {
      "name": "Baker Technologies",
@@ -33550,7 +33593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 560
+     "rank": 561
     },
     {
      "name": "Chordiant Software",
@@ -33608,7 +33651,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 561
+     "rank": 562
     },
     {
      "name": "Connected",
@@ -33666,7 +33709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 562
+     "rank": 563
     },
     {
      "name": "Consona",
@@ -33724,7 +33767,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 563
+     "rank": 564
     },
     {
      "name": "Contactually",
@@ -33783,7 +33826,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 564
+     "rank": 565
     },
     {
      "name": "Corio, Inc.",
@@ -33842,7 +33885,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 565
+     "rank": 566
     },
     {
      "name": "Dooly",
@@ -33901,7 +33944,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 566
+     "rank": 567
     },
     {
      "name": "Node.io",
@@ -33960,7 +34003,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 567
+     "rank": 568
     },
     {
      "name": "Parature",
@@ -34018,7 +34061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 568
+     "rank": 569
     },
     {
      "name": "Pico",
@@ -34077,7 +34120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 569
+     "rank": 570
     },
     {
      "name": "Rapportive",
@@ -34136,7 +34179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 570
+     "rank": 571
     },
     {
      "name": "RecappED",
@@ -34206,7 +34249,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 571
+     "rank": 572
     },
     {
      "name": "Tact.ai",
@@ -34265,7 +34308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 572
+     "rank": 573
     },
     {
      "name": "xchange (Formerly Exchange Applications Inc.)",
@@ -34323,7 +34366,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 573
+     "rank": 574
     }
    ]
   }

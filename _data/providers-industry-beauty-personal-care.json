@@ -1,6 +1,6 @@
 {
- "total": 212,
- "shown": 212,
+ "total": 224,
+ "shown": 224,
  "limit": 1000,
  "bands": [
   {
@@ -218,8 +218,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 7,
-   "shown": 7,
+   "count": 10,
+   "shown": 10,
    "providers": [
     {
      "name": "HairDora",
@@ -340,6 +340,65 @@
      "rank": 5
     },
     {
+     "name": "Scento Perfume API",
+     "slug": "scento",
+     "description": "Scento is a Paris-based online perfume retailer (Scento International LTD) selling authentic designer and niche fragrances as hand-decanted 2 ml, 5 ml and 8 ml vials and 30 ml bottles across Europe. It publishes the Scento Perfume API, a free, keyless, read-only perfume and fragrance database API (notes, scent families, similar perfumes, raw materials and houses) described by OpenAPI 3.1 and mirrored by a remote MCP server, plus an agent checkout that supports UCP, ACP and the Machine Payments Protocol.",
+     "screenshot": "https://artifacts.apis.io/scento/screenshots/scento-2026-11-03T142811.png",
+     "score": 50.8,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 83.3,
+      "contract_quality": 61.9,
+      "contract_governance": 22.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 48.1,
+      "access_clarity": 59.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 30.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 61.4,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "verified",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": "conformant",
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "self",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": true,
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 6
+    },
+    {
      "name": "Banuba",
      "slug": "banuba",
      "description": "Banuba is an AR and AI technology company providing the Face AR SDK for augmented reality face effects, beauty filters, and virtual try-on experiences. The SDK supports iOS, Android, Web (HTML5), Windows, macOS, Unity, Flutter, and React Native. Use cases include live streaming beauty filters, video conferencing face effects, selfie editing, virtual makeup try-on, and face tracking for interactive applications.",
@@ -396,7 +455,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "Bronjoy",
@@ -454,7 +513,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 7
+     "rank": 8
+    },
+    {
+     "name": "10ML Fragrance Index API",
+     "slug": "10ml",
+     "description": "10ML Fragrance Index API provides free, no‑auth access to a curated fragrance knowledge base covering over 5,400 perfumes, 249 houses, and detailed note pyramids, accords, families, and usage guides. The service is hosted at mcp.10ml.com and draws its data from the 10ML retail site, offering read‑only tools for searching, comparing, and retrieving perfume information in multiple languages, aimed at AI assistants and developers.",
+     "screenshot": "https://artifacts.apis.io/10ml/screenshots/10ml-2026-11-03T120116.png",
+     "score": 47.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 78.3,
+      "contract_quality": 53.3,
+      "contract_governance": 22.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 43.5,
+      "access_clarity": 60.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 24.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 53.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "na",
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": "na",
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "partial",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": "na",
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "paginated",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": true,
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 9
     },
     {
      "name": "NanoBase™",
@@ -512,7 +630,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 8
+     "rank": 10
     },
     {
      "name": "Zenoti",
@@ -571,7 +689,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 9
+     "rank": 11
+    },
+    {
+     "name": "Noteboxd",
+     "slug": "noteboxd-com",
+     "description": "Noteboxd provides a public REST API for a massive social perfume encyclopedia, covering over 200,000 fragrances, 13,000 brands, and 3,500 perfumers. The API (api.noteboxd.com/v1) offers OpenAPI 3.2 documentation with 19 paths, enabling developers to search, retrieve, and explore detailed fragrance data. Additionally, a free MCP server (mcp.noteboxd.com/mcp) offers tool listings and a ChatGPT app integration.",
+     "score": 43.2,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 73.3,
+      "contract_quality": 61.7,
+      "contract_governance": 22.0,
+      "operational_transparency": 47.6,
+      "developer_ergonomics": 39.5,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 10.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 49.9,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "verified",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 12
     },
     {
      "name": "Supergoop!",
@@ -630,7 +806,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 13
     }
    ]
   },
@@ -699,7 +875,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 11
+     "rank": 14
     },
     {
      "name": "A2A Cosmetics",
@@ -758,7 +934,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 15
     },
     {
      "name": "Soothe",
@@ -817,7 +993,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 16
     },
     {
      "name": "KBeauty Verified",
@@ -876,7 +1052,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 17
     },
     {
      "name": "Julep Beauty",
@@ -935,7 +1111,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 18
     },
     {
      "name": "Quip NYC",
@@ -994,7 +1170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 19
     },
     {
      "name": "Belcome",
@@ -1052,7 +1228,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 20
     },
     {
      "name": "Makeup by Mario",
@@ -1111,7 +1287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 21
     },
     {
      "name": "Rael",
@@ -1170,7 +1346,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 22
     },
     {
      "name": "Assess My Hair",
@@ -1229,7 +1405,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 23
     },
     {
      "name": "True Botanicals",
@@ -1288,7 +1464,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 24
     },
     {
      "name": "Wyatt",
@@ -1347,7 +1523,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 25
     },
     {
      "name": "Glowjakt",
@@ -1406,7 +1582,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 26
     }
    ]
   },
@@ -1475,7 +1651,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 27
     },
     {
      "name": "Glowbar",
@@ -1534,7 +1710,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 28
     },
     {
      "name": "Honest Company",
@@ -1593,7 +1769,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 29
     },
     {
      "name": "Glossier",
@@ -1652,7 +1828,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 30
     },
     {
      "name": "Mammoth Brands",
@@ -1711,7 +1887,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 31
     },
     {
      "name": "Althea",
@@ -1770,7 +1946,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 32
     },
     {
      "name": "Centric Brands",
@@ -1829,7 +2005,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 33
     },
     {
      "name": "ceruleanjobs-com",
@@ -1888,7 +2064,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 34
     },
     {
      "name": "Blume",
@@ -1947,7 +2123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 35
     },
     {
      "name": "Dispola",
@@ -2005,7 +2181,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 36
     },
     {
      "name": "Debut",
@@ -2064,7 +2240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 37
     },
     {
      "name": "Boosted Commerce",
@@ -2123,7 +2299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 38
     },
     {
      "name": "Launchmetrics",
@@ -2182,7 +2358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 39
     },
     {
      "name": "A-Bio Materials",
@@ -2241,7 +2417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 40
     },
     {
      "name": "Beauty Pie",
@@ -2300,7 +2476,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 41
     },
     {
      "name": "Rouje",
@@ -2359,7 +2535,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 42
     },
     {
      "name": "Vagaro",
@@ -2418,7 +2594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 43
     },
     {
      "name": "Face Reality Skincare",
@@ -2477,7 +2653,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 44
     },
     {
      "name": "Function of Beauty",
@@ -2536,7 +2712,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 45
     },
     {
      "name": "Cureskin",
@@ -2595,7 +2771,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 46
     },
     {
      "name": "Innovist",
@@ -2654,7 +2830,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 47
     },
     {
      "name": "Cleo+Coco",
@@ -2724,7 +2900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 48
     },
     {
      "name": "ShearQuery",
@@ -2782,7 +2958,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 49
     },
     {
      "name": "SAIB & Co.",
@@ -2841,7 +3017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 50
     },
     {
      "name": "Source Beauty",
@@ -2900,7 +3076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 51
     },
     {
      "name": "Colgate-Palmolive",
@@ -2959,7 +3135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 52
     },
     {
      "name": "UrbanCompany",
@@ -3018,7 +3194,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 53
     },
     {
      "name": "Hawthorne",
@@ -3077,7 +3253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 54
     },
     {
      "name": "Fresha",
@@ -3136,7 +3312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 55
     },
     {
      "name": "hotcake 夯客",
@@ -3195,7 +3371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 56
     },
     {
      "name": "dollea-de",
@@ -3254,7 +3430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 57
     },
     {
      "name": "The Lafz",
@@ -3313,7 +3489,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 58
     },
     {
      "name": "bioClarity",
@@ -3372,7 +3548,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 59
     },
     {
      "name": "GlossGenius",
@@ -3431,7 +3607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 60
     },
     {
      "name": "Belk",
@@ -3490,7 +3666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 61
     },
     {
      "name": "Dollar Shave",
@@ -3549,7 +3725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 62
     },
     {
      "name": "GENOSYS",
@@ -3607,7 +3783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 63
     },
     {
      "name": "Josh Wood Colour",
@@ -3666,7 +3842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 64
     },
     {
      "name": "Augustinus Bader",
@@ -3725,7 +3901,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 65
     },
     {
      "name": "Circulo de Belleza",
@@ -3784,7 +3960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 66
     },
     {
      "name": "Morado",
@@ -3843,7 +4019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 67
     },
     {
      "name": "Addus HomeCare",
@@ -3902,7 +4078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 68
     },
     {
      "name": "Bravo Sierra",
@@ -3961,7 +4137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 69
     },
     {
      "name": "Divi Official",
@@ -4020,7 +4196,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 70
     },
     {
      "name": "Grove Collaborative",
@@ -4079,7 +4255,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 71
     },
     {
      "name": "Proudly",
@@ -4138,7 +4314,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 72
     },
     {
      "name": "Interintellect",
@@ -4197,7 +4373,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 73
     },
     {
      "name": "Beautylish",
@@ -4256,7 +4432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 74
     },
     {
      "name": "Mayvenn",
@@ -4315,7 +4491,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 75
     },
     {
      "name": "Womaness",
@@ -4374,7 +4550,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 76
     },
     {
      "name": "Bokadirekt",
@@ -4433,7 +4609,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 77
     },
     {
      "name": "Citruslabs",
@@ -4492,7 +4668,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 78
     },
     {
      "name": "Colorescience",
@@ -4551,7 +4727,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 79
     },
     {
      "name": "GetHarley",
@@ -4610,7 +4786,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 80
     },
     {
      "name": "Fig 1",
@@ -4669,7 +4845,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 81
     },
     {
      "name": "Musely",
@@ -4728,7 +4904,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 82
     },
     {
      "name": "Leflair",
@@ -4787,7 +4963,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 83
     },
     {
      "name": "Wonderskin",
@@ -4846,7 +5022,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 84
     },
     {
      "name": "Worldover",
@@ -4905,7 +5081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 85
     },
     {
      "name": "Dermala",
@@ -4964,7 +5140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 86
     },
     {
      "name": "Carson Life",
@@ -5023,7 +5199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 87
     },
     {
      "name": "Glambot",
@@ -5082,7 +5258,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 88
     },
     {
      "name": "WalkerCo",
@@ -5141,7 +5317,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 89
     },
     {
      "name": "Checkerspot",
@@ -5200,7 +5376,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 90
     },
     {
      "name": "birchbox",
@@ -5259,7 +5435,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 91
     },
     {
      "name": "Artofsport",
@@ -5318,7 +5494,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 92
     },
     {
      "name": "Carreira Beauty",
@@ -5377,7 +5553,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 93
     },
     {
      "name": "Daehair",
@@ -5435,7 +5611,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 94
     },
     {
      "name": "Walker & Co.",
@@ -5494,7 +5670,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 95
     },
     {
      "name": "L'Oréal",
@@ -5553,7 +5729,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 96
     },
     {
      "name": "Thrive Causemetics",
@@ -5612,7 +5788,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 97
     },
     {
      "name": "Geltor",
@@ -5671,7 +5847,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 98
     },
     {
      "name": "Welly",
@@ -5730,7 +5906,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 99
     },
     {
      "name": "Airblack",
@@ -5789,7 +5965,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 100
     },
     {
      "name": "High Beauty",
@@ -5848,7 +6024,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 101
     },
     {
      "name": "Haus Laboratories",
@@ -5907,7 +6083,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 102
     },
     {
      "name": "Remedyskin",
@@ -5966,7 +6142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 103
     },
     {
      "name": "Revlon",
@@ -6025,7 +6201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 104
     },
     {
      "name": "This Is L.",
@@ -6084,7 +6260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 105
     },
     {
      "name": "Blank Beauty",
@@ -6143,7 +6319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 106
     },
     {
      "name": "Curology",
@@ -6202,7 +6378,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 107
     },
     {
      "name": "Kinlo",
@@ -6261,7 +6437,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 108
     },
     {
      "name": "Public Goods",
@@ -6320,7 +6496,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 109
     }
    ]
   },
@@ -6329,8 +6505,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 106,
-   "shown": 106,
+   "count": 115,
+   "shown": 115,
    "providers": [
     {
      "name": "Prose",
@@ -6389,7 +6565,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 110
+    },
+    {
+     "name": "Certainly Health",
+     "slug": "certainly-health",
+     "description": "Certainly Health provides an aesthetics and wellness concierge platform that offers price transparency, personalized care recommendations, and seamless access to trusted providers for medical and cosmetic treatments. The service helps users look good, feel great, and save money by delivering customized appearance and wellness insights, booking assistance, and cost comparisons across providers. It targets health and beauty consumers seeking informed decisions about procedures and products, leveraging data-driven tools to simplify the journey from discovery to treatment.",
+     "score": 10.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 53.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 111
     },
     {
      "name": "INNBEAUTY Project",
@@ -6448,7 +6682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 112
     },
     {
      "name": "Goop",
@@ -6507,7 +6741,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 113
+    },
+    {
+     "name": "Clinikally",
+     "slug": "clinikally",
+     "description": "Clinikally is India’s digital clinic offering personalized skin and hair care solutions. Users can consult dermatologists online, receive treatment recommendations, and get free delivery of curated skin and hair care products. The platform combines tele‑medicine with e‑commerce to provide evidence‑based, effective treatments for a wide range of dermatological concerns, leveraging a network of certified specialists and a curated product line.",
+     "score": 10.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 114
     },
     {
      "name": "Erbaviva",
@@ -6565,7 +6857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 115
     },
     {
      "name": "PCA SKIN",
@@ -6624,7 +6916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 116
     },
     {
      "name": "Arocell2a9d",
@@ -6683,7 +6975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 117
     },
     {
      "name": "Beaubble",
@@ -6742,7 +7034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 118
     },
     {
      "name": "BeauticsLab",
@@ -6800,7 +7092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 119
     },
     {
      "name": "Daash",
@@ -6859,7 +7151,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 120
+    },
+    {
+     "name": "Osmo",
+     "slug": "osmo-ai",
+     "description": "Osmo provides an AI‑driven platform that lets brands create custom fine‑fragrance formulas from text, images or concepts. The service includes formulation, sampling, iteration with fragrance advisors, and end‑to‑end production and packaging for perfumes and eau de parfums, targeting brand builders from indie labels to global CPG firms.",
+     "screenshot": "https://artifacts.apis.io/osmo-ai/screenshots/osmo-ai-2026-11-03T140748.png",
+     "score": 10.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 121
     },
     {
      "name": "ESQA Cosmetics",
@@ -6917,7 +7268,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 122
     },
     {
      "name": "ilik",
@@ -6976,7 +7327,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 123
     },
     {
      "name": "Aquishair",
@@ -7035,7 +7386,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 124
     },
     {
      "name": "Sally Beauty Holdings",
@@ -7094,7 +7445,123 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 125
+    },
+    {
+     "name": "ScentVerdict",
+     "slug": "scentverdict-com",
+     "description": "ScentVerdict provides independent, data‑driven verdicts on perfumes, helping users decide what to buy and where to purchase at the best price. The platform classifies each fragrance as Favourite, Statement, or Acquired, offers price comparisons from verified retailers, and supplies detailed note‑by‑note breakdowns. It aims to cut through noisy reviews with transparent reasoning, no sponsored rankings, and editor‑reviewed content.",
+     "score": 9.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 126
+    },
+    {
+     "name": "Perfume Picks",
+     "slug": "perfumepicks-app",
+     "description": "Perfume Picks is an iOS app that lets fragrance enthusiasts catalog their perfume collections, log each wear with weather and occasion data, and receive daily personalized scent recommendations from their own wardrobe. The app offers a free tier and a Pro subscription with advanced analytics, cost‑per‑wear tracking, and a yearly Perfume Wrapped recap. It does not sell fragrances but may earn commissions on retailer links, and it emphasizes privacy with no ads or data selling.",
+     "score": 9.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 127
     },
     {
      "name": "Eyva",
@@ -7153,7 +7620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 128
     },
     {
      "name": "Lacquer",
@@ -7212,7 +7679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 129
     },
     {
      "name": "Ceremonia",
@@ -7271,7 +7738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 130
     },
     {
      "name": "Ipsy",
@@ -7330,7 +7797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 131
     },
     {
      "name": "ProtoClinical",
@@ -7388,7 +7855,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 132
     },
     {
      "name": "Ashland",
@@ -7447,7 +7914,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 133
     },
     {
      "name": "Estrid",
@@ -7506,7 +7973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 134
     },
     {
      "name": "Focallure",
@@ -7565,7 +8032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 135
     },
     {
      "name": "Gravel AI",
@@ -7624,7 +8091,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 136
     },
     {
      "name": "Californianaturals",
@@ -7683,7 +8150,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 137
     },
     {
      "name": "Studio Natali",
@@ -7741,7 +8208,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 138
     },
     {
      "name": "LVMH",
@@ -7800,7 +8267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 139
     },
     {
      "name": "The Estée Lauder Companies",
@@ -7859,7 +8326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 140
     },
     {
      "name": "레페리 뷰티 엔터테인먼트",
@@ -7918,7 +8385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 141
     },
     {
      "name": "ACTIVON Co., Ltd.",
@@ -7977,7 +8444,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 142
     },
     {
      "name": "Preemadonna",
@@ -8036,7 +8503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 143
     },
     {
      "name": "Ulta Salon, Cosmetics & Fragrance",
@@ -8095,7 +8562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 144
     },
     {
      "name": "Amyris",
@@ -8154,7 +8621,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 145
+    },
+    {
+     "name": "Dedcool",
+     "slug": "dedcool",
+     "description": "Dedcool is an e‑commerce brand selling fragrance and home‑care products. The website presents a catalog of scented items, offers a rewards program, and provides standard policies such as Terms of Service and Privacy Policy. The About page describes the brand’s focus on scent‑based lifestyle products and includes contact and career information.",
+     "score": 6.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.4,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 146
     },
     {
      "name": "Green Circle Salons",
@@ -8213,7 +8738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 147
     },
     {
      "name": "Holiferm",
@@ -8272,7 +8797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 148
     },
     {
      "name": "Evergreen Life",
@@ -8330,7 +8855,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 149
     },
     {
      "name": "Ephemeral Solutions",
@@ -8389,7 +8914,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 150
     },
     {
      "name": "Ephemeral Solutions",
@@ -8448,7 +8973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 151
     },
     {
      "name": "Styleseat",
@@ -8507,7 +9032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 152
     },
     {
      "name": "Coty",
@@ -8566,7 +9091,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 153
     },
     {
      "name": "FabFitFun",
@@ -8625,7 +9150,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 154
     },
     {
      "name": "THG",
@@ -8684,7 +9209,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 155
     },
     {
      "name": "Apostrophe",
@@ -8742,7 +9267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 156
     },
     {
      "name": "Beautyhaul",
@@ -8801,7 +9326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 157
     },
     {
      "name": "Henkel",
@@ -8860,7 +9385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 158
     },
     {
      "name": "Botalys",
@@ -8919,7 +9444,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 159
     },
     {
      "name": "GlamSt",
@@ -8978,7 +9503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 160
     },
     {
      "name": "GoWabi",
@@ -9037,7 +9562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 161
     },
     {
      "name": "Kimberly-Clark",
@@ -9096,7 +9621,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 162
     },
     {
      "name": "Achats Group",
@@ -9155,7 +9680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 163
     },
     {
      "name": "Heyday Skincare",
@@ -9214,7 +9739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 164
     },
     {
      "name": "Reckitt Benckiser",
@@ -9273,7 +9798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 165
     },
     {
      "name": "Sephora",
@@ -9332,7 +9857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 166
     },
     {
      "name": "Prose",
@@ -9391,7 +9916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 167
     },
     {
      "name": "Essity",
@@ -9450,7 +9975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 168
     },
     {
      "name": "Sharaloge",
@@ -9508,7 +10033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 169
     },
     {
      "name": "Dkjybeautyclinic",
@@ -9567,7 +10092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 170
     },
     {
      "name": "Freshly Cosmetics",
@@ -9626,7 +10151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 171
     },
     {
      "name": "SKKN BY KIM",
@@ -9685,7 +10210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 172
     },
     {
      "name": "Bota Biosciences",
@@ -9744,7 +10269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 173
     },
     {
      "name": "Madison-reed",
@@ -9803,7 +10328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 174
     },
     {
      "name": "ScentBird",
@@ -9862,7 +10387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 175
     },
     {
      "name": "Curejoy",
@@ -9921,7 +10446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 176
     },
     {
      "name": "Manime",
@@ -9980,7 +10505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 177
     },
     {
      "name": "Plantner",
@@ -10039,7 +10564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 178
     },
     {
      "name": "Purplle",
@@ -10098,7 +10623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 179
     },
     {
      "name": "Y&S",
@@ -10157,7 +10682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 180
     },
     {
      "name": "Church and Dwight",
@@ -10216,7 +10741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 181
     },
     {
      "name": "Cypris",
@@ -10274,7 +10799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 182
     },
     {
      "name": "Avon Products",
@@ -10333,7 +10858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 183
     },
     {
      "name": "Kenvue",
@@ -10392,7 +10917,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 184
     },
     {
      "name": "Lyracollective",
@@ -10451,7 +10976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 185
     },
     {
      "name": "Maelyscosmetics",
@@ -10510,7 +11035,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 186
     },
     {
      "name": "Skinseoul Lab",
@@ -10569,7 +11094,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 187
     },
     {
      "name": "Walker and Company *",
@@ -10628,7 +11153,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 188
+    },
+    {
+     "name": "Clique Brands",
+     "slug": "clique",
+     "description": "Clique Brands is a global media and consumer brands company that creates fashion, beauty, and lifestyle content and products for millennial women and Gen Z. It operates the Who What Wear sites, the Versed skincare line, and the Second Life podcast, leveraging data science and editorial expertise to deliver trend‑forward clothing, accessories, and beauty items. The company is recognized for innovation, having been named to Fast Company’s Most Innovative Companies list in 2017 and Digiday’s most innovative publisher in 2018. It is backed by investors including Greycroft, BDMI, and WndrCo, and is headquartered in Los Angeles with offices worldwide.",
+     "score": 2.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 189
     },
     {
      "name": "A-Frame Brands",
@@ -10687,7 +11270,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 190
     },
     {
      "name": "afujingyou",
@@ -10745,7 +11328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 191
     },
     {
      "name": "BeautyDate",
@@ -10803,7 +11386,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 192
     },
     {
      "name": "Bustle",
@@ -10862,7 +11445,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 193
     },
     {
      "name": "Effa",
@@ -10920,7 +11503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 194
     },
     {
      "name": "Funnel Operations",
@@ -10979,7 +11562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 195
     },
     {
      "name": "Glo Pharma",
@@ -11037,7 +11620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 196
     },
     {
      "name": "Good Glamm Group",
@@ -11096,7 +11679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 197
     },
     {
      "name": "Herbeast",
@@ -11154,7 +11737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 198
     },
     {
      "name": "L Brands",
@@ -11213,7 +11796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 199
     },
     {
      "name": "Manicube (Elizabeth Arden Red Door)",
@@ -11271,7 +11854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 200
     },
     {
      "name": "Markato",
@@ -11330,7 +11913,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 201
     },
     {
      "name": "MBX",
@@ -11389,7 +11972,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 202
     },
     {
      "name": "Mensa Brands",
@@ -11448,7 +12031,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 203
     },
     {
      "name": "ModivCare",
@@ -11507,7 +12090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 204
     },
     {
      "name": "MyGlamm",
@@ -11566,7 +12149,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 205
+    },
+    {
+     "name": "Patina",
+     "slug": "patina-earth",
+     "description": "Patina creates new scent molecules using molecular design, machine learning, and perfumery expertise. It supplies patented, precisely characterized scent materials for fine fragrance, flavor, and cosmetic applications, collaborating with perfumers, brands, and cultural institutions. The company was founded by artist‑perfumer Sean Raspet and former Google engineer Laura Sisson.",
+     "screenshot": "https://artifacts.apis.io/patina-earth/screenshots/patina-earth-2026-11-03T141002.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 206
     },
     {
      "name": "RareLee",
@@ -11625,7 +12267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 207
     },
     {
      "name": "ShearShare",
@@ -11684,7 +12326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 208
     },
     {
      "name": "Socialee",
@@ -11743,7 +12385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 209
     },
     {
      "name": "SPES (speschina)",
@@ -11802,7 +12444,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 210
     },
     {
      "name": "To Summer",
@@ -11861,7 +12503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 211
     },
     {
      "name": "Unilever",
@@ -11920,7 +12562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 212
     },
     {
      "name": "薬機法 言い換え帳",
@@ -11979,7 +12621,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 213
     },
     {
      "name": "Annieaesthetic",
@@ -12038,7 +12680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 214
     },
     {
      "name": "Bota",
@@ -12097,7 +12739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 215
     },
     {
      "name": "Brandless",
@@ -12155,7 +12797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 216
     },
     {
      "name": "Catayabio",
@@ -12213,7 +12855,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 217
     },
     {
      "name": "Kiute",
@@ -12272,7 +12914,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 218
+    },
+    {
+     "name": "Perfumeo",
+     "slug": "perfumeo",
+     "description": "Perfumeo (Perfumeo(R)) is a consumer-hardware startup that built an AI-driven smart-home fragrance diffuser — a connected device holding scent capsules that its companion mobile app uses to adapt diffusion to the user's mood. The company describes itself as combining AI, data science, \"green mechatronics\" and green chemistry, and states it was founded in Paris in July 2021 and relocated to Cupertino, California in April 2023. It is an end-user product company: no public API, SDK, developer portal, webhook surface or machine-readable contract has ever been published, and none was found in this pass. As of 2026-08-26 the domain the company itself lists as its website, www.perfumeo-ai.com, no longer belongs to it — WHOIS shows the domain was created 2026-06-12 under a Dynadot privacy proxy on domain-parking nameservers, and it now serves a bot-challenge interstitial followed by a \"Coming Soon\" holding page. The company's LinkedIn page remains up and lists a headcount of one.",
+     "screenshot": "https://artifacts.apis.io/perfumeo/screenshots/perfumeo-2026-10-11T191757.png",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 219
     },
     {
      "name": "Nu Skin Enterprises",
@@ -12331,7 +13032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 220
     },
     {
      "name": "ARIVE",
@@ -12390,7 +13091,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 221
     },
     {
      "name": "Bolt Threads",
@@ -12449,7 +13150,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 222
     },
     {
      "name": "Eve Com",
@@ -12507,7 +13208,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 223
     },
     {
      "name": "Yoderm",
@@ -12566,7 +13267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 224
     }
    ]
   }

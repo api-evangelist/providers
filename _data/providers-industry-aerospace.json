@@ -1,6 +1,6 @@
 {
- "total": 496,
- "shown": 496,
+ "total": 522,
+ "shown": 522,
  "limit": 1000,
  "bands": [
   {
@@ -8,8 +8,8 @@
    "label": "Strong",
    "range": "54.3 – 66.4",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 17,
-   "shown": 17,
+   "count": 18,
+   "shown": 18,
    "providers": [
     {
      "name": "FlyItalyADSB",
@@ -608,6 +608,65 @@
      "rank": 10
     },
     {
+     "name": "Paperless Parts",
+     "slug": "paperless-parts",
+     "description": "Paperless Parts, Inc. is a Boston-based manufacturing software company founded in 2017 that builds a secure, ITAR-compliant cloud quoting and sales platform for custom part manufacturers — job shops, contract manufacturers and rapid-prototype businesses working in CNC machining, sheet metal fabrication, Swiss screw machining, wire EDM, waterjet and additive manufacturing. A patented geometry engine analyses uploaded CAD to automate costing, and the P3L pricing language lets a shop encode its own pricing logic. The company publishes a public REST API in two live versions (v1 and v2) at api.paperlessparts.com, covering quotes, quote items, orders, jobs, parts, processes, contacts and accounts, custom pricing tables, purchased components, and a managed integrations framework with a poll-based Streaming API for reacting to platform events. A first-party Python SDK is published on GitHub under the part-os organization.",
+     "screenshot": "https://artifacts.apis.io/paperless-parts/screenshots/paperless-parts-2026-09-02T150907.png",
+     "score": 58.1,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 65.7,
+      "contract_governance": 31.8,
+      "operational_transparency": 28.6,
+      "developer_ergonomics": 48.3,
+      "access_clarity": 57.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 35.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 28.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 11
+    },
+    {
      "name": "Federal Aviation Administration",
      "slug": "faa",
      "description": "The Federal Aviation Administration (FAA) is the United States civil aviation authority, an operating administration of the U.S. Department of Transportation. It regulates and certificates aircraft, airmen, airports and air carriers, operates the National Airspace System and its air traffic control, and issues the aeronautical information the entire U.S. travel and aviation chain runs on — NOTAMs, TFRs, charts, the 28-day NASR subscription, aircraft registration and airport data. It sits upstream of commercial travel distribution rather than inside it — the FAA sells no inventory and is not a GDS, NDC or channel participant, but every airline, GDS, OTA, flight-planning app and drone service supplier in the United States consumes FAA data as a source of truth. Its API posture is genuinely mixed and honest reporting requires saying so. The Airport Status Web Service and the Aeronautic Product Release API are published under a Creative Commons Zero licence, answer unauthenticated over HTTPS, and ship real OpenAPI 3.0.1 documents through a public Gravitee developer portal at api.faa.gov. Alongside them the FAA runs a CKAN 2.11.4 catalog and two ArcGIS Open Data hubs with DCAT-US 1.1 feeds and bulk CSV/GeoJSON/KML export. But the NOTAM API, the Air Carrier Pilot Records Database API and SWIM are gated — client_id/client_secret headers, operator eligibility restricted by regulation, or an executed SWIM agreement — and LAANC drone authorization is reachable only through FAA-approved UAS Service Suppliers, never directly.",
@@ -664,7 +723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "TUI Group",
@@ -723,7 +782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "Tomorrow.io",
@@ -782,7 +841,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "Aloft",
@@ -841,7 +900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 15
     },
     {
      "name": "DTN",
@@ -900,7 +959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "Skymerse",
@@ -959,7 +1018,7 @@
       "oss_agent_tooling": true,
       "cli": "na"
      },
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "ATIS Relay",
@@ -1018,7 +1077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 18
     }
    ],
    "open": true
@@ -1028,8 +1087,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 24,
-   "shown": 24,
+   "count": 25,
+   "shown": 25,
    "providers": [
     {
      "name": "Starlink",
@@ -1088,7 +1147,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 19
     },
     {
      "name": "UK Civil Aviation Authority",
@@ -1147,7 +1206,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 20
     },
     {
      "name": "Shell",
@@ -1206,7 +1265,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 21
     },
     {
      "name": "FlightQueue",
@@ -1264,7 +1323,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 21
+     "rank": 22
     },
     {
      "name": "U.S. Department of Transportation",
@@ -1323,7 +1382,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 23
     },
     {
      "name": "First Resonance",
@@ -1382,7 +1441,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 24
     },
     {
      "name": "Kayhan Space",
@@ -1441,7 +1500,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 25
+    },
+    {
+     "name": "Dust Identity",
+     "slug": "dust-identity",
+     "description": "DUST Identity (Newton, Massachusetts; founded 2018 as an MIT spinout) binds physical objects to trusted digital records using the Diamond Unclonable Security Tag — an applied coating of engineered nano-diamonds in a polymer matrix that forms an unclonable optical fingerprint. The DUST Platform (DICE) tracks each marked item as a \"Thread\": a digital record carrying typed fields, files, physical identifiers (DUST, QR, barcode, Data Matrix, NFC), an immutable event history, and Fabric lineage across slices, shipments and organization boundaries. It is used for aerospace and defense raw-material traceability, secure electronics, certified-pre-owned authentication, return-fraud detection, security labeling and high-value asset identity. The company publishes a public OpenAPI 3.1 contract for the DUST API (apid) covering 177 operations, a Starlight documentation site, llms.txt, and two provider-authored agent skills.",
+     "screenshot": "https://artifacts.apis.io/dust-identity/screenshots/dust-identity-2026-08-17T080906.png",
+     "score": 50.5,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 65.9,
+      "contract_governance": 18.2,
+      "operational_transparency": 16.7,
+      "developer_ergonomics": 69.8,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 44.1,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "documented",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": true,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 26
     },
     {
      "name": "TrimCarbon",
@@ -1506,7 +1624,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 27
     },
     {
      "name": "NOAA — National Oceanic and Atmospheric Administration",
@@ -1565,7 +1683,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 28
     },
     {
      "name": "Syllogi",
@@ -1623,7 +1741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 29
     },
     {
      "name": "Flightradar24",
@@ -1682,7 +1800,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 30
     },
     {
      "name": "AeroDataBox",
@@ -1741,7 +1859,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 31
     },
     {
      "name": "Violetlabs",
@@ -1800,7 +1918,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 32
     },
     {
      "name": "Airport Lounge List",
@@ -1859,7 +1977,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 33
     },
     {
      "name": "SpiderOak",
@@ -1929,7 +2047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 34
     },
     {
      "name": "OpenSky Network",
@@ -1995,7 +2113,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 35
     },
     {
      "name": "Virgin Atlantic",
@@ -2061,7 +2179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 36
     },
     {
      "name": "Autodesk PowerMill",
@@ -2120,7 +2238,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 37
     },
     {
      "name": "Airlabs",
@@ -2179,7 +2297,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 38
     },
     {
      "name": "Bureau of Transportation Statistics",
@@ -2238,7 +2356,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 39
     },
     {
      "name": "ADS-B Exchange",
@@ -2297,7 +2415,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 40
     },
     {
      "name": "Rotate",
@@ -2355,7 +2473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 41
     },
     {
      "name": "Webjet",
@@ -2414,7 +2532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 42
     },
     {
      "name": "AviationHS",
@@ -2473,7 +2591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 43
     }
    ],
    "open": true
@@ -2543,7 +2661,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 42
+     "rank": 44
     },
     {
      "name": "Aviation Weather Center",
@@ -2602,7 +2720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 45
     },
     {
      "name": "Aalyria",
@@ -2661,7 +2779,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 44
+     "rank": 46
     },
     {
      "name": "OpenTravel Alliance",
@@ -2720,7 +2838,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 45
+     "rank": 47
     },
     {
      "name": "WestJet",
@@ -2779,7 +2897,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 48
     },
     {
      "name": "SpaceX API",
@@ -2838,7 +2956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 49
     },
     {
      "name": "ICAO",
@@ -2897,7 +3015,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 50
     },
     {
      "name": "DLR",
@@ -2956,7 +3074,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 51
     },
     {
      "name": "Honeywell",
@@ -3015,7 +3133,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 52
     },
     {
      "name": "Alaska Airlines",
@@ -3074,7 +3192,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 53
     },
     {
      "name": "Rockwell Collins",
@@ -3133,7 +3251,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 54
     },
     {
      "name": "Airspace Link",
@@ -3192,7 +3310,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 55
     },
     {
      "name": "LeoLabs",
@@ -3251,7 +3369,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 54
+     "rank": 56
     },
     {
      "name": "Urban Sky",
@@ -3310,7 +3428,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 57
     },
     {
      "name": "Air Canada",
@@ -3369,7 +3487,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 58
     },
     {
      "name": "Guild",
@@ -3428,7 +3546,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 59
     },
     {
      "name": "Deepsky",
@@ -3486,7 +3604,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 60
     },
     {
      "name": "Airbus",
@@ -3545,7 +3663,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 61
     },
     {
      "name": "AMETEK",
@@ -3604,7 +3722,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 62
     },
     {
      "name": "Enhanced Radar",
@@ -3663,7 +3781,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 63
     },
     {
      "name": "Zamna",
@@ -3729,7 +3847,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 64
     },
     {
      "name": "Department of Transportation",
@@ -3788,7 +3906,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 65
     },
     {
      "name": "ICON Aircraft",
@@ -3847,7 +3965,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 66
     },
     {
      "name": "Qantas",
@@ -3906,7 +4024,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 67
     },
     {
      "name": "ELISA",
@@ -3965,7 +4083,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 68
     },
     {
      "name": "United Airlines",
@@ -4024,7 +4142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 69
     },
     {
      "name": "OAG",
@@ -4083,7 +4201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 70
     },
     {
      "name": "FlightLabs",
@@ -4142,7 +4260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 71
     },
     {
      "name": "Nine Fives",
@@ -4201,7 +4319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 72
     },
     {
      "name": "Corporate Travel Management",
@@ -4271,7 +4389,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 73
     },
     {
      "name": "Charter vs Own",
@@ -4324,7 +4442,7 @@
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na"
      },
-     "rank": 72
+     "rank": 74
     },
     {
      "name": "Electra.aero",
@@ -4383,7 +4501,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 75
     },
     {
      "name": "Airport Gap",
@@ -4442,7 +4560,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 76
     },
     {
      "name": "Amphenol",
@@ -4501,7 +4619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 77
     },
     {
      "name": "Teledyne Technologies",
@@ -4560,7 +4678,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 78
     },
     {
      "name": "ABL Space Systems",
@@ -4619,7 +4737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 79
     },
     {
      "name": "Garmin",
@@ -4678,7 +4796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 80
     },
     {
      "name": "Southwest Airlines",
@@ -4737,7 +4855,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 81
     },
     {
      "name": "Breeze Airways",
@@ -4796,7 +4914,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 82
     },
     {
      "name": "Altivo Jets",
@@ -4855,7 +4973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 83
     },
     {
      "name": "Lufthansa",
@@ -4914,7 +5032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 84
     },
     {
      "name": "RTX",
@@ -4973,7 +5091,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 85
     },
     {
      "name": "VATSIM",
@@ -5032,7 +5150,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 86
     },
     {
      "name": "British Airways",
@@ -5098,7 +5216,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 87
     },
     {
      "name": "American Airlines",
@@ -5157,7 +5275,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 88
     },
     {
      "name": "Spaceflight News",
@@ -5216,7 +5334,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 89
     },
     {
      "name": "Infostellar",
@@ -5275,7 +5393,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 90
     },
     {
      "name": "Slingshot Aerospace",
@@ -5334,7 +5452,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 91
     }
    ]
   },
@@ -5343,8 +5461,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 130,
-   "shown": 130,
+   "count": 136,
+   "shown": 136,
    "providers": [
     {
      "name": "United Technologies",
@@ -5403,7 +5521,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 92
     },
     {
      "name": "Heathrow Airport",
@@ -5462,7 +5580,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 93
     },
     {
      "name": "FlexCompute",
@@ -5520,7 +5638,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 94
     },
     {
      "name": "nTop",
@@ -5579,7 +5697,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 95
     },
     {
      "name": "AAR",
@@ -5638,7 +5756,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 96
     },
     {
      "name": "Transat",
@@ -5697,7 +5815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 97
     },
     {
      "name": "AirTreks",
@@ -5756,7 +5874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 98
     },
     {
      "name": "Aviationstack",
@@ -5815,7 +5933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 99
     },
     {
      "name": "Civil Aviation Safety Authority (CASA)",
@@ -5874,7 +5992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 100
     },
     {
      "name": "AirWise Solutions",
@@ -5933,7 +6051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 101
     },
     {
      "name": "Vertical Weather",
@@ -5998,7 +6116,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 102
     },
     {
      "name": "CWSI",
@@ -6056,7 +6174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 103
     },
     {
      "name": "JetBlue",
@@ -6115,7 +6233,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 104
+    },
+    {
+     "name": "Kymeta",
+     "slug": "kymeta",
+     "description": "Kymeta Corporation is a Redmond, Washington satellite communications company that builds electronically steered, flat-panel metamaterial antennas and the connectivity service that runs behind them. Spun out of Intellectual Ventures in 2012 from metamaterials research begun at Duke University, Kymeta ships the u8 terminal family — Osprey u8, Goshawk u8, Peregrine u8, Hawk u8 and the compact Kestrel u5 — for military and government, maritime, land-mobile, energy and humanitarian users who need multi-orbit GEO/LEO connectivity on the move. The hardware is paired with Kymeta Connect, a software-defined service platform reached through the Kymeta Access app and the Kymeta Access Portal, which handles terminal management, subscriptions, usage metrics and remote monitoring. Kymeta operates a first-party API host and its own OAuth 2.0 / OpenID Connect identity provider, but publishes no public developer program, API reference or machine-readable contract; product documentation and release notices require a Kymeta Access Portal account.",
+     "screenshot": "https://artifacts.apis.io/kymeta/screenshots/kymeta-2026-09-02T150227.png",
+     "score": 23.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Telecommunications",
+      "regime_id": "telecommunications",
+      "score": 30.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 17.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 105
     },
     {
      "name": "Real-Time Innovations",
@@ -6173,7 +6350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 106
     },
     {
      "name": "DroneLedger",
@@ -6231,7 +6408,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 107
     },
     {
      "name": "FlightSeatmap",
@@ -6289,7 +6466,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 108
     },
     {
      "name": "Auterion",
@@ -6348,7 +6525,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 109
     },
     {
      "name": "Echodyne",
@@ -6407,7 +6584,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 110
     },
     {
      "name": "Jetstar",
@@ -6466,7 +6643,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 111
     },
     {
      "name": "Transport Canada",
@@ -6525,7 +6702,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 112
     },
     {
      "name": "Group14 Technologies",
@@ -6584,7 +6761,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 113
     },
     {
      "name": "Blue Origin",
@@ -6643,7 +6820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 114
     },
     {
      "name": "General Dynamics",
@@ -6702,7 +6879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 115
     },
     {
      "name": "Machina Labs",
@@ -6761,7 +6938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 116
     },
     {
      "name": "Windsock",
@@ -6819,7 +6996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 117
     },
     {
      "name": "Lufthansa Cargo",
@@ -6878,7 +7055,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 118
+    },
+    {
+     "name": "Covalent",
+     "slug": "covalentnetworks",
+     "description": "Covalent (Covalent Networks) is a workforce operations software company for industrial manufacturing teams in the aerospace & defense and automotive sectors, with Fortune 500 manufacturing clients including Boeing. Its platform connects workforce skills, task execution and production data to digitize on-the-job training, capability and skills management, intelligent work allocation, workforce scheduling, and workflow automation with audit reporting, replacing paper-based shop-floor processes. Covalent exposes a GraphQL API and bidirectional integrations to move workforce, skills and production data across enterprise systems such as Workday, SAP, Oracle, UKG, Microsoft, and LMS/ERP/MES platforms. API access is authenticated with AWS Cognito (OAuth2/OIDC with MFA) and provisioned per tenant. The company is headquartered in Boston, MA and is backed by Felicis.",
+     "screenshot": "https://artifacts.apis.io/covalentnetworks/screenshots/covalentnetworks-2026-07-25T210534.png",
+     "score": 20.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 26.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 119
     },
     {
      "name": "Fabric8Labs",
@@ -6937,7 +7173,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 120
     },
     {
      "name": "Neros",
@@ -6996,7 +7232,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 121
     },
     {
      "name": "SkySelect",
@@ -7055,7 +7291,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 122
     },
     {
      "name": "Sydney Airport",
@@ -7114,7 +7350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 123
     },
     {
      "name": "Lunar Outpost",
@@ -7173,7 +7409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 124
     },
     {
      "name": "Starfish Space",
@@ -7232,7 +7468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 125
     },
     {
      "name": "Voyager Technologies",
@@ -7291,7 +7527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 126
     },
     {
      "name": "Flight Network",
@@ -7350,7 +7586,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 127
     },
     {
      "name": "Flight Centre Travel Group",
@@ -7409,7 +7645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 128
     },
     {
      "name": "Hadrian",
@@ -7468,7 +7704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 129
     },
     {
      "name": "PPL Free Ground School",
@@ -7526,7 +7762,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 130
     },
     {
      "name": "Carpenter Technology",
@@ -7585,7 +7821,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 131
     },
     {
      "name": "AIG Aerospace",
@@ -7644,7 +7880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 132
     },
     {
      "name": "Avision",
@@ -7703,7 +7939,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 133
     },
     {
      "name": "Comply365",
@@ -7773,7 +8009,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 134
     },
     {
      "name": "Ursa Major Technologies",
@@ -7832,7 +8068,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 135
     },
     {
      "name": "Benchmark Electronics",
@@ -7891,7 +8127,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 136
     },
     {
      "name": "Agnikul Cosmos",
@@ -7950,7 +8186,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 137
     },
     {
      "name": "Vast",
@@ -8009,7 +8245,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 138
     },
     {
      "name": "FLYR Labs",
@@ -8068,7 +8304,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 139
     },
     {
      "name": "Events.Aero",
@@ -8126,7 +8362,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 136
+     "rank": 140
     },
     {
      "name": "Relativity Space",
@@ -8185,7 +8421,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 141
     },
     {
      "name": "Viva Energy",
@@ -8244,7 +8480,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 142
     },
     {
      "name": "Porter Airlines",
@@ -8310,7 +8546,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 143
     },
     {
      "name": "Auranetworksystems",
@@ -8369,7 +8605,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 144
     },
     {
      "name": "IATA",
@@ -8428,7 +8664,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 145
     },
     {
      "name": "Red 6",
@@ -8487,7 +8723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 146
     },
     {
      "name": "Velo3D",
@@ -8546,7 +8782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 147
     },
     {
      "name": "Avinor",
@@ -8605,7 +8841,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 148
+    },
+    {
+     "name": "CIRCOR International",
+     "slug": "circor-international",
+     "description": "CIRCOR International is a flow-control manufacturer headquartered in Burlington, Massachusetts, building mission-critical pumps, valves and flow-control products for the Industrial and Aerospace & Defense markets through brands including IMO, Allweiler, Warren, RTK, Schroedahl, Hale Hamilton, Aerodyne Controls, Leslie Controls, Circle Seal Controls and Zenith. The company was established in 1999, sells directly and through sales partners to roughly 14,000 customers in about 100 countries with approximately 3,100 employees, and was taken private by KKR on 18 October 2023, after which its shares ceased trading on the NYSE. CIRCOR publishes no developer portal, API reference or machine-readable contract of any kind: its only software product on the public web is CIRCORSmart, a closed iOS/Android/desktop maintenance-tracking app for IMO pump series whose admin console and backend are unauthenticated-inaccessible Azure applications with no published interface.",
+     "screenshot": "https://artifacts.apis.io/circor-international/screenshots/circor-international-2026-06-20T174351.png",
+     "score": 14.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 3.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 149
     },
     {
      "name": "Canopy Aerospace",
@@ -8664,7 +8959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 150
     },
     {
      "name": "Aerospace Engineering Equipment",
@@ -8723,7 +9018,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 151
     },
     {
      "name": "Ryanair",
@@ -8782,7 +9077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 152
     },
     {
      "name": "EyeLights",
@@ -8841,7 +9136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 153
     },
     {
      "name": "Moviation",
@@ -8900,7 +9195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 154
     },
     {
      "name": "OurAirports",
@@ -8959,7 +9254,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 155
     },
     {
      "name": "Boeing",
@@ -9018,7 +9313,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 156
     },
     {
      "name": "Air France-KLM",
@@ -9077,7 +9372,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 157
     },
     {
      "name": "Charter Space",
@@ -9136,7 +9431,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 158
     },
     {
      "name": "Airside Labs",
@@ -9195,7 +9490,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 159
     },
     {
      "name": "Emirates SkyCargo",
@@ -9254,7 +9549,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 160
     },
     {
      "name": "Triumph Group",
@@ -9313,7 +9608,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 161
     },
     {
      "name": "Virgin Australia",
@@ -9372,7 +9667,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 162
     },
     {
      "name": "Invisible AI",
@@ -9431,7 +9726,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 163
     },
     {
      "name": "Pro Flight Search",
@@ -9489,7 +9784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 164
     },
     {
      "name": "GE Aerospace",
@@ -9548,7 +9843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 165
     },
     {
      "name": "AEG Fuels",
@@ -9607,7 +9902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 166
     },
     {
      "name": "CHAMP Cargosystems",
@@ -9666,7 +9961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 167
     },
     {
      "name": "Heven AeroTech",
@@ -9725,7 +10020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 168
     },
     {
      "name": "True Anomaly",
@@ -9784,7 +10079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 169
     },
     {
      "name": "easyJet",
@@ -9843,7 +10138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 170
     },
     {
      "name": "Jetopolis",
@@ -9902,7 +10197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 171
     },
     {
      "name": "TransDigm Group",
@@ -9961,7 +10256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 172
     },
     {
      "name": "Rex Airlines",
@@ -10020,7 +10315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 173
     },
     {
      "name": "Fortem Technologies",
@@ -10079,7 +10374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 174
     },
     {
      "name": "Northrop Grumman",
@@ -10138,7 +10433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 175
     },
     {
      "name": "Skyryse",
@@ -10197,7 +10492,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 176
     },
     {
      "name": "Aletiq",
@@ -10256,7 +10551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 177
     },
     {
      "name": "Beacon AI",
@@ -10314,7 +10609,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 178
     },
     {
      "name": "Centrik",
@@ -10372,7 +10667,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 179
+    },
+    {
+     "name": "Green Hills Software",
+     "slug": "green-hills-software",
+     "description": "Green Hills Software is a privately held embedded software company founded in 1982 by Dan O'Dowd and Carl Rosenberg and headquartered in Santa Barbara, California. It builds safety- and security-certified real-time operating systems (INTEGRITY, INTEGRITY-178 tuMP, u-velOSity), embedded hypervisors (INTEGRITY Multivisor, u-visor), optimizing C/C++/Ada/Fortran compilers, the MULTI and AdaMULTI integrated development environments, the TimeMachine back-in-time debug suite, the DoubleCheck static analyzer, the Green Hills Probe hardware debugger, and networking, file-system and USB middleware. Its customers ship these components inside aerospace, defense, automotive, medical, industrial, rail, telecommunications and consumer devices. Green Hills is a toolchain and operating-system vendor rather than an API provider: the programmable interfaces it ships are in-product C/C++, POSIX and MULTI-Python scripting APIs delivered with a licensed installation and documented in manuals distributed with the product, and its technical support portal at support.ghs.com requires an account. No public web API, developer portal, or machine-readable API description was found on any Green Hills host during enrichment.",
+     "screenshot": "https://artifacts.apis.io/green-hills-software/screenshots/green-hills-software-2026-09-02T145630.png",
+     "score": 12.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 19.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 13.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 180
     },
     {
      "name": "Saab",
@@ -10431,7 +10785,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 181
     },
     {
      "name": "Kilsar",
@@ -10490,7 +10844,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 182
     },
     {
      "name": "Archer Aviation",
@@ -10549,7 +10903,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 183
     },
     {
      "name": "Lockheed Martin",
@@ -10608,7 +10962,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 184
     },
     {
      "name": "Aethero",
@@ -10667,7 +11021,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 185
+    },
+    {
+     "name": "Aptiv",
+     "slug": "aptiv",
+     "description": "Aptiv is a Fortune 500 Tier-1 automotive and aerospace technology supplier headquartered in Dublin, Ireland, formed from Delphi Automotive in 2017. It sells electrical architecture and interconnect systems (connectors, cabling, busbars, HellermannTyton fastening), advanced driver-assistance systems, digital cockpit and advanced compute hardware, and embedded software: the Aptiv LINC software platform, ADAS software, and Aptiv Connect Qualifier preproduction validation analytics, with Wind River (acquired 2022) as its intelligent-edge software business. Aptiv publishes no public API, developer portal, SDK or machine-readable contract; its software platforms are delivered to OEMs under program contracts, and its only public developer-facing material is marketing prose about the \"open APIs\" inside those platforms.",
+     "screenshot": "https://artifacts.apis.io/aptiv/screenshots/aptiv-2026-06-20T172341.png",
+     "score": 12.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 13.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 13.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 186
     },
     {
      "name": "PlanetiQ",
@@ -10726,7 +11139,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 187
     },
     {
      "name": "Airspace Intelligence",
@@ -10785,7 +11198,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 188
     },
     {
      "name": "Axiom Space",
@@ -10844,7 +11257,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 189
     },
     {
      "name": "Ducommun",
@@ -10903,7 +11316,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 190
     },
     {
      "name": "Inmarsat",
@@ -10962,7 +11375,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 191
     },
     {
      "name": "Dawnaerospace",
@@ -11021,7 +11434,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 192
     },
     {
      "name": "SES",
@@ -11080,7 +11493,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 193
     },
     {
      "name": "World View",
@@ -11139,7 +11552,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 194
     },
     {
      "name": "Goodwin",
@@ -11198,7 +11611,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 195
     },
     {
      "name": "Servizio Meteo AM",
@@ -11257,7 +11670,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 196
     },
     {
      "name": "Spaceship",
@@ -11316,7 +11729,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 197
     },
     {
      "name": "LIFT Aircraft",
@@ -11375,7 +11788,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 198
     },
     {
      "name": "Solaren",
@@ -11434,7 +11847,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 199
     },
     {
      "name": "Canopy Aerospace & Defense",
@@ -11493,7 +11906,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 200
     },
     {
      "name": "Cargolux",
@@ -11552,7 +11965,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 201
+    },
+    {
+     "name": "Re:Build",
+     "slug": "re-build",
+     "description": "Re:Build Manufacturing is a U.S.-based industrial engineering and manufacturing company that takes complex products from concept to full-rate production through integrated design, engineering, and scalable domestic manufacturing. Founded to rebuild American manufacturing capacity, the company operates a family of specialized engineering and production businesses across more than 14 U.S. locations, spanning aerospace and defense, electrification, energy and environment, medical devices, and robotics and automation. With 400+ engineers and roughly one million square feet of industrial footprint, Re:Build partners with startups and established manufacturers to develop, industrialize, and produce advanced physical products. It was surfaced as a portfolio company of General Catalyst and added to the API Evangelist network; enrichment confirms it is an industrial/manufacturing company with no public API, developer, or machine surface at this time.",
+     "screenshot": "https://artifacts.apis.io/re-build/screenshots/re-build-2026-09-02T152942.png",
+     "score": 11.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 202
     },
     {
      "name": "Unifly",
@@ -11610,7 +12082,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 203
     },
     {
      "name": "Advanced Aircraft Company",
@@ -11669,7 +12141,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 204
     },
     {
      "name": "CesiumAstro",
@@ -11728,7 +12200,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 205
     },
     {
      "name": "Divergent",
@@ -11787,7 +12259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 206
     },
     {
      "name": "Kongsberg Defence & Aerospace AS",
@@ -11846,7 +12318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 207
     },
     {
      "name": "Loft Orbital",
@@ -11905,7 +12377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 208
     },
     {
      "name": "Whisper Aero",
@@ -11964,7 +12436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 209
     },
     {
      "name": "Emirates",
@@ -12022,7 +12494,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 210
     },
     {
      "name": "Joby Aviation",
@@ -12081,7 +12553,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 211
     },
     {
      "name": "Loft Dynamics",
@@ -12140,7 +12612,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 212
     },
     {
      "name": "Sarla Aviation",
@@ -12199,7 +12671,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 213
     },
     {
      "name": "Volocopter",
@@ -12258,7 +12730,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 214
     },
     {
      "name": "Fetcherr",
@@ -12317,7 +12789,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 215
     },
     {
      "name": "Rocket Lab",
@@ -12376,7 +12848,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 216
     },
     {
      "name": "Turion Space",
@@ -12435,7 +12907,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 217
     },
     {
      "name": "EnduroSat",
@@ -12494,7 +12966,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 218
     },
     {
      "name": "Seurat Technologies",
@@ -12553,7 +13025,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 219
     },
     {
      "name": "Villiers Jets Limited",
@@ -12611,7 +13083,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 220
     },
     {
      "name": "Draxon",
@@ -12670,7 +13142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 221
     },
     {
      "name": "Hidden Level",
@@ -12729,7 +13201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 222
     },
     {
      "name": "Hypersonix Launch Systems",
@@ -12795,7 +13267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 223
     },
     {
      "name": "Sierra Space",
@@ -12854,7 +13326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 224
     },
     {
      "name": "Astrobotic",
@@ -12913,7 +13385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 225
     },
     {
      "name": "Drone Licence Checker UK",
@@ -12965,7 +13437,7 @@
       "operation_distinctiveness": "na",
       "mcp_tool_quality": "na"
      },
-     "rank": 218
+     "rank": 226
     },
     {
      "name": "Virtual Hangar",
@@ -13023,7 +13495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 227
     }
    ]
   },
@@ -13032,8 +13504,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 276,
-   "shown": 276,
+   "count": 294,
+   "shown": 294,
    "providers": [
     {
      "name": "Delta Airlines",
@@ -13092,7 +13564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 228
     },
     {
      "name": "Doroni",
@@ -13151,7 +13623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 229
     },
     {
      "name": "Freeform",
@@ -13210,7 +13682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 230
     },
     {
      "name": "Isar Aerospace",
@@ -13269,7 +13741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 231
     },
     {
      "name": "Merlin Labs",
@@ -13328,7 +13800,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 232
     },
     {
      "name": "Raytheon",
@@ -13387,7 +13859,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 233
     },
     {
      "name": "SkyWest Airlines",
@@ -13446,7 +13918,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 234
+    },
+    {
+     "name": "Aether Biomachines",
+     "slug": "aetherbio",
+     "description": "Aether Biomachines, Inc. (trading as Aether Bio) is a Menlo Park, California protein engineering and advanced materials company founded in 2017 by Pavle Jeremic, which operates a proprietary robotic high-throughput screening laboratory and trains a Protein Function Model on millions of micro-scale enzyme experiments in order to discover novel proteins with novel functions. The company converts that discovery platform into physical products rather than software: the RapidPrint series of reinforced nylon 3D printing filaments and the Ultra series of carbon fiber-loaded filaments for aerospace and defense additive manufacturing, with aluminum-replacing super materials and AI-designed proteins for selective extraction of lithium, nickel and rare earth elements from low-concentration brines in development. It raised a $49M Series A in 2023 and a $15M round led by Tribe Capital in December 2025. Aether Bio runs no developer program and publishes no public API, SDK, webhook surface or machine-readable API contract on any host it operates; its platform and machine learning work is internal to the company.",
+     "screenshot": "https://artifacts.apis.io/aetherbio/screenshots/aetherbio-2026-10-11T093007.png",
+     "score": 10.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 235
+    },
+    {
+     "name": "Avathon",
+     "slug": "avathon",
+     "description": "Avathon — formerly SparkCognition, rebranded in November 2024 — is an industrial AI company whose Industrial AI Platform combines a data platform, industrial digital twin, AI modeling and application development layers to bring predictive maintenance, asset performance management, visual intelligence and autonomy to physical operations. Its solutions span renewables, oil and gas, power and utilities, manufacturing, mining, aerospace and defense, maritime, rail, aviation, logistics, warehousing and retail, with named offerings including Asset Performance Management, Visual AI / Visual Intelligence, Autonomy for Health, Safety and Environment, the Digital Maintenance Advisor and the Multidomain Awareness Advisor. The platform is sold and delivered as an enterprise engagement — marketing material references an application development SDK and APIs, but no public developer portal, API reference or machine-readable specification is published; the only documentation surface, support.avathon.com/help, redirects to a HubSpot member login. Avathon is backed by investors including Temasek, Verizon Ventures and Boeing, and is headquartered in Silicon Valley after relocating from Austin, Texas.",
+     "screenshot": "https://artifacts.apis.io/avathon/screenshots/avathon-2026-08-07T162012.png",
+     "score": 10.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 6.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 236
     },
     {
      "name": "CAE Inc.",
@@ -13505,7 +14095,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 237
     },
     {
      "name": "SiTime",
@@ -13564,7 +14154,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 238
     },
     {
      "name": "Telespazio VEGA UK Ltd",
@@ -13623,7 +14213,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 239
     },
     {
      "name": "The Exploration Company",
@@ -13682,7 +14272,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 240
     },
     {
      "name": "Zymbly",
@@ -13741,7 +14331,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 241
     },
     {
      "name": "Atomic-6",
@@ -13800,7 +14390,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 242
     },
     {
      "name": "Castelion",
@@ -13859,7 +14449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 243
     },
     {
      "name": "China Southern Air Logistics",
@@ -13918,7 +14508,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 244
     },
     {
      "name": "Reliable Robotics",
@@ -13977,7 +14567,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 245
     },
     {
      "name": "RowHint",
@@ -14035,7 +14625,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 246
     },
     {
      "name": "Autoflight",
@@ -14094,7 +14684,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 247
+    },
+    {
+     "name": "HavocAI",
+     "slug": "havocai",
+     "description": "HavocAI (Havoc) is a Providence, Rhode Island-based defense technology company building all-domain collaborative autonomy software and autonomous surface vessels for the U.S. Navy, U.S. Army and allied militaries. Its software suite pairs Havoc OS, an edge autonomy operating system for heterogeneous platforms, with Havoc C2 for one-to-many operator control, Havoc Insights for real-time sensor and telemetry analytics, and Havoc Connect, a resilient peer-to-peer overlay network for degraded or GPS-denied environments. The company builds the Rampage, Seahound, Kiakoa and Atlas autonomous surface vessels and is partnered with Hanwha on 200-foot ASVs. Enrichment probing in July 2026 found no public developer API, OpenAPI or other machine-readable contract, no developer portal or documentation, no published SDKs or packages, no MCP server, and no A2A agent card - the platform is delivered under defense contract rather than as a self-serve developer product.",
+     "screenshot": "https://artifacts.apis.io/havocai/screenshots/havocai-2026-08-07T170005.png",
+     "score": 10.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 248
     },
     {
      "name": "Zipline",
@@ -14153,7 +14802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 249
     },
     {
      "name": "blueflite",
@@ -14212,7 +14861,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 250
+    },
+    {
+     "name": "Edge Case Research",
+     "slug": "edge-case-research",
+     "description": "Edge Case Research (operating as \"Edge Case\", ecr.ai) is a Pittsburgh, Pennsylvania company founded in 2013 that provides functional safety engineering, risk management and safety-assurance software for autonomous and other \"frontier technology\" systems. Its DevSafeOps methodology carries safety through the whole product lifecycle — hazard identification in design, verified safety evidence in build, and continuous safety monitoring in operations — and its nLoop live-safety-case platform assembles evidence from design, simulation, test and field operations into an auditable, continuously updated safety case. The company works across aerospace and defense, automotive and autonomous trucking, space, oil and gas, and supply chain and logistics, and publishes the Open Autonomy Safety Case framework as SACM XML on GitHub. Edge Case publishes no public product API or OpenAPI; the only machine-readable surface reachable on its own host is the Wix-provided site MCP endpoint advertised in its llms.txt.",
+     "screenshot": "https://artifacts.apis.io/edge-case-research/screenshots/edge-case-research-2026-08-07T164729.png",
+     "score": 10.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 251
     },
     {
      "name": "LanzaJet",
@@ -14271,7 +14979,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 252
     },
     {
      "name": "Vita Inclinata",
@@ -14330,7 +15038,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 253
     },
     {
      "name": "De-Ice",
@@ -14389,7 +15097,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 254
     },
     {
      "name": "Scout",
@@ -14448,7 +15156,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 255
     },
     {
      "name": "SkyDrive",
@@ -14507,7 +15215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 256
     },
     {
      "name": "Aviyair",
@@ -14566,7 +15274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 257
     },
     {
      "name": "Chooose",
@@ -14625,7 +15333,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 258
     },
     {
      "name": "VulcanForms",
@@ -14684,7 +15392,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 259
     },
     {
      "name": "Insitu",
@@ -14743,7 +15451,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 260
     },
     {
      "name": "Senra Systems",
@@ -14802,7 +15510,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 261
     },
     {
      "name": "Aerospacelab",
@@ -14861,7 +15569,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 262
     },
     {
      "name": "Northwood Space",
@@ -14920,7 +15628,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 263
     },
     {
      "name": "Spire Global",
@@ -14979,7 +15687,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 264
     },
     {
      "name": "Supernal",
@@ -15038,7 +15746,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 265
     },
     {
      "name": "SWIM Service Discovery (FAA)",
@@ -15096,7 +15804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 266
     },
     {
      "name": "Arconic",
@@ -15155,7 +15863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 267
     },
     {
      "name": "United Starlink Tracker",
@@ -15213,7 +15921,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 268
     },
     {
      "name": "Wisk Aero",
@@ -15272,7 +15980,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 269
     },
     {
      "name": "BAE Systems",
@@ -15331,7 +16039,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 270
     },
     {
      "name": "Beyond Aero",
@@ -15390,7 +16098,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 271
     },
     {
      "name": "Schaeffler Group",
@@ -15455,7 +16163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 272
     },
     {
      "name": "BETA Technologies",
@@ -15514,7 +16222,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 273
+    },
+    {
+     "name": "Exotrail",
+     "slug": "exotrail",
+     "description": "Exotrail provides end‑to‑end space mobility solutions, offering electric propulsion and in‑orbit services to enable secure, sustainable satellite operations. Their portfolio includes hall‑effect thrusters, on‑orbit maneuvering, and de‑orbiting capabilities, supporting a growing space infrastructure and fostering a better Earth through innovative space logistics.",
+     "score": 9.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.8,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 274
     },
     {
      "name": "On the Beach",
@@ -15573,7 +16339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 275
     },
     {
      "name": "Cowboy Space Corporation (formerly Aetherflux)",
@@ -15632,7 +16398,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 276
     },
     {
      "name": "Flytrex",
@@ -15691,7 +16457,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 277
     },
     {
      "name": "Atlas Air Worldwide Holdings",
@@ -15750,7 +16516,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 278
     },
     {
      "name": "Etherealmachines",
@@ -15808,7 +16574,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 279
     },
     {
      "name": "Atlasmagnetics",
@@ -15867,7 +16633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 280
     },
     {
      "name": "Auraaero",
@@ -15926,7 +16692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 281
     },
     {
      "name": "GrayMatter Robotics",
@@ -15985,7 +16751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 282
     },
     {
      "name": "Physicsx",
@@ -16044,7 +16810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 283
     },
     {
      "name": "Aechelon Technology",
@@ -16103,7 +16869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 284
     },
     {
      "name": "Boom Supersonic",
@@ -16162,7 +16928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 285
     },
     {
      "name": "Aeronext",
@@ -16221,7 +16987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 286
     },
     {
      "name": "Textron",
@@ -16280,7 +17046,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 287
     },
     {
      "name": "Vermeer",
@@ -16339,7 +17105,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 288
     },
     {
      "name": "Aptos Orbital",
@@ -16398,7 +17164,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 289
     },
     {
      "name": "Dronamics",
@@ -16457,7 +17223,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 290
     },
     {
      "name": "6K",
@@ -16516,7 +17282,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 291
     },
     {
      "name": "Astranis",
@@ -16575,7 +17341,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 292
     },
     {
      "name": "HEICO",
@@ -16634,7 +17400,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 293
     },
     {
      "name": "Jet2",
@@ -16693,7 +17459,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 294
     },
     {
      "name": "JetZero",
@@ -16752,7 +17518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 295
     },
     {
      "name": "Acacus Group",
@@ -16811,7 +17577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 296
     },
     {
      "name": "Isembard",
@@ -16870,7 +17636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 297
     },
     {
      "name": "Morpheus Space",
@@ -16929,7 +17695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 298
     },
     {
      "name": "Novo Space",
@@ -16988,7 +17754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 299
     },
     {
      "name": "REGENT Craft",
@@ -17047,7 +17813,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 300
     },
     {
      "name": "Aerset",
@@ -17105,7 +17871,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 301
     },
     {
      "name": "Firestorm",
@@ -17164,7 +17930,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 302
     },
     {
      "name": "Aero",
@@ -17223,7 +17989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 303
     },
     {
      "name": "Cognitive Space",
@@ -17282,7 +18048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 304
     },
     {
      "name": "Savion Aerospace",
@@ -17341,7 +18107,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 305
+    },
+    {
+     "name": "Central Blue",
+     "slug": "central-blue",
+     "description": "Central Blue builds a space‑based power grid that beams solar energy from orbit to spacecraft, lunar bases and other orbital platforms. By deploying the HELION satellite constellation and the CORE operating system, it aims to provide reliable, autonomous energy delivery for a range of missions, from imaging to propulsion, enabling sustained operations in low‑Earth orbit, lunar night, and beyond.",
+     "score": 7.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 6.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 306
     },
     {
      "name": "Kaman",
@@ -17400,7 +18224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 307
     },
     {
      "name": "Thales",
@@ -17459,7 +18283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 308
     },
     {
      "name": "TrustPoint",
@@ -17518,7 +18342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 309
     },
     {
      "name": "Varda",
@@ -17577,7 +18401,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 310
     },
     {
      "name": "ZeroAvia",
@@ -17636,7 +18460,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 311
     },
     {
      "name": "Cx2",
@@ -17695,7 +18519,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 312
     },
     {
      "name": "Eplus3d",
@@ -17753,7 +18577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 313
     },
     {
      "name": "Hexcel",
@@ -17812,7 +18636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 314
     },
     {
      "name": "Impulse Space",
@@ -17871,7 +18695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 315
     },
     {
      "name": "Involve Space",
@@ -17930,7 +18754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 316
     },
     {
      "name": "Mach Industries",
@@ -17989,7 +18813,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 317
     },
     {
      "name": "Stoke Space",
@@ -18048,7 +18872,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 318
     },
     {
      "name": "ePlane",
@@ -18107,7 +18931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 319
     },
     {
      "name": "Amca",
@@ -18166,7 +18990,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 320
     },
     {
      "name": "Astra Space",
@@ -18225,7 +19049,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 321
     },
     {
      "name": "Ball Corporation",
@@ -18284,7 +19108,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 322
     },
     {
      "name": "Electro Optic Systems",
@@ -18343,7 +19167,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 323
     },
     {
      "name": "Wing",
@@ -18402,7 +19226,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 324
     },
     {
      "name": "Ampaire",
@@ -18461,7 +19285,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 325
     },
     {
      "name": "Aeon Industrial",
@@ -18520,7 +19344,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 326
     },
     {
      "name": "Cailabs",
@@ -18579,7 +19403,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 327
     },
     {
      "name": "Isengard Industries",
@@ -18638,7 +19462,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 328
     },
     {
      "name": "Matter Intelligence",
@@ -18697,7 +19521,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 329
     },
     {
      "name": "Cambium",
@@ -18756,7 +19580,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 330
     },
     {
      "name": "Distance",
@@ -18815,7 +19639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 331
     },
     {
      "name": "L3Harris Technologies",
@@ -18874,7 +19698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 332
     },
     {
      "name": "Bascom Hunter",
@@ -18933,7 +19757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 333
     },
     {
      "name": "Prewitt Ridge",
@@ -18992,7 +19816,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 334
     },
     {
      "name": "Aerospace Yuxing",
@@ -19051,7 +19875,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 335
     },
     {
      "name": "General Electric",
@@ -19110,7 +19934,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 336
     },
     {
      "name": "Adacel",
@@ -19169,7 +19993,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 337
     },
     {
      "name": "Air Works",
@@ -19228,7 +20052,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 338
     },
     {
      "name": "Constanellisaerospace",
@@ -19287,7 +20111,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 339
     },
     {
      "name": "Hypersonix",
@@ -19346,7 +20170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 340
     },
     {
      "name": "Intuitive Bricks AB",
@@ -19405,7 +20229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 341
     },
     {
      "name": "1001 AI",
@@ -19464,7 +20288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 342
     },
     {
      "name": "Benchmarkspacesystems",
@@ -19523,7 +20347,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 343
     },
     {
      "name": "Zeromatter",
@@ -19582,7 +20406,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 344
     },
     {
      "name": "Aerofugia",
@@ -19641,7 +20465,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 345
     },
     {
      "name": "CS Group",
@@ -19700,7 +20524,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 346
     },
     {
      "name": "GATE Space",
@@ -19759,7 +20583,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 347
     },
     {
      "name": "Lincotek",
@@ -19818,7 +20642,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 348
     },
     {
      "name": "Pyka",
@@ -19877,7 +20701,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 349
     },
     {
      "name": "Jeh Aerospace",
@@ -19936,7 +20760,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 350
     },
     {
      "name": "Rolls-Royce",
@@ -19995,7 +20819,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 351
     },
     {
      "name": "Moog",
@@ -20054,7 +20878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 352
     },
     {
      "name": "PAVE",
@@ -20112,7 +20936,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 353
     },
     {
      "name": "B/E Aerospace",
@@ -20171,7 +20995,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 354
     },
     {
      "name": "Libra Group",
@@ -20230,7 +21054,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 355
     },
     {
      "name": "PowerLight Technologies",
@@ -20289,7 +21113,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 356
+    },
+    {
+     "name": "Iqinetics",
+     "slug": "iqinetics",
+     "description": "Iqinetics, a brand of Vertiq, designs and manufactures high‑performance propulsion systems for mission‑critical unmanned aerial systems. Offering tightly integrated motors, electronic speed controllers, and advanced control software, the company serves demanding commercial and defense applications worldwide. Its products emphasize precision, reliability, and compliance with standards such as Blue UAS and NDAA.",
+     "screenshot": "https://artifacts.apis.io/iqinetics/screenshots/iqinetics-2026-12-08T221243.png",
+     "score": 4.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 357
     },
     {
      "name": "Rollup AI",
@@ -20348,7 +21231,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 358
+    },
+    {
+     "name": "Chaos",
+     "slug": "chaos",
+     "description": "CHAOS Industries is a U.S. defense-technology company founded in 2022 that builds advanced sensing and detection systems for military, border, and critical-infrastructure defense. Its Coherent Distributed Networks (CDN) technology powers a multi-product portfolio - including the Vanquish radar for early warning and tracking of unmanned aerial systems and missile threats, and HYDRA, a software-defined multi-application platform for detection, communications, and electronic effects. CHAOS markets domain dominance through counter-drone (counter-UAS) radar that detects threats up to ten minutes faster and tracks targets to 250 km. The company has raised roughly $1 billion from investors including 8VC, Accel, Valor Equity Partners, and NEA, with offices in Los Angeles, Washington DC, San Francisco, San Diego, London, and Amman. This profile was added to the API Evangelist network as a portfolio-company lead; CHAOS publishes a marketing and newsroom presence but no public developer API, documentation, or SDKs.",
+     "screenshot": "https://artifacts.apis.io/chaos/screenshots/chaos-2026-07-25T205049.png",
+     "score": 4.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 359
     },
     {
      "name": "Heart Aerospace",
@@ -20407,7 +21349,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 360
     },
     {
      "name": "Gravitics",
@@ -20466,7 +21408,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 361
     },
     {
      "name": "Hutchinson",
@@ -20525,7 +21467,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 362
     },
     {
      "name": "PolyXLabs",
@@ -20584,7 +21526,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 363
     },
     {
      "name": "RedWing Aerospace Laboratories",
@@ -20643,7 +21585,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 364
     },
     {
      "name": "Layup Parts",
@@ -20702,7 +21644,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 365
     },
     {
      "name": "Radia",
@@ -20761,7 +21703,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 366
     },
     {
      "name": "Airline Starlink Tracker",
@@ -20820,7 +21762,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 367
     },
     {
      "name": "Amprius Technologies",
@@ -20879,7 +21821,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 368
     },
     {
      "name": "Xwing",
@@ -20937,7 +21879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 369
     },
     {
      "name": "Aerospace Times Feipeng",
@@ -20996,7 +21938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 370
     },
     {
      "name": "Daqstra",
@@ -21055,7 +21997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 371
     },
     {
      "name": "Firehawk Aerospace",
@@ -21114,7 +22056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 372
     },
     {
      "name": "IDEX",
@@ -21173,7 +22115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 373
     },
     {
      "name": "Astro Mechanica",
@@ -21232,7 +22174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 374
     },
     {
      "name": "AstroForge",
@@ -21291,7 +22233,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 375
+    },
+    {
+     "name": "Buoyant Aero",
+     "slug": "buoyant-aero",
+     "description": "Buoyant Aero designs, builds, and operates custom‑branded, zero‑emission automated blimps for events, brands, and aerial advertising. Their platform handles FAA approvals, flight planning, and real‑time telemetry, enabling clients to launch eye‑catching aerial campaigns over stadiums, conferences, city skylines, and more. The company leverages lightweight hydrogen‑filled envelopes and electric propulsion to provide sustainable, high‑visibility marketing solutions.",
+     "score": 4.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 6.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 5.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 376
     },
     {
      "name": "Fabheads",
@@ -21350,7 +22350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 377
     },
     {
      "name": "Orbital Arc",
@@ -21409,7 +22409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 378
     },
     {
      "name": "VXB Aerospace",
@@ -21468,7 +22468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 379
     },
     {
      "name": "IONA",
@@ -21527,7 +22527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 380
     },
     {
      "name": "Kaiser Aluminum",
@@ -21586,7 +22586,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 381
     },
     {
      "name": "Muon Space",
@@ -21645,7 +22645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 382
     },
     {
      "name": "Beijinginstituteoftechnologygenshutechnology",
@@ -21704,7 +22704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 383
     },
     {
      "name": "EasyGroupFlights",
@@ -21762,7 +22762,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 384
     },
     {
      "name": "Heaviside Industries",
@@ -21821,7 +22821,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 385
     },
     {
      "name": "Leggett and Platt",
@@ -21880,7 +22880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 386
     },
     {
      "name": "Quantum Space",
@@ -21939,7 +22939,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 387
     },
     {
      "name": "Zunum Aero",
@@ -21997,7 +22997,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 388
     },
     {
      "name": "Aerospace Kate",
@@ -22056,7 +23056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 389
     },
     {
      "name": "AnySignal",
@@ -22115,7 +23115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 390
     },
     {
      "name": "Darkhiveinc",
@@ -22174,7 +23174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 391
     },
     {
      "name": "Kyten Technologies",
@@ -22233,7 +23233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 392
     },
     {
      "name": "NPco",
@@ -22292,7 +23292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 393
     },
     {
      "name": "Plexus",
@@ -22351,7 +23351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 394
     },
     {
      "name": "TTM Technologies",
@@ -22410,7 +23410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 395
     },
     {
      "name": "Wheels Up",
@@ -22469,7 +23469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 396
     },
     {
      "name": "Arctus Aerospace",
@@ -22528,7 +23528,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 397
     },
     {
      "name": "Catalyx Space",
@@ -22587,7 +23587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 398
     },
     {
      "name": "L-3 Communications",
@@ -22646,7 +23646,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 399
     },
     {
      "name": "VICTUS Technologies",
@@ -22705,7 +23705,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 400
     },
     {
      "name": "Coreel",
@@ -22764,7 +23764,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 401
     },
     {
      "name": "Aleris",
@@ -22823,7 +23823,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 402
     },
     {
      "name": "Atlantic Industrial Group",
@@ -22882,7 +23882,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 403
     },
     {
      "name": "BBN Technologies",
@@ -22941,7 +23941,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 404
     },
     {
      "name": "Beyond Reach Labs",
@@ -23000,7 +24000,124 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 405
+    },
+    {
+     "name": "ChemPilot.ai",
+     "slug": "chempilotai",
+     "description": "ChemPilot.ai develops critical materials for defense and aerospace, offering an integrated platform that combines computational chemistry, formulation design, and laboratory testing. Their autonomous lab aims to accelerate materials development cycles, collapsing years of R&D into a continuous loop of proposal, synthesis, and validation, targeting high-performance applications in critical sectors.",
+     "score": 3.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 406
+    },
+    {
+     "name": "Concurrent Real-Time",
+     "slug": "concurrent-real-time",
+     "description": "Concurrent Real-Time, Inc. is a provider of high-performance real-time computing systems, software, and solutions, headquartered in Pompano Beach, Florida. Its portfolio centers on RedHawk Linux, a real-time operating system based on Linux; iHawk multiprocessor computer platforms; the NightStar suite of development, debugging, and analysis tools; and SIMulation Workbench, a real-time simulation framework used for hardware-in-the-loop (HIL) testing and model-based design. Concurrent Real-Time serves aerospace, defense, automotive, transportation, financial, and industrial simulation markets. The company traces its lineage to the real-time division of Concurrent Computer Corporation and is backed by Battery Ventures. It operates as a systems and embedded-software vendor rather than a public web-API provider, so this API Evangelist profile carries company identity rather than API artifacts.",
+     "screenshot": "https://artifacts.apis.io/concurrent-real-time/screenshots/concurrent-real-time-2026-07-25T210225.png",
+     "score": 3.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 407
     },
     {
      "name": "Gilmour Space",
@@ -23059,7 +24176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 408
     },
     {
      "name": "Heliciel",
@@ -23118,7 +24235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 409
     },
     {
      "name": "Lydian",
@@ -23177,7 +24294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 410
     },
     {
      "name": "Nabhdrishti Aerospace",
@@ -23236,7 +24353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 411
     },
     {
      "name": "Raphe Mphibr",
@@ -23295,7 +24412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 412
     },
     {
      "name": "Target Arm",
@@ -23354,7 +24471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 413
     },
     {
      "name": "Zeno Power",
@@ -23413,7 +24530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 414
     },
     {
      "name": "Ares Industries",
@@ -23471,7 +24588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 415
     },
     {
      "name": "Quantum Systems",
@@ -23530,7 +24647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 416
     },
     {
      "name": "Spirit AeroSystems Holdings",
@@ -23589,7 +24706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 417
     },
     {
      "name": "Starling Foundries LLC",
@@ -23648,7 +24765,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 418
+    },
+    {
+     "name": "ZeroMark",
+     "slug": "zeromark",
+     "description": "ZeroMark is a defense-technology company building an AI-powered targeting system for counter-drone (counter-UAS) defense. Its bolt-on hardware and software components attach to existing weapons, platforms, and sensing systems to detect, track, and neutralize small drone threats in milliseconds while minimizing collateral damage. The product line spans Apex (AI aim-assist for shoulder-mounted rifles), Vanguard (a precision system for turret-mounted and vehicle platforms effective against Group 1-3 drones), and Nexus (a command-and-control software layer that integrates deployments into shared targeting and battlespace-awareness environments). ZeroMark was surfaced as a portfolio company of a16z and added to the API Evangelist network. As of this enrichment pass the company publishes no public API, SDK, developer documentation, or open-source presence; its Nexus C2 integration is delivered through defense procurement rather than a public developer program.",
+     "screenshot": "https://artifacts.apis.io/zeromark/screenshots/zeromark-2026-10-11T200137.png",
+     "score": 3.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 419
     },
     {
      "name": "Hubei Luojia Laboratory",
@@ -23707,7 +24883,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 420
     },
     {
      "name": "Apex Space",
@@ -23766,7 +24942,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 421
+    },
+    {
+     "name": "Avion",
+     "slug": "avion",
+     "description": "Avion is a San Francisco-based, Y Combinator-backed company founded in 2018 that builds and operates autonomous eVTOL drones for medical delivery. Its drone-based digital health platform connects remote clinics with urban healthcare infrastructure, letting healthcare providers order medical supplies, schedule clinical sample transport to urban labs, and track deliveries in real time. Avion publishes no public API, SDK or developer documentation.",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 422
     },
     {
      "name": "Bellatrixaerospace",
@@ -23825,7 +25059,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 423
     },
     {
      "name": "BlueYard",
@@ -23884,7 +25118,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 424
     },
     {
      "name": "Constelli",
@@ -23943,7 +25177,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 425
     },
     {
      "name": "Curtiss-Wright",
@@ -24002,7 +25236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 426
     },
     {
      "name": "Enpower Greentech",
@@ -24060,7 +25294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 427
     },
     {
      "name": "EraDrive",
@@ -24119,7 +25353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 428
     },
     {
      "name": "Firefly Aerospace",
@@ -24178,7 +25412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 429
     },
     {
      "name": "Fortastra",
@@ -24237,7 +25471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 430
     },
     {
      "name": "Galactic Energy",
@@ -24296,7 +25530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 431
     },
     {
      "name": "GITAI",
@@ -24355,7 +25589,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 432
     },
     {
      "name": "Hermeus",
@@ -24414,7 +25648,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 433
     },
     {
      "name": "Hypersonica",
@@ -24473,7 +25707,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 413
+     "rank": 434
     },
     {
      "name": "Inversion",
@@ -24532,7 +25766,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 435
     },
     {
      "name": "MightyFly",
@@ -24591,7 +25825,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 415
+     "rank": 436
     },
     {
      "name": "Momentus",
@@ -24650,7 +25884,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 437
+    },
+    {
+     "name": "Morph Systems",
+     "slug": "morph-systems",
+     "description": "Morph Systems is a Palo Alto, California based artificial intelligence consultancy that accelerates enterprise adoption of Palantir Foundry and AIP by building LLM-powered operating systems on top of an organization's data and ontology. Founded by forward-deployed engineers who began by supporting military aviation with an LLM-based kneeboard system that generates mission briefs from integrated airport and flight data, the company now delivers AI-driven operating systems for trading firms, LLM-powered supply-chain visibility for large-scale factory construction, and patient-experience and operations solutions built on the Palantir platform. Morph Systems is an early-stage, venture-backed team (backed by 500 Global, Seoul National University, Mashup Ventures, Orange Planet Foundation, and the Tech Incubator Program for Startup / TIPS) that operates as a services and solutions provider rather than a public API platform; it does not currently publish a developer portal, API reference, SDKs, or a public API surface.",
+     "screenshot": "https://artifacts.apis.io/morph-systems/screenshots/morph-systems-2026-08-07T184309.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 438
     },
     {
      "name": "Orbital Operations",
@@ -24709,7 +26002,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 417
+     "rank": 439
     },
     {
      "name": "Ornadyne",
@@ -24768,7 +26061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 440
     },
     {
      "name": "Phantom Space",
@@ -24827,7 +26120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 441
     },
     {
      "name": "Rocket Lab",
@@ -24886,7 +26179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 442
     },
     {
      "name": "Shift5",
@@ -24945,7 +26238,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 421
+     "rank": 443
     },
     {
      "name": "Tata Advanced Systems Limited (TASL)",
@@ -25004,7 +26297,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 422
+     "rank": 444
     },
     {
      "name": "Virgin Galactic",
@@ -25063,7 +26356,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 423
+     "rank": 445
     },
     {
      "name": "ASPACE International Holdings",
@@ -25122,7 +26415,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 424
+     "rank": 446
     },
     {
      "name": "P-1",
@@ -25181,7 +26474,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 425
+     "rank": 447
     },
     {
      "name": "Project Prometheus",
@@ -25240,7 +26533,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 426
+     "rank": 448
     },
     {
      "name": "Safran",
@@ -25299,7 +26592,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 427
+     "rank": 449
     },
     {
      "name": "Icarus",
@@ -25358,7 +26651,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 428
+     "rank": 450
     },
     {
      "name": "Ion Storage Systems",
@@ -25417,7 +26710,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 429
+     "rank": 451
     },
     {
      "name": "Pulse Space",
@@ -25476,7 +26769,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 430
+     "rank": 452
     },
     {
      "name": "Destinus",
@@ -25535,7 +26828,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 431
+     "rank": 453
     },
     {
      "name": "Easyaerospace",
@@ -25594,7 +26887,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 432
+     "rank": 454
     },
     {
      "name": "Hawaiian Holdings",
@@ -25653,7 +26946,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 433
+     "rank": 455
     },
     {
      "name": "Iridium",
@@ -25712,7 +27005,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 434
+     "rank": 456
     },
     {
      "name": "Singularity",
@@ -25771,7 +27064,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 435
+     "rank": 457
     },
     {
      "name": "Sion Power",
@@ -25830,7 +27123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 436
+     "rank": 458
     },
     {
      "name": "Venus Aerospace",
@@ -25889,7 +27182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 459
     },
     {
      "name": "Acade Powder",
@@ -25948,7 +27241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 438
+     "rank": 460
     },
     {
      "name": "Aliena",
@@ -26007,7 +27300,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 461
     },
     {
      "name": "American Aerospace Advisors",
@@ -26066,7 +27359,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 462
     },
     {
      "name": "Assaia",
@@ -26125,7 +27418,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 463
     },
     {
      "name": "Basalt",
@@ -26184,7 +27477,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 464
+    },
+    {
+     "name": "Bright Silicon Technologies",
+     "slug": "bright-silicon-technologies",
+     "description": "Bright Silicon Technologies is a Pleasanton, California photonics and semiconductor company, founded in 2020 out of work at Lawrence Livermore National Laboratory, that builds solid-state optical beam control. Its Lightfield Directing Array (LDA) is a chip-scale segmented micromirror array — described by the company as \"400 micro-gimbals on a chip\" — that steers light with no moving parts, offering a plus-or-minus 30 degree optical field of regard at sub-microradian precision, a 350k degrees/second slew rate and 100ns settling time. The company positions the LDA as a replacement for bulky mechanical gimbals and conventional MEMS mirrors in free-space optical communication terminals, LIDAR, counter-UAS tracking, adaptive optics and metal 3D printing. The product is silicon and optical hardware sold to aerospace, defense and datacenter customers; the company publishes no public developer program, API, or SDK.",
+     "screenshot": "https://artifacts.apis.io/bright-silicon-technologies/screenshots/bright-silicon-technologies-2026-09-02T144947.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 465
     },
     {
      "name": "Cambridge Aerospace",
@@ -26243,7 +27595,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 466
     },
     {
      "name": "Covenant",
@@ -26302,7 +27654,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 467
     },
     {
      "name": "Crane",
@@ -26361,7 +27713,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 445
+     "rank": 468
     },
     {
      "name": "Degla",
@@ -26420,7 +27772,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 446
+     "rank": 469
     },
     {
      "name": "Ethereal Exploration Guild",
@@ -26479,7 +27831,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 470
     },
     {
      "name": "General Aviation",
@@ -26538,7 +27890,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 471
     },
     {
      "name": "General Radar",
@@ -26597,7 +27949,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 449
+     "rank": 472
     },
     {
      "name": "Generalastro",
@@ -26656,7 +28008,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 473
     },
     {
      "name": "Hop Aero",
@@ -26715,7 +28067,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 451
+     "rank": 474
     },
     {
      "name": "Hop Aero",
@@ -26774,7 +28126,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 452
+     "rank": 475
     },
     {
      "name": "Impossible Aerospace",
@@ -26832,7 +28184,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 453
+     "rank": 476
     },
     {
      "name": "Iris Automation",
@@ -26891,7 +28243,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 454
+     "rank": 477
     },
     {
      "name": "Jjgmachining",
@@ -26950,7 +28302,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 455
+     "rank": 478
     },
     {
      "name": "K2 Space",
@@ -27009,7 +28361,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 456
+     "rank": 479
     },
     {
      "name": "Maquoketa Research",
@@ -27068,7 +28420,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 457
+     "rank": 480
     },
     {
      "name": "Nexus Lab Technologies",
@@ -27127,7 +28479,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 458
+     "rank": 481
     },
     {
      "name": "Noise & Vibration Technologies",
@@ -27186,7 +28538,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 459
+     "rank": 482
     },
     {
      "name": "Orbital ATK",
@@ -27244,7 +28596,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 460
+     "rank": 483
     },
     {
      "name": "Performance Drone Works",
@@ -27302,7 +28654,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 461
+     "rank": 484
     },
     {
      "name": "Pratt & Whitney",
@@ -27361,7 +28713,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 462
+     "rank": 485
     },
     {
      "name": "Precision Castparts",
@@ -27419,7 +28771,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 463
+     "rank": 486
     },
     {
      "name": "SpinLaunch",
@@ -27478,7 +28830,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 464
+     "rank": 487
+    },
+    {
+     "name": "TopXGun",
+     "slug": "topxgun",
+     "description": "TopXGun (Nanjing TopXGun Robotics / 拓攻机器人) is a Chinese unmanned aerial vehicle manufacturer specializing in the research, development, and production of agricultural spray drones, heavy-lift delivery drones, industrial and cleaning drones, firefighting and emergency UAVs, tethered drones, eVTOL and large unmanned aircraft, and the professional flight-control and avionics hardware, payload equipment, and software systems that power them. Its whole-aircraft capability spans all airspace below 5,000 meters and payloads up to 1.5 tons across core industries, and it offers ODM/OEM customization and education support. Its overseas agricultural line is marketed as TopXGun Agriculture (topxgunag.com) with CE, FCC, RoHS, and KC certifications. Surfaced as a portfolio company of DCM Ventures. No public web API, SDK, or developer portal was found during enrichment; this is a hardware manufacturer.",
+     "screenshot": "https://artifacts.apis.io/topxgun/screenshots/topxgun-2026-10-11T131022.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 488
     },
     {
      "name": "VeriTX",
@@ -27537,7 +28948,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 465
+     "rank": 489
     },
     {
      "name": "Vertical Circuits",
@@ -27595,7 +29006,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 466
+     "rank": 490
+    },
+    {
+     "name": "AirQtel",
+     "slug": "airqtel",
+     "description": "AirQtel is a Wellesley, Massachusetts aerial surveillance operator founded in 2021 by Vin Loccisano. It sells ultra-high-resolution real-time aerial imaging as a service, flown from its own fleet of manned aircraft and remotely piloted hardware carrying its proprietary \"Looking-Glass\" imaging systems, to military, government and commercial customers, and announced a $27M Series A in February 2025 following a prototype launch of the Looking Glass aerial network across four countries. Its only published domain, airqtel.com, hosted a three-page Squarespace brochure site (Home, About, Partner Portal login) with no developer program, API, SDK or machine-readable contract of any kind, and as of 2026-09-19 that domain is no longer registered (NXDOMAIN at every public resolver; Verisign RDAP 404).",
+     "score": 2.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 491
     },
     {
      "name": "Cosmic Shielding",
@@ -27654,7 +29123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 467
+     "rank": 492
     },
     {
      "name": "V2X",
@@ -27713,7 +29182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 468
+     "rank": 493
     },
     {
      "name": "Parker Hannifin",
@@ -27772,7 +29241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 469
+     "rank": 494
     },
     {
      "name": "Aerospace Information Research Institute, Chinese Academy of Sciences",
@@ -27830,7 +29299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 470
+     "rank": 495
     },
     {
      "name": "Astrogen",
@@ -27889,7 +29358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 471
+     "rank": 496
     },
     {
      "name": "Auriga Space",
@@ -27948,7 +29417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 472
+     "rank": 497
     },
     {
      "name": "Chengliaviation",
@@ -28007,7 +29476,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 473
+     "rank": 498
     },
     {
      "name": "Continuous Composites",
@@ -28066,7 +29535,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 474
+     "rank": 499
     },
     {
      "name": "Deutsches Zentrum für Luft und Raumfahrt",
@@ -28124,7 +29593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 475
+     "rank": 500
     },
     {
      "name": "Dimetor",
@@ -28182,7 +29651,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 476
+     "rank": 501
     },
     {
      "name": "Dufouraerospace",
@@ -28241,7 +29710,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 477
+     "rank": 502
     },
     {
      "name": "Flywheelexchange",
@@ -28300,7 +29769,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 478
+     "rank": 503
     },
     {
      "name": "JetSuite",
@@ -28358,7 +29827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 479
+     "rank": 504
     },
     {
      "name": "Rohde & Schwarz",
@@ -28416,7 +29885,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 480
+     "rank": 505
     },
     {
      "name": "Airhart Aeronautics",
@@ -28475,7 +29944,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 481
+     "rank": 506
     },
     {
      "name": "ATI",
@@ -28534,7 +30003,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 482
+     "rank": 507
     },
     {
      "name": "Howmet Aerospace",
@@ -28593,7 +30062,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 483
+     "rank": 508
     },
     {
      "name": "Xenesis",
@@ -28651,7 +30120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 484
+     "rank": 509
     },
     {
      "name": "Accion Systems",
@@ -28709,7 +30178,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 485
+     "rank": 510
     },
     {
      "name": "Allegiant Travel",
@@ -28768,7 +30237,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 486
+     "rank": 511
     },
     {
      "name": "Frontier Group Holdings",
@@ -28827,7 +30296,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 487
+     "rank": 512
     },
     {
      "name": "Samara Aerospace",
@@ -28886,7 +30355,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 488
+     "rank": 513
     },
     {
      "name": "Woodward",
@@ -28945,7 +30414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 489
+     "rank": 514
     },
     {
      "name": "Garrett Motion",
@@ -29004,7 +30473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 490
+     "rank": 515
     },
     {
      "name": "AirMap",
@@ -29063,7 +30532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 491
+     "rank": 516
     },
     {
      "name": "Exelis",
@@ -29122,7 +30591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 492
+     "rank": 517
     },
     {
      "name": "Lilium",
@@ -29181,7 +30650,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 493
+     "rank": 518
+    },
+    {
+     "name": "MCA Solutions",
+     "slug": "mca-solutions",
+     "description": "MCA Solutions was a service parts planning and optimization software company founded in 1999 in Philadelphia, Pennsylvania. Its Service Planning and Optimization (SPO) suite helped aerospace and defense, high-tech, and capital-equipment firms reduce spare-parts inventory, lower support costs, and improve service levels across the service supply chain. Backed by Battery Ventures and Longworth Venture Partners, the company was acquired by Marlin Equity Partners in March 2012 and merged into Servigistics (later part of PTC). It no longer operates as an independent company and publishes no live website, developer portal, or API surface.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 519
     },
     {
      "name": "Universal Hydrogen",
@@ -29239,7 +30766,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 494
+     "rank": 520
     },
     {
      "name": "Vector Launch",
@@ -29297,7 +30824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 495
+     "rank": 521
     }
    ]
   },
@@ -29314,7 +30841,7 @@
      "slug": "flightdelayhq-com",
      "description": "FlightDelayHQ provides up-to-date information on flight delay compensation under UK261 and US regulations. It offers a searchable database of rights for delayed, cancelled or overbooked flights, quoting the exact legal text and the date it was read. The service aims to help passengers understand what compensation they are entitled to and how to claim it.",
      "screenshot": "https://artifacts.apis.io/flightdelayhq-com/screenshots/flightdelayhq-com-2026-12-08T205914.png",
-     "rank": 496
+     "rank": 522
     }
    ]
   }

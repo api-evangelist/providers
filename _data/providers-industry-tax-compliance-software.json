@@ -1,6 +1,6 @@
 {
- "total": 237,
- "shown": 237,
+ "total": 238,
+ "shown": 238,
  "limit": 1000,
  "bands": [
   {
@@ -11196,8 +11196,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 45,
-   "shown": 45,
+   "count": 46,
+   "shown": 46,
    "providers": [
     {
      "name": "Prime Meridian",
@@ -12549,6 +12549,64 @@
      "rank": 211
     },
     {
+     "name": "Codexa",
+     "slug": "codexa",
+     "description": "Codexa provides an AI-powered platform for foreign trade, offering financial, customs, and tax services to industries. The solution integrates payments, currency exchange, stablecoins, and regulatory compliance, automating document processing, classification, and approvals. It targets manufacturers, retailers, logistics, and other sectors needing end‑to‑end trade automation, with features like AI agents for finance, customs, and tax, plus secure governance and ISO‑27001 compliance.",
+     "score": 6.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 39.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-15",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 212
+    },
+    {
      "name": "EY",
      "slug": "ey",
      "description": "One of the Big Four professional services firms providing audit, tax, consulting, and advisory services. Operates in over 150 countries helping businesses navigate regulatory and strategic challenges, and runs proprietary technology platforms such as EY Helix (analytics), EY Atlas (research), and EY Canvas (audit) for internal and engagement use.",
@@ -12605,7 +12663,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 213
     },
     {
      "name": "Kommuneoversikt",
@@ -12664,7 +12722,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 214
     },
     {
      "name": "Abacus",
@@ -12723,7 +12781,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 215
     },
     {
      "name": "Crete Professionals Alliance",
@@ -12782,7 +12840,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 216
     },
     {
      "name": "TrustWeaver",
@@ -12824,7 +12882,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 216
+     "rank": 217
     },
     {
      "name": "Kavra",
@@ -12883,7 +12941,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 218
     },
     {
      "name": "Grovisor",
@@ -12942,7 +13000,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 219
     },
     {
      "name": "Duane Morris",
@@ -13001,7 +13059,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 220
     },
     {
      "name": "Blank Rome",
@@ -13060,7 +13118,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 221
     },
     {
      "name": "Carr, Riggs & Ingram (CRI)",
@@ -13119,7 +13177,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 222
     },
     {
      "name": "LumaTax",
@@ -13178,7 +13236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 223
     },
     {
      "name": "WISECRICKET HOLDING KY",
@@ -13237,7 +13295,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 224
     },
     {
      "name": "Sabrix",
@@ -13296,7 +13354,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 225
     },
     {
      "name": "Akazte",
@@ -13354,7 +13412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 226
     },
     {
      "name": "Arvo Tech",
@@ -13413,7 +13471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 227
     },
     {
      "name": "Ballard Spahr",
@@ -13472,7 +13530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 228
     },
     {
      "name": "Deloitte Wirtschaftsprüfungsgesellschaft",
@@ -13530,7 +13588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 229
     },
     {
      "name": "imzala.net",
@@ -13589,7 +13647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 230
     },
     {
      "name": "Ruby Money",
@@ -13647,7 +13705,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 231
     },
     {
      "name": "Folhamatic",
@@ -13705,7 +13763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 232
     },
     {
      "name": "Dechert",
@@ -13764,7 +13822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 233
     },
     {
      "name": "Abound",
@@ -13822,7 +13880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 234
     }
    ]
   },
@@ -13838,25 +13896,25 @@
      "name": "Contractor Pay Calculator",
      "slug": "contractorpaycalculator-co-uk",
      "description": "Contractor Pay Calculator (contractorpaycalculator.co.uk) is a UK website that converts a contractor's day rate into take-home pay for the 2026/27 tax year, comparing working inside IR35 through an umbrella company with working outside IR35 through a limited company (salary plus dividends). It publishes a free no-account calculator, guides on inside vs outside IR35, umbrella take-home pay, limited company pay and day-rate-to-salary conversion, and citable datasets (contract rate benchmark, UK contractor deduction table, umbrella and accountant fee index) with every figure sourced to GOV.UK. It was surfaced via the MCP registry harvest.",
-     "rank": 234
+     "rank": 235
     },
     {
      "name": "Exit Tax Estimator",
      "slug": "exittaxestimator-com",
      "description": "Exit Tax Estimator provides a free web tool that explains Illinois exit tax rules, clarifies that there is no Illinois exit tax, and outlines related state tax considerations such as New Jersey’s exit tax. The site offers detailed FAQs, guidance on filing part‑year Illinois returns, and information on residency, domicile, and multi‑state tax implications for individuals moving out of Illinois.",
-     "rank": 235
+     "rank": 236
     },
     {
      "name": "Exit Value Calculator",
      "slug": "exitvaluecalculator-com",
      "description": "Exit Value Calculator provides a Business Asset Disposal Relief (BADR) calculator for UK businesses, allowing users to estimate capital gains tax after applying the 18% relief rate effective from 6 April 2026. The tool offers free calculations, detailed FAQs, and contact support for enquiries, reflecting the organization’s focus on financial planning and tax optimization for business owners.",
-     "rank": 236
+     "rank": 237
     },
     {
      "name": "Expatriation Tax Calculator",
      "slug": "expatriationtaxcalculator-com",
      "description": "Expatriation Tax Calculator provides an online tool to estimate the U.S. exit tax for covered expatriates under IRC section 877A. The calculator incorporates the 2026 $910,000 mark‑to‑market exclusion, net‑worth and income thresholds, and offers detailed FAQs on how the tax is computed, who must pay, and payment options. It serves individuals planning expatriation by delivering clear calculations and guidance on the deemed sale of worldwide assets.",
-     "rank": 237
+     "rank": 238
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
- "total": 389,
- "shown": 389,
+ "total": 390,
+ "shown": 390,
  "limit": 1000,
  "bands": [
   {
@@ -9571,8 +9571,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 121,
-   "shown": 121,
+   "count": 122,
+   "shown": 122,
    "providers": [
     {
      "name": "Harbinger Health",
@@ -10967,6 +10967,64 @@
      "rank": 182
     },
     {
+     "name": "Community Phone Company",
+     "slug": "community-phone-company",
+     "description": "Community Phone Company provides reliable home and business telephone service across the United States, emphasizing simple pricing, high call quality, and customer‑centric support. Founded with a mission to replace impersonal telecom giants, it offers plans starting at $45 per month, serves over 30,000 customers in all 50 states, and boasts a 4.7 rating on Trustpilot. The company highlights its commitment to no‑spam calls, transparent contracts, and community values, as described on its About page.",
+     "score": 20.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 51.5
+     },
+     "scored_at": "2026-12-15",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Telecommunications",
+      "regime_id": "telecommunications",
+      "score": 6.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 183
+    },
+    {
      "name": "BNY Mellon",
      "slug": "bny-mellon",
      "description": "BNY Mellon (legal parent The Bank of New York Mellon Corporation, rebranded to \"BNY\" in 2024) is a US money-center bank and the world's largest custodian, overseeing roughly $50 trillion in assets under custody and/or administration. Its principal banking subsidiary, The Bank of New York Mellon, is a nationally chartered bank (OCC-supervised) headquartered in New York City, operating across Securities Services, Market & Wealth Services, and Investment & Wealth Management with brand families including Pershing, Eagle Investment Systems, and BNY Markets. On open finance, BNY runs a genuine first-party developer program — the BNY Developer Marketplace at developer.bny.com (formerly marketplace.bnymellon.com) — publishing Treasury Services (payments, liquidity, cash management, trade finance, FX), Asset Servicing, Markets, and Pershing API families to corporate, fintech, and financial-institution clients. Registration and full API reference are gated behind Nexen single sign-on, and no OpenAPI/Swagger is publicly downloadable. BNY also ships a public, smart-contract-only \"Data On-Chain\" product that broadcasts fund accounting data to Ethereum. Consumer/business-banking account data is reached primarily through aggregators such as Plaid rather than a first-party consumer data API. No FDX participation or CFPB 1033 posture is publicly documented.",
@@ -11023,7 +11081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 184
     },
     {
      "name": "Varo Bank",
@@ -11082,7 +11140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 185
     },
     {
      "name": "Yes Energy",
@@ -11141,7 +11199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 186
     },
     {
      "name": "Ally Financial",
@@ -11200,7 +11258,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 187
     },
     {
      "name": "Axos Bank",
@@ -11259,7 +11317,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 188
     },
     {
      "name": "Sana Benefits",
@@ -11318,7 +11376,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 189
     },
     {
      "name": "University of Rochester",
@@ -11377,7 +11435,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 190
     },
     {
      "name": "Uplight",
@@ -11436,7 +11494,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 191
     },
     {
      "name": "HireNimbus",
@@ -11495,7 +11553,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 192
     },
     {
      "name": "RE/MAX",
@@ -11554,7 +11612,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 193
     },
     {
      "name": "SlipSlate",
@@ -11612,7 +11670,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 194
     },
     {
      "name": "Airmart",
@@ -11671,7 +11729,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 195
     },
     {
      "name": "R.E. Merrill & Associates",
@@ -11730,7 +11788,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 196
     },
     {
      "name": "GovTrack",
@@ -11789,7 +11847,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 197
     },
     {
      "name": "dugganusa-com",
@@ -11848,7 +11906,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 198
     },
     {
      "name": "SAP America",
@@ -11907,7 +11965,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 199
     },
     {
      "name": "EIS Group",
@@ -11966,7 +12024,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 200
     },
     {
      "name": "Invitae",
@@ -12025,7 +12083,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 201
     },
     {
      "name": "NERC",
@@ -12084,7 +12142,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 202
     },
     {
      "name": "Ohey Inc.",
@@ -12142,7 +12200,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 203
     },
     {
      "name": "Aidaly",
@@ -12201,7 +12259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 204
     },
     {
      "name": "Kalepa",
@@ -12260,7 +12318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 205
     },
     {
      "name": "University of North Carolina at Chapel Hill",
@@ -12319,7 +12377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 206
     },
     {
      "name": "OneBlinc",
@@ -12378,7 +12436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 207
     },
     {
      "name": "Carpenter Technology",
@@ -12437,7 +12495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 208
     },
     {
      "name": "Elderly Care Match",
@@ -12496,7 +12554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 209
     },
     {
      "name": "Commerce Bank",
@@ -12555,7 +12613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 210
     },
     {
      "name": "USAA",
@@ -12614,7 +12672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 211
     },
     {
      "name": "Answering Legal",
@@ -12673,7 +12731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 212
     },
     {
      "name": "InkFE",
@@ -12732,7 +12790,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 213
     },
     {
      "name": "Cala Systems",
@@ -12791,7 +12849,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 214
     },
     {
      "name": "Curbio",
@@ -12850,7 +12908,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 215
     },
     {
      "name": "UMB Bank",
@@ -12909,7 +12967,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 216
     },
     {
      "name": "Metrobloks",
@@ -12968,7 +13026,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 217
     },
     {
      "name": "Scott Foresman",
@@ -13027,7 +13085,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 218
     },
     {
      "name": "Apartments.com",
@@ -13086,7 +13144,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 219
     },
     {
      "name": "Cayaba Care",
@@ -13152,7 +13210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 220
     },
     {
      "name": "Doro Mind",
@@ -13211,7 +13269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 221
     },
     {
      "name": "LifeLock",
@@ -13270,7 +13328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 222
     },
     {
      "name": "EverBank",
@@ -13329,7 +13387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 223
     },
     {
      "name": "Chowbus",
@@ -13388,7 +13446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 224
     },
     {
      "name": "Ebix",
@@ -13447,7 +13505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 225
     },
     {
      "name": "F.N.B. Corporation",
@@ -13506,7 +13564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 226
     },
     {
      "name": "Clearview AI",
@@ -13565,7 +13623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 227
     },
     {
      "name": "Fairway Independent Mortgage",
@@ -13623,7 +13681,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 228
     },
     {
      "name": "HSBC USA",
@@ -13682,7 +13740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 229
     },
     {
      "name": "Open Path Psychotherapy Collective",
@@ -13740,7 +13798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 230
     },
     {
      "name": "Whirlpool",
@@ -13799,7 +13857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 231
     },
     {
      "name": "Lockton",
@@ -13858,7 +13916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 232
     },
     {
      "name": "Acuity Insurance",
@@ -13917,7 +13975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 233
     },
     {
      "name": "Full Throttle",
@@ -13976,7 +14034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 234
     },
     {
      "name": "Choice Hotels",
@@ -14035,7 +14093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 235
     },
     {
      "name": "Douglas Elliman",
@@ -14094,7 +14152,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 236
     },
     {
      "name": "OnTrac",
@@ -14153,7 +14211,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 237
     },
     {
      "name": "Raymond James Bank",
@@ -14212,7 +14270,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 238
     },
     {
      "name": "Vistra",
@@ -14271,7 +14329,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 239
     },
     {
      "name": "Bank of Hawaii",
@@ -14330,7 +14388,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 240
     },
     {
      "name": "CarHauler247",
@@ -14388,7 +14446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 241
     },
     {
      "name": "Vori Health",
@@ -14447,7 +14505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 242
     },
     {
      "name": "BigTeams",
@@ -14506,7 +14564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 243
     },
     {
      "name": "M&T Bank",
@@ -14565,7 +14623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 244
     },
     {
      "name": "Vedanta Biosciences",
@@ -14624,7 +14682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 245
     },
     {
      "name": "City National Bank",
@@ -14683,7 +14741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 246
     },
     {
      "name": "Associated Bank",
@@ -14742,7 +14800,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 247
     },
     {
      "name": "Dolphin Industrial Parts",
@@ -14800,7 +14858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 248
     },
     {
      "name": "FindingLeads",
@@ -14858,7 +14916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 249
     },
     {
      "name": "TOCA Football",
@@ -14917,7 +14975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 250
     },
     {
      "name": "Farmers Insurance Exchange",
@@ -14976,7 +15034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 251
     },
     {
      "name": "Checkerspot",
@@ -15035,7 +15093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 252
     },
     {
      "name": "Dave",
@@ -15094,7 +15152,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 253
     },
     {
      "name": "Cintra Supply",
@@ -15152,7 +15210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 254
     },
     {
      "name": "The Clearing House (RTP)",
@@ -15211,7 +15269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 255
     },
     {
      "name": "Family Dollar Stores",
@@ -15270,7 +15328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 256
     },
     {
      "name": "Diagonal Therapeutics",
@@ -15329,7 +15387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 257
     },
     {
      "name": "Exokinetics",
@@ -15387,7 +15445,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 258
     },
     {
      "name": "Marcus by Goldman Sachs",
@@ -15445,7 +15503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 259
     },
     {
      "name": "Seaworthy Insurance",
@@ -15503,7 +15561,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 260
     },
     {
      "name": "UBS Bank USA",
@@ -15562,7 +15620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 261
     },
     {
      "name": "Webster Bank",
@@ -15621,7 +15679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 262
     },
     {
      "name": "America First Credit Union",
@@ -15680,7 +15738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 263
     },
     {
      "name": "BECU",
@@ -15739,7 +15797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 264
     },
     {
      "name": "First Hawaiian Bank",
@@ -15798,7 +15856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 265
     },
     {
      "name": "Government Accountability Office",
@@ -15857,7 +15915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 266
     },
     {
      "name": "Spark Car Wash",
@@ -15916,7 +15974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 267
     },
     {
      "name": "Tory Burch",
@@ -15975,7 +16033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 268
     },
     {
      "name": "Current",
@@ -16034,7 +16092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 269
     },
     {
      "name": "Atlantic Union Bank",
@@ -16093,7 +16151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 270
     },
     {
      "name": "Bank OZK",
@@ -16151,7 +16209,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 271
     },
     {
      "name": "Re:Build",
@@ -16210,7 +16268,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 272
     },
     {
      "name": "Nuvig Therapeutics",
@@ -16269,7 +16327,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 273
     },
     {
      "name": "Valley National Bank",
@@ -16328,7 +16386,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 274
     },
     {
      "name": "BookKeeping Express",
@@ -16387,7 +16445,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 275
     },
     {
      "name": "Nagashima Pavarini Ltd.",
@@ -16446,7 +16504,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 275
+     "rank": 276
     },
     {
      "name": "First Horizon",
@@ -16504,7 +16562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 277
     },
     {
      "name": "Hidden Level",
@@ -16563,7 +16621,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 278
     },
     {
      "name": "California Health and Human Services",
@@ -16622,7 +16680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 279
     },
     {
      "name": "California Natural Resources Agency",
@@ -16681,7 +16739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 280
     },
     {
      "name": "California Open Data",
@@ -16740,7 +16798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 281
     }
    ]
   },
@@ -16809,7 +16867,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 282
     },
     {
      "name": "Security Service Federal Credit Union",
@@ -16868,7 +16926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 283
     },
     {
      "name": "Farmers Mutual Hail",
@@ -16927,7 +16985,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 283
+     "rank": 284
     },
     {
      "name": "HEDNA",
@@ -16986,7 +17044,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 285
     },
     {
      "name": "Old National Bank",
@@ -17045,7 +17103,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 286
     },
     {
      "name": "DaVinci Micro Fulfillment",
@@ -17104,7 +17162,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 287
     },
     {
      "name": "PNC",
@@ -17163,7 +17221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 288
     },
     {
      "name": "AST SpaceMobile",
@@ -17222,7 +17280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 289
     },
     {
      "name": "Brown & Brown",
@@ -17281,7 +17339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 290
     },
     {
      "name": "Chestnutcarbon",
@@ -17340,7 +17398,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 291
     },
     {
      "name": "PlotAPI",
@@ -17399,7 +17457,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 292
     },
     {
      "name": "Cashsembly",
@@ -17458,7 +17516,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 293
     },
     {
      "name": "Santander US",
@@ -17517,7 +17575,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 294
     },
     {
      "name": "Wintrust Financial",
@@ -17576,7 +17634,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 295
     },
     {
      "name": "Barclays US",
@@ -17635,7 +17693,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 296
     },
     {
      "name": "Live Oak Bank",
@@ -17694,7 +17752,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 297
     },
     {
      "name": "Prosperity Bank",
@@ -17753,7 +17811,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 298
     },
     {
      "name": "Cadence Bank",
@@ -17812,7 +17870,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 299
     },
     {
      "name": "Acelerate",
@@ -17871,7 +17929,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 300
     },
     {
      "name": "Core10",
@@ -17930,7 +17988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 301
     },
     {
      "name": "Cowboy Space Corporation (formerly Aetherflux)",
@@ -17989,7 +18047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 302
     },
     {
      "name": "Texas Capital Bank",
@@ -18048,7 +18106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 303
     },
     {
      "name": "AutoGrid",
@@ -18107,7 +18165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 304
     },
     {
      "name": "BioCentriq",
@@ -18166,7 +18224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 305
     },
     {
      "name": "Columbia Bank",
@@ -18225,7 +18283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 306
     },
     {
      "name": "Analyze Boston",
@@ -18284,7 +18342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 307
     },
     {
      "name": "NASA Open Data",
@@ -18343,7 +18401,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 308
     },
     {
      "name": "Randolph-Brooks FCU",
@@ -18402,7 +18460,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 309
     },
     {
      "name": "First Tech Federal Credit Union",
@@ -18461,7 +18519,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 310
     },
     {
      "name": "AmeriGEOSS Community Platform",
@@ -18520,7 +18578,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 311
     },
     {
      "name": "City of San Jose",
@@ -18579,7 +18637,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 312
     },
     {
      "name": "Data.gov Inventory",
@@ -18638,7 +18696,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 313
     },
     {
      "name": "DOE NETL Energy Data Exchange",
@@ -18697,7 +18755,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 314
     },
     {
      "name": "FrameAI",
@@ -18756,7 +18814,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 315
     },
     {
      "name": "Hawaii Open Data Portal",
@@ -18815,7 +18873,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 316
     },
     {
      "name": "I-Pulse",
@@ -18874,7 +18932,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 317
     },
     {
      "name": "Medicaid Open Data",
@@ -18933,7 +18991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 318
     },
     {
      "name": "Milwaukee Open Data",
@@ -18992,7 +19050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 319
     },
     {
      "name": "Oklahoma",
@@ -19051,7 +19109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 320
     },
     {
      "name": "San Bernardino County ATC OpenData",
@@ -19110,7 +19168,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 321
     },
     {
      "name": "US Small Business Administration Open Data",
@@ -19169,7 +19227,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 322
     },
     {
      "name": "Virginia Open Data",
@@ -19228,7 +19286,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 323
     },
     {
      "name": "State Employees' Credit Union",
@@ -19287,7 +19345,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 324
     },
     {
      "name": "Lity Club",
@@ -19346,7 +19404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 325
     },
     {
      "name": "Synovus Financial",
@@ -19405,7 +19463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 326
     },
     {
      "name": "Chipper Cash",
@@ -19464,7 +19522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 327
     },
     {
      "name": "SchoolsFirst FCU",
@@ -19523,7 +19581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 328
     },
     {
      "name": "Prime Security",
@@ -19581,7 +19639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 329
     },
     {
      "name": "Brunt",
@@ -19640,7 +19698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 330
     },
     {
      "name": "Alliant Credit Union",
@@ -19699,7 +19757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 331
     },
     {
      "name": "Carthera",
@@ -19758,7 +19816,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 332
     },
     {
      "name": "Euphree",
@@ -19816,7 +19874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 333
     },
     {
      "name": "Hims",
@@ -19875,7 +19933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 334
     },
     {
      "name": "Essence Health",
@@ -19933,7 +19991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 335
     },
     {
      "name": "BOK Financial",
@@ -19992,7 +20050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 336
     },
     {
      "name": "Flagstar",
@@ -20051,7 +20109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 337
     },
     {
      "name": "PenFed Credit Union",
@@ -20110,7 +20168,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 338
     },
     {
      "name": "SelectBNBs",
@@ -20168,7 +20226,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 339
     },
     {
      "name": "Conception",
@@ -20227,7 +20285,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 340
     },
     {
      "name": "Finless Foods",
@@ -20286,7 +20344,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 341
     },
     {
      "name": "Pinnacle Financial",
@@ -20345,7 +20403,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 342
     },
     {
      "name": "DCU (Digital Federal Credit Union)",
@@ -20404,7 +20462,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 343
     },
     {
      "name": "Aqtual",
@@ -20463,7 +20521,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 344
     },
     {
      "name": "PSEG",
@@ -20522,7 +20580,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 345
     },
     {
      "name": "ACLU",
@@ -20581,7 +20639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 346
     },
     {
      "name": "Sallie Mae Bank",
@@ -20640,7 +20698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 347
     },
     {
      "name": "MISMO",
@@ -20699,7 +20757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 348
     },
     {
      "name": "Retro Biosciences",
@@ -20758,7 +20816,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 349
     },
     {
      "name": "MovingPlace",
@@ -20816,7 +20874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 350
     },
     {
      "name": "Radia",
@@ -20875,7 +20933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 351
     },
     {
      "name": "The Nuclear Company",
@@ -20934,7 +20992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 352
     },
     {
      "name": "Airwavz Solutions",
@@ -20993,7 +21051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 353
     },
     {
      "name": "Callisto Media",
@@ -21052,7 +21110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 354
     },
     {
      "name": "Assurely",
@@ -21111,7 +21169,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 355
     },
     {
      "name": "Civil Maps",
@@ -21170,7 +21228,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 356
     },
     {
      "name": "Saul Ewing",
@@ -21229,7 +21287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 357
     },
     {
      "name": "Zions Bancorporation",
@@ -21288,7 +21346,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 358
     },
     {
      "name": "abcMob",
@@ -21347,7 +21405,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 359
     },
     {
      "name": "Culinary Sciences",
@@ -21406,7 +21464,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 360
     },
     {
      "name": "Lie Detector Test",
@@ -21465,7 +21523,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 361
     },
     {
      "name": "Comerica",
@@ -21524,7 +21582,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 362
     },
     {
      "name": "Luminous Computing",
@@ -21583,7 +21641,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 363
     },
     {
      "name": "Fla",
@@ -21642,7 +21700,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 364
     },
     {
      "name": "Momentus",
@@ -21701,7 +21759,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 365
     },
     {
      "name": "1200 Pharma",
@@ -21759,7 +21817,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 366
     },
     {
      "name": "CleanSlate",
@@ -21818,7 +21876,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 367
     },
     {
      "name": "Eatalyusa",
@@ -21876,7 +21934,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 368
     },
     {
      "name": "General Growth Properties",
@@ -21935,7 +21993,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 369
     },
     {
      "name": "InDevR",
@@ -21994,7 +22052,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 370
     },
     {
      "name": "Suncoast Credit Union",
@@ -22053,7 +22111,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 371
     },
     {
      "name": "Tennis Channel",
@@ -22112,7 +22170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 372
     },
     {
      "name": "VyStar Credit Union",
@@ -22171,7 +22229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 373
     },
     {
      "name": "Pacific Life",
@@ -22230,7 +22288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 374
     },
     {
      "name": "Protective Life",
@@ -22289,7 +22347,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 375
     },
     {
      "name": "Amerihome Mortgage Company",
@@ -22348,7 +22406,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 376
     },
     {
      "name": "Boulder International",
@@ -22407,7 +22465,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 377
     },
     {
      "name": "Fantuan",
@@ -22466,7 +22524,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 378
     },
     {
      "name": "Financial Engines",
@@ -22525,7 +22583,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 379
     },
     {
      "name": "Golden 1 Credit Union",
@@ -22584,7 +22642,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 380
     },
     {
      "name": "Mountain America Credit Union",
@@ -22643,7 +22701,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 381
     },
     {
      "name": "Hillshire Brands",
@@ -22701,7 +22759,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 382
     },
     {
      "name": "University of Arizona",
@@ -22760,7 +22818,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 383
     },
     {
      "name": "Protego Trust Bank",
@@ -22818,7 +22876,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 384
     },
     {
      "name": "Community Broadcasters",
@@ -22877,7 +22935,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 385
     },
     {
      "name": "Believer Meats",
@@ -22936,7 +22994,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 386
     },
     {
      "name": "BlockFi",
@@ -22995,7 +23053,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 387
     },
     {
      "name": "element 5 AG",
@@ -23054,7 +23112,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 388
     },
     {
      "name": "Heartland Financial USA",
@@ -23113,7 +23171,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 389
     },
     {
      "name": "Seventy Seven Energy",
@@ -23171,7 +23229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 390
     }
    ]
   }

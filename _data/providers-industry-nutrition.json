@@ -1,6 +1,6 @@
 {
- "total": 332,
- "shown": 332,
+ "total": 333,
+ "shown": 333,
  "limit": 1000,
  "bands": [
   {
@@ -1462,64 +1462,6 @@
      "rank": 24
     },
     {
-     "name": "Chop it",
-     "slug": "chopit-app",
-     "description": "Chop it (Chop it AI Ltd) is a meal planning app for households in the UK and US: pick a week of dinners, use what is in the pantry and build an aisle-grouped shopping list that opens as searches at UK supermarkets. It runs on iPhone, Android and inside ChatGPT. It publishes a keyless public REST API for searching and looking up public recipes, meal plans and cooking guides, and a remote Streamable HTTP MCP server with OAuth (PKCE, dynamic client registration) for account tools.",
-     "score": 40.9,
-     "band": "developing",
-     "band_label": "Developing",
-     "facets": {
-      "discoverability": 91.7,
-      "contract_quality": 41.3,
-      "contract_governance": 18.2,
-      "operational_transparency": 14.3,
-      "developer_ergonomics": 46.5,
-      "access_clarity": 34.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 28.4,
-      "matched_via": "fallback"
-     },
-     "agent_score": 41.3,
-     "agent_band": "agent-ready",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "derived",
-      "openapi_examples": "partial",
-      "rate_limit_signal": "documented",
-      "event_surface_described": false,
-      "agent_skills": "documented",
-      "well_known_catalog": true,
-      "consent_identity": "deployed",
-      "agent_card": "conformant",
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": "verified",
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": true,
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 25
-    },
-    {
      "name": "CalorieNinjas",
      "slug": "calorie-ninjas",
      "description": "CalorieNinjas provides an easy, free Nutrition Facts and Recipe API. Developers can retrieve nutrition information for over 100,000 foods and beverages using natural language queries, extract nutrition information from images of food-related text (menus, recipes, food journals), and search recipes matching search queries. All endpoints use a simple API key authentication model via the X-Api-Key header.",
@@ -1576,7 +1518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 25
     },
     {
      "name": "Tastewise",
@@ -1642,7 +1584,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 26
     },
     {
      "name": "Symphony",
@@ -1696,6 +1638,64 @@
       "onboarding_descriptor": false,
       "dns_aid_index": "na",
       "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 27
+    },
+    {
+     "name": "Chop it AI Ltd",
+     "slug": "chopit-app",
+     "description": "Chop it (Chop it AI Ltd) is a meal planning app for households in the UK and US: pick a week of dinners, use what is in the pantry and build an aisle-grouped shopping list that opens as searches at UK supermarkets. It runs on iPhone, Android and inside ChatGPT. It publishes a keyless public REST API for searching and looking up public recipes, meal plans and cooking guides, and a remote Streamable HTTP MCP server with OAuth (PKCE, dynamic client registration) for account tools.",
+     "score": 40.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 91.7,
+      "contract_quality": 38.9,
+      "contract_governance": 18.2,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 46.5,
+      "access_clarity": 34.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 47.5,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "unknown",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": "deployed",
+      "agent_card": "conformant",
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
       "unattended_agent_grants": "na",
       "oss_agent_tooling": "na",
       "cli": "na"
@@ -13002,8 +13002,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 113,
-   "shown": 113,
+   "count": 114,
+   "shown": 114,
    "providers": [
     {
      "name": "Biohmhealth",
@@ -19163,6 +19163,64 @@
      "rank": 324
     },
     {
+     "name": "Chemist Direct",
+     "slug": "chemist-direct",
+     "description": "Chemist Direct is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by atomico) and added to the network as a stub for full-pipeline profiling.",
+     "score": 1.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 35.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 325
+    },
+    {
      "name": "Advanced Bio Development",
      "slug": "advancedbiodevelopment",
      "description": "Advanced Bio Development, Inc. (ABD) was a New Jersey beverage and dietary-supplement company headquartered in Englewood Cliffs, NJ. It developed, produced and marketed X2PERFORMANCE, a patented all-natural liquid sports-energy supplement built around ATP, created by founder Dr. Ralph Ferrante as an alternative to conventional performance stimulants, and distributed in part through Anheuser-Busch InBev's AB ONE network. The company sold consumer packaged goods through retail and e-commerce; software was never its product and it never operated a developer program, public API, SDK or developer portal. In March 2023 X2 Performance merged into the Don't Quit! beverage platform — ABD and existing X2 investors became shareholders in Don't Quit!, X2 CEO Mark French took the same role at the combined company, and Keurig Dr Pepper remained majority owner — after which the X2 brand was wound down. The brand domain x2performance.com is no longer controlled by the company: WHOIS lists the registrant organization as HugeDomains.com and the site 302s to a domain-resale listing, while advancedbiodevelopment.com does not resolve. This record is retained as an honest zero — a consumer-packaged-goods company with no API surface, whose only remaining public presence is third-party listings.",
@@ -19219,7 +19277,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 326
     },
     {
      "name": "CucumberTown",
@@ -19278,7 +19336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 327
     },
     {
      "name": "FreshDish",
@@ -19336,7 +19394,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 328
     },
     {
      "name": "Getsupp",
@@ -19394,7 +19452,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 329
     },
     {
      "name": "NBTY",
@@ -19453,7 +19511,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 330
     },
     {
      "name": "Pine Medical",
@@ -19512,7 +19570,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 331
     },
     {
      "name": "plated",
@@ -19571,7 +19629,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 332
     },
     {
      "name": "Simple Feast",
@@ -19629,7 +19687,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 333
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
- "total": 44,
- "shown": 44,
+ "total": 83,
+ "shown": 83,
  "limit": 1000,
  "bands": [
   {
@@ -143,8 +143,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 1,
-   "shown": 1,
+   "count": 2,
+   "shown": 2,
    "providers": [
     {
      "name": "AMCS Group",
@@ -204,6 +204,65 @@
       "cli": "na"
      },
      "rank": 3
+    },
+    {
+     "name": "Curbwaste",
+     "slug": "curbwaste",
+     "description": "Curbwaste provides cloud‑based waste management software for haulers, offering order management, real‑time dispatch, inventory tracking, automated invoicing, and driver mobile apps. Built by industry veterans, the platform helps waste businesses increase revenue, improve cash flow, and streamline operations through integrated e‑commerce and data‑centric reporting.",
+     "screenshot": "https://artifacts.apis.io/curbwaste/screenshots/curbwaste-2026-11-03T125836.png",
+     "score": 42.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 66.7,
+      "contract_quality": 70.3,
+      "contract_governance": 22.0,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 43.6,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 43.1,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": "verified",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 4
     }
    ],
    "open": true
@@ -213,9 +272,68 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 4,
-   "shown": 4,
+   "count": 7,
+   "shown": 7,
    "providers": [
+    {
+     "name": "BanQu",
+     "slug": "banqu",
+     "description": "BanQu is a Minnetonka, Minnesota supply-chain traceability and sustainability software company whose blockchain-backed (non-crypto, distributed-ledger) platform gives brands farm-to-shelf visibility across agriculture, recycling, apparel, beauty, and mining supply chains. The platform records assets, transfers, transactions, and supplier form data against verifiable identities for smallholder farmers, waste pickers, and other last-mile suppliers, and layers on compliance and reporting products for EUDR due diligence, Extended Producer Responsibility, B-BBEE, Scope 3 carbon accounting, lifecycle assessment, plastic and carbon credits, living income and wage, and anti-forced/child-labour screening. Its production REST API (OpenAPI 3.0.3, 134 paths / 191 operations, served live at https://banqu.app/api/v1/schema) covers authentication and API tokens, profiles and profile sharing, organizations, roles and capabilities, connections, assets and asset categories, transfers, transactions, transformations, payment adjustments, forms and form data entries, attachments, notifications, and three automation surfaces — Smart Contracts, Data Processors, and Validation Workflows.",
+     "screenshot": "https://artifacts.apis.io/banqu/screenshots/banqu-2026-08-07T162129.png",
+     "score": 38.7,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 60.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 36.6,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 14.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 26.9,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "partial",
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 5
+    },
     {
      "name": "Clean Harbors",
      "slug": "clean-harbors",
@@ -273,7 +391,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 4
+     "rank": 6
+    },
+    {
+     "name": "WhenIsBins",
+     "slug": "whenisbins-com",
+     "description": "whenisbins-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.",
+     "score": 35.1,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 58.3,
+      "contract_quality": 71.8,
+      "contract_governance": 22.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 27.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 43.7,
+     "agent_band": "agent-native",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "bearer",
+      "idempotency": "verified",
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 7
     },
     {
      "name": "Rent A Skip",
@@ -331,7 +507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 5
+     "rank": 8
     },
     {
      "name": "Waste Management",
@@ -390,7 +566,59 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 6
+     "rank": 9
+    },
+    {
+     "name": "Bin Rules Checker",
+     "slug": "binruleschecker-co-uk",
+     "description": "Bin Rules Checker provides a UK-focused service that tells users what materials can be placed in recycling bins across different regions. The site offers searchable guidance on wood, plastics, metals and other waste types, with up‑to‑date rules, dates and local variations to help households recycle correctly.",
+     "score": 29.8,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 65.0,
+      "contract_quality": 48.8,
+      "contract_governance": 22.0,
+      "operational_transparency": 5.3,
+      "developer_ergonomics": 19.6,
+      "access_clarity": 10.5
+     },
+     "scored_at": "2026-11-06",
+     "schema_version": "0.27.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 26.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 26.8,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "derived",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na"
+     },
+     "rank": 10
     },
     {
      "name": "WM",
@@ -449,7 +677,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 7
+     "rank": 11
     }
    ]
   },
@@ -458,8 +686,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 9,
-   "shown": 9,
+   "count": 15,
+   "shown": 15,
    "providers": [
     {
      "name": "ResíduoAPI",
@@ -517,7 +745,191 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 8
+     "rank": 12
+    },
+    {
+     "name": "Tiptapp",
+     "slug": "tiptapp",
+     "description": "Tiptapp provides an on-demand platform for moving, delivery, and recycling services across multiple European markets. Users can schedule moves, request shopping assistance, arrange item removal and recycling, and even give away items through the app. The service emphasizes safety, sustainability, and circular economy principles, supporting cities and promoting reuse of goods.",
+     "screenshot": "https://artifacts.apis.io/tiptapp/screenshots/tiptapp-2026-11-03T144810.png",
+     "score": 22.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 23.3,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 13
+    },
+    {
+     "name": "Olyns",
+     "slug": "olyns",
+     "description": "Olyns is a Silicon Valley company, founded in 2019, that operates an AI-powered reverse vending and retail media network built around the Olyns Cube — a self-serve kiosk that accepts beverage containers and rigid plastic packaging, uses computer vision to identify and sort each item at the point of deposit, pays the consumer their deposit (CRV) refund electronically, and carries a 55-inch screen that Olyns sells as digital-out-of-home advertising inventory. Cubes are placed with supermarkets, big-box retailers, pharmacies and gas stations, and the advertising side is sold both directly and programmatically through Screenverse. Olyns ships consumer and operations software — a mobile/web wallet app at app.olyns.com and a self-service ad portal at ads.olyns.com — but publishes no public API, developer portal, SDK or machine-readable contract of any kind.",
+     "screenshot": "https://artifacts.apis.io/olyns/screenshots/olyns-2026-09-02T150841.png",
+     "score": 16.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 11.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 14
+    },
+    {
+     "name": "Remoov",
+     "slug": "remoov",
+     "description": "Remoov is a San Francisco-based full-service removal, resale, donation, and recycling company that helps households and businesses declutter by picking up unwanted furniture and goods, then reselling them on consignment (via reperch.com), donating them to charities, or recycling them responsibly. Customers schedule a pickup, receive a quote, and earn a share of resale proceeds. Remoov also serves realtors, stagers, property managers, and living communities as partners. Backed by 500 Global. This profile was added to the API Evangelist network as a portfolio lead; Remoov publishes a consumer web app and help desk but no public developer API.",
+     "screenshot": "https://artifacts.apis.io/remoov/screenshots/remoov-2026-09-02T153356.png",
+     "score": 15.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 15
     },
     {
      "name": "Goodr",
@@ -576,7 +988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 9
+     "rank": 16
     },
     {
      "name": "Resourcify",
@@ -635,7 +1047,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 17
+    },
+    {
+     "name": "Replenysh",
+     "slug": "replenysh",
+     "description": "Replenysh is an enterprise circularity platform that runs circular supply chains for brands and recovery facilities. It routes, recovers, verifies, and optimizes material recovery flows across a network of 5,000+ partners, giving enterprises a single control layer for reverse logistics with audit-ready chain-of-custody, pricing, settlement, and compliance documentation. Customers include PepsiCo, Disney, Marriott, and Live Nation. Backed by Kindred Ventures and M13. Surfaced as a portfolio-lead stub and enriched via the API Evangelist pipeline.",
+     "screenshot": "https://artifacts.apis.io/replenysh/screenshots/replenysh-2026-09-02T153457.png",
+     "score": 14.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 58.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 12.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "verified",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 18
     },
     {
      "name": "Waste Connections",
@@ -694,7 +1165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 11
+     "rank": 19
     },
     {
      "name": "Stericycle",
@@ -753,7 +1224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 20
     },
     {
      "name": "Greyparrot",
@@ -812,7 +1283,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 21
+    },
+    {
+     "name": "Nth Cycle",
+     "slug": "nth-cycle",
+     "description": "Nth Cycle is a critical mineral refining company headquartered in Beverly, Massachusetts, that recovers production-grade nickel, cobalt, copper and rare earth elements from mined ore, low-grade tailings and recycled industrial scrap. Its patented OYSTER platform uses electro-extraction — an alternative to conventional hydrometallurgy and pyrometallurgy that combines electrochemistry, filtration and chemical precipitation into a single continuous, closed-loop architecture — to deliver modular refining at roughly 70% lower capital intensity, 75% less waste, and economic viability at 5-10x smaller scale than a centralized refinery. Systems install inside existing buildings and can be deployed in as little as two years including permitting, under licensing, build-own-operate tolling, or multi-feedstock off-take models. The company operates the first domestic commercial-scale nickel and cobalt scrap refining system in Fairfield, Ohio, holds a $1.1 billion offtake agreement with Trafigura, was selected by the U.S. Department of Energy for award negotiations of up to $100 million toward a new critical mineral refining facility, and has announced a NYSE listing via business combination with Kensington Capital Acquisition Corp. VI. Enrichment probing on 2026-08-26 found no public developer API, OpenAPI/Swagger/GraphQL/AsyncAPI contract, developer portal, SDK or package-registry entry, CLI, MCP server, A2A agent card, gRPC/Protobuf or WSDL contract, webhook surface, or served /.well-known document — Nth Cycle is a materials refining company, not an API provider.",
+     "screenshot": "https://artifacts.apis.io/nth-cycle/screenshots/nth-cycle-2026-09-02T150815.png",
+     "score": 13.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 6.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 22
     },
     {
      "name": "Sourgum",
@@ -871,7 +1401,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 23
     },
     {
      "name": "AMP Robotics",
@@ -930,7 +1460,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 24
     },
     {
      "name": "Recycleye",
@@ -989,7 +1519,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 25
+    },
+    {
+     "name": "Alta Resource Technologies",
+     "slug": "alta-resource-technologies",
+     "description": "Alta Resource Technologies is a Colorado-based deep-tech company reinventing how critical minerals are sourced. It uses advanced biochemistry — customizable, engineered proteins licensed from Lawrence Livermore National Laboratory and co-developed with researchers at Pennsylvania State University — to selectively separate high-purity rare earth elements and other strategic metals from low-grade ores, mining tailings, and electronic-waste streams such as end-of-life hard disk drives. The protein-based platform binds target elements out of complex, low-concentration solutions with high selectivity while dramatically reducing the environmental footprint of conventional mining and refining, strengthening U.S. and allied critical-mineral supply chains. Alta emerged from stealth in January 2025 and expanded its Series Seed to $10M, backed by DCVC, Voyager Ventures, In-Q-Tel, and Orion Industrial Ventures. As a materials-science and biochemistry company, Alta does not publish a public developer API, SDKs, or a developer portal; this API Evangelist profile carries its identity and website properties only.",
+     "screenshot": "https://artifacts.apis.io/alta-resource-technologies/screenshots/alta-resource-technologies-2026-07-25T195810.png",
+     "score": 11.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 26
     }
    ]
   },
@@ -998,8 +1587,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 27,
-   "shown": 27,
+   "count": 56,
+   "shown": 56,
    "providers": [
     {
      "name": "Junk King",
@@ -1058,7 +1647,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 27
+    },
+    {
+     "name": "UBQ Materials",
+     "slug": "ubq-materials",
+     "description": "UBQ Materials is a climate-tech company founded in 2012 that converts unsorted mixed household waste, including organics and hard-to-recycle plastics, into UBQ, a climate-positive thermoplastic material that substitutes for oil-based plastics in manufacturing. A Certified B Corporation backed by Battery Ventures, the company operates a full-scale production facility in Bergen op Zoom, Netherlands (opened 2024) with 80,000 tons of annual capacity, plus an R&D center in Tze'elim, Israel. UBQ Materials publishes no public API or developer surface.",
+     "screenshot": "https://artifacts.apis.io/ubq-materials/screenshots/ubq-materials-2026-09-02T164729.png",
+     "score": 10.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 28
+    },
+    {
+     "name": "Commercial Metals Company",
+     "slug": "commercial-metals",
+     "description": "Commercial Metals Company (CMC) is a Fortune 500 manufacturer, recycler, fabricator and marketer of steel and metal products — rebar, merchant and structural bar, wire rod, performance steel, construction products and ground improvement solutions — running recycling centers, mini-mills, micro-mills and fabrication plants across the United States, Europe and Asia for the construction, infrastructure, energy and manufacturing markets. CMC was an early mover on customer self-service with myCMC, a portal for inventory, pricing, online ordering, material release, document search and real-time order and delivery status, and it runs a business-to-business Systems Integration program whose own one-pager names EDI, API, CSV, XML and flat file across the Quote-To-Cash process. None of it is self-service: no developer portal, no API reference and no machine-readable contract is published on any CMC host as of September 2026 — integration is arranged through a CMC sales rep or ecommerce@cmc.com.",
+     "screenshot": "https://artifacts.apis.io/commercial-metals/screenshots/commercial-metals-2026-06-20T174819.png",
+     "score": 10.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 12.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 29
     },
     {
      "name": "SolarCycle",
@@ -1117,7 +1824,184 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 30
+    },
+    {
+     "name": "Dyrt",
+     "slug": "dyrt-co",
+     "description": "Dyrt provides waste‑savings solutions for enterprises, governments and operators, ingesting invoices, contracts, utility bills and hauler data to identify cost reductions, lower emissions and improve vendor management. Their platform offers analytics, automated waste‑diversion tracking and reporting, helping customers such as hotels, arenas and corporate campuses cut waste spend by up to 30%.",
+     "screenshot": "https://artifacts.apis.io/dyrt-co/screenshots/dyrt-co-2026-11-03T131148.png",
+     "score": 10.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 7.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 31
+    },
+    {
+     "name": "Sims Limited",
+     "slug": "sims-limited",
+     "description": "Sims Limited is an ASX-listed global recycling company whose story began in 1917 with a single scrap metal yard in Sydney, Australia. The parent company took the name Sims Limited in 2020 to reflect the breadth of its businesses, including Sims Metal and Sims Lifecycle Services, which extend the life of discarded goods through advanced recycling and repurposing. Its stated purpose is to 'create a world without waste to preserve our planet'. Surfaced via the API Evangelist harvest backlog (australia-apidays-2026); its corporate site publishes no developer portal, API documentation or public API.",
+     "screenshot": "https://artifacts.apis.io/sims-limited/screenshots/sims-limited-2026-11-03T143231.png",
+     "score": 10.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 32
+    },
+    {
+     "name": "Vartega",
+     "slug": "vartega",
+     "description": "Vartega is a Denver, Colorado-based advanced materials company that produces recycled carbon fiber (rCF) from post-industrial scrap as a sustainable, lower-cost drop-in alternative to virgin carbon fiber. Its product line includes EasyFeed Bundles for thermoplastic compounding, chopped carbon fiber in multiple lengths and sizings, and carbon fiber reinforced polypropylene and nylon pellets. Added to the API Evangelist network as a Techstars portfolio company; enrichment probing found no public developer API, SDK, developer portal, or event surface.",
+     "screenshot": "https://artifacts.apis.io/vartega/screenshots/vartega-2026-09-02T165455.png",
+     "score": 9.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 33
     },
     {
      "name": "Blau",
@@ -1176,7 +2060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 34
     },
     {
      "name": "Resynergi",
@@ -1235,7 +2119,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 35
     },
     {
      "name": "EverestLabs",
@@ -1294,7 +2178,184 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 36
+    },
+    {
+     "name": "Steel Dynamics",
+     "slug": "steel-dynamics",
+     "description": "Steel Dynamics, Inc. is one of the largest domestic steel producers and metals recyclers in the United States, with operations spanning steel manufacturing, steel processing, and metals recycling. Founded in 1993 and headquartered in Fort Wayne, Indiana, the company operates steel mills, fabrication operations, and metals recycling facilities. Steel Dynamics is a Fortune 500 company listed on NASDAQ (STLD) and does not offer public developer APIs; data access is available through financial data providers and investor relations communications.",
+     "screenshot": "https://artifacts.apis.io/steel-dynamics/screenshots/steel-dynamics-2026-06-20T194541.png",
+     "score": 8.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 12.7,
+      "contract_governance": 13.6,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 37
+    },
+    {
+     "name": "METYCLE",
+     "slug": "metycle",
+     "description": "METYCLE is a Cologne, Germany-based digital B2B marketplace and AI-powered trading platform for the international secondary (scrap) metal industry, connecting suppliers and buyers of recycled metals - copper, aluminum, zinc, nickel, lead and magnesium - across borders. Operated by METYCLE GmbH and led by managing directors Rafael Suchan and Sebastian Brenner, the company raised a 14.1M euro Series A round to expand its platform for transparent, sustainable global metal trade and to advance circular-economy sourcing of secondary metals. Its customer platform supports biddable listings, product discovery and trade execution. This profile was added to the API Evangelist network as a company/provider record; METYCLE currently exposes no public developer API.",
+     "screenshot": "https://artifacts.apis.io/metycle/screenshots/metycle-2026-08-07T172800.png",
+     "score": 8.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 21.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Securities & Market Data",
+      "regime_id": "securities_market_data",
+      "score": 7.4,
+      "matched_via": "weak_tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 38
+    },
+    {
+     "name": "AMP Robotics",
+     "slug": "ampsortation-com",
+     "description": "AMP Robotics designs, builds, and operates advanced facilities that process single‑stream recycling and municipal solid waste using artificial intelligence. It provides waste companies and municipalities with AI‑powered sortation services and automation at scale, offering cost‑competitive processing and increased diversion rates. The company’s AMP ONE facilities deploy Smart Sortation™ technology for capacities ranging from 10 K to over 1 M tons per year.",
+     "screenshot": "https://artifacts.apis.io/ampsortation-com/screenshots/ampsortation-com-2026-11-03T120827.png",
+     "score": 8.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 21.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Government & Public Sector",
+      "regime_id": "government",
+      "score": 7.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 39
     },
     {
      "name": "Fazla Gida",
@@ -1353,7 +2414,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 40
+    },
+    {
+     "name": "DePoly",
+     "slug": "depoly",
+     "description": "DePoly’s novel and patented technology breaks down PET back to monomers, enabling the production of recycled PET and fostering a sustainable circular economy for plastics. Over 90% of plastics worldwide are not recycled; DePoly aims to change this by providing a clean, scalable solution that transforms waste into valuable raw material, supporting industries in adopting circular practices and reducing reliance on virgin fossil resources.",
+     "screenshot": "https://artifacts.apis.io/depoly/screenshots/depoly-2026-11-03T130537.png",
+     "score": 7.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 41
     },
     {
      "name": "Evreka",
@@ -1412,7 +2532,184 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 42
+    },
+    {
+     "name": "Syntetica",
+     "slug": "syntetica",
+     "description": "Syntetica is a French cleantech company using green chemistry to close the loop on synthetic textiles, starting with nylon. Its proprietary chemical process depolymerises nylon-blend fabrics, separating and purifying Nylon 6 and Nylon 6,6 from elastane, cotton, and other fibres in a single process to produce virgin-quality, low-carbon recycled polymers that drop in as replacements for fossil-derived nylon across textile, automotive, and high-performance applications. Backed by EQT Ventures, Bpifrance, SWEN Capital Partners, lululemon, and MAS Holdings, the company raised a $30M Series A in July 2026 to build its first commercial demonstration facility in France. Syntetica is a materials-science and manufacturing company; as of this enrichment pass it publishes no public API, developer portal, SDKs, or machine-readable API surface.",
+     "screenshot": "https://artifacts.apis.io/syntetica/screenshots/syntetica-2026-09-02T161711.png",
+     "score": 7.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 43
+    },
+    {
+     "name": "Pretred",
+     "slug": "pretred",
+     "description": "Pretred is a Techstars-backed manufacturer of sustainable rubber safety barriers made from recycled waste tires, serving the infrastructure, traffic control, and construction sectors with a circular-economy model. Its product line spans the Standard Rubber Barrier, TL-2 and TL-3 crash-tested barriers, a Load-Rated Barrier rated for heavy machinery, and Paceline bike-lane barriers, each engineered for energy absorption, durability, and modularity. Every Pretred facility can divert over 100 million pounds of waste tires from landfills or incineration annually. As a physical-goods manufacturer, Pretred publishes no public API, developer portal, or machine-readable interface; this profile captures the company identity and a domain-security probe.",
+     "screenshot": "https://artifacts.apis.io/pretred/screenshots/pretred-2026-09-02T151948.png",
+     "score": 6.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 44
+    },
+    {
+     "name": "Schnitzer Steel Industries",
+     "slug": "schnitzer-steel-industries",
+     "description": "Schnitzer Steel Industries, now rebranded as Radius Recycling (acquired by Toyota Tsusho in 2025), is one of the largest manufacturers and exporters of recycled metal products in North America. The company processes scrap metal from automotive and industrial sources for use in steelmaking, operating 103 recycling facilities including the Pick-n-Pull auto parts chain and Cascade Steel Rolling Mills in McMinnville, Oregon. Schnitzer/Radius Recycling does not expose a public developer API or developer portal.",
+     "screenshot": "https://artifacts.apis.io/schnitzer-steel-industries/screenshots/schnitzer-steel-industries-2026-06-20T193526.png",
+     "score": 6.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 12.7,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 45
     },
     {
      "name": "Cleanaway",
@@ -1471,7 +2768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 46
     },
     {
      "name": "Entocycle",
@@ -1530,7 +2827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 47
     },
     {
      "name": "Veolia",
@@ -1589,7 +2886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 48
     },
     {
      "name": "Republic Services",
@@ -1648,7 +2945,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 49
     },
     {
      "name": "Vaulted Deep",
@@ -1707,7 +3004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 50
     },
     {
      "name": "Nordsense",
@@ -1766,7 +3063,184 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 51
+    },
+    {
+     "name": "Cyclic Materials",
+     "slug": "cyclic-materials",
+     "description": "Cyclic Materials is a Kingston, Ontario cleantech company founded in 2021 that is building a circular supply chain for rare earth elements and other critical materials. It recovers neodymium-praseodymium (NdPr), samarium, gadolinium, terbium and dysprosium from end-of-life magnet-containing products — electric-vehicle motors, wind-turbine generators, MRI machines and e-waste — using its proprietary MagCycle magnet-separation and REEPure refining processes, and supplies recycled mixed rare earth oxide (rMREO) and recycled copper back into automotive, data-centre, defence and energy manufacturing. The company operates a REEPure commercial demonstration plant and a MagCycle pilot in Kingston, with a Centre of Excellence under construction there and campuses planned in Arizona and South Carolina. It is a materials producer, not a software vendor: it publishes no API, SDK, developer portal or machine-readable specification, and its only public application surface is an Auth0-gated supplier portal for recyclers, aggregators and core buyers.",
+     "screenshot": "https://artifacts.apis.io/cyclic-materials/screenshots/cyclic-materials-2026-09-02T145208.png",
+     "score": 6.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 52
+    },
+    {
+     "name": "Northvolt",
+     "slug": "northvolt",
+     "description": "Northvolt AB is a Swedish lithium-ion battery developer and manufacturer, founded in Stockholm in 2016, that built and operated the Northvolt Ett gigafactory in Skelleftea and the Northvolt Labs R&D and qualification campus in Vasteras, with further sites in Heide (Germany), Gdansk (Poland) and Montreal (Canada). Its product line covered lithium-ion, sodium-ion and lithium-metal cells, the Voltpack Core and Voltpack Mobile System battery energy storage systems, the Revolt battery recycling operation, and a Connected Battery telemetry and fleet-management service. Northvolt AB filed for bankruptcy in Sweden on 12 March 2025; through 2025 its remaining assets in Sweden, Germany and Poland were acquired by Lyten. The company never published a public developer program, API reference or machine-readable API contract; its only named developer-facing surface, api.northvolt.com, no longer has a reachable origin.",
+     "screenshot": "https://artifacts.apis.io/northvolt/screenshots/northvolt-2026-09-02T150802.png",
+     "score": 6.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 9.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 53
+    },
+    {
+     "name": "EVERSTEEL",
+     "slug": "eversteel",
+     "description": "EVERSTEEL is a University of Tokyo-originated startup building AI image-recognition systems that automate the inspection and grading of steel (iron) scrap for steelmakers. Its flagship product, Tetsu-Navi Inspection AI (鉄ナビ検収AI), uses high-resolution cameras and computer-vision models to grade incoming scrap, detect impurities and hazardous materials, and standardize what was previously a manual, expert-dependent process — advancing steel recycling and reducing CO2 emissions from steel production. The company works with major Japanese steel producers including JFE Steel and Kyoei Steel, and is backed by DCM Ventures, Mitsui & Co., Coreline, and the University of Tokyo.",
+     "screenshot": "https://artifacts.apis.io/eversteel/screenshots/eversteel-2026-07-25T213741.png",
+     "score": 6.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 54
     },
     {
      "name": "Dayjob",
@@ -1825,7 +3299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 55
     },
     {
      "name": "Bigbelly",
@@ -1883,7 +3357,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 56
+    },
+    {
+     "name": "Sortera Technologies",
+     "slug": "sortera-alloys",
+     "description": "Sortera Technologies (formerly Sortera Alloys) is an AI-driven metals recycling company founded in 2020 and headquartered in Markle / Fort Wayne, Indiana. It combines sensor fusion (XRF plus optical), machine-learning image and data analytics, and an advanced high-throughput scrap feeder to sort end-of-life scrap by metal type and alloy composition, upgrading feedstock streams and removing contaminants at industrial scale. From a 200,000 square foot sortation facility opened in 2023 the company produces specification aluminum scrap across cast, extrusion and sheet fractions - including 380, 356, 319 and wrought grades such as 3105 - and sells it back into domestic manufacturing. Its stated vision is 100% reuse of metals recovered from end-of-life products. The artificial intelligence runs inside Sortera's own sorting lines as an in-house platform; the product sold is recycled metal, not software, and the company publishes no public API, SDK, developer portal or machine-readable specification.",
+     "screenshot": "https://artifacts.apis.io/sortera-alloys/screenshots/sortera-alloys-2026-09-02T160237.png",
+     "score": 5.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 57
+    },
+    {
+     "name": "VerdaFresh",
+     "slug": "verdafresh",
+     "description": "VerdaFresh is a Wayne, Pennsylvania materials-science company that develops water-based, saran-free oxygen barrier coatings for recyclable flexible food packaging. Its High Oxygen Barrier and Ultra High Barrier coatings are applied to BOPP, HD-BOPE, MDO-PE and PET film substrates to extend shelf life while keeping the finished package mono-material and recyclable, replacing PVdC and metallized structures. The company sells coatings and coated films to converters and CPG brands, is APR-recognized and a member of the U.S. Plastics Pact, and publishes technical datasheets rather than software. It is a physical-products manufacturer with no developer program, API, SDK or machine-readable interface of any kind.",
+     "screenshot": "https://artifacts.apis.io/verdafresh/screenshots/verdafresh-2026-10-11T132840.png",
+     "score": 4.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 58
     },
     {
      "name": "Dimension",
@@ -1942,7 +3534,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 59
+    },
+    {
+     "name": "MBA Polymers",
+     "slug": "mbapolymers",
+     "description": "MBA Polymers is a global plastics recycling company founded in 1997 that transforms waste plastics recovered from end-of-life durable goods such as computers, electronics, appliances, and automobiles into high-quality post-consumer recycled polymer granulates. Grades include ABS, impact-modified PS, PC/ABS, PP copolymer, and HDPE, produced through a three-step separate, clean, and finish process across operations in several countries. The company publishes no developer API, SDK, or technical developer surface; it was added to the API Evangelist network as a portfolio-company profile of balderton-capital.",
+     "screenshot": "https://artifacts.apis.io/mbapolymers/screenshots/mbapolymers-2026-08-07T172154.png",
+     "score": 4.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 60
+    },
+    {
+     "name": "MOLG",
+     "slug": "molg",
+     "description": "MOLG (molg.ai) is a circular manufacturing company tackling electronic waste. It operates autonomous robotic microfactories that disassemble complex devices like laptops and servers to recover components and materials for reuse, remanufacturing, and recycling. MOLG also partners with manufacturers on design-for-circularity (modular snap/press-fit/latch assembly instead of screws and adhesives) and offers OriginMark, a traceability platform for tracking devices, components, and materials across their lifecycle to calculate embodied carbon and supply-chain transparency. As of this enrichment pass MOLG publishes no public API, developer portal, SDK, or technical documentation; this profile captures its identity and domain-security posture.",
+     "screenshot": "https://artifacts.apis.io/molg/screenshots/molg-2026-08-07T184108.png",
+     "score": 4.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 61
     },
     {
      "name": "Schuettflix",
@@ -2001,7 +3711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 62
     },
     {
      "name": "Whole Surplus",
@@ -2060,7 +3770,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 63
+    },
+    {
+     "name": "Nucor",
+     "slug": "nucor",
+     "description": "Nucor Corporation is a Fortune 500 American steel and steel products manufacturer headquartered in Charlotte, North Carolina. It is the largest steel producer in the United States and the largest recycler of any material in North America. Nucor does not publish a public developer API or OpenAPI specification; this index captures the corporate, sustainability, and certification resources that are publicly available.",
+     "screenshot": "https://artifacts.apis.io/nucor/screenshots/nucor-2026-06-20T190512.png",
+     "score": 3.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 64
     },
     {
      "name": "Ecube Labs",
@@ -2118,7 +3887,184 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 65
+    },
+    {
+     "name": "Jinsheng New Energy",
+     "slug": "jinsheng-new-energy",
+     "description": "Guangdong Jinsheng New Energy Co., Ltd. (广东金晟新能源股份有限公司) is a Chinese lithium-battery recycling and materials company headquartered in Zhaoqing, Guangdong, founded in 2010 and originally focused on nickel sulfate production. It operates a closed-loop \"urban mine\" business: harmless treatment, echelon (second-life) use and hydrometallurgical regeneration of retired lithium-ion batteries into battery-grade nickel sulfate, cobalt sulfate, manganese sulfate and lithium carbonate, plus ternary and iron-phosphate precursors and LFP cathode material, and downstream cells for light mobility, commercial and industrial storage, outdoor power stations and solar street lighting. Production is split across Zhaoqing (Gaoyao) in Guangdong and Yichun/Ganzhou in Jiangxi through the wholly owned subsidiary Jiangxi Ruida New Energy Technology, with approved processing capacity of about 204,000 tonnes of spent lithium battery per year. Both the parent and Jiangxi Ruida appear on MIIT's echelon-use and regeneration white lists. The company completed a Series C, is a Hurun and Forbes unicorn-list member, and has pursued a public listing. It is an industrial materials manufacturer and publishes no developer program, API, or machine-readable API contract of any kind.",
+     "screenshot": "https://artifacts.apis.io/jinsheng-new-energy/screenshots/jinsheng-new-energy-2026-12-08T221906.png",
+     "score": 3.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 66
+    },
+    {
+     "name": "Samsara Eco",
+     "slug": "samsara-eco",
+     "description": "Samsara Eco is an Australian climate-technology company pioneering enzymatic recycling, a process that uses engineered enzymes to break plastics and synthetic textiles down into their molecular building blocks so they can be infinitely remade into new materials with no loss of quality. Spun out of the Australian National University, the company recovers nylon and polyester from mixed and coloured textile and plastic waste and partners with global brands to build a circular materials supply chain. It is a materials-science and biotech company rather than an API provider, and has no public developer, API, or technical integration surface at this time.",
+     "screenshot": "https://artifacts.apis.io/samsara-eco/screenshots/samsara-eco-2026-09-02T154350.png",
+     "score": 3.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 4.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 67
+    },
+    {
+     "name": "ACE Green Recycling",
+     "slug": "ace-green-recycling",
+     "description": "ACE Green Recycling, Inc. is a US-headquartered battery recycling technology company that develops and licenses electrified, hydrometallurgical processes for recovering critical materials from end-of-life lead-acid and lithium-ion batteries. Its proprietary GREENLEAD process produces battery-grade lead, and its LithiumFirst process recovers lithium carbonate, graphite, NMC and MHP precursors, cobalt, nickel and copper salts from LFP, NMC and LTO chemistries, all at zero Scope 1 emissions. ACE operates commercial lead and lithium plants in India and Taiwan, licenses its technology to existing recyclers internationally, and is building its own advanced recycling operations in the United States. The company announced a NASDAQ listing and $32M in PIPE funding in 2026. ACE is an industrial process and materials technology company; it publishes no public API, developer portal, SDK or machine-readable specification.",
+     "screenshot": "https://artifacts.apis.io/ace-green-recycling/screenshots/ace-green-recycling-2026-10-11T092606.png",
+     "score": 3.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 68
     },
     {
      "name": "GreenQ",
@@ -2176,7 +4122,183 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 69
+    },
+    {
+     "name": "Hillenbrand",
+     "slug": "hillenbrand",
+     "description": "Hillenbrand is a global manufacturer of highly engineered, mission-critical processing equipment and systems serving the plastics, food, and recycling industries. The company operates across more than 60 global locations with a portfolio of leading industrial brands. Hillenbrand reports approximately $2.7 billion in annual revenue and employs over 8,000 associates worldwide.",
+     "screenshot": "https://artifacts.apis.io/hillenbrand/screenshots/hillenbrand-2026-06-20T182740.png",
+     "score": 3.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 70
+    },
+    {
+     "name": "LRP Autorecycling Leipzig",
+     "slug": "lrp-autorecycling-leipzig",
+     "description": "LRP Autorecycling Leipzig is a certified vehicle dismantling and recycling company based in Leipzig, Germany. It operates under the brand LRP Leipzig Autoverwertung and offers services such as vehicle disposal, vehicle purchase, parts sales, and environmentally compliant auto recycling. The company emphasizes compliance with the latest environmental protection regulations and provides a central online shop for used auto parts. It serves both private and commercial customers with a focus on sustainable vehicle end‑of‑life processing.",
+     "score": 3.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 53.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 71
+    },
+    {
+     "name": "Enviri (formerly Harsco)",
+     "slug": "harsco",
+     "description": "Enviri Corporation, formerly known as Harsco Corporation, is a trusted global leader in environmental solutions, developing and refining methods of recycling and beneficial reuse for industrial customers. Enviri operates through three divisions: Clean Earth (hazardous waste management and recycling), Harsco Environmental (services to the global steel industry), and Harsco Rail (rail-track maintenance equipment and services). Enviri does not currently publish a public developer portal or open APIs.",
+     "screenshot": "https://artifacts.apis.io/harsco/screenshots/harsco-2026-06-20T182524.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 72
     },
     {
      "name": "Roadrunner",
@@ -2235,7 +4357,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 73
+    },
+    {
+     "name": "Rtv",
+     "slug": "rtv",
+     "description": "Rtv (Return to Vendor) is a materials-innovation company building a circular recycling system for nylon-6. Its patented molecular design regenerates nylon that can be recycled infinitely without quality loss, yielding production-ready recyclable yarn, monomaterial stretch fabric, and regenerated pellets for injection molding and extrusion. The company also offers end-of-life textile collection, waste reprocessing, and regulatory-compliance support (EPR, California SB 707, EU textile regulations) for apparel, automotive, and technical industrial applications. Backed by Khosla Ventures, Third Sphere, Teknor Apex, and NSF SBIR grants.",
+     "screenshot": "https://artifacts.apis.io/rtv/screenshots/rtv-2026-09-02T154152.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 74
     },
     {
      "name": "Rubicon",
@@ -2294,7 +4475,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 75
     },
     {
      "name": "Azureflying",
@@ -2353,7 +4534,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 76
+    },
+    {
+     "name": "Greenliion",
+     "slug": "greenliion",
+     "description": "Greenliion is a lithium‑ion battery recycling technology company that develops modular hardware solutions to convert spent batteries into ready‑to‑use cathode and anode materials. Their mission is to close the loop on sustainable battery production by making recycling commercially viable, partnering with investors, manufacturers, and research institutions to drive a greener future for energy storage.",
+     "screenshot": "https://artifacts.apis.io/greenliion/screenshots/greenliion-2026-12-08T213235.png",
+     "score": 2.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 77
+    },
+    {
+     "name": "Exide Technologies",
+     "slug": "exide-technologies",
+     "description": "Exide Technologies is a global producer and recycler of lead-acid batteries used in transportation and industrial applications, serving automotive, motive power, network power, and other markets. Headquartered in Milton, Georgia, the company operates manufacturing and recycling facilities worldwide. No public developer APIs have been identified; ordering and product data are provided through B2B portals and distributor channels.",
+     "screenshot": "https://artifacts.apis.io/exide-technologies/screenshots/exide-technologies-2026-06-20T180928.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 78
     },
     {
      "name": "China Sciences Runyu",
@@ -2412,7 +4711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 79
     },
     {
      "name": "Fazla Gida",
@@ -2471,7 +4770,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 80
     },
     {
      "name": "Agriprotein",
@@ -2529,7 +4828,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 81
     },
     {
      "name": "Fulcrum BioEnergy",
@@ -2588,7 +4887,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 82
     }
    ]
   },
@@ -2604,7 +4903,7 @@
      "name": "Clinical Waste Quotes",
      "slug": "clinicalwastequotes-co-uk",
      "description": "Clinical Waste Quotes (clinicalwastequotes.co.uk) is a free UK introduction service for clinical waste collection, operated by Ellul Solutions Ltd (Waterlooville, England). Dental, GP, care, tattoo and aesthetics premises submit a quote form and up to three registered commercial waste and recycling firms covering their area quote them directly. The site also publishes guides on collection cost, UK clinical waste regulations and duty of care, colour coding, hazardous waste consignment notes and sharps bins, plus a sourced Clinical Waste Collection Price Index dataset. It is not itself a waste carrier and is not affiliated with any regulator.",
-     "rank": 44
+     "rank": 83
     }
    ]
   }

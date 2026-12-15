@@ -1,6 +1,6 @@
 {
- "total": 421,
- "shown": 421,
+ "total": 449,
+ "shown": 449,
  "limit": 1000,
  "bands": [
   {
@@ -78,9 +78,127 @@
    "label": "Strong",
    "range": "54.3 – 66.4",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 2,
-   "shown": 2,
+   "count": 4,
+   "shown": 4,
    "providers": [
+    {
+     "name": "Nedap",
+     "slug": "nedap",
+     "description": "Nedap N.V. is a Dutch technology company founded in 1929 and listed on Euronext Amsterdam, headquartered in Groenlo, the Netherlands, with roughly 1,000 employees. It builds what it calls Digital Twin Technology across four markets — Healthcare (the Ons electronic health record suite and MediKIT for general practitioners), Livestock (cow monitoring), Retail (the iD Cloud RFID inventory platform and iSenseOS loss prevention) and Security (Nedap Access physical identity management and long-range vehicle/driver identification readers). Its most openly documented API surface is Ons API at ons-api.nl, a 926-operation OpenAPI 3.0.3 REST contract for the Ons care platform covering client dossiers, care planning, scheduling, rostering, payroll and finance, together with a 31-path openEHR composition and archetype surface, a webhook event service described in OpenAPI 3.1 webhooks, and a small scopes-and-clearances authorization API. A FHIR read/search surface built on the Dutch ZIB information models is documented but is not in the public specification — those endpoints sit behind the Ons API Dashboard. Access is gated on a client TLS certificate signed by Nedap's own CA and issued through the Ons API Dashboard, so the specifications are public while the runtime is not.",
+     "screenshot": "https://artifacts.apis.io/nedap/screenshots/nedap-2026-10-11T111450.png",
+     "score": 63.1,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 78.6,
+      "contract_quality": 53.9,
+      "contract_governance": 31.8,
+      "operational_transparency": 90.5,
+      "developer_ergonomics": 71.5,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 24.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 31.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": false,
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 2
+    },
+    {
+     "name": "Rachio",
+     "slug": "rachio",
+     "description": "Rachio makes smart, WiFi-connected irrigation controllers, Smart Hose Timers and lighting controllers for homes and landscapes. The Rachio Public API lets developers read a person's account, controllers (devices) and irrigation zones, start and stop watering, manage fixed and Flex (weather-adjusted) schedules, set rain delays, and subscribe to real-time webhook events for schedule and zone activity. Requests authenticate with an OAuth2 bearer token retrieved from the Rachio mobile app; the Controller and User API is served at https://api.rach.io/1 and newer product surfaces at https://cloud-rest.rach.io, with a quota of 3,500 requests per day per token.",
+     "screenshot": "https://artifacts.apis.io/rachio/screenshots/rachio-2026-08-17T081438.png",
+     "score": 58.3,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 80.4,
+      "contract_quality": 73.7,
+      "contract_governance": 22.0,
+      "operational_transparency": 40.5,
+      "developer_ergonomics": 57.6,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 29.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 3
+    },
     {
      "name": "DTN",
      "slug": "dtn",
@@ -138,7 +256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 2
+     "rank": 4
     },
     {
      "name": "Climate FieldView",
@@ -197,7 +315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 3
+     "rank": 5
     }
    ],
    "open": true
@@ -266,7 +384,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 4
+     "rank": 6
     },
     {
      "name": "30MHz",
@@ -325,7 +443,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 5
+     "rank": 7
     },
     {
      "name": "commodities.sh",
@@ -383,7 +501,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 6
+     "rank": 8
     },
     {
      "name": "Rett fra Bonden",
@@ -442,7 +560,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 7
+     "rank": 9
     },
     {
      "name": "Regrow",
@@ -501,7 +619,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 8
+     "rank": 10
     },
     {
      "name": "Wageningen University & Research",
@@ -560,7 +678,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 9
+     "rank": 11
     },
     {
      "name": "Agco",
@@ -619,7 +737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 12
     },
     {
      "name": "Piknik.Spot",
@@ -678,7 +796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 11
+     "rank": 13
     },
     {
      "name": "Farmbrite",
@@ -736,7 +854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 14
     },
     {
      "name": "Canix",
@@ -795,7 +913,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 15
     },
     {
      "name": "701x",
@@ -854,7 +972,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 16
     },
     {
      "name": "ClimateAI",
@@ -913,7 +1031,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 17
     },
     {
      "name": "Kindwise",
@@ -972,7 +1090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 18
     },
     {
      "name": "farmOS",
@@ -1031,7 +1149,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 19
     },
     {
      "name": "The Climate Corporation",
@@ -1090,7 +1208,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 20
     },
     {
      "name": "Barchart",
@@ -1149,7 +1267,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 21
     },
     {
      "name": "Hydrosat",
@@ -1208,7 +1326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 22
     },
     {
      "name": "Aquabyte",
@@ -1267,7 +1385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 23
     },
     {
      "name": "Agri Info Design",
@@ -1326,7 +1444,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 24
     },
     {
      "name": "Foreign Agricultural Service",
@@ -1385,7 +1503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 25
     },
     {
      "name": "hortosapp-com",
@@ -1444,7 +1562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 26
     },
     {
      "name": "Leaf Agriculture",
@@ -1503,7 +1621,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 27
     },
     {
      "name": "University of Minnesota",
@@ -1562,7 +1680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 28
     },
     {
      "name": "Livestock Market Prices",
@@ -1621,7 +1739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 29
     },
     {
      "name": "Gardin",
@@ -1680,7 +1798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 30
     },
     {
      "name": "BeeHero",
@@ -1739,7 +1857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 31
     },
     {
      "name": "Agrio",
@@ -1798,7 +1916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 32
     },
     {
      "name": "CalvingWatch",
@@ -1857,7 +1975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 33
     },
     {
      "name": "Economic Research Service",
@@ -1916,7 +2034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 34
     },
     {
      "name": "Proemion",
@@ -1975,7 +2093,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 33
+     "rank": 35
     }
    ]
   },
@@ -1984,8 +2102,8 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 39,
-   "shown": 39,
+   "count": 42,
+   "shown": 42,
    "providers": [
     {
      "name": "Figured",
@@ -2044,7 +2162,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 34
+     "rank": 36
     },
     {
      "name": "Trefle",
@@ -2103,7 +2221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 37
     },
     {
      "name": "AgStack Foundation",
@@ -2162,7 +2280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 38
     },
     {
      "name": "BanQu",
@@ -2221,7 +2339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 39
     },
     {
      "name": "Eurostat",
@@ -2280,7 +2398,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 40
     },
     {
      "name": "LI-COR Intermediate",
@@ -2339,7 +2457,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 41
     },
     {
      "name": "NuaSense",
@@ -2404,7 +2522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 42
     },
     {
      "name": "CNH",
@@ -2463,7 +2581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 43
     },
     {
      "name": "Prime Cuts Nursery",
@@ -2521,7 +2639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 44
     },
     {
      "name": "Farmable",
@@ -2586,7 +2704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 45
     },
     {
      "name": "SoilOptix",
@@ -2645,7 +2763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 46
     },
     {
      "name": "Forest Service",
@@ -2704,7 +2822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 47
     },
     {
      "name": "Agricultural Statistics Service",
@@ -2763,7 +2881,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 48
+    },
+    {
+     "name": "Texas Allied Landscape & SISCO Irrigation",
+     "slug": "siscoirrigation-com",
+     "description": "Texas Allied Landscape & SISCO Irrigation is a Greater San Antonio, Texas irrigation and landscape company offering sprinkler repair and maintenance, irrigation design and installation, stamped irrigation plans, winter weatherization and landscape services, with a licensed irrigator on staff. It publishes an agent-callable booking API (Poppy 1.0 headers, no sign-in) for checking a ZIP, listing arrival windows, holding, booking, cancelling and checking the status of a sprinkler repair visit.",
+     "score": 33.1,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 66.4,
+      "contract_governance": 22.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 11.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 12.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 32.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "verified",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 49
     },
     {
      "name": "United States Department of Agriculture",
@@ -2822,7 +2998,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 50
     },
     {
      "name": "Agricultural Marketing Service",
@@ -2881,7 +3057,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 51
     },
     {
      "name": "Purple Grain",
@@ -2939,7 +3115,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 52
     },
     {
      "name": "Aarav Unmanned Systems (Aereo)",
@@ -2998,7 +3174,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 53
     },
     {
      "name": "Trimble Agriculture",
@@ -3057,7 +3233,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 54
     },
     {
      "name": "USDA",
@@ -3116,7 +3292,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 55
     },
     {
      "name": "Animal and Plant Health Inspection Service",
@@ -3175,7 +3351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 56
     },
     {
      "name": "FarmReady (Bolt, Cart, Shed)",
@@ -3234,7 +3410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 57
     },
     {
      "name": "CarbonFarm",
@@ -3293,7 +3469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 58
     },
     {
      "name": "Agrology",
@@ -3352,7 +3528,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 59
     },
     {
      "name": "Granular (Corteva Agriscience)",
@@ -3411,7 +3587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 60
     },
     {
      "name": "Bushel",
@@ -3470,7 +3646,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 61
     },
     {
      "name": "Farm Leader Guide",
@@ -3528,7 +3704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 62
     },
     {
      "name": "Ambrook",
@@ -3587,7 +3763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 63
     },
     {
      "name": "Toro",
@@ -3645,7 +3821,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 64
     },
     {
      "name": "USDA Agricultural Research Service (ARS)",
@@ -3704,7 +3880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 65
     },
     {
      "name": "National Agricultural Library",
@@ -3763,7 +3939,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 66
     },
     {
      "name": "Agromonitoring",
@@ -3822,7 +3998,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 67
     },
     {
      "name": "Archer Daniels Midland",
@@ -3881,7 +4057,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 68
     },
     {
      "name": "Blynk",
@@ -3940,7 +4116,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 69
     },
     {
      "name": "Auravant",
@@ -3999,7 +4175,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 70
     },
     {
      "name": "Kossin Labs",
@@ -4058,7 +4234,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 71
     },
     {
      "name": "HitchPin",
@@ -4117,7 +4293,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 72
+    },
+    {
+     "name": "Sentera",
+     "slug": "sentera",
+     "description": "Sentera is a precision-agriculture company building aerial imagery sensors, drones, and the FieldAgent platform for capturing, processing, and analyzing in-season field data. The FieldAgent API is a single-endpoint GraphQL interface (https://api.sentera.com/graphql) that gives customers and integration partners programmatic access to fields, surveys, flight tasks, imagery, mosaics, plot analytics, and orders. Sentera was acquired by John Deere in 2025.",
+     "screenshot": "https://artifacts.apis.io/sentera/screenshots/sentera-2026-06-20T193707.png",
+     "score": 28.4,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 56.0,
+      "contract_governance": 13.6,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 30.2,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 5.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 24.1,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": "verified",
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 73
+    },
+    {
+     "name": "The a2 Milk Company",
+     "slug": "a2-milk-company",
+     "description": "The a2 Milk Company is a premium branded dairy nutrition company listed on the ASX and NZX. It focuses only on products that contain the A2 beta-casein protein type. Its US consumer brand, a2 Milk®, is sold as 100% real cows' milk from grain- and grass-fed cows. The corporate site (thea2milkcompany.com) carries investor, sustainability, governance and company news, including research on infant formula made with a2-type protein. Its careers site (careers.thea2milkcompany.com) publishes a small read-only OpenAPI 3.1 description, an llms.txt index and an MCP endpoint.",
+     "screenshot": "https://artifacts.apis.io/a2-milk-company/screenshots/a2-milk-company-2026-11-03T120130.png",
+     "score": 28.2,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 78.3,
+      "contract_quality": 44.6,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 8.7,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 12.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 20.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 74
     },
     {
      "name": "Oishii",
@@ -4176,7 +4470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 75
     },
     {
      "name": "EarthOptics",
@@ -4235,7 +4529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 76
     },
     {
      "name": "Agrovision",
@@ -4294,7 +4588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 77
     }
    ]
   },
@@ -4303,8 +4597,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 119,
-   "shown": 119,
+   "count": 125,
+   "shown": 125,
    "providers": [
     {
      "name": "Farmers Edge",
@@ -4363,7 +4657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 78
     },
     {
      "name": "La Ruche qui dit Oui!",
@@ -4422,7 +4716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 79
     },
     {
      "name": "Leaft Foods",
@@ -4481,7 +4775,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 80
     },
     {
      "name": "Provivi",
@@ -4540,7 +4834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 81
     },
     {
      "name": "Natural Resources Conservation Service",
@@ -4599,7 +4893,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 82
     },
     {
      "name": "Agworld",
@@ -4665,7 +4959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 83
     },
     {
      "name": "FAO FAOSTAT",
@@ -4724,7 +5018,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 84
     },
     {
      "name": "Fill-Rite FMS",
@@ -4782,7 +5076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 85
     },
     {
      "name": "AeroFarms",
@@ -4841,7 +5135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 86
     },
     {
      "name": "US Grow Zones",
@@ -4900,7 +5194,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 82
+     "rank": 87
     },
     {
      "name": "Arbol",
@@ -4959,7 +5253,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 88
     },
     {
      "name": "sapjilcoding",
@@ -5018,7 +5312,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 89
     },
     {
      "name": "Sunflower Labs",
@@ -5077,7 +5371,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 90
     },
     {
      "name": "Vestaron",
@@ -5136,7 +5430,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 91
     },
     {
      "name": "Livestock Information Ltd",
@@ -5202,7 +5496,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 92
     },
     {
      "name": "Farm Credit Administration",
@@ -5261,7 +5555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 93
     },
     {
      "name": "Ag Leader",
@@ -5320,7 +5614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 94
     },
     {
      "name": "Glife",
@@ -5379,7 +5673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 95
     },
     {
      "name": "Wyvern",
@@ -5438,7 +5732,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 96
     },
     {
      "name": "Agerpoint",
@@ -5497,7 +5791,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 97
     },
     {
      "name": "Traive",
@@ -5556,7 +5850,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 98
     },
     {
      "name": "Cibo Labs",
@@ -5615,7 +5909,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 94
+     "rank": 99
     },
     {
      "name": "AgroVision",
@@ -5674,7 +5968,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 100
     },
     {
      "name": "The Andersons",
@@ -5733,7 +6027,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 101
     },
     {
      "name": "Ecorobotix",
@@ -5792,7 +6086,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 102
     },
     {
      "name": "Gotham Greens",
@@ -5851,7 +6145,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 103
     },
     {
      "name": "Tridge",
@@ -5910,7 +6204,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 104
     },
     {
      "name": "EOS Data Analytics",
@@ -5969,7 +6263,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 105
     },
     {
      "name": "Farmbot",
@@ -6027,7 +6321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 106
     },
     {
      "name": "Universiti Putra Malaysia",
@@ -6086,7 +6380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 107
     },
     {
      "name": "DecisionNext",
@@ -6145,7 +6439,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 108
     },
     {
      "name": "Farmo",
@@ -6204,7 +6498,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 104
+     "rank": 109
     },
     {
      "name": "Rain Bird",
@@ -6263,7 +6557,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 110
     },
     {
      "name": "GHGSat",
@@ -6329,7 +6623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 111
     },
     {
      "name": "AgroDesign Studios",
@@ -6388,7 +6682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 112
     },
     {
      "name": "Ingredion",
@@ -6447,7 +6741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 113
     },
     {
      "name": "PampaIA",
@@ -6505,7 +6799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 114
     },
     {
      "name": "upCampo",
@@ -6563,7 +6857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 115
     },
     {
      "name": "Te Pari",
@@ -6622,7 +6916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 116
     },
     {
      "name": "CLAAS",
@@ -6681,7 +6975,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 112
+     "rank": 117
     },
     {
      "name": "Syngenta",
@@ -6740,7 +7034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 118
     },
     {
      "name": "Indigo Agriculture",
@@ -6799,7 +7093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 119
     },
     {
      "name": "3Bar Biologics",
@@ -6858,7 +7152,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 120
     },
     {
      "name": "Satamap",
@@ -6917,7 +7211,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 121
     },
     {
      "name": "Biome Makers",
@@ -6976,7 +7270,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 122
     },
     {
      "name": "PickTrace",
@@ -7035,7 +7329,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 123
     },
     {
      "name": "IUNU",
@@ -7094,7 +7388,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 124
     },
     {
      "name": "CeresAI",
@@ -7153,7 +7447,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 125
     },
     {
      "name": "Farmers Business Network",
@@ -7212,7 +7506,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 126
     },
     {
      "name": "365FarmNet",
@@ -7271,7 +7565,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 127
     },
     {
      "name": "Taranis",
@@ -7330,7 +7624,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 128
     },
     {
      "name": "Agrofy",
@@ -7389,7 +7683,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 129
     },
     {
      "name": "Burro develops",
@@ -7448,7 +7742,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 130
     },
     {
      "name": "XAG",
@@ -7507,7 +7801,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 131
     },
     {
      "name": "GLOBALG.A.P.",
@@ -7566,7 +7860,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 132
     },
     {
      "name": "FarmLogs",
@@ -7625,7 +7919,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 133
     },
     {
      "name": "Jala",
@@ -7684,7 +7978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 134
     },
     {
      "name": "Barn2Door",
@@ -7743,7 +8037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 135
     },
     {
      "name": "FruitScout",
@@ -7802,7 +8096,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 131
+     "rank": 136
     },
     {
      "name": "Local Line",
@@ -7861,7 +8155,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 132
+     "rank": 137
     },
     {
      "name": "DeHaat",
@@ -7920,7 +8214,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 138
     },
     {
      "name": "Sound Agriculture",
@@ -7979,7 +8273,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 139
     },
     {
      "name": "AEssenseGrows",
@@ -8038,7 +8332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 140
     },
     {
      "name": "Cropin",
@@ -8096,7 +8390,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 141
     },
     {
      "name": "Acretrader",
@@ -8155,7 +8449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 142
     },
     {
      "name": "Sankhya Farms",
@@ -8213,7 +8507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 143
     },
     {
      "name": "SatSure",
@@ -8279,7 +8573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 144
     },
     {
      "name": "Freshket",
@@ -8338,7 +8632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 145
     },
     {
      "name": "Tealet",
@@ -8397,7 +8691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 146
     },
     {
      "name": "Produce Pay",
@@ -8456,7 +8750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 147
     },
     {
      "name": "Aptimiz",
@@ -8515,7 +8809,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 148
     },
     {
      "name": "Blue White Robotics",
@@ -8574,7 +8868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 149
     },
     {
      "name": "N-Drip",
@@ -8633,7 +8927,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 150
     },
     {
      "name": "Monarch Tractor",
@@ -8692,7 +8986,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 151
     },
     {
      "name": "Oath",
@@ -8751,7 +9045,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 147
+     "rank": 152
     },
     {
      "name": "Halter",
@@ -8810,7 +9104,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 153
     },
     {
      "name": "Innerplant",
@@ -8869,7 +9163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 154
     },
     {
      "name": "Agragene",
@@ -8928,7 +9222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 155
     },
     {
      "name": "Agriful",
@@ -8987,7 +9281,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 156
     },
     {
      "name": "HeavyConnect",
@@ -9046,7 +9340,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 157
     },
     {
      "name": "Carbon Robotics",
@@ -9105,7 +9399,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 158
     },
     {
      "name": "Seso",
@@ -9164,7 +9458,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 159
     },
     {
      "name": "MyAgData",
@@ -9223,7 +9517,66 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 155
+     "rank": 160
+    },
+    {
+     "name": "Ceres Imaging",
+     "slug": "ceres-imaging",
+     "description": "Ceres Imaging is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by lemnos-labs) and added to the network as a stub for full-pipeline profiling.",
+     "screenshot": "https://artifacts.apis.io/ceres-imaging/screenshots/ceres-imaging-2026-11-03T123725.png",
+     "score": 12.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 37.5,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 7.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 161
     },
     {
      "name": "Combyne",
@@ -9282,7 +9635,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 156
+     "rank": 162
     },
     {
      "name": "PharmaCann",
@@ -9341,7 +9694,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 163
+    },
+    {
+     "name": "Shearwell Data",
+     "slug": "shearwell",
+     "description": "Shearwell Data, based in Wheddon Cross, Somerset, is a farmer‑owned company providing comprehensive livestock identification and management solutions. Since 1992 they have expanded from manufacturing animal tags to offering RFID/EID tags, handheld and race readers, software platforms, and data services that help farmers track up to 16,000 animals, improve breeding decisions, ensure accurate dosing, and enhance overall farm productivity worldwide.",
+     "score": 12.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 36.2
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 164
     },
     {
      "name": "Apeel",
@@ -9400,7 +9811,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 165
     },
     {
      "name": "Beewise",
@@ -9459,7 +9870,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 166
     },
     {
      "name": "Helsama",
@@ -9518,7 +9929,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 167
     },
     {
      "name": "Profluent",
@@ -9577,7 +9988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 168
     },
     {
      "name": "AgFunder",
@@ -9636,7 +10047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 169
     },
     {
      "name": "Agreena",
@@ -9695,7 +10106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 170
     },
     {
      "name": "Eat Just",
@@ -9754,7 +10165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 171
     },
     {
      "name": "Moleaer",
@@ -9813,7 +10224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 172
     },
     {
      "name": "Hippo Harvest",
@@ -9872,7 +10283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 173
     },
     {
      "name": "Pinion",
@@ -9931,7 +10342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 174
     },
     {
      "name": "Eggoz Nutrition",
@@ -9989,7 +10400,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 175
+    },
+    {
+     "name": "HydroPoint",
+     "slug": "hydropoint",
+     "description": "HydroPoint provides 360° smart water management technology, offering solutions such as WeatherTRAK irrigation control, leak detection, and flow monitoring. Their platform helps commercial properties, municipalities, and residential customers optimize water usage, reduce waste, and improve sustainability through data-driven insights and automated device management.",
+     "screenshot": "https://artifacts.apis.io/hydropoint/screenshots/hydropoint-2026-12-08T215558.png",
+     "score": 11.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 25.6,
+      "access_clarity": 19.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 176
+    },
+    {
+     "name": "Calysta",
+     "slug": "calysta",
+     "description": "Calysta, Inc. is a cellular agriculture company founded in 2012 and headquartered in San Mateo, California, with operations in Memphis, Tennessee (NouriTech), Wilton/Teesside in the United Kingdom (Calysta UK Ltd.) and Singapore (Calysta Asia Pte Ltd.). It produces protein ingredients through a patented gas-fermentation platform in which a naturally-occurring microorganism converts carbon and energy into a non-GMO single-cell protein, using no arable land and no plant or animal inputs. Its product family includes FeedKind for aquaculture and livestock, FeedKind Pet, FeedKind Net Zero and Positive Protein for human food ingredients; FeedKind Aqua is sold globally through Calysseo, a 50/50 joint venture with Adisseo whose first production plant in China manufactures thousands of tonnes per year. Calysta sells physical protein ingredients to feed and food manufacturers — its fermentation platform is industrial process technology, not commercial software — and it publishes no public API, developer portal, SDK, or machine-readable specification.",
+     "screenshot": "https://artifacts.apis.io/calysta/screenshots/calysta-2026-09-02T145008.png",
+     "score": 11.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 177
     },
     {
      "name": "Avenews",
@@ -10048,7 +10577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 178
     },
     {
      "name": "Kampi",
@@ -10107,7 +10636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 179
     },
     {
      "name": "MTech Systems",
@@ -10166,7 +10695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 180
     },
     {
      "name": "Agtonomy",
@@ -10225,7 +10754,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 181
+    },
+    {
+     "name": "Chobani",
+     "slug": "chobani",
+     "description": "Chobani is an American food and beverage company founded in 2005 by Hamdi Ulukaya, best known for popularizing strained Greek yogurt in the United States and for operating what it describes as the world's largest yogurt facility in Twin Falls, Idaho. Its portfolio spans Greek yogurt, oat milk, plant-based yogurt, probiotic drinks, nutritional shakes, and — following the 2023 acquisition of La Colombe Coffee Roasters — ready-to-drink coffee. Chobani sells through retail grocery, an away-from-home foodservice channel, Chobani Cafe locations, and a direct-to-consumer shop. Chobani is a privately held consumer packaged goods manufacturer and does not operate a public developer program: it publishes no developer portal, API documentation, machine-readable API contract, SDKs, or public webhook surface, and integrates with retail and distribution partners through EDI and private supply-chain connections rather than an open API.",
+     "screenshot": "https://artifacts.apis.io/chobani/screenshots/chobani-2026-08-07T163320.png",
+     "score": 11.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 182
     },
     {
      "name": "Elo Life",
@@ -10284,7 +10872,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 183
     },
     {
      "name": "Ensemble Scientific (ESCI)",
@@ -10343,7 +10931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 184
     },
     {
      "name": "FarmHQ",
@@ -10401,7 +10989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 185
     },
     {
      "name": "MycoTechnology",
@@ -10460,7 +11048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 186
     },
     {
      "name": "Precios del Campo",
@@ -10518,7 +11106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 187
     },
     {
      "name": "Cropio",
@@ -10577,7 +11165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 188
     },
     {
      "name": "GOOD Meat",
@@ -10636,7 +11224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 189
     },
     {
      "name": "Sioma",
@@ -10695,7 +11283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 190
     },
     {
      "name": "AgriAku",
@@ -10754,7 +11342,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 191
+    },
+    {
+     "name": "Country Delight",
+     "slug": "countrydelight",
+     "description": "Country Delight is an Indian direct-to-consumer subscription grocery brand, owned and operated by Beejapuri Dairy Private Limited, that delivers farm-fresh milk, dairy products (paneer, curd, ghee), fresh fruits and vegetables, pulses, atta and cereals, eggs, bread, oils and other everyday staples to subscribers' doorsteps by 7 AM every morning. Founded in 2015 in Gurugram, Haryana by co-founders Chakradhar Gade and Nitin Kaushal, the service runs entirely through a mobile-app-based subscription model with daily or weekly deliveries across Delhi-NCR, Mumbai, Pune, Bangalore, Chennai, Hyderabad, Chandigarh, Jaipur, Kolkata, Lucknow and other Indian cities. It is a consumer-facing dairy and grocery service — not a developer platform — and publishes no public API, developer portal or machine-readable contract.",
+     "score": 11.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 192
     },
     {
      "name": "Binsentry",
@@ -10813,7 +11459,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 193
     },
     {
      "name": "Valmont Industries",
@@ -10872,7 +11518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 194
     },
     {
      "name": "Verdant Robotics",
@@ -10931,7 +11577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 195
     },
     {
      "name": "Agrolend",
@@ -10990,7 +11636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 196
     },
     {
      "name": "Bayer",
@@ -11049,7 +11695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 197
     },
     {
      "name": "Elevarm",
@@ -11108,7 +11754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 198
     },
     {
      "name": "Freight Farms",
@@ -11167,7 +11813,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 199
     },
     {
      "name": "Benson Hill *",
@@ -11226,7 +11872,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 200
     },
     {
      "name": "Jain Irrigation Systems",
@@ -11285,7 +11931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 201
     },
     {
      "name": "The Scotts Miracle-Gro Company",
@@ -11343,7 +11989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 202
     }
    ]
   },
@@ -11352,8 +11998,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 229,
-   "shown": 229,
+   "count": 246,
+   "shown": 246,
    "providers": [
     {
      "name": "4D Bios",
@@ -11412,7 +12058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 203
     },
     {
      "name": "오늘산지",
@@ -11470,7 +12116,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 204
     },
     {
      "name": "TreeX Robotics",
@@ -11529,7 +12175,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 205
     },
     {
      "name": "Enough",
@@ -11588,7 +12234,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 206
     },
     {
      "name": "Farmers Mutual Hail",
@@ -11647,7 +12293,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 196
+     "rank": 207
     },
     {
      "name": "Farmwise",
@@ -11706,7 +12352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 208
     },
     {
      "name": "Xpertsea",
@@ -11765,7 +12411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 209
     },
     {
      "name": "ReelData AI",
@@ -11824,7 +12470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 210
     },
     {
      "name": "Apollo Agriculture",
@@ -11883,7 +12529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 211
     },
     {
      "name": "Farmblox",
@@ -11941,7 +12587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 212
     },
     {
      "name": "Silo",
@@ -12000,7 +12646,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 213
     },
     {
      "name": "Complete Farmer",
@@ -12059,7 +12705,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 214
     },
     {
      "name": "Farmnote",
@@ -12117,7 +12763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 215
     },
     {
      "name": "Alliance One International",
@@ -12176,7 +12822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 216
     },
     {
      "name": "Plodovi",
@@ -12234,7 +12880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 217
     },
     {
      "name": "Farmbot Monitoring Solutions",
@@ -12293,7 +12939,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 218
     },
     {
      "name": "Full Harvest Technologies",
@@ -12352,7 +12998,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 219
+    },
+    {
+     "name": "Good Culture",
+     "slug": "good-culture",
+     "description": "Good Culture is a consumer‑focused dairy brand founded in 2015, offering organic cottage cheese, cream cheese, sour cream and lactose‑free products. The company emphasizes simple ingredients, high protein content, and sustainable farming practices, partnering with 1% for the Planet. Their online store provides recipes, a community hub, and a retail locator, while the brand maintains an active presence on Instagram, TikTok and Facebook. Good Culture reports over $200 million in annual sales and has been featured in major media outlets such as Forbes, WSJ and Fast Company.",
+     "screenshot": "https://artifacts.apis.io/good-culture/screenshots/good-culture-2026-12-08T212844.png",
+     "score": 10.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 220
     },
     {
      "name": "New Hope Group",
@@ -12411,7 +13116,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 221
     },
     {
      "name": "Stellapps",
@@ -12470,7 +13175,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 222
     },
     {
      "name": "Benson Hill Biosystems",
@@ -12529,7 +13234,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 223
     },
     {
      "name": "John Deere",
@@ -12588,7 +13293,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 224
     },
     {
      "name": "Better Origin",
@@ -12647,7 +13352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 225
     },
     {
      "name": "Plantible Foods",
@@ -12706,7 +13411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 226
     },
     {
      "name": "Wheelocity",
@@ -12765,7 +13470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 227
     },
     {
      "name": "Cibus",
@@ -12824,7 +13529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 228
     },
     {
      "name": "FMC",
@@ -12883,7 +13588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 229
     },
     {
      "name": "Invaio",
@@ -12942,7 +13647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 230
     },
     {
      "name": "Jordbioscience",
@@ -13001,7 +13706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 231
     },
     {
      "name": "Agvend",
@@ -13060,7 +13765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 232
     },
     {
      "name": "CropConex",
@@ -13119,7 +13824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 233
     },
     {
      "name": "MEQ Solutions",
@@ -13178,7 +13883,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 234
     },
     {
      "name": "mPower Social",
@@ -13237,7 +13942,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 235
+    },
+    {
+     "name": "Optoscale",
+     "slug": "optoscale",
+     "description": "Optoscale (OptoScale AS) is a Norwegian aquaculture technology company founded in 2015 in Trondheim that builds AI-powered, camera-based edge-computing monitoring for fish farming. Its Bioscope units capture real-time measurements of fish weight, biomass, sea-lice counts, welfare, behaviour and feeding, producing tens of thousands of validated measurements each day directly on the unit rather than on remote servers. Customers view trends, graphs and high-resolution imagery through the OptoScale web portal, export to Excel/CSV, and integrate the underlying data into their own analytics and farm-management systems via OptoScale's data API. OptoScale was acquired by Insight Partners in 2025.",
+     "screenshot": "https://artifacts.apis.io/optoscale/screenshots/optoscale-2026-08-07T190819.png",
+     "score": 9.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 236
     },
     {
      "name": "Apheabio",
@@ -13296,7 +14060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 237
     },
     {
      "name": "Bakool",
@@ -13354,7 +14118,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 238
     },
     {
      "name": "HerdDogg",
@@ -13413,7 +14177,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 239
     },
     {
      "name": "Calystaenergy",
@@ -13472,7 +14236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 240
     },
     {
      "name": "FarmTogether",
@@ -13530,7 +14294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 241
     },
     {
      "name": "Calyxia",
@@ -13589,7 +14353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 242
     },
     {
      "name": "Epinu",
@@ -13647,7 +14411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 243
     },
     {
      "name": "Fjdynamics",
@@ -13706,7 +14470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 244
     },
     {
      "name": "CF Industries Holdings",
@@ -13765,7 +14529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 245
     },
     {
      "name": "Karnott",
@@ -13824,7 +14588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 246
     },
     {
      "name": "Kula Bio",
@@ -13883,7 +14647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 247
     },
     {
      "name": "Agryco",
@@ -13942,7 +14706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 248
     },
     {
      "name": "Aquaexchange",
@@ -14001,7 +14765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 249
     },
     {
      "name": "Agro Club",
@@ -14060,7 +14824,124 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 250
+    },
+    {
+     "name": "Bountiful",
+     "slug": "bountiful",
+     "description": "Bountiful provides transparent analytics and yield forecasting for farmers and the broader agricultural industry. Their platform offers actionable insights, predictive models, and data-driven recommendations to help growers optimize crop yields, reduce waste, and improve sustainability across the supply chain.",
+     "score": 8.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-15",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 251
+    },
+    {
+     "name": "BlueNalu",
+     "slug": "bluenalu",
+     "description": "BlueNalu, Inc. is a San Diego, California cellular aquaculture company founded in 2017 by Lou Cooperhouse, Chris Somogyi and Chris Dammann that produces cell-cultivated seafood — real seafood grown directly from fish cells rather than harvested from the ocean. Its lead product is cell-cultivated bluefin tuna toro, marketed as \"Seafood Without Compromise\", targeted first at premium foodservice operators in the United States and then internationally. The company has raised approximately $84 million to date, including a Series B and a December 2025 insider-led convertible note and preferred stock financing led by Agronomics, Siddhi Capital and Lewis & Clark AgriFood, and was the first cell-cultivated seafood company admitted to the National Fisheries Institute. BlueNalu is a food and biotechnology producer; it publishes a marketing website and no public developer or API surface.",
+     "screenshot": "https://artifacts.apis.io/bluenalu/screenshots/bluenalu-2026-08-07T162649.png",
+     "score": 8.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 252
     },
     {
      "name": "Legmin",
@@ -14119,7 +15000,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 253
     },
     {
      "name": "AGTools",
@@ -14178,7 +15059,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 254
     },
     {
      "name": "Aigen",
@@ -14237,7 +15118,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 255
     },
     {
      "name": "Enko Chem",
@@ -14296,7 +15177,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 256
     },
     {
      "name": "EZ Farming",
@@ -14355,7 +15236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 257
     },
     {
      "name": "Hiphen Plant",
@@ -14414,7 +15295,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 258
     },
     {
      "name": "Kingman Ag",
@@ -14473,7 +15354,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 259
     },
     {
      "name": "Smallhold",
@@ -14532,7 +15413,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 260
     },
     {
      "name": "iChase",
@@ -14591,7 +15472,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 261
     },
     {
      "name": "feld.energy",
@@ -14650,7 +15531,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 262
     },
     {
      "name": "CropX",
@@ -14709,7 +15590,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 263
     },
     {
      "name": "Vosbor",
@@ -14768,7 +15649,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 264
     },
     {
      "name": "Aerodyne",
@@ -14827,7 +15708,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 265
     },
     {
      "name": "Agrim Wholesale",
@@ -14886,7 +15767,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 266
     },
     {
      "name": "Andes",
@@ -14945,7 +15826,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 267
     },
     {
      "name": "Brumby",
@@ -15004,7 +15885,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 268
     },
     {
      "name": "Semios",
@@ -15063,7 +15944,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 269
     },
     {
      "name": "Agripedia",
@@ -15122,7 +16003,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 270
     },
     {
      "name": "AgroUrbana",
@@ -15181,7 +16062,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 271
     },
     {
      "name": "Inari",
@@ -15240,7 +16121,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 272
     },
     {
      "name": "Farm Service Agency",
@@ -15299,7 +16180,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 273
+    },
+    {
+     "name": "Fyteko",
+     "slug": "fyteko",
+     "description": "Fyteko, founded in Belgium in 2014, is an agri‑biosolutions pioneer delivering bio‑based plant protection solutions for sustainable agriculture. The company creates agricultural biomolecules to protect and enhance crops, offering products such as NURSEED® and NURSPRAY® while advancing a philosophy of sustainable agricultural innovation.",
+     "screenshot": "https://artifacts.apis.io/fyteko/screenshots/fyteko-2026-12-08T211204.png",
+     "score": 6.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 274
     },
     {
      "name": "Universal Corporation",
@@ -15358,7 +16298,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 275
     },
     {
      "name": "Entocycle",
@@ -15417,7 +16357,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 276
     },
     {
      "name": "Finres",
@@ -15476,7 +16416,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 277
     },
     {
      "name": "Green Eye Technology",
@@ -15535,7 +16475,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 278
     },
     {
      "name": "Holiferm",
@@ -15594,7 +16534,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 279
+    },
+    {
+     "name": "Icelandic Provisions",
+     "slug": "icelandic-provisions",
+     "description": "Icelandic Provisions produces traditional Icelandic skyr, a cultured dairy product, and markets it across North America. The company emphasizes heritage recipes and heirloom cultures, offering a range of dairy and dairy‑free skyr flavors. Their site provides product information, nutritional details, recipes, and a store locator, reflecting a focus on food quality and Icelandic tradition.",
+     "screenshot": "https://artifacts.apis.io/icelandic-provisions/screenshots/icelandic-provisions-2026-12-08T215802.png",
+     "score": 6.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 280
     },
     {
      "name": "Bindbridge",
@@ -15653,7 +16652,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 281
     },
     {
      "name": "Boson Motors",
@@ -15712,7 +16711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 282
     },
     {
      "name": "Greenspace",
@@ -15771,7 +16770,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 283
     },
     {
      "name": "Rabobank",
@@ -15830,7 +16829,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 284
     },
     {
      "name": "Windfall Bio",
@@ -15889,7 +16888,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 285
+    },
+    {
+     "name": "WhiteWave Foods",
+     "slug": "whitewave-foods",
+     "description": "The WhiteWave Foods Company was a consumer packaged food and beverage company headquartered in Denver, Colorado. It offered plant-based foods and beverages, coffee creamers, dairy, and organic produce under brands including Silk, So Delicious, Horizon Organic, International Delight, LAND O LAKES, Vega, Wallaby Organic, and Earthbound Farm. WhiteWave was acquired by Danone in April 2017 and is now part of Danone North America.",
+     "screenshot": "https://artifacts.apis.io/whitewave-foods/screenshots/whitewave-foods-2026-06-20T201443.png",
+     "score": 6.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 12.7,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 286
     },
     {
      "name": "Grubmarket",
@@ -15948,7 +17006,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 287
     },
     {
      "name": "Hortau",
@@ -16007,7 +17065,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 288
     },
     {
      "name": "Nitricity",
@@ -16066,7 +17124,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 289
     },
     {
      "name": "Sunday",
@@ -16125,7 +17183,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 290
     },
     {
      "name": "Agrist",
@@ -16184,7 +17242,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 291
     },
     {
      "name": "Pluton Biosciences",
@@ -16243,7 +17301,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 292
     },
     {
      "name": "AAK",
@@ -16302,7 +17360,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 293
     },
     {
      "name": "Mosa Meat",
@@ -16361,7 +17419,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 294
     },
     {
      "name": "Spectinga",
@@ -16420,7 +17478,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 295
     },
     {
      "name": "CHS",
@@ -16479,7 +17537,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 296
     },
     {
      "name": "Futurefields",
@@ -16537,7 +17595,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 297
     },
     {
      "name": "Hexafarms",
@@ -16596,7 +17654,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 298
     },
     {
      "name": "Propagate Ventures",
@@ -16655,7 +17713,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 299
     },
     {
      "name": "Seedsight",
@@ -16714,7 +17772,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 300
+    },
+    {
+     "name": "Aquaconnectindia",
+     "slug": "aquaconnectindia",
+     "description": "Aquaconnect is a full‑stack technology platform that uses AI and satellite remote sensing to bring transparency and efficient market linkages to the aquaculture value chain across South Asia. It connects producers, exporters, and regulators, offering tools for sustainable aqua farming, hatchery management, and trade facilitation.",
+     "screenshot": "https://artifacts.apis.io/aquaconnectindia/screenshots/aquaconnectindia-2026-10-11T100111.png",
+     "score": 5.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 301
     },
     {
      "name": "BrightFarms",
@@ -16773,7 +17890,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 302
     },
     {
      "name": "Cibotechnologies",
@@ -16832,7 +17949,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 303
     },
     {
      "name": "Climavision",
@@ -16891,7 +18008,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 304
     },
     {
      "name": "Pivot Bio",
@@ -16950,7 +18067,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 305
     },
     {
      "name": "aardaia",
@@ -17009,7 +18126,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 306
     },
     {
      "name": "Botalys",
@@ -17068,7 +18185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 307
     },
     {
      "name": "Central Coast Agriculture",
@@ -17127,7 +18244,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 308
     },
     {
      "name": "Kubota",
@@ -17186,7 +18303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 309
     },
     {
      "name": "Pyka",
@@ -17245,7 +18362,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 310
+    },
+    {
+     "name": "Sadbhav Engineering",
+     "slug": "sadbhaveng",
+     "description": "Sadbhav Engineering Limited (SEL), operating at sadbhaveng.com, is an Indian infrastructure and civil-engineering contractor founded in 1988 by Vishnubhai M. Patel and headquartered in Ahmedabad, Gujarat. The company builds and operates large-scale roads and highways, mining, and irrigation projects, including Build-Operate-Transfer (BOT) concessions of national significance, and is publicly listed on the NSE and BSE. This is a traditional infrastructure/construction firm: it publishes an investor-relations and corporate website but exposes no developer API, SDK, documentation, or other machine-readable API surface. Surfaced into the API Evangelist network as a stub via vc-portfolio harvesting; an enrichment pass confirmed there is no API product to catalog.",
+     "screenshot": "https://artifacts.apis.io/sadbhaveng/screenshots/sadbhaveng-2026-09-02T154244.png",
+     "score": 5.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 311
+    },
+    {
+     "name": "Shamrock Foods",
+     "slug": "shamrock-foods",
+     "description": "Shamrock Foods Company is a family‑owned and operated foodservice distributor founded in 1922. It supplies a broad range of grocery, dairy, frozen, and specialty products to restaurants, schools, and institutions across the United States, emphasizing quality, service, and local community support. The company operates a modern logistics network and maintains a strong commitment to sustainability and customer satisfaction.",
+     "screenshot": "https://artifacts.apis.io/shamrock-foods/screenshots/shamrock-foods-2026-11-03T143107.png",
+     "score": 5.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 312
     },
     {
      "name": "TRIC Robotics",
@@ -17304,7 +18539,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 313
     },
     {
      "name": "Agrostar",
@@ -17363,7 +18598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 314
     },
     {
      "name": "Graphyte",
@@ -17422,7 +18657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 315
     },
     {
      "name": "Hart Dairy",
@@ -17481,7 +18716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 316
     },
     {
      "name": "Vegrow",
@@ -17540,7 +18775,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 317
     },
     {
      "name": "CRU Group",
@@ -17598,7 +18833,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 318
     },
     {
      "name": "Blue River Technology",
@@ -17657,7 +18892,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 319
     },
     {
      "name": "Green Life Farms",
@@ -17716,7 +18951,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 320
     },
     {
      "name": "National Remote Sensing Centre (NRSC)",
@@ -17775,7 +19010,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 321
     },
     {
      "name": "Agrapp",
@@ -17834,7 +19069,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 322
+    },
+    {
+     "name": "Animab",
+     "slug": "animab",
+     "description": "Animab is a biotechnology company that develops oral antibody technologies to improve gut health in livestock, particularly piglets during the post‑weaning stage. By mimicking secretory IgA, its products aim to reduce infections, lower antimicrobial use, and enhance animal performance, supporting sustainable agriculture and better feed conversion.",
+     "screenshot": "https://artifacts.apis.io/animab/screenshots/animab-2026-10-11T094053.png",
+     "score": 5.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 323
     },
     {
      "name": "FarMart",
@@ -17893,7 +19187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 324
     },
     {
      "name": "Sanderson Farms",
@@ -17951,7 +19245,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 325
     },
     {
      "name": "Deep Rooted",
@@ -18010,7 +19304,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 326
     },
     {
      "name": "Pattern Ag",
@@ -18069,7 +19363,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 327
     },
     {
      "name": "BioConsortia",
@@ -18128,7 +19422,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 328
     },
     {
      "name": "Ekomoditi",
@@ -18187,7 +19481,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 329
     },
     {
      "name": "Poultry sync",
@@ -18246,7 +19540,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 330
     },
     {
      "name": "National Institute of Food and Agriculture",
@@ -18305,7 +19599,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 331
     },
     {
      "name": "LivestockVerify",
@@ -18364,7 +19658,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 332
     },
     {
      "name": "Oltre il Solco",
@@ -18422,7 +19716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 333
     },
     {
      "name": "Tru-Test (Datamars)",
@@ -18481,7 +19775,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 312
+     "rank": 334
     },
     {
      "name": "AgroMatch",
@@ -18540,7 +19834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 335
     },
     {
      "name": "Animalindustrydatakorea",
@@ -18599,7 +19893,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 336
     },
     {
      "name": "Eco Gear",
@@ -18658,7 +19952,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 337
     },
     {
      "name": "Nofence",
@@ -18717,7 +20011,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 338
     },
     {
      "name": "Qarbotech",
@@ -18776,7 +20070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 339
     },
     {
      "name": "RCS (Resource Consulting Services)",
@@ -18835,7 +20129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 340
     },
     {
      "name": "Wikifarmer",
@@ -18894,7 +20188,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 341
     },
     {
      "name": "AgVantage",
@@ -18953,7 +20247,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 320
+     "rank": 342
     },
     {
      "name": "Tidal Vision",
@@ -19012,7 +20306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 343
     },
     {
      "name": "AgZen",
@@ -19071,7 +20365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 344
     },
     {
      "name": "Aikenong",
@@ -19130,7 +20424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 345
     },
     {
      "name": "Fyto",
@@ -19189,7 +20483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 346
     },
     {
      "name": "Remény Farm",
@@ -19247,7 +20541,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 347
     },
     {
      "name": "Decibel Bio",
@@ -19306,7 +20600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 348
     },
     {
      "name": "Ohalo Genetics",
@@ -19365,7 +20659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 349
     },
     {
      "name": "Synphony",
@@ -19424,7 +20718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 350
     },
     {
      "name": "InRisk",
@@ -19483,7 +20777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 351
     },
     {
      "name": "Kuehnle AgroSystems",
@@ -19542,7 +20836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 352
     },
     {
      "name": "Orchard Robotics",
@@ -19601,7 +20895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 353
     },
     {
      "name": "Blue Ocean Barns",
@@ -19660,7 +20954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 354
     },
     {
      "name": "Corteva",
@@ -19719,7 +21013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 355
     },
     {
      "name": "Kuva Space",
@@ -19778,7 +21072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 356
     },
     {
      "name": "Pixalytics Ltd",
@@ -19836,7 +21130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 357
     },
     {
      "name": "WinField United Data Silo",
@@ -19895,7 +21189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 358
     },
     {
      "name": "Ch4 Global",
@@ -19954,7 +21248,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 359
     },
     {
      "name": "microTERRA",
@@ -20013,7 +21307,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 360
     },
     {
      "name": "Plantner",
@@ -20072,7 +21366,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 361
     },
     {
      "name": "SunFarmer",
@@ -20131,7 +21425,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 362
     },
     {
      "name": "Botanical Solution",
@@ -20190,7 +21484,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 363
     },
     {
      "name": "eFishery",
@@ -20249,7 +21543,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 364
     },
     {
      "name": "Monsanto",
@@ -20307,7 +21601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 365
     },
     {
      "name": "Plantd",
@@ -20366,7 +21660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 366
     },
     {
      "name": "Biophero",
@@ -20424,7 +21718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 367
     },
     {
      "name": "Chickin",
@@ -20483,7 +21777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 368
     },
     {
      "name": "Fox-Tech",
@@ -20542,7 +21836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 369
     },
     {
      "name": "GigaCrop",
@@ -20601,7 +21895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 370
     },
     {
      "name": "Haseel",
@@ -20660,7 +21954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 371
     },
     {
      "name": "Lansing Trade Group",
@@ -20719,7 +22013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 372
     },
     {
      "name": "Lithos Carbon",
@@ -20778,7 +22072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 373
     },
     {
      "name": "Milk Moovement",
@@ -20837,7 +22131,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 374
     },
     {
      "name": "Ninjacart",
@@ -20896,7 +22190,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 375
     },
     {
      "name": "Samunnati",
@@ -20955,7 +22249,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 376
+    },
+    {
+     "name": "Simple Love Yogurt",
+     "slug": "simple-love-yogurt",
+     "description": "Simple Love (简爱酸奶) is a Chinese natural yogurt brand operated by Pucheng Dairy (Group) Co., Ltd. (朴诚乳业), founded in 2016. Known for zero-additive, low-temperature fresh yogurts with short ingredient lists — including its no-sugar, probiotic, high-protein, and coconut lines — the brand is distributed across supermarket shelves in every Chinese province and operates its own manufacturing capacity in Hebei. Surfaced as a portfolio company of Hongshan and added to the API Evangelist network as a stub. As a consumer packaged-goods (CPG) dairy company it publishes a corporate/consumer website but no public developer, API, or programmatic surface.",
+     "screenshot": "https://artifacts.apis.io/simple-love-yogurt/screenshots/simple-love-yogurt-2026-09-02T155539.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 377
     },
     {
      "name": "Thrive Agritech",
@@ -21014,7 +22367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 378
     },
     {
      "name": "Agency of Rural Development & Soil and Water Conservation (ARDSWC)",
@@ -21073,7 +22426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 379
     },
     {
      "name": "AgroSpheres",
@@ -21132,7 +22485,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 380
     },
     {
      "name": "Biolumic",
@@ -21191,7 +22544,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 381
     },
     {
      "name": "Cal-Maine Foods",
@@ -21250,7 +22603,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 382
     },
     {
      "name": "Go Green Agriculture",
@@ -21309,7 +22662,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 383
     },
     {
      "name": "10 Percent",
@@ -21367,7 +22720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 384
     },
     {
      "name": "Beanstalk",
@@ -21425,7 +22778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 385
     },
     {
      "name": "Bear Flag Robotics",
@@ -21484,7 +22837,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 386
     },
     {
      "name": "Biocharnow",
@@ -21543,7 +22896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 387
     },
     {
      "name": "Cocampo",
@@ -21602,7 +22955,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 388
     },
     {
      "name": "Cultivaet",
@@ -21661,7 +23014,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 389
     },
     {
      "name": "GAGO Group",
@@ -21720,7 +23073,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 390
     },
     {
      "name": "infarm",
@@ -21779,7 +23132,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 391
+    },
+    {
+     "name": "Junlebao",
+     "slug": "junlebao",
+     "description": "Junlebao Dairy Group (Shijiazhuang Junlebao Dairy Co., Ltd., 君乐宝乳业) is one of China's largest dairy processors, founded in 1995 and headquartered in Shijiazhuang, Hebei Province. Its business spans the full dairy value chain: infant and toddler formula, low-temperature (chilled) yogurt, room-temperature liquid milk, fresh milk, cheese and dairy-farming/animal-husbandry operations. Junlebao is the largest dairy company in Hebei and ranks among China's top dairy producers, leading domestic infant-formula sales volume and holding a top position in low-temperature yogurt. It was surfaced in the API Evangelist network as a portfolio company of Hongshan (HSG). As a consumer packaged-goods / food manufacturer it publishes no public developer program, API, or open-data surface; this profile tracks its corporate web presence and company identity.",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 392
     },
     {
      "name": "Katch",
@@ -21837,7 +23248,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 393
     },
     {
      "name": "Land O'Lakes",
@@ -21895,7 +23306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 394
     },
     {
      "name": "Molagri",
@@ -21954,7 +23365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 395
     },
     {
      "name": "Octapulse",
@@ -22013,7 +23424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 396
     },
     {
      "name": "Omeat",
@@ -22072,7 +23483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 397
     },
     {
      "name": "Orbicle Bio",
@@ -22131,7 +23542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 398
     },
     {
      "name": "Osyva",
@@ -22190,7 +23601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 399
     },
     {
      "name": "Plant Cartridge",
@@ -22249,7 +23660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 400
     },
     {
      "name": "Plenty",
@@ -22308,7 +23719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 401
     },
     {
      "name": "Prospera",
@@ -22366,7 +23777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 402
     },
     {
      "name": "S4S Technologies",
@@ -22425,7 +23836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 403
     },
     {
      "name": "Sabanto",
@@ -22483,7 +23894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 404
     },
     {
      "name": "Strella Biotechnology",
@@ -22542,7 +23953,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 405
     },
     {
      "name": "TopXGun",
@@ -22601,7 +24012,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 406
     },
     {
      "name": "Tractor Supply",
@@ -22660,7 +24071,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 407
     },
     {
      "name": "Tule Technologies",
@@ -22719,7 +24130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 408
     },
     {
      "name": "WeGrow asia",
@@ -22778,7 +24189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 409
     },
     {
      "name": "Aspirefoodgroup",
@@ -22837,7 +24248,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 410
+    },
+    {
+     "name": "Remilk",
+     "slug": "remilk",
+     "description": "Remilk is a food-technology company, founded in 2019 by Aviv Wolff and Ori Cohavi and headquartered in Rehovot, Israel, that produces animal-free dairy proteins by precision fermentation. The company inserts the gene that codes for a cow milk protein into a yeast strain from the same family used in brewing and baking, ferments it at scale, and harvests a milk protein it describes as identical to the bovine original but free of lactose, cholesterol, hormones and antibiotics; the protein is then formulated with non-animal fat and sugar, vitamins and minerals into finished dairy products. Remilk has raised more than $150M, and was the first company to win regulatory clearance for a precision-fermented dairy protein in Israel, with subsequent clearances in Singapore, the United States (GRAS) and Canada. In November 2025 it commercialised the ingredient with Gad Dairies, Israel's fourth-largest dairy company, launching \"The New Milk\" barista and retail line, and it has publicly paused its plan to build what would have been the world's largest precision fermentation facility in Denmark. Remilk sells a food ingredient and consumer dairy products, not software: it operates no developer program, publishes no API, SDK, or machine-readable specification, and maintains no public source-code organization.",
+     "screenshot": "https://artifacts.apis.io/remilk/screenshots/remilk-2026-09-02T153341.png",
+     "score": 2.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 46.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 411
     },
     {
      "name": "Stable",
@@ -22895,7 +24365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 412
     },
     {
      "name": "ADM Labs",
@@ -22954,7 +24424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 413
     },
     {
      "name": "Advanced Farm Technologies",
@@ -23012,7 +24482,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 414
     },
     {
      "name": "Agriyields",
@@ -23070,7 +24540,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 415
     },
     {
      "name": "AIForce Technology",
@@ -23129,7 +24599,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 416
     },
     {
      "name": "BASF",
@@ -23187,7 +24657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 417
     },
     {
      "name": "Bcfbirdcagefoods",
@@ -23246,7 +24716,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 418
+    },
+    {
+     "name": "Bega Cheese",
+     "slug": "bega-cheese",
+     "description": "Bega Cheese Limited (ASX: BGA) is an Australian food company headquartered at 23-45 Ridge St, North Bega, New South Wales, with roots in the Bega Co-operative Creamery Company formed by local dairy farmers in 1899. It receives, processes, manufactures and distributes dairy and other food products through Branded and Bulk segments, with brands including Bega, Vegemite, Bega Peanut Butter, Dairy Farmers, Big M, Dare Iced Coffee and Zooper Dooper. No public developer API or developer portal was found during profiling.",
+     "screenshot": "https://artifacts.apis.io/bega-cheese/screenshots/bega-cheese-2026-11-03T121638.png",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 419
     },
     {
      "name": "Bighaat",
@@ -23305,7 +24834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 420
     },
     {
      "name": "Bluefarmkorea",
@@ -23363,7 +24892,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 421
     },
     {
      "name": "Califiafarms2",
@@ -23421,7 +24950,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 422
     },
     {
      "name": "Cavin",
@@ -23480,7 +25009,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 423
     },
     {
      "name": "Chobanifoodincubator",
@@ -23539,7 +25068,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 424
     },
     {
      "name": "Clicampo",
@@ -23598,7 +25127,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 425
     },
     {
      "name": "Ecopork",
@@ -23656,7 +25185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 426
     },
     {
      "name": "Elevatefarms",
@@ -23714,7 +25243,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 427
     },
     {
      "name": "FarmWise",
@@ -23773,7 +25302,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 428
     },
     {
      "name": "Fruitcorerobotics",
@@ -23832,7 +25361,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 429
     },
     {
      "name": "Greenhousesoftware",
@@ -23891,7 +25420,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 430
     },
     {
      "name": "Lavender32b8",
@@ -23950,7 +25479,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 431
     },
     {
      "name": "Little Leaf Farms",
@@ -24009,7 +25538,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 432
     },
     {
      "name": "Molecular Assemblies",
@@ -24068,7 +25597,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 433
     },
     {
      "name": "Titan Machinery",
@@ -24127,7 +25656,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 434
     },
     {
      "name": "Green Plains",
@@ -24186,7 +25715,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 435
     },
     {
      "name": "NCX",
@@ -24244,7 +25773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 436
     },
     {
      "name": "AgBiome",
@@ -24302,7 +25831,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 437
     },
     {
      "name": "AgLocal",
@@ -24360,7 +25889,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 438
     },
     {
      "name": "Agriprotein",
@@ -24418,7 +25947,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 413
+     "rank": 439
     },
     {
      "name": "Bowery",
@@ -24477,7 +26006,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 440
+    },
+    {
+     "name": "Dean Foods",
+     "slug": "dean-foods",
+     "description": "Dean Foods was a leading U.S. food and beverage company and one of the largest processors and direct-to-store distributors of fresh fluid milk and other dairy products. After filing for Chapter 11 bankruptcy in 2019, most of Dean Foods' assets were acquired by Dairy Farmers of America (DFA) in 2020. Dean Foods no longer operates as an independent company and does not publish a public developer API; surviving brands are now managed under DFA. This profile is retained for historical reference.",
+     "screenshot": "https://artifacts.apis.io/dean-foods/screenshots/dean-foods-2026-06-20T175743.png",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 441
     },
     {
      "name": "Descartes Labs",
@@ -24536,7 +26124,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 415
+     "rank": 442
     },
     {
      "name": "Farmeron",
@@ -24594,7 +26182,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 443
+    },
+    {
+     "name": "Forever Oceans",
+     "slug": "forever-oceans",
+     "description": "Forever Oceans Corporation was a US offshore aquaculture company, founded in 2014 and headquartered in Virginia, that raised sushi-grade kanpachi (Seriola rivoliana) in deep water off the Pacific coast of Panama using a patented single-point mooring system that let its submerged pens orient with ocean currents. It raised roughly $170M and held a large Brazilian marine-aquaculture concession, with planned farms in Brazil and Indonesia. Its investors brought in restructuring and liquidation specialists in November 2024, and its corporate domain foreveroceans.com is now a registrar parking page that refuses HTTPS. Seafood production, not software, was the product: the company never published an API, developer portal, SDK or any machine-readable contract, and no such surface survives.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 444
     },
     {
      "name": "Gro Intelligence",
@@ -24653,7 +26299,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 417
+     "rank": 445
     },
     {
      "name": "Iron Ox",
@@ -24712,7 +26358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 446
     },
     {
      "name": "OnFarm",
@@ -24771,7 +26417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 447
     },
     {
      "name": "Ynsect",
@@ -24829,7 +26475,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 448
     }
    ]
   },
@@ -24845,7 +26491,7 @@
      "name": "Farm Grant Deadlines",
      "slug": "farmgrantdeadlines-co-uk",
      "description": "Farm Grant Deadlines provides a real‑time tracker of UK farming grant deadlines, aggregating data from Defra and gov.uk sources. The site lists current open schemes such as SFI26, Capital Grants, Countryside Stewardship, and offers details on eligibility, closing dates, and application guidance for English farmers.",
-     "rank": 421
+     "rank": 449
     }
    ]
   }

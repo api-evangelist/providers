@@ -1,6 +1,6 @@
 {
- "total": 134,
- "shown": 134,
+ "total": 135,
+ "shown": 135,
  "limit": 1000,
  "bands": [
   {
@@ -1864,8 +1864,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 40,
-   "shown": 40,
+   "count": 41,
+   "shown": 41,
    "providers": [
     {
      "name": "Aplazo",
@@ -2988,6 +2988,64 @@
      "rank": 50
     },
     {
+     "name": "Buró de Ingresos",
+     "slug": "buro-de-ingresos",
+     "description": "Buró de Ingresos es una empresa mexicana que provee infraestructura de verificación de ingresos para el sistema financiero. Conecta instituciones financieras con datos verificados de ingresos, empleo y actividad económica de personas físicas y morales en México, facilitando la evaluación crediticia y el underwriting financiero mediante su API.",
+     "score": 13.7,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 62.5,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 27.9,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.8,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 51
+    },
+    {
      "name": "Boletia",
      "slug": "boletia",
      "description": "Boletia (Boletia Mexico SA de CV) is a Mexican event ticketing, registration, and access-management platform headquartered in Monterrey, Nuevo Leon. Event organizers use Boletia to create and promote events, sell tickets online, manage attendee registration, assign numbered seating, publish billboards (cartelera) and venue pages, and control event-day access and check-in. The platform spans concerts, comedy and stand-up, sports, expos and congresses, festivals, theater, and workshops across Mexico, and provides the payment and infrastructure backend that powers ticket sales for its event organizers. Boletia is backed by 500 Global.",
@@ -3044,7 +3102,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 52
     },
     {
      "name": "Cometa",
@@ -3103,7 +3161,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 53
     },
     {
      "name": "Plenna",
@@ -3162,7 +3220,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 54
     },
     {
      "name": "Pixyalbum",
@@ -3221,7 +3279,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 55
     },
     {
      "name": "Cicada",
@@ -3280,7 +3338,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 56
     },
     {
      "name": "Expansive",
@@ -3339,7 +3397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 57
     },
     {
      "name": "Cuida Mi Mascota",
@@ -3398,7 +3456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 58
     },
     {
      "name": "Mubit",
@@ -3457,7 +3515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 59
     },
     {
      "name": "Covalto",
@@ -3516,7 +3574,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 60
     },
     {
      "name": "Civica Digital",
@@ -3575,7 +3633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 61
     },
     {
      "name": "Albo",
@@ -3634,7 +3692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 62
     },
     {
      "name": "Aviva",
@@ -3693,7 +3751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 63
     },
     {
      "name": "Draftea",
@@ -3752,7 +3810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 64
     },
     {
      "name": "Clikalia",
@@ -3811,7 +3869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 65
     },
     {
      "name": "Mundi",
@@ -3870,7 +3928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 66
     },
     {
      "name": "Baubap",
@@ -3929,7 +3987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 67
     },
     {
      "name": "Gloset",
@@ -3988,7 +4046,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 68
     },
     {
      "name": "Custodian",
@@ -4047,7 +4105,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 69
     },
     {
      "name": "Habi",
@@ -4106,7 +4164,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 70
     },
     {
      "name": "Shopeando",
@@ -4165,7 +4223,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 71
     },
     {
      "name": "Shuttle Central",
@@ -4224,7 +4282,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 72
     }
    ]
   },
@@ -4293,7 +4351,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 73
     },
     {
      "name": "Tienda Pago",
@@ -4352,7 +4410,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 74
     },
     {
      "name": "Mienvío",
@@ -4411,7 +4469,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 75
     },
     {
      "name": "Mision Admision",
@@ -4470,7 +4528,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 76
     },
     {
      "name": "Vioo",
@@ -4529,7 +4587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 77
     },
     {
      "name": "Notsy",
@@ -4587,7 +4645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 78
     },
     {
      "name": "MIDAS Technologies",
@@ -4646,7 +4704,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 79
     },
     {
      "name": "Nuevo Método",
@@ -4705,7 +4763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 80
     },
     {
      "name": "Nelo",
@@ -4764,7 +4822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 81
     },
     {
      "name": "Klar",
@@ -4823,7 +4881,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 82
     },
     {
      "name": "Mi Dulce Hogar",
@@ -4882,7 +4940,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 83
     },
     {
      "name": "Come Bien",
@@ -4941,7 +4999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 84
     },
     {
      "name": "Net Worth",
@@ -5000,7 +5058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 85
     },
     {
      "name": "The Fit Body Co",
@@ -5059,7 +5117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 86
     },
     {
      "name": "Arq",
@@ -5118,7 +5176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 87
     },
     {
      "name": "datos.gob.mx - Sitio oficial de datos abiertos del Gobierno de la República",
@@ -5177,7 +5235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 88
     },
     {
      "name": "Bright",
@@ -5236,7 +5294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 89
     },
     {
      "name": "El Cheff",
@@ -5294,7 +5352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 90
     },
     {
      "name": "AutoChilango",
@@ -5353,7 +5411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 91
     },
     {
      "name": "Laureate Education",
@@ -5412,7 +5470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 92
     },
     {
      "name": "Finaccess",
@@ -5471,7 +5529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 93
     },
     {
      "name": "Kayum",
@@ -5530,7 +5588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 94
     },
     {
      "name": "EFEX (Ventu)",
@@ -5589,7 +5647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 95
     },
     {
      "name": "Yo Fio",
@@ -5647,7 +5705,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 96
     },
     {
      "name": "Uniko",
@@ -5706,7 +5764,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 97
     },
     {
      "name": "Sonora Open Data",
@@ -5765,7 +5823,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 98
     },
     {
      "name": "Wishbird Experiences",
@@ -5824,7 +5882,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 99
     },
     {
      "name": "Calificadas",
@@ -5883,7 +5941,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 100
     },
     {
      "name": "Nexu",
@@ -5942,7 +6000,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 101
     },
     {
      "name": "DeporPrivé",
@@ -6001,7 +6059,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 102
     },
     {
      "name": "Syscap",
@@ -6060,7 +6118,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 103
     },
     {
      "name": "Scouter",
@@ -6119,7 +6177,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 104
     },
     {
      "name": "Pacto",
@@ -6178,7 +6236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 105
     },
     {
      "name": "Scorce",
@@ -6236,7 +6294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 106
     },
     {
      "name": "Flat",
@@ -6295,7 +6353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 107
     },
     {
      "name": "Reliv",
@@ -6354,7 +6412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 108
     },
     {
      "name": "SeeMexico",
@@ -6413,7 +6471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 109
     },
     {
      "name": "Delightful",
@@ -6471,7 +6529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 110
     },
     {
      "name": "Aora",
@@ -6530,7 +6588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 111
     },
     {
      "name": "microTERRA",
@@ -6589,7 +6647,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 112
     },
     {
      "name": "Raw Apothecary",
@@ -6648,7 +6706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 113
     },
     {
      "name": "Aro Homes",
@@ -6707,7 +6765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 114
     },
     {
      "name": "Kavak",
@@ -6765,7 +6823,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 115
     },
     {
      "name": "Optimal",
@@ -6824,7 +6882,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 116
     },
     {
      "name": "Yetcargo",
@@ -6883,7 +6941,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 117
     },
     {
      "name": "Stori",
@@ -6942,7 +7000,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 118
     },
     {
      "name": "Graviti",
@@ -7000,7 +7058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 119
     },
     {
      "name": "Niko",
@@ -7059,7 +7117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 120
     },
     {
      "name": "Gurú de Viaje",
@@ -7118,7 +7176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 121
     },
     {
      "name": "Jüsto",
@@ -7177,7 +7235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 122
     },
     {
      "name": "Okol",
@@ -7236,7 +7294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 123
     },
     {
      "name": "Portal Terreno",
@@ -7295,7 +7353,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 124
     },
     {
      "name": "RUUT",
@@ -7354,7 +7412,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 125
     },
     {
      "name": "Spider Fleet",
@@ -7412,7 +7470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 126
     },
     {
      "name": "Healf",
@@ -7471,7 +7529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 127
     },
     {
      "name": "Credijusto",
@@ -7530,7 +7588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 128
     },
     {
      "name": "Nanti System",
@@ -7588,7 +7646,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 129
     },
     {
      "name": "Banco de Mexico",
@@ -7647,7 +7705,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 130
     },
     {
      "name": "Kalto",
@@ -7705,7 +7763,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 131
     },
     {
      "name": "Konfio",
@@ -7764,7 +7822,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 132
     },
     {
      "name": "Atexto",
@@ -7822,7 +7880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 133
     },
     {
      "name": "Briko Robotics",
@@ -7880,7 +7938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 134
     },
     {
      "name": "Plerk",
@@ -7938,7 +7996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 135
     }
    ]
   }

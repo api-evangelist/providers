@@ -1543,7 +1543,597 @@ TAG_INDUSTRIES = [
             "fundraising", "donations", "philanthropy", "charity", "volunteering",
         ],   # 78 providers
     },
+
+    # --- 2026-12-15: 21 industries from the tag cloud -------------------------------
+    # Kin's direction: industries are the language business people speak, the tag cloud is
+    # the reality on the street -- map one onto the other wherever it holds. Every tag below
+    # was measured the same way the 2026-09-08 pass was: who it ADDS (not who is already
+    # there), which other industries those members sit in, and a sample of their
+    # descriptions. Tags whose additions were another market wearing this market's word were
+    # dropped, and the reason is next to the entry. Catalog coverage 77.4% -> 80.6%; the rest
+    # is mostly providers with no tags at all (or only `Company`), which no definition reaches.
+    {
+        "slug": "travel-tourism",
+        "name": "Travel & Tourism",
+        "icon": "luggage",
+        "description": "Airlines, hotels and short-term rentals, online travel agencies and metasearch, tours and activities, car rental and corporate travel — the companies travelers actually book with.",
+        # `booking` stays out -- it is Square, Mindbody and coworking software as much as travel,
+        # and it lives in scheduling-booking. Travel Technology keeps its vendor-tier scope; this is
+        # the consumer side it deliberately left out (airlines, hotels, OTAs, tours).
+        "tags": [
+            "travel", "tourism", "tours", "flights", "airlines", "hotels", "accommodation",
+            "vacation rentals", "short-term rental", "trip planning", "corporate travel",
+            "business travel", "car rental", "airports", "ndc",
+        ],
+    },
+    {
+        "slug": "cloud-infrastructure-hosting",
+        "name": "Cloud, Hosting & Data Centers",
+        "icon": "cloud",
+        "description": "Where software runs — public cloud compute, web hosting and VPS, bare metal and colocation, object and file storage, backup and disaster recovery, and domains.",
+        # The cloud vocabulary semiconductors-hardware threw out in Aug 2026 (`compute`, `cloud
+        # computing`, `data center`) finally has a home. `servers` is out: in this catalog it mostly
+        # means MCP servers. Bare `storage` is out: it reaches caravan and self-storage. `data center`
+        # brings chip and immersion-cooling vendors, which is why the name says Data Centers.
+        "tags": [
+            "hosting", "web hosting", "cloud hosting", "vps", "bare metal", "data center",
+            "colocation", "compute", "cloud computing", "cloud infrastructure",
+            "infrastructure-as-a-service", "platform-as-a-service", "virtual machines",
+            "virtualization", "hybrid cloud", "object storage", "cloud storage", "file storage",
+            "enterprise storage", "s3 compatible", "backup", "disaster recovery", "load balancing",
+            "hpc", "high performance computing", "cloud cost management", "finops", "domains",
+        ],
+    },
+    {
+        "slug": "lending-credit",
+        "name": "Lending & Credit",
+        "icon": "request_quote",
+        "description": "Borrowing — mortgages, consumer and personal loans, small-business and invoice financing, loan origination and servicing, credit scoring and credit building, and debt collection.",
+        # `underwriting` is out (it is insurance underwriting as often as credit).
+        "tags": [
+            "lending", "loans", "mortgage", "consumer lending", "consumer credit", "personal loans",
+            "student loans", "home equity", "loan origination", "credit scoring", "credit risk",
+            "credit building", "invoice financing", "trade finance", "supply chain finance",
+            "working capital", "financing", "consumer finance", "debt collection", "nbfc",
+            "income verification",
+        ],
+    },
+    {
+        "slug": "financial-market-data",
+        "name": "Financial & Market Data",
+        "icon": "candlestick_chart",
+        "description": "The data finance runs on — real-time and historical market data, company fundamentals and filings, reference and economic data, and the alternative datasets sold to investors.",
+        # `market data` and `financial data` were removed from investing on 2026-09-03 after FactSet
+        # was filed under Venture Capital (report_correction). This is where those vendors belong.
+        "tags": [
+            "market data", "financial data", "sec filings", "fundamentals", "alternative data",
+            "economic data", "stock data", "order book", "financial data api",
+        ],
+    },
+    {
+        "slug": "oil-gas",
+        "name": "Oil & Gas",
+        "icon": "oil_barrel",
+        "description": "Upstream exploration and production, midstream pipelines and storage, refining and petroleum products, natural gas, and the fuel distribution and data businesses around them.",
+        "tags": [
+            "oil and gas", "natural gas", "petroleum", "midstream", "upstream", "refining", "fuel",
+            "lng",
+        ],
+    },
+    {
+        "slug": "food-beverage",
+        "name": "Food & Beverage",
+        "icon": "local_cafe",
+        "description": "The companies that make what people eat and drink — packaged food and snacks, coffee, wine, beer and spirits, plant-based and alternative protein, ingredients, and the food-safety and food-tech businesses serving them.",
+        # The CPG food and drink makers food-service deliberately refused (`food and beverage`) and
+        # nutrition deliberately kept narrow. Overlap with consumer-goods and retail is the channel.
+        "tags": [
+            "food and beverage", "food", "beverages", "food technology", "food tech", "coffee",
+            "wine", "spirits", "alcohol", "beer", "snacks", "plant-based", "alternative protein",
+            "precision fermentation", "ingredients", "food safety", "dairy",
+        ],
+    },
+    {
+        "slug": "fashion-apparel",
+        "name": "Fashion & Apparel",
+        "icon": "checkroom",
+        "description": "Clothing, footwear, jewelry, eyewear and luxury brands, resale and secondhand fashion, and the fit, try-on and merchandising technology sold into them.",
+        # `luxury` is out: it reaches safari outfitters and skincare.
+        "tags": [
+            "fashion", "apparel", "clothing", "footwear", "jewelry", "eyewear", "accessories",
+            "streetwear",
+        ],
+    },
+    {
+        "slug": "scheduling-booking",
+        "name": "Scheduling & Booking",
+        "icon": "calendar_month",
+        "description": "Appointment scheduling, calendars and availability, online booking and reservations — the booking layer that salons, clinics, restaurants, studios and service businesses take customers through.",
+        # Where `calendar`, `scheduling`, `booking` and `reservations` go -- productivity-software and
+        # event-management-software both left them out as booking infrastructure. `scheduler` is out:
+        # it is cron jobs and social-media post schedulers.
+        "tags": [
+            "scheduling", "appointment scheduling", "appointment booking", "appointments",
+            "calendar", "reservations", "booking", "online booking",
+        ],
+    },
+    {
+        "slug": "document-processing",
+        "name": "Documents, PDF & E-Signature",
+        "icon": "description",
+        "description": "Creating, converting, reading and signing documents — PDF generation and conversion, OCR and intelligent document processing, forms, e-signature, and document management.",
+        # Overlaps legal-compliance on `document management` / `e-signature` on purpose: the legal
+        # page keeps them, this page is where a PDF or OCR API is the product.
+        "tags": [
+            "pdf", "pdf generation", "ocr", "document ai", "document intelligence",
+            "intelligent document processing", "document processing", "document parsing",
+            "document extraction", "document generation", "document conversion", "file conversion",
+            "documents", "digital signature", "e-signature", "esignature", "forms", "form builder",
+            "document management", "document automation",
+        ],
+    },
+    {
+        "slug": "translation-localization",
+        "name": "Translation & Localization",
+        "icon": "translate",
+        "description": "Machine and human translation, localization and internationalization platforms, and the multilingual language data behind them.",
+        # `multilingual` and bare `language` are out -- a feature claim, not a market.
+        "tags": [
+            "translation", "localization", "machine translation", "internationalization",
+            "dictionaries",
+        ],
+    },
+    {
+        "slug": "design-creative",
+        "name": "Design & Creative Tools",
+        "icon": "palette",
+        "description": "The tools designers and creative teams work in — graphic and UI design, prototyping, photo, video and image editing, animation and rendering, CAD, and design systems.",
+        # `creative` and `rendering` are out (ad generators, HTML-to-image and PDF APIs).
+        "tags": [
+            "design", "graphic design", "design tools", "creative tools", "prototyping",
+            "image editing", "photo editing", "video editing", "animation", "cad", "icons",
+            "diagramming", "web design", "design systems", "ui design",
+        ],
+    },
+    {
+        "slug": "gambling-betting",
+        "name": "Gambling & Betting",
+        "icon": "casino",
+        "description": "Sportsbooks and odds, online casinos and iGaming, lotteries, and prediction markets — plus the data and compliance providers serving them.",
+        "tags": [
+            "betting", "sports betting", "igaming", "casinos", "lottery", "odds",
+            "prediction markets", "prediction-market", "gambling",
+        ],
+    },
+    {
+        "slug": "arts-culture",
+        "name": "Arts, Culture & Collectibles",
+        "icon": "museum",
+        "description": "Museums, archives and cultural-heritage collections, the art market and auctions, and collectibles from trading cards to fine art.",
+        # `auctions` is out (reinsurance markets, government surplus, livestream shopping); `iiif` and
+        # `digital collections` are out (they are university libraries, already in education);
+        # `artists` is out (music artists -- creator-economy).
+        "tags": [
+            "art", "museums", "cultural heritage", "archives", "collectibles", "trading cards",
+        ],
+    },
+    {
+        "slug": "home-living",
+        "name": "Home & Living",
+        "icon": "chair",
+        "description": "Furniture and home goods, home improvement and hardware, interior design, gardening, and the products and marketplaces people furnish and fix their homes with.",
+        # `homeowners` is out: it is Chubb and Travelers. Home & Field Services keeps the contractor
+        # software; this is the goods and the retailers it left out on purpose.
+        "tags": [
+            "home improvement", "furniture", "home goods", "interior design", "gardening",
+            "home decor",
+        ],
+    },
+    {
+        "slug": "additive-manufacturing",
+        "name": "3D Printing & Additive Manufacturing",
+        "icon": "view_in_ar",
+        "description": "3D printers, print-on-demand manufacturing services, model repositories and slicing software, and the materials behind additive manufacturing.",
+        # `print on demand` is out: custom T-shirt printing, not additive manufacturing.
+        "tags": [
+            "3d printing",
+        ],
+    },
+    {
+        "slug": "astrology-spirituality",
+        "name": "Astrology & Spirituality",
+        "icon": "auto_awesome",
+        "description": "Astrology, horoscopes, tarot and numerology, and faith and spiritual-practice platforms — a large consumer market that has quietly become programmable.",
+        "tags": [
+            "astrology", "horoscope", "tarot", "numerology", "vedic", "faith", "bible", "religion",
+            "spirituality",
+        ],
+    },
+    {
+        "slug": "dating-relationships",
+        "name": "Dating & Relationships",
+        "icon": "favorite",
+        "description": "Dating apps and matchmaking services, and the social-discovery platforms people meet each other through.",
+        "tags": [
+            "dating", "online dating", "relationships",
+        ],
+    },
+    {
+        "slug": "family-childcare",
+        "name": "Family, Parenting & Childcare",
+        "icon": "family_restroom",
+        "description": "Childcare and early education, parenting and family apps, kids' products and content.",
+        # Bare `family` is out (skincare, meal planning).
+        "tags": [
+            "childcare", "parenting", "kids", "children", "baby",
+        ],
+    },
+    {
+        "slug": "senior-care",
+        "name": "Senior Care & Aging",
+        "icon": "elderly",
+        "description": "Home care, senior living and long-term care, caregiving and the aging-in-place technology older adults and their families rely on.",
+        # `aging` is out: it is longevity biotech.
+        "tags": [
+            "senior care", "elder care", "senior living", "caregiving", "long-term care",
+            "home care", "post-acute care",
+        ],
+    },
+    {
+        "slug": "physical-security",
+        "name": "Physical Security",
+        "icon": "videocam",
+        "description": "Video surveillance, access control and door entry, alarms and monitoring — securing buildings and sites rather than networks.",
+        # Card readers and cameras hvac-building-automation excluded by hand. Bare `surveillance` is
+        # out: it reaches spyware vendors.
+        "tags": [
+            "physical security", "video surveillance", "video security", "security cameras",
+            "alarm monitoring",
+        ],
+    },
+    {
+        "slug": "laboratory-research",
+        "name": "Laboratory & Scientific Research",
+        "icon": "labs",
+        "description": "Lab instruments and automation, LIMS and electronic lab notebooks, scientific and research computing, and the open-science infrastructure researchers publish through.",
+        # `research computing` is out: 70 universities, already in education.
+        "tags": [
+            "laboratory", "lims", "laboratory automation", "laboratory instruments",
+            "scientific instruments", "scientific computing", "open science",
+            "electronic lab notebook",
+        ],
+    },
 ]
+
+# 2026-12-15 widening of the EXISTING industries, merged into TAG_INDUSTRIES below. Kept as
+# its own table so the pass is reviewable as one diff; the published tag-industries.yml carries
+# the merged lists, so apis.io sees a single definition per industry.
+#
+# This lifts the 2026-08-25 tightest-width rule by Kin's call (2026-12-15), but not its reason:
+# every tag was checked for the homograph failure #127 measures before it went in. Measured
+# and LEFT OUT, so nobody re-adds them:
+#   healthcare      - disease areas (`oncology`, `cancer`, `rare disease`, `cardiovascular`,
+#                     `neurology` ...): ~400 drug developers; Biotechnology and Pharmaceutical
+#                     already hold them. `pathology` reaches an AI-failure atlas.
+#   digital-health  - `remote monitoring` is IT RMM software.
+#   insurance       - `underwriting` is loan underwriting as often as insurance.
+#   banking         - `consumer data right` is Australian ENERGY retailers (CDR covers energy);
+#                     `treasury management` is crypto treasuries.
+#   payments        - `micropayments`, `agentic payments`, `crypto payments`: pay-per-call AI tools.
+#   investing       - `secondary market` is StubHub; `investor relations` is miners' IR pages;
+#                     `market data` / `financial data` -> financial-market-data, not here.
+#   real-estate     - `property management` is hotel PMS software; `mls` is Major League Soccer.
+#   logistics       - `tms` (translation management, HR), `wms` (OGC Web Map Service -- weather
+#                     agencies), `track and trace` (cannabis seed-to-sale), `cargo` (airlines).
+#   telecommunications - `roaming` is EV-charging roaming.
+#   human-capital-management - `rostering` is K-12 class rostering (Clever); `compensation` is
+#                     flight-delay compensation; `employer benefits` is health programs.
+#   legal-compliance - `gdpr` / `ccpa` are compliance claims every vendor makes, not a market.
+#   marketing-advertising - `pay-per-call` is x402; `dsp` is digital signal processing too.
+#   media           - `publishers` are ad-network publishers.
+#   video-streaming - `connected tv` is CTV ad buying (marketing keeps `ctv`).
+#   food-service    - `menus` reaches Joomla.
+#   industrial      - `metals` reaches a heavy-metal radio station.
+#   mining          - `gold` / `precious metals` are bullion dealers and FX APIs, not miners.
+#   transportation  - `traffic` is website traffic. maritime - `ais` is open-banking AIS.
+#   mobility        - `charging` is telecom charging.
+#   cybersecurity   - `saml` is 27 universities' SSO; `security testing` is agent-readiness audits.
+#   developer-tools - `on-call` is hospital on-call scheduling.
+#   artificial-intelligence - `ai assistant` / `ai tools` / `ai platform`: any product with an
+#                     assistant feature (a coffee brand among them).
+#   professional-services - `msp` is tooling SOLD to MSPs; `agency` is generic.
+#   travel-technology - `gds` is also the UK Government Digital Service.
+TAG_INDUSTRY_WIDENING = {
+    "accounting-finance-ops": [
+        "fp&a", "financial reporting", "revenue recognition", "reconciliation", "expense tracking",
+        "financial operations", "cash flow", "usage-based billing", "recurring billing",
+        "e-invoicing",
+    ],
+    "aerospace": [
+        "aerospace and defense", "propulsion", "evtol",
+    ],
+    "agriculture": [
+        "precision agriculture", "farm management", "livestock", "aquaculture", "irrigation",
+        "crop protection", "dairy",
+    ],
+    "artificial-intelligence": [
+        "voice agents", "llmops", "llm observability", "llm gateway", "ai gateway", "model routing",
+        "fine-tuning", "model training", "data labeling", "data annotation", "training data",
+        "prompt engineering", "prompt management", "ai video", "voice cloning", "speech-to-text",
+        "transcription", "sentiment analysis", "image recognition", "ai safety", "llm security",
+        "llm evaluation", "ai research", "autonomous agents", "multi-agent",
+    ],
+    "automotive": [
+        "used cars", "dealership", "vehicle data", "connected vehicles", "adas",
+    ],
+    "banking": [
+        "business banking", "digital bank", "digital banking", "mobile banking", "regional bank",
+        "mutual bank", "consumer-driven banking", "virtual accounts", "cash management",
+    ],
+    "beauty-personal-care": [
+        "fragrance",
+    ],
+    "climate-sustainability": [
+        "carbon removal", "carbon credits", "carbon markets", "carbon capture", "clean technology",
+        "climate risk", "energy transition",
+    ],
+    "communications-platform-as-a-service-cpaas": [
+        "transactional email", "smtp", "rcs", "sip", "voip",
+    ],
+    "construction": [
+        "bim", "aec", "building materials", "building products", "estimating", "civil engineering",
+        "prefabrication", "roofing", "homebuilding",
+    ],
+    "creator-economy": [
+        "creator tools", "user generated content", "ugc", "link-in-bio", "audiobooks",
+        "music production", "artists",
+    ],
+    "customer-support": [
+        "itsm", "customer success", "voice of customer", "ccaas", "customer communication",
+    ],
+    "cybersecurity": [
+        "email security", "penetration testing", "red teaming", "offensive security",
+        "attack surface management", "exposure management", "vulnerability scanning",
+        "privileged access management", "identity security", "identity governance", "mfa",
+        "multi-factor authentication", "passkeys", "passwordless", "secrets management",
+        "key management", "pki", "firewall", "waf", "web application firewall", "sase", "xdr",
+        "endpoint detection and response", "soar", "managed detection and response",
+        "data loss prevention", "dspm", "container security", "runtime security", "saas security",
+        "supply chain security", "software supply chain", "sbom", "software composition analysis",
+        "sast", "dast", "osint", "phishing", "anti-phishing", "ransomware", "anti malware",
+        "bot detection", "account takeover", "deepfake detection", "dmarc", "ot security",
+        "digital identity", "verifiable credentials", "document verification", "trust and safety",
+    ],
+    "data-analytics": [
+        "product analytics", "web analytics", "embedded analytics", "real-time analytics",
+        "data lake", "lakehouse", "data observability", "data lineage", "data discovery",
+        "semantic layer", "change data capture", "elt", "olap", "stream processing",
+        "data marketplace",
+    ],
+    "defense": [
+        "defence", "military", "defense technology", "aerospace and defense", "counter-uas",
+    ],
+    "developer-tools": [
+        "continuous integration", "continuous delivery", "gitops", "terraform", "feature flags",
+        "code review", "static analysis", "code quality", "error tracking", "apm",
+        "application performance monitoring", "distributed tracing", "tracing", "log management",
+        "logging", "uptime", "sre", "platform engineering", "developer portal", "api documentation",
+        "sdk generation", "mocking", "ide", "test automation", "load testing",
+        "performance testing", "mobile testing", "api monitoring", "ai coding agents",
+        "coding agents", "backend-as-a-service", "container orchestration", "service mesh", "ebpf",
+        "package management", "compilers", "webassembly", "developer productivity",
+    ],
+    "digital-health": [
+        "smart on fhir", "openehr", "dicom", "e-prescribing", "digital therapeutics", "clinical ai",
+        "medication management", "point of care",
+    ],
+    "e-commerce-platform": [
+        "storefront", "product information management", "b2b commerce", "mobile commerce",
+        "social commerce", "digital products", "digital goods",
+    ],
+    "education": [
+        "online courses", "courses", "course catalog", "language learning", "tutoring",
+        "test preparation", "schools", "stem", "lti", "corporate training",
+        "learning and development", "professional development", "public research university",
+        "private research university", "technical university", "russell group", "learning platform",
+    ],
+    "energy": [
+        "electricity", "power generation", "grid", "smart grid", "smart meter", "smart metering",
+        "energy markets", "energy data", "energy management", "energy efficiency",
+        "demand response", "der", "distributed energy resources", "virtual power plant",
+        "battery storage", "hydrogen", "nuclear", "geothermal", "solar energy", "photovoltaics",
+        "electrification", "energy transition", "electric utility", "green button",
+        "energy infrastructure", "renewables", "oil and gas", "natural gas", "batteries", "battery",
+    ],
+    "entertainment": [
+        "movies", "film", "anime", "comics", "media and entertainment",
+    ],
+    "environmental-services": [
+        "environmental monitoring", "water treatment", "food waste",
+    ],
+    "event-management-software": [
+        "conferences", "live events", "venues", "virtual events", "webinars",
+    ],
+    "fitness-wellness": [
+        "workouts", "meditation", "wellbeing", "health and wellness",
+    ],
+    "food-delivery": [
+        "meal delivery", "grocery delivery", "quick commerce",
+    ],
+    "food-service": [
+        "restaurant technology", "quick service restaurant", "online ordering", "catering",
+        "cloud kitchen",
+    ],
+    "government": [
+        "national government", "municipal government", "government agency", "law enforcement",
+        "elections", "civic tech", "smart cities", "public records", "regulator", "land registry",
+        "emergency response", "urban planning",
+    ],
+    "healthcare": [
+        "medical", "hospitals", "health systems", "clinics", "patient care", "nursing",
+        "population health", "public health", "care management", "chronic care", "radiology",
+        "surgery", "cardiology", "orthopedics", "pediatrics", "psychiatry", "diabetes", "fertility",
+        "ivf", "reproductive health", "femtech", "medicaid", "medicare", "medicare advantage",
+        "health plans", "payers", "prior authorization", "medical billing", "medical coding",
+        "revenue cycle", "clinical documentation", "medical records", "clinical decision support",
+        "provider directory", "care navigation", "patient access", "rehabilitation",
+        "gastroenterology", "pregnancy", "orthodontics", "ultrasound", "clinical laboratory",
+        "lab testing", "in vitro diagnostics", "medical technology", "health benefits",
+        "pharmacy benefits", "therapy", "clinical", "nhs", "metabolic health",
+    ],
+    "home-field-services": [
+        "cleaning", "laundry", "plumbing", "moving", "local services",
+    ],
+    "human-capital-management": [
+        "job", "job board", "job search", "careers", "remote jobs", "applicant tracking",
+        "employment", "hcm", "hr technology", "talent management", "performance management",
+        "employee engagement", "employee experience", "employee recognition", "people analytics",
+        "benefits administration", "time and attendance", "timesheets", "background checks",
+        "freelance", "talent marketplace", "resume", "resume builder", "earned wage access",
+        "workforce development", "leadership development", "employee management",
+    ],
+    "industrial": [
+        "advanced manufacturing", "mes", "plm", "cnc machining", "industrial equipment",
+        "heavy equipment", "contract manufacturing", "mro", "predictive maintenance", "steel",
+        "machine vision", "industrial ai",
+    ],
+    "insurance": [
+        "health insurance", "life insurance", "property and casualty", "auto insurance",
+        "home insurance", "commercial insurance", "cyber insurance", "pet insurance",
+        "travel insurance", "specialty insurance", "business insurance", "workers compensation",
+        "reinsurance", "embedded insurance", "annuities", "policy administration",
+        "claims management", "acord", "mga", "claims",
+    ],
+    "investing": [
+        "stock market", "etfs", "mutual funds", "fixed income", "futures",
+        "alternative investments", "alternative assets", "private markets", "private credit",
+        "robo-advisor", "wealthtech", "financial advisors", "pensions", "retirement",
+        "investment research", "investment banking", "mergers and acquisitions", "cap table",
+        "pre-ipo", "securities", "algorithmic trading", "backtesting", "fund administration",
+        "investment platform", "hedge funds",
+    ],
+    "iot": [
+        "rfid", "bluetooth", "mqtt", "gps tracking",
+    ],
+    "legal-compliance": [
+        "law firms", "legal services", "legal research", "legal ai",
+        "contract lifecycle management", "ediscovery", "trademarks", "grc",
+        "governance risk and compliance", "regulatory compliance", "regulatory reporting",
+        "sanctions screening", "financial crime", "transaction monitoring",
+        "third-party risk management", "consent management", "estate planning", "immigration",
+        "conveyancing",
+    ],
+    "logistics": [
+        "shipping", "parcel", "air cargo", "ltl", "cold chain", "postal", "freight", "fulfillment",
+        "warehousing", "3pl",
+    ],
+    "maritime": [
+        "marine",
+    ],
+    "marketing-advertising": [
+        "digital marketing", "programmatic advertising", "affiliate marketing", "retail media",
+        "performance marketing", "content marketing", "account based marketing",
+        "marketing technology", "marketing analytics", "marketing intelligence", "media buying",
+        "digital advertising", "video advertising", "mobile advertising", "ctv",
+        "supply side platform", "openrtb", "ppc", "google ads", "keyword research", "backlinks",
+        "aso", "generative engine optimization", "answer engine optimization", "ai visibility",
+        "social listening", "brand monitoring", "reputation management", "direct mail",
+        "digital out of home", "audience targeting", "intent data", "lead management", "leads",
+        "lead capture", "prospecting", "outbound", "outreach", "sales engagement", "promotions",
+        "landing pages", "conversion optimization", "coupons", "cashback",
+        "social media management",
+    ],
+    "media": [
+        "television", "radio", "journalism", "digital media", "media and entertainment",
+        "broadcast", "newsletters", "media monitoring",
+    ],
+    "mining": [
+        "critical minerals", "lithium", "battery materials", "natural resources",
+    ],
+    "mobility": [
+        "ride hailing",
+    ],
+    "nonprofit-social-impact": [
+        "social impact", "donor management",
+    ],
+    "payments": [
+        "card payments", "real-time payments", "bill pay", "bill payments", "money movement",
+        "disbursements", "prepaid cards", "virtual cards", "mobile money", "upi", "pix", "sepa",
+        "qr payments", "embedded payments", "chargebacks", "refunds", "merchant of record",
+        "account-to-account", "bank transfers", "exchange rates",
+    ],
+    "pet-care": [
+        "pets", "animal health", "pet insurance",
+    ],
+    "productivity-software": [
+        "notes", "meeting notes", "whiteboard", "spreadsheets", "kanban", "okrs", "work management",
+        "presentations", "team collaboration",
+    ],
+    "professional-services": [
+        "digital agency", "outsourcing", "it services", "consultancy", "custom software",
+    ],
+    "real-estate": [
+        "commercial real estate", "multifamily", "property listings", "property data", "housing",
+        "home buying", "idx", "reso", "reit", "tenant screening", "conveyancing", "land registry",
+        "avm", "co-working", "self storage",
+    ],
+    "retail": [
+        "shopping", "grocery", "convenience stores", "direct to consumer", "retail technology",
+        "merchandising", "home goods", "secondhand", "coupons", "deals", "discounts", "cashback",
+        "price comparison", "gifts", "flowers", "gift cards", "quick commerce", "mobile commerce",
+        "social commerce",
+    ],
+    "semiconductors-hardware": [
+        "chip design", "eda", "fpga", "silicon", "silicon photonics", "photonics",
+    ],
+    "space": [
+        "launch services",
+    ],
+    "sports": [
+        "sports data", "live scores", "fantasy sports", "soccer", "basketball", "cricket", "tennis",
+        "golf", "cycling", "sports technology", "fan engagement",
+    ],
+    "telecommunications": [
+        "voip", "unified communications", "sip", "mobile network operator", "esim", "camara",
+        "open gateway", "fiber", "optical networking", "internet service provider", "sd-wan",
+        "wi-fi", "mobile data", "rcs", "bss", "ccaas", "fiber optics",
+    ],
+    "transportation": [
+        "transit", "ride hailing", "car rental",
+    ],
+    "utilities": [
+        "water", "water treatment", "water management", "electric utility", "utility",
+        "smart meter", "smart metering", "green button",
+    ],
+    "video-streaming": [
+        "ott", "svod", "video on demand",
+    ],
+    "weather-geospatial": [
+        "meteorology", "gnss", "gps", "geolocation", "location intelligence", "location data",
+        "ogc", "geoscience",
+    ],
+    "cruise-lines": [
+        "cruise", "cruises",
+    ],
+    "cloud-data-platform": [
+        "data warehouse", "lakehouse",
+    ],
+    "travel-technology": [
+        "channel manager", "booking engine",
+    ],
+    "waste-management": [
+        "recycling", "waste",
+    ],
+    "cannabis": [
+        "hemp",
+    ],
+}
+
+for _spec in TAG_INDUSTRIES:
+    _extra = TAG_INDUSTRY_WIDENING.get(_spec["slug"], [])
+    _spec["tags"] = list(_spec["tags"]) + [t for t in _extra if t not in _spec["tags"]]
+_unknown = set(TAG_INDUSTRY_WIDENING) - {s["slug"] for s in TAG_INDUSTRIES}
+assert not _unknown, "TAG_INDUSTRY_WIDENING names no such industry: %s" % sorted(_unknown)
 
 RAW_BASE = "https://artifacts.apis.io/%s/screenshots/%s"
 

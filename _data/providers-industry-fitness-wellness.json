@@ -1,6 +1,6 @@
 {
- "total": 407,
- "shown": 407,
+ "total": 456,
+ "shown": 456,
  "limit": 1000,
  "bands": [
   {
@@ -8,8 +8,8 @@
    "label": "Exemplar",
    "range": "66.5+",
    "blurb": "Reference-quality API operations across every facet.",
-   "count": 3,
-   "shown": 3,
+   "count": 4,
+   "shown": 4,
    "providers": [
     {
      "name": "RoxyAPI",
@@ -137,6 +137,65 @@
      "rank": 2
     },
     {
+     "name": "Jane",
+     "slug": "jane-app",
+     "description": "Jane is a cloud-based practice management platform for health and wellness clinics, headquartered in North Vancouver, Canada, with regional data residency across Canada, the USA, the United Kingdom, and Australia. Jane combines online booking, scheduling, charting and clinical documentation (including AI-assisted notes), insurance billing, payments, patient intake, a patient mobile app, and telehealth in a single system used by interdisciplinary clinics — physiotherapy, massage therapy, chiropractic, counselling, midwifery, and more. The Jane Developer Platform (developers.jane.app) exposes a documented REST API that lets approved Technology Partners build \"Jane Extensions\" — practitioner-authorized integrations that read and write clinic data. Authentication is OAuth 2.0 with PKCE over OpenID Connect (Keycloak realms), using RS256 JWT bearer access tokens and granular scopes (e.g. observations:read). The API is date-versioned in the URL path and is per-clinic (https://<clinic>/api/YYYY-MM-DD/), covering patients, appointments, locations, staff, disciplines, treatments, medical records (observations, care plans, medications), document uploads, webhooks, and extension management. Jane is not FHIR/HL7-based: it is a proprietary REST practice-management API rather than a SMART-on-FHIR EHR interoperability surface.",
+     "screenshot": "https://artifacts.apis.io/jane-app/screenshots/jane-app-2026-07-25T223058.png",
+     "score": 69.9,
+     "band": "exemplar",
+     "band_label": "Exemplar",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 74.7,
+      "contract_governance": 35.6,
+      "operational_transparency": 42.9,
+      "developer_ergonomics": 51.6,
+      "access_clarity": 100.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 47.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 50.5,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "verified",
+      "event_surface_described": "verified",
+      "agent_skills": "partial",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 3
+    },
+    {
      "name": "Healthie",
      "slug": "healthie",
      "description": "Healthie is a cloud, API-first EHR and practice management platform purpose-built for digital health startups, virtual care companies, and modern clinical practices. Healthie packages an EHR, scheduling, charting, telehealth, intake forms, care plans, online programs, messaging, billing, claims (CMS-1500 / ClaimMD), and patient portal behind a single GraphQL API and modular SDKs that power both the Healthie product UI and partner applications. Healthie targets the digital health ecosystem with a \"buy the EHR, build the experience\" model — the same API that backs the Healthie web and mobile apps is fully exposed to customers building branded patient and provider experiences on top of the platform.",
@@ -193,7 +252,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 3
+     "rank": 4
     }
    ],
    "open": true
@@ -263,7 +322,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "Fitbit",
@@ -322,7 +381,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 5
+     "rank": 6
     },
     {
      "name": "Coach Watts",
@@ -380,7 +439,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "EGYM",
@@ -439,7 +498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 7
+     "rank": 8
     },
     {
      "name": "Oura",
@@ -498,7 +557,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 8
+     "rank": 9
     },
     {
      "name": "Google Fit REST",
@@ -557,7 +616,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 9
+     "rank": 10
     }
    ],
    "open": true
@@ -567,8 +626,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 29,
-   "shown": 29,
+   "count": 32,
+   "shown": 32,
    "providers": [
     {
      "name": "Calm",
@@ -627,7 +686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "fatsecret",
@@ -686,7 +745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "Polar",
@@ -752,7 +811,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "InsideTracker",
@@ -811,7 +870,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 14
     },
     {
      "name": "Myzone",
@@ -869,7 +928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 15
     },
     {
      "name": "Booksy",
@@ -928,7 +987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "WHOOP",
@@ -987,7 +1046,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "MoveKit",
@@ -1045,7 +1104,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 18
     },
     {
      "name": "Sonde Health",
@@ -1104,7 +1163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 19
     },
     {
      "name": "Eversports",
@@ -1163,7 +1222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 20
     },
     {
      "name": "Suggestic",
@@ -1229,7 +1288,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 21
+    },
+    {
+     "name": "Virtuosis Voice Biomarker API",
+     "slug": "virtuosis-voice-biomarker-api",
+     "description": "Virtuosis exposes a REST API for acoustic/voice-biomarker analysis of speech recordings, delivering health, wellbeing, and communication insights. Applications upload Base64-encoded audio and poll for analysis results across types such as wellbeing, parkinsons, alzheimers, and communication_coach. Access to live API calls requires an approved organization and API key, while documentation, OpenAPI specs, llms.txt, and a hosted MCP server are publicly reachable.",
+     "screenshot": "https://artifacts.apis.io/virtuosis-voice-biomarker-api/screenshots/virtuosis-voice-biomarker-api-2026-09-02T170023.png",
+     "score": 49.0,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 91.7,
+      "contract_quality": 58.0,
+      "contract_governance": 13.6,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 57.6,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 28.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 30.5,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 22
     },
     {
      "name": "BodySpec",
@@ -1288,7 +1406,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 23
     },
     {
      "name": "Hevy",
@@ -1347,7 +1465,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 24
     },
     {
      "name": "Wger",
@@ -1406,7 +1524,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 23
+     "rank": 25
     },
     {
      "name": "Coach Icarus",
@@ -1464,7 +1582,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 26
     },
     {
      "name": "MoveMentors",
@@ -1522,7 +1640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 27
     },
     {
      "name": "WeFitter",
@@ -1588,7 +1706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 28
     },
     {
      "name": "Wahoo Fitness",
@@ -1647,7 +1765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 29
     },
     {
      "name": "Wellhub",
@@ -1706,7 +1824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 30
     },
     {
      "name": "Thrive Global",
@@ -1765,7 +1883,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 31
     },
     {
      "name": "Liesheng Group",
@@ -1824,7 +1942,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 32
+    },
+    {
+     "name": "Anahana",
+     "slug": "anahana-com",
+     "description": "Anahana — Spiritual Wellness & Personal Growth. Explore angel numbers, astrology, tarot, zodiac, crystals, yoga, meditation, and more. Trusted resources for spiritual growth and holistic wellness. A place for wellbeing, movement, and meaning.",
+     "screenshot": "https://artifacts.apis.io/anahana-com/screenshots/anahana-com-2026-12-08T192206.png",
+     "score": 45.0,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 85.0,
+      "contract_quality": 65.1,
+      "contract_governance": 33.3,
+      "operational_transparency": 28.6,
+      "developer_ergonomics": 24.9,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 30.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 49.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "verified",
+      "event_surface_described": false,
+      "agent_skills": "partial",
+      "well_known_catalog": true,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": true,
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 33
     },
     {
      "name": "Zenoti",
@@ -1883,7 +2060,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 34
+    },
+    {
+     "name": "Brian Booms",
+     "slug": "brianbooms-com",
+     "description": "Brian Booms creates ambient music for sleep, meditation, focus and calm, offering a 24/7 ambient radio station, free sleep‑music downloads, and digital products. The site also provides x402 pay‑per‑call data endpoints for AI agents and follows the Steward trust standard, positioning the brand as an AI‑assisted artist and content creator.",
+     "score": 43.1,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 85.7,
+      "contract_quality": 52.8,
+      "contract_governance": 18.2,
+      "operational_transparency": 23.8,
+      "developer_ergonomics": 41.9,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.2,
+      "matched_via": "fallback"
+     },
+     "agent_score": 33.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": "deployed",
+      "agent_card": "conformant",
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "documented",
+      "dynamic_client_registration": false,
+      "agentic_commerce": "self",
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 35
     },
     {
      "name": "SmartMind",
@@ -1942,7 +2177,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 36
     },
     {
      "name": "MyFitnessPal",
@@ -2001,7 +2236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 37
     },
     {
      "name": "Your Move",
@@ -2059,7 +2294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 38
     },
     {
      "name": "PrivateWellnessRooms",
@@ -2117,7 +2352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 39
     },
     {
      "name": "Voidpet",
@@ -2176,7 +2411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 40
     },
     {
      "name": "GymFlexa",
@@ -2235,7 +2470,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 37
+     "rank": 41
     },
     {
      "name": "FitBark",
@@ -2294,7 +2529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 42
     }
    ]
   },
@@ -2303,8 +2538,8 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 38,
-   "shown": 38,
+   "count": 43,
+   "shown": 43,
    "providers": [
     {
      "name": "Weight Forecast",
@@ -2362,7 +2597,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 43
     },
     {
      "name": "Ретритный центр «Остров»",
@@ -2420,7 +2655,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 44
     },
     {
      "name": "AcuiQ",
@@ -2479,7 +2714,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 45
     },
     {
      "name": "RunSignup",
@@ -2538,7 +2773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 46
     },
     {
      "name": "Azumio",
@@ -2597,7 +2832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 47
     },
     {
      "name": "Under Armour",
@@ -2656,7 +2891,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 48
     },
     {
      "name": "WIMSTA Health Calculators API",
@@ -2721,7 +2956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 49
     },
     {
      "name": "MoveMate",
@@ -2779,7 +3014,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 50
     },
     {
      "name": "JustGains",
@@ -2838,7 +3073,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 51
+    },
+    {
+     "name": "Cure Hydration",
+     "slug": "cure-hydration",
+     "description": "Cure Hydration (CURE) is a New York based direct-to-consumer beverage brand founded in 2019 by Lauren Picasso, selling plant-based electrolyte drink mixes built on the World Health Organization's Oral Rehydration Solution formula — organic coconut water, pink Himalayan salt, no added sugar. It is not a software company and it runs no developer programme, but its Shopify storefront serves a substantive first-party machine surface: a live Universal Commerce Protocol (UCP 2026-04-08) MCP server at /api/ucp/mcp with 13 catalog, cart, checkout and order tools, an anonymously introspectable Storefront GraphQL API, agent instructions at /agents.md and /llms.txt, a dedicated agent-discovery sitemap, and OpenID Connect discovery for shopper accounts. This profile records that surface as probed.",
+     "screenshot": "https://artifacts.apis.io/cure-hydration/screenshots/cure-hydration-2026-08-17T080844.png",
+     "score": 36.4,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 68.3,
+      "contract_quality": 17.9,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 53.5,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 28.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 42.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": "derived",
+      "error_semantics": "documented",
+      "openapi_examples": "documented",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 52
     },
     {
      "name": "Withings",
@@ -2897,7 +3191,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 53
     },
     {
      "name": "COROS",
@@ -2956,7 +3250,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 49
+     "rank": 54
     },
     {
      "name": "SparkyFitness",
@@ -3015,7 +3309,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 55
     },
     {
      "name": "Fitnito",
@@ -3073,7 +3367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 56
     },
     {
      "name": "Soothe",
@@ -3132,7 +3426,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 57
+    },
+    {
+     "name": "Beekeeper's Naturals",
+     "slug": "beekeepers-naturals",
+     "description": "Beekeeper's Naturals is a direct-to-consumer bee-derived wellness and supplement brand founded in 2017 by Carly Stein Kremer, selling propolis throat sprays, B.LXR royal-jelly brain fuel, superfood honey, bee pollen and kids' immunity products through beekeepersnaturals.com and retail partners. The company has no traditional developer program, but its Shopify-hosted storefront publishes a genuine machine-readable agent surface: a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a live MCP endpoint at /api/ucp/mcp implementing the UCP Shopping service (catalog search, cart, checkout, order), an agent instruction document at /agents.md mirrored to /llms.txt, an agentic-discovery sitemap, OIDC/OAuth discovery for Shopify customer accounts, and read-only storefront product/collection JSON endpoints.",
+     "screenshot": "https://artifacts.apis.io/beekeepers-naturals/screenshots/beekeepers-naturals-2026-08-07T162251.png",
+     "score": 34.0,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.7,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 62.8,
+      "access_clarity": 51.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 28.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 26.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": "documented",
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 58
     },
     {
      "name": "Chewable",
@@ -3191,7 +3544,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 59
     },
     {
      "name": "Miri",
@@ -3250,7 +3603,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 60
     },
     {
      "name": "WellnessLiving",
@@ -3309,7 +3662,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 61
     },
     {
      "name": "Feed.fm",
@@ -3367,7 +3720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 62
     },
     {
      "name": "RoxSkin",
@@ -3425,7 +3778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 63
     },
     {
      "name": "IronLedger",
@@ -3484,7 +3837,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 64
     },
     {
      "name": "Nutritionix",
@@ -3543,7 +3896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 65
     },
     {
      "name": "Parsley Health",
@@ -3602,7 +3955,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 66
     },
     {
      "name": "Terra",
@@ -3661,7 +4014,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 67
     },
     {
      "name": "Spike",
@@ -3720,7 +4073,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 68
     },
     {
      "name": "Vivere",
@@ -3778,7 +4131,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 63
+     "rank": 69
     },
     {
      "name": "TrainingPeaks",
@@ -3837,7 +4190,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 70
     },
     {
      "name": "Joy2Move",
@@ -3896,7 +4249,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 71
     },
     {
      "name": "Wodify",
@@ -3955,7 +4308,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 72
+    },
+    {
+     "name": "BulletProof",
+     "slug": "bulletproof",
+     "description": "Bulletproof (Bulletproof 360, Inc.) is a Seattle-founded functional nutrition and health-and-wellness brand — toxin-tested coffee, C8 MCT oil, collagen, creamers and supplements — founded in 2013 by Dave Asprey and sold direct-to-consumer and through national retail. Bulletproof is not a software vendor and publishes no developer program, yet its commerce and content stacks expose a real, callable, unauthenticated machine surface: a Shopify Storefront GraphQL API that answers introspection anonymously at shop.bulletproof.com, a live UCP (Universal Commerce Protocol) MCP endpoint whose tools/list returns 13 agent tools with full JSON Schema input contracts, OAuth 2.0 / OpenID Connect discovery documents for customer accounts, agent-facing llms.txt and agents.md instructions on the storefront, and a 384-route WordPress REST API behind the editorial site.",
+     "screenshot": "https://artifacts.apis.io/bulletproof/screenshots/bulletproof-2026-09-02T144956.png",
+     "score": 29.3,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 71.7,
+      "contract_quality": 16.6,
+      "contract_governance": 4.5,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 29.7,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 28.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 37.1,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": "derived",
+      "error_semantics": "derived",
+      "openapi_examples": "documented",
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 73
+    },
+    {
+     "name": "Rael",
+     "slug": "rael",
+     "description": "Rael is a holistic personal-care brand founded in 2017 by three Korean-American women and led by co-founder and CEO Yanghee Paik, selling organic-cotton period care, intimate care, skincare and cycle supplements direct to consumers at getrael.com and through Target, Amazon, Walmart and Thrive Market. Rael runs no developer program, publishes no OpenAPI and ships no SDK — but its storefront serves two live, anonymous, machine-readable contracts on its own domain. The first is an agentic commerce surface Rael documents itself: a hand-written llms.txt and agents.md, a Universal Commerce Protocol merchant profile at /.well-known/ucp declaring UCP 2026-04-08, and an MCP endpoint at /api/ucp/mcp that answers tools/list with thirteen catalog, cart, checkout and order tools carrying full JSON Schema inputs and a required idempotency key on checkout completion. The second is the Shopify Storefront GraphQL API at /api/graphql, fully introspectable without a credential — 422 types, 34 queries and 41 mutations resolving against Rael's own catalog.",
+     "screenshot": "https://artifacts.apis.io/rael/screenshots/rael-2026-09-02T152824.png",
+     "score": 29.1,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 11.9,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 29.7,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 28.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 42.8,
+     "agent_band": "agent-native",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": "documented",
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 74
     },
     {
      "name": "ParameterFit",
@@ -4013,7 +4484,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 75
     },
     {
      "name": "Endurain",
@@ -4072,7 +4543,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 76
     },
     {
      "name": "Garmin",
@@ -4131,7 +4602,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 77
     },
     {
      "name": "Marrow",
@@ -4201,7 +4672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 78
     },
     {
      "name": "Hyperice",
@@ -4260,7 +4731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 79
     },
     {
      "name": "Wellness Project",
@@ -4318,7 +4789,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 80
+    },
+    {
+     "name": "IntakeQ",
+     "slug": "intakeq",
+     "description": "IntakeQ is a HIPAA-compliant practice management platform for health and wellness practitioners - therapists, chiropractors, counselors, dietitians, and other small practices. It provides secure electronic intake forms, e-signatures, and document sharing, and through its PracticeQ tier adds appointment scheduling, a booking widget, a secure client portal, payments and invoicing, treatment notes, telehealth, and insurance billing. IntakeQ publishes a documented REST API under https://intakeq.com/api/v1 authenticated with an X-Auth-Key header, covering clients, appointments, intake questionnaires, treatment notes, invoices, and file attachments, plus webhooks for intake completion, note locking, and invoice events.",
+     "screenshot": "https://artifacts.apis.io/intakeq/screenshots/intakeq-2026-07-25T222634.png",
+     "score": 27.6,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 50.7,
+      "contract_governance": 13.6,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 31.4,
+      "access_clarity": 6.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 4.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 29.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "verified",
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": false,
+      "rate_limit_signal": "derived",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "partial",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 81
     },
     {
      "name": "The Picklr",
@@ -4377,7 +4907,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 82
     },
     {
      "name": "ABC Trainerize",
@@ -4436,7 +4966,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 83
     },
     {
      "name": "AG1",
@@ -4495,7 +5025,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 84
     },
     {
      "name": "Noom",
@@ -4565,7 +5095,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 85
     }
    ]
   },
@@ -4574,8 +5104,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 195,
-   "shown": 195,
+   "count": 214,
+   "shown": 214,
    "providers": [
     {
      "name": "Splot",
@@ -4633,7 +5163,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 86
     },
     {
      "name": "Momence",
@@ -4692,7 +5222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 87
     },
     {
      "name": "Therabody",
@@ -4751,7 +5281,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 88
+    },
+    {
+     "name": "Create Wellness",
+     "slug": "create-wellness",
+     "description": "Create Wellness is a New York based direct-to-consumer supplement brand, founded in 2022, that makes creatine monohydrate gummies and drink mixes — NSF Certified for Sport, vegan, gluten-free and non-GMO — sold through its own Shopify storefront at trycreate.co and through Amazon, Target, Walmart, GNC and The Vitamin Shoppe. It is not a software company and publishes no developer programme, but its storefront serves a live, anonymous agent-commerce surface: a Universal Commerce Protocol endpoint exposed over the Model Context Protocol at /api/ucp/mcp with thirteen catalog, cart, checkout and order tools, advertised from the store's own robots.txt, llms.txt and agents.md, and governed by a stated human-approval-before-payment rule.",
+     "screenshot": "https://artifacts.apis.io/create-wellness/screenshots/create-wellness-2026-09-02T145207.png",
+     "score": 25.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 71.7,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 27.3,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 28.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 26.2,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": "derived",
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 89
     },
     {
      "name": "Cronometer",
@@ -4810,7 +5399,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 90
     },
     {
      "name": "Gympass",
@@ -4869,7 +5458,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 91
     },
     {
      "name": "Free Exercise DB",
@@ -4928,7 +5517,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 92
     },
     {
      "name": "Zen Planner",
@@ -4987,7 +5576,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 93
+    },
+    {
+     "name": "Labayh",
+     "slug": "labayh",
+     "description": "Labayh (لبيه) is a Saudi Arabian digital mental-health platform delivering online psychological, psychiatric and family counselling to the Arabic-speaking Gulf market. Patients book scheduled or instant video and audio sessions with more than 1,000 licensed specialists, and can also enrol in structured therapeutic programs for depression, anxiety, OCD and social phobia, join peer support groups, take psychological assessments, track mood daily, and watch live and recorded webinars. The company reports over 70 million minutes of consultation delivered. Alongside the consumer app it runs Labayh Business, a corporate employee-wellbeing arm, and Labayh Academy, a training platform for practitioners. Labayh is backed by 500 Global. It operates no developer program and publishes no OpenAPI, SDKs or developer portal; the API catalogued here is the anonymously readable WordPress REST surface behind labayh.net, whose OpenAPI description API Evangelist derived from the server's own discovery document.",
+     "screenshot": "https://artifacts.apis.io/labayh/screenshots/labayh-2026-07-25T224413.png",
+     "score": 23.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 2.0,
+      "contract_governance": 4.5,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 29.7,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 14.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 5.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 94
     },
     {
      "name": "Sworkit",
@@ -5046,7 +5694,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 95
     },
     {
      "name": "Bsportsolution",
@@ -5112,7 +5760,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 96
     },
     {
      "name": "Vitena",
@@ -5170,7 +5818,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 97
     },
     {
      "name": "Anatome",
@@ -5229,7 +5877,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 87
+     "rank": 98
     },
     {
      "name": "LegitFit",
@@ -5288,7 +5936,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 99
     },
     {
      "name": "Gymshark",
@@ -5347,7 +5995,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 100
+    },
+    {
+     "name": "Boosted Commerce",
+     "slug": "boosted-commerce",
+     "description": "Boosted Commerce is a Los Angeles based consumer brand platform that acquires and operates direct-to-consumer and Amazon FBA businesses in health, wellness, beauty and longevity. Founded by Keith Richman and Charlie Chanaratsopon, the company runs a portfolio of supplement and skincare brands — Prime Labs, Vital Vitamins, Happy Healthy Hippie and Asterwood — and is expanding those brands from marketplace and DTC channels into national retail with EDI-ready vendor operations. Boosted Commerce publishes no first-party developer program of its own, but every brand storefront runs on Shopify and serves a live, anonymous agent-commerce surface: a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, agent instructions at /llms.txt and /agents.md, and a Model Context Protocol endpoint at /api/ucp/mcp exposing 13 catalog, cart, checkout and order tools with published JSON Schema inputs.",
+     "screenshot": "https://artifacts.apis.io/boosted-commerce/screenshots/boosted-commerce-2026-09-02T144936.png",
+     "score": 22.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 80.0,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 27.3,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 14.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 14.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "bearer",
+      "idempotency": "documented",
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 101
     },
     {
      "name": "Aescape",
@@ -5406,7 +6113,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 102
     },
     {
      "name": "Tally Workout",
@@ -5464,7 +6171,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 103
     },
     {
      "name": "MyoAmigo",
@@ -5522,7 +6229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 104
     },
     {
      "name": "PB-Runner",
@@ -5580,7 +6287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 105
     },
     {
      "name": "iFIT",
@@ -5639,7 +6346,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 106
     },
     {
      "name": "Kirah",
@@ -5698,7 +6405,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 107
     },
     {
      "name": "Adapted",
@@ -5757,7 +6464,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 108
     },
     {
      "name": "Chill",
@@ -5816,7 +6523,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 109
     },
     {
      "name": "Trainingload.ai",
@@ -5874,7 +6581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 110
     },
     {
      "name": "Datefit",
@@ -5933,7 +6640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 111
     },
     {
      "name": "IM8 Health",
@@ -5992,7 +6699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 112
     },
     {
      "name": "Vivoo",
@@ -6051,7 +6758,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 113
     },
     {
      "name": "18Birdies",
@@ -6110,7 +6817,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 114
     },
     {
      "name": "Online Fitness",
@@ -6168,7 +6875,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 115
+    },
+    {
+     "name": "Huel",
+     "slug": "huel",
+     "description": "Huel (a contraction of \"Human Fuel\") is a British nutritionally-complete food company founded in June 2015 by Julian Hearn with nutritionist James Collier, headquartered in Tring, Hertfordshire, and operating offices in the UK, US and Europe. It sells plant-based, nutritionally complete powders, ready-to-drink shakes, hot and savoury instant meals, bars and supplements direct to consumers in more than 100 countries, reporting GBP 214 million of revenue in FY2024. Danone SA agreed to acquire Huel in March 2026 in a deal reported at roughly EUR 1 billion / USD 1.1 billion. Huel is a direct-to-consumer commerce and subscription business, not an API provider: it publishes no developer portal, no API documentation and no machine-readable API contract. Its storefront runs as a Next.js application on Vercel in front of a Shopify commerce backend; the only anonymously callable machine-readable surface observed on a Huel-controlled host is the standard Discourse platform REST API served by its North American customer community at discourse.huel.com.",
+     "screenshot": "https://artifacts.apis.io/huel/screenshots/huel-2026-08-07T170354.png",
+     "score": 20.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 76.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 10.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 4.6,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 116
     },
     {
      "name": "STAS",
@@ -6226,7 +6992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 117
     },
     {
      "name": "Moveat",
@@ -6284,7 +7050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 118
     },
     {
      "name": "Vagaro",
@@ -6343,7 +7109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 119
     },
     {
      "name": "WaiverKing",
@@ -6401,7 +7167,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 120
     },
     {
      "name": "YAZIO",
@@ -6460,7 +7226,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 121
     },
     {
      "name": "Echelon Fitness",
@@ -6518,7 +7284,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 122
     },
     {
      "name": "KARVE",
@@ -6577,7 +7343,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 123
+    },
+    {
+     "name": "Daily Harvest",
+     "slug": "daily-harvest",
+     "description": "Daily Harvest is a direct-to-consumer health food delivery company. It sells organic, ready-to-prepare frozen foods — smoothies, oat bowls, elixirs, protein, and boosters — that customers order on daily-harvest.com (a Shopify storefront) and receive shipped frozen to their door, with no subscription required. Daily Harvest is a portfolio company of Lightspeed Venture Partners. It publishes no first-party developer API; its only public programmatic surface is the Shopify Customer Account API OIDC/OAuth2 authorization layer exposed at account.daily-harvest.com.",
+     "screenshot": "https://artifacts.apis.io/daily-harvest/screenshots/daily-harvest-2026-08-07T164023.png",
+     "score": 19.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 24.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 124
     },
     {
      "name": "UpFit, Inc.",
@@ -6635,7 +7460,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 125
     },
     {
      "name": "Bevel",
@@ -6694,7 +7519,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 126
+    },
+    {
+     "name": "Kimba",
+     "slug": "kimba",
+     "description": "Kimba is an AI-powered sleep technology company building a bedside device that uses personalized scent therapy to improve sleep quality. The device reads biometric data from wearables (Oura, WHOOP, Apple Watch, Garmin), monitors sleep architecture, breathing, movement and disturbances, and releases natural, water-based scent formulations at precise moments in the sleep cycle to enhance rest, reduce nighttime disruptions and support cognitive performance. Kimba is a Techstars-backed direct-to-consumer hardware and subscription brand whose online store runs on Shopify; it exposes an agent-facing commerce surface via the Universal Commerce Protocol (UCP), a hosted MCP endpoint, and Shopify Customer Account API (OIDC) authentication rather than a traditional developer API.",
+     "screenshot": "https://artifacts.apis.io/kimba/screenshots/kimba-2026-08-07T171224.png",
+     "score": 19.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 58.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 22.8,
+      "matched_via": "tags"
+     },
+     "agent_score": 21.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 127
     },
     {
      "name": "Urban Remedy",
@@ -6753,7 +7637,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 128
     },
     {
      "name": "Kairo",
@@ -6812,7 +7696,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 129
     },
     {
      "name": "Modern Health",
@@ -6871,7 +7755,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 130
     },
     {
      "name": "YogaMag",
@@ -6929,7 +7813,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 131
     },
     {
      "name": "Boldfit",
@@ -6988,7 +7872,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 132
     },
     {
      "name": "ClassPass",
@@ -7047,7 +7931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 133
     },
     {
      "name": "Urban Sports Club",
@@ -7106,7 +7990,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 134
+    },
+    {
+     "name": "HAMAMA",
+     "slug": "hamama",
+     "description": "Hamama is a West Sacramento, California consumer-products company that makes it easy to grow fresh microgreens at home. Founded by two MIT-trained mechanical engineers, Hamama sells self-watering microgreen grow kits and its signature pre-seeded \"Seed Quilts\" (non-GMO, mostly Certified Organic) that sprout edible greens in 7-10 days with nothing more than a single addition of water, no soil, pesticides, or fertilizer required. The company sells grow kits, ceramic trays, Seed Quilt refills, green-onion and mushroom kits, and accessories directly to consumers through its Shopify storefront, offers flexible subscribe-and-save refill plans, and supports growers with Growing Guides, recipes, a rewards program, and a Grow Coach customer-support team.",
+     "screenshot": "https://artifacts.apis.io/hamama/screenshots/hamama-2026-08-07T165925.png",
+     "score": 18.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 14.0,
+      "access_clarity": 51.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 10.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 135
     },
     {
      "name": "Lifeable",
@@ -7165,7 +8108,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 136
     },
     {
      "name": "Nourish",
@@ -7224,7 +8167,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 137
     },
     {
      "name": "Homeoceutics",
@@ -7283,7 +8226,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 138
     },
     {
      "name": "Hypnothera",
@@ -7342,7 +8285,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 139
     },
     {
      "name": "Keepme",
@@ -7401,7 +8344,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 140
     },
     {
      "name": "Levels",
@@ -7460,7 +8403,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 141
     },
     {
      "name": "ShearQuery",
@@ -7518,7 +8461,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 142
     },
     {
      "name": "CoachClub",
@@ -7577,7 +8520,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 143
+    },
+    {
+     "name": "Family First",
+     "slug": "family-first",
+     "description": "Family First is an employee caregiving benefits provider that pairs certified Care Experts with a Care Hub mobile app to support working caregivers. The platform helps employers, health plans, and small businesses deliver caregiving advocacy, backup and subsidized care, and expert guidance across aging-parent care, mental health, chronic illness, caregiver burnout, fertility, childcare, veterans support, end-of-life planning, and financial and legal planning. The company operates under SOC 2 Type II, HITRUST i1, HIPAA, CCPA, and GDPR frameworks and is Techstars-backed. Family First does not publish a public developer API, SDKs, or developer portal; this profile captures its public identity, legal, and security posture.",
+     "screenshot": "https://artifacts.apis.io/family-first/screenshots/family-first-2026-07-25T214204.png",
+     "score": 17.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 46.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 19.5,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 144
     },
     {
      "name": "NoteFit",
@@ -7635,7 +8637,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 145
     },
     {
      "name": "Lifesum",
@@ -7694,7 +8696,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 146
     },
     {
      "name": "Binary Banya",
@@ -7752,7 +8754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 147
     },
     {
      "name": "FindSaunaPlunge",
@@ -7810,7 +8812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 148
     },
     {
      "name": "Being Health",
@@ -7876,7 +8878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 149
     },
     {
      "name": "SAIB & Co.",
@@ -7935,7 +8937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 150
     },
     {
      "name": "TrueCoach",
@@ -7994,7 +8996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 151
     },
     {
      "name": "Assured Allies",
@@ -8060,7 +9062,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 152
     },
     {
      "name": "Blocks",
@@ -8118,7 +9120,136 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 153
+    },
+    {
+     "name": "Peppy",
+     "slug": "peppy",
+     "description": "Peppy is a global employee healthcare benefits platform, delivered through a mobile app, that connects workers with specialist clinicians across key life stages. Offered by employers as a benefit, Peppy provides unlimited access to practitioners covering women's health, men's health, fertility, pregnancy and early parenthood, menopause, and neurodiversity, alongside lifestyle support for nutrition, fitness, and mental wellbeing. Peppy operates a consumer and employer facing service and does not publish a public developer API; this profile captures its published web properties and security posture. Peppy is a Seedcamp portfolio company.",
+     "screenshot": "https://artifacts.apis.io/peppy/screenshots/peppy-2026-09-02T151027.png",
+     "score": 17.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 14.1,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 2,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "hipaa",
+        "jurisdiction": "US"
+       }
+      ]
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 154
+    },
+    {
+     "name": "Voiio",
+     "slug": "voiio",
+     "description": "Voiio is a German employee assistance and work-life balance platform, positioning itself as \"#1 in Work-Life-Balance\" in the German market. The platform provides employee support across all life stages (family planning, childcare, eldercare, personal wellness, career support) through digital services, coaching, live lectures, expert referrals, and a 24/7 accessible portal. Integration with employer systems is available via Magic Links (authenticated deep-link URLs) and a white-label customization approach. No public REST API or developer portal has been identified; integrations are enterprise-contract based.",
+     "screenshot": "https://artifacts.apis.io/voiio/screenshots/voiio-2026-06-20T201130.png",
+     "score": 17.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 12.7,
+      "contract_governance": 13.6,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Employment & Payroll",
+      "regime_id": "employment_payroll",
+      "score": 12.7,
+      "matched_via": "weak_tags"
+     },
+     "agent_score": 0.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 155
     },
     {
      "name": "Headspace",
@@ -8177,7 +9308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 156
     },
     {
      "name": "Source Beauty",
@@ -8236,7 +9367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 157
     },
     {
      "name": "Dialogue",
@@ -8295,7 +9426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 158
     },
     {
      "name": "NutriSense",
@@ -8354,7 +9485,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 159
     },
     {
      "name": "phor.me",
@@ -8412,7 +9543,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 160
     },
     {
      "name": "Tonal",
@@ -8471,7 +9602,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 161
     },
     {
      "name": "Gyroscope",
@@ -8529,7 +9660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 162
     },
     {
      "name": "SuppCo",
@@ -8588,7 +9719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 163
     },
     {
      "name": "7 Cups",
@@ -8647,7 +9778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 164
     },
     {
      "name": "CoachSync",
@@ -8705,7 +9836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 165
     },
     {
      "name": "TrackMySupplement",
@@ -8763,7 +9894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 166
     },
     {
      "name": "Fresha",
@@ -8822,7 +9953,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 167
     },
     {
      "name": "joinzoe",
@@ -8881,7 +10012,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 168
     },
     {
      "name": "Optimity",
@@ -8940,7 +10071,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 169
     },
     {
      "name": "Fort",
@@ -8999,7 +10130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 170
     },
     {
      "name": "Evertrain",
@@ -9057,7 +10188,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 152
+     "rank": 171
     },
     {
      "name": "Hormona",
@@ -9116,7 +10247,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 172
     },
     {
      "name": "hotcake 夯客",
@@ -9175,7 +10306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 173
     },
     {
      "name": "Coachup",
@@ -9234,7 +10365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 174
     },
     {
      "name": "Caliber Fitness",
@@ -9293,7 +10424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 175
     },
     {
      "name": "dollea-de",
@@ -9352,7 +10483,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 176
     },
     {
      "name": "Hatch",
@@ -9411,7 +10542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 177
     },
     {
      "name": "Simpatico Project",
@@ -9470,7 +10601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 178
     },
     {
      "name": "GORGIE",
@@ -9529,7 +10660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 179
     },
     {
      "name": "Naluri",
@@ -9588,7 +10719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 180
     },
     {
      "name": "Meditopia",
@@ -9647,7 +10778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 181
     },
     {
      "name": "GlossGenius",
@@ -9706,7 +10837,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 182
     },
     {
      "name": "Bold",
@@ -9765,7 +10896,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 183
     },
     {
      "name": "Bristle",
@@ -9824,7 +10955,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 184
     },
     {
      "name": "Lenus eHealth",
@@ -9883,7 +11014,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 185
+    },
+    {
+     "name": "Yulife",
+     "slug": "yulife",
+     "description": "YuLife is a London-founded (2016) technology-driven insurtech and employee benefits platform offering group life insurance, group health insurance, income protection and a gamified wellbeing app. Employees complete everyday wellness activities to earn YuCoin rewards, with access to an EAP, telemedicine and wellbeing apps such as Meditopia. A certified B Corp, YuLife insures 400k+ lives across the UK and US and sells to employers and brokers. It publishes no public developer API or portal; api.yulife.com is the internal app backend (issuer api.uk.yulife.com), and a Vanta Trust Center is at trust.yulife.com.",
+     "screenshot": "https://artifacts.apis.io/yulife/screenshots/yulife-2026-09-02T171358.png",
+     "score": 15.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 44.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 16.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 6.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 186
+    },
+    {
+     "name": "10percenthappier",
+     "slug": "10percenthappier-com",
+     "description": "10percenthappier is a mindfulness and meditation platform offering personalized meditation experiences. The company provides a subscription-based app that adapts to users' needs, offering courses, guided meditations, and tools for mental well-being. Backed by Techstars, it focuses on integrating mindfulness into daily life through a flexible, user‑centric approach.",
+     "screenshot": "https://artifacts.apis.io/10percenthappier-com/screenshots/10percenthappier-com-2026-11-03T120056.png",
+     "score": 15.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 187
     },
     {
      "name": "Reps",
@@ -9948,7 +11197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 188
     },
     {
      "name": "Terapify",
@@ -10007,7 +11256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 189
     },
     {
      "name": "Cult.fit",
@@ -10066,7 +11315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 190
     },
     {
      "name": "Morado",
@@ -10125,7 +11374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 191
     },
     {
      "name": "Ray",
@@ -10184,7 +11433,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 192
+    },
+    {
+     "name": "Spring Health",
+     "slug": "spring-health",
+     "description": "Spring Health is a New York City-based digital mental health company that sells a comprehensive mental healthcare benefit to employers, health plans, brokers, channel partners, and healthcare providers. Its platform combines a clinically validated assessment, AI-driven matching, and a curated provider network to deliver therapy, medication management, coaching, an Employee Assistance Program (EAP), critical-incident response, work-life services, and self-guided digital exercises through a unified member experience branded Spring Life. For health plans and providers, Spring Health offers Springworks — its enterprise care-coordination and care-management offering — alongside a generative-AI member-facing assistant called Guide and clinician-facing AI tooling. Customers include General Mills, Hearst, and Moda Health, and the company publishes outcomes, research, and ROI evidence on long-term cost savings of mental health benefits. Spring Health operates as a B2B2C benefit: it does not expose a public developer portal, OpenAPI specification, SDK, or documented HTTP API. Integrations with HRIS, SSO, eligibility files, and health-plan partners are delivered through enterprise implementation rather than a self-service API, and its GitHub organization (github.com/SpringHealth) has no public repositories.",
+     "screenshot": "https://artifacts.apis.io/spring-health/screenshots/spring-health-2026-06-20T194414.png",
+     "score": 14.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 9.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 193
     },
     {
      "name": "HUM Nutrition",
@@ -10243,7 +11551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 194
     },
     {
      "name": "Renpho",
@@ -10302,7 +11610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 195
     },
     {
      "name": "Cutback Coach",
@@ -10361,7 +11669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 196
     },
     {
      "name": "Game Theory",
@@ -10420,7 +11728,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 197
     },
     {
      "name": "Prenuvo",
@@ -10479,7 +11787,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 198
+    },
+    {
+     "name": "Sunnyside",
+     "slug": "sunnyside",
+     "description": "Sunnyside is a digital health platform for alcohol moderation, founded in 2020, that helps members cut back on or quit drinking through personalized weekly plans, drink tracking and analytics, human text-based coaching, habit-building exercises, and a supportive community. Its separate Sunnyside Med telehealth service connects members with licensed providers who can prescribe compounded naltrexone. Sunnyside is a consumer mobile app and telehealth service and does not currently publish a public developer API, SDKs, or developer documentation. It was surfaced as a portfolio company of Uncork Capital.",
+     "screenshot": "https://artifacts.apis.io/sunnyside/screenshots/sunnyside-2026-09-02T161143.png",
+     "score": 14.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 199
     },
     {
      "name": "ZOE",
@@ -10538,7 +11905,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 200
     },
     {
      "name": "Charity Miles",
@@ -10597,7 +11964,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 201
     },
     {
      "name": "Greator",
@@ -10656,7 +12023,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 202
     },
     {
      "name": "Curefit",
@@ -10715,7 +12082,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 203
     },
     {
      "name": "Equilibria",
@@ -10774,7 +12141,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 204
     },
     {
      "name": "Glofox",
@@ -10833,7 +12200,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 205
     },
     {
      "name": "Womaness",
@@ -10892,7 +12259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 206
     },
     {
      "name": "82 Labs",
@@ -10951,7 +12318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 207
     },
     {
      "name": "Bokadirekt",
@@ -11010,7 +12377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 208
     },
     {
      "name": "Ferra",
@@ -11069,7 +12436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 209
     },
     {
      "name": "1Balance",
@@ -11128,7 +12495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 210
     },
     {
      "name": "Gym Navigator",
@@ -11187,7 +12554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 211
     },
     {
      "name": "Ladder",
@@ -11246,7 +12613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 212
     },
     {
      "name": "Purely B",
@@ -11305,7 +12672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 213
     },
     {
      "name": "SafelyYou",
@@ -11364,7 +12731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 214
     },
     {
      "name": "Vida de aquí",
@@ -11422,7 +12789,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 215
     },
     {
      "name": "Bathhouse",
@@ -11481,7 +12848,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 216
     },
     {
      "name": "Aaptiv",
@@ -11540,7 +12907,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 217
     },
     {
      "name": "Agebold",
@@ -11599,7 +12966,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 218
     },
     {
      "name": "Hole19",
@@ -11658,7 +13025,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 219
     },
     {
      "name": "Meru Health",
@@ -11717,7 +13084,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 220
     },
     {
      "name": "Chi Longevity",
@@ -11776,7 +13143,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 221
     },
     {
      "name": "Daxko",
@@ -11835,7 +13202,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 222
     },
     {
      "name": "Imperfect",
@@ -11894,7 +13261,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 223
     },
     {
      "name": "Runkeeper",
@@ -11953,7 +13320,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 224
     },
     {
      "name": "Welld Health",
@@ -12011,7 +13378,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 225
     },
     {
      "name": "Cyberpsyc",
@@ -12070,7 +13437,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 226
     },
     {
      "name": "Lovewick",
@@ -12129,7 +13496,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 227
+    },
+    {
+     "name": "Spill",
+     "slug": "spill",
+     "description": "Spill is a UK-based employee assistance programme (EAP) that delivers mental health support to employees directly inside the tools teams already use, such as Slack and Microsoft Teams. The platform offers same-day, message-based counselling, structured multi-session therapy courses for specific mental health conditions, drop-in group sessions, manager mental-health training, and self-guided wellbeing content, all through a single subscription. Spill serves over 600 companies on month-to-month terms and is backed by Seedcamp. It is a B2B software-as-a-service wellbeing product rather than an API provider; no public developer API, OpenAPI specification, or SDK has been published.",
+     "screenshot": "https://artifacts.apis.io/spill/screenshots/spill-2026-09-02T160434.png",
+     "score": 13.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 4.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 228
     },
     {
      "name": "10% Happier",
@@ -12188,7 +13614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 229
     },
     {
      "name": "AIm Workout Journal",
@@ -12247,7 +13673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 230
     },
     {
      "name": "Athos",
@@ -12306,7 +13732,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 231
     },
     {
      "name": "Cerebral",
@@ -12365,7 +13791,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 232
     },
     {
      "name": "Ergatta",
@@ -12424,7 +13850,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 233
     },
     {
      "name": "Fightcamp",
@@ -12483,7 +13909,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 234
+    },
+    {
+     "name": "Lumosity",
+     "slug": "lumosity",
+     "description": "Lumosity is a consumer brain-training platform built by Lumos Labs that offers cognitive games and personalized daily workouts targeting memory, attention, problem solving, flexibility, and processing speed. The service adapts difficulty to individual performance, tracks progress over time, and is delivered through the web and iOS/Android mobile apps. Backed by Norwest Venture Partners, the company was surfaced through VC-portfolio discovery; probing its public surface found no developer portal, public API, or documented programmatic integration — it is a direct-to-consumer product with no API surface at this time.",
+     "screenshot": "https://artifacts.apis.io/lumosity/screenshots/lumosity-2026-07-25T225720.png",
+     "score": 13.4,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 235
     },
     {
      "name": "Signos",
@@ -12542,7 +14027,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 236
     },
     {
      "name": "Somvia",
@@ -12600,7 +14085,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 237
     },
     {
      "name": "Body Lab",
@@ -12658,7 +14143,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 238
     },
     {
      "name": "Meela",
@@ -12717,7 +14202,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 239
     },
     {
      "name": "Dameproducts",
@@ -12776,7 +14261,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 240
     },
     {
      "name": "Povver",
@@ -12834,7 +14319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 241
     },
     {
      "name": "Rex",
@@ -12893,7 +14378,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 242
     },
     {
      "name": "Somethings",
@@ -12952,7 +14437,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 243
     },
     {
      "name": "Hallow",
@@ -13011,7 +14496,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 244
     },
     {
      "name": "Mindbloom",
@@ -13070,7 +14555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 245
     },
     {
      "name": "Myclubs",
@@ -13129,7 +14614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 246
     },
     {
      "name": "TOCA Football",
@@ -13188,7 +14673,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 247
+    },
+    {
+     "name": "Virgin Pulse",
+     "slug": "virgin-pulse",
+     "description": "Virgin Pulse is a corporate health and employee wellbeing platform that in 2024 merged with HealthComp and rebranded as Personify Health, operating today at personifyhealth.com. The company delivers a personalized health platform that unites wellbeing, healthcare navigation and advocacy, benefits administration, third-party administration (TPA), and rewards into a single employee experience for enterprises, health plans, and health systems. Integration with Personify Health is handled through an authentication-gated developer portal (developer.personifyhealth.com) and a partner marketplace (marketplace.personifyhealth.com); there is no publicly documented, open API specification. This profile was seeded as an Insight Partners portfolio lead and enriched from the company's live public surface (llms.txt, status page, developer portal, and DNS/TLS probes).",
+     "screenshot": "https://artifacts.apis.io/virgin-pulse/screenshots/virgin-pulse-2026-09-02T170005.png",
+     "score": 13.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 7.1,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 25.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 248
     },
     {
      "name": "SugarWOD",
@@ -13246,7 +14790,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 249
     },
     {
      "name": "HybridAF",
@@ -13305,7 +14849,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 250
     },
     {
      "name": "Nova Benefits",
@@ -13364,7 +14908,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 251
     },
     {
      "name": "Hykso",
@@ -13423,7 +14967,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 252
     },
     {
      "name": "Lina",
@@ -13482,7 +15026,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 253
     },
     {
      "name": "BetterYou",
@@ -13541,7 +15085,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 254
     },
     {
      "name": "Caresense",
@@ -13600,7 +15144,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 255
     },
     {
      "name": "Carreira Beauty",
@@ -13659,7 +15203,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 256
     },
     {
      "name": "Gaia Herbs",
@@ -13718,7 +15262,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 257
     },
     {
      "name": "Helisoma",
@@ -13777,7 +15321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 258
     },
     {
      "name": "Scape",
@@ -13836,7 +15380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 259
     },
     {
      "name": "lifeisagame-ai",
@@ -13895,7 +15439,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 260
     },
     {
      "name": "Rescripted",
@@ -13954,7 +15498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 261
     },
     {
      "name": "stats.training",
@@ -14012,7 +15556,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 262
     },
     {
      "name": "Rescripted",
@@ -14071,7 +15615,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 263
     },
     {
      "name": "Beam",
@@ -14130,7 +15674,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 264
     },
     {
      "name": "Fate & Stars",
@@ -14188,7 +15732,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 265
     },
     {
      "name": "Perch",
@@ -14247,7 +15791,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 266
     },
     {
      "name": "Kotcha",
@@ -14306,7 +15850,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 267
     },
     {
      "name": "FitOn",
@@ -14365,7 +15909,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 268
     },
     {
      "name": "Ritual",
@@ -14424,7 +15968,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 269
     },
     {
      "name": "Second Nature",
@@ -14483,7 +16027,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 270
     },
     {
      "name": "Talofa Games",
@@ -14542,7 +16086,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 271
     },
     {
      "name": "Welly",
@@ -14601,7 +16145,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 272
     },
     {
      "name": "Carepoynt",
@@ -14660,7 +16204,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 273
     },
     {
      "name": "Glorify",
@@ -14719,7 +16263,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 274
     },
     {
      "name": "Lucid Lane",
@@ -14778,7 +16322,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 275
     },
     {
      "name": "Yogaia",
@@ -14837,7 +16381,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 276
     },
     {
      "name": "Baby2Body",
@@ -14896,7 +16440,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 277
     },
     {
      "name": "Brain Tunnelgenix Technologies",
@@ -14955,7 +16499,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 278
     },
     {
      "name": "PumpX",
@@ -15013,7 +16557,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 279
     },
     {
      "name": "Sweatcoin",
@@ -15072,7 +16616,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 280
     },
     {
      "name": "Well",
@@ -15131,7 +16675,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 281
     },
     {
      "name": "Athletesperformance",
@@ -15190,7 +16734,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 282
     },
     {
      "name": "Pluto Brand",
@@ -15249,7 +16793,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 283
     },
     {
      "name": "The Way",
@@ -15308,7 +16852,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 284
     },
     {
      "name": "TheSkimm",
@@ -15367,7 +16911,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 285
     },
     {
      "name": "FITCO",
@@ -15426,7 +16970,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 286
     },
     {
      "name": "Bend",
@@ -15485,7 +17029,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 287
     },
     {
      "name": "Bioniq",
@@ -15544,7 +17088,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 288
     },
     {
      "name": "Blue Fever",
@@ -15603,7 +17147,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 289
+    },
+    {
+     "name": "Grouper",
+     "slug": "grouper",
+     "description": "Grouper, operated by Element3 Health, Inc. (d/b/a Grouper) and headquartered in Boston, Massachusetts, is a healthy-aging benefit company that connects older adults to social clubs, group activities, and virtual community programming through health plans. Its consumer product, \"Hello by Grouper,\" is a membership platform offering live and on-demand instructor-led virtual classes, research-based monthly brain-health challenges, and members-only online events, with the goal of keeping members active, socially connected, and healthier as they age. Grouper distributes primarily through Medicare Advantage and other health-plan partners rather than a direct developer channel; it publishes no public developer portal, API, or SDK surface as of this profile, which was added to the API Evangelist network as a venture (a16z-associated) portfolio lead.",
+     "screenshot": "https://artifacts.apis.io/grouper/screenshots/grouper-2026-07-25T220347.png",
+     "score": 11.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 290
     },
     {
      "name": "Long Run Hybrid Coach",
@@ -15661,7 +17264,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 291
     },
     {
      "name": "Modern Age",
@@ -15720,7 +17323,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 292
     },
     {
      "name": "Dacadoo",
@@ -15778,7 +17381,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 293
     },
     {
      "name": "IAMCOACH",
@@ -15837,7 +17440,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 294
+    },
+    {
+     "name": "Nilo Health",
+     "slug": "nilo-health",
+     "description": "Nilo Health (nilo.health) is a Berlin-based employee mental health platform that helps businesses support their workforce's mental well-being. Founded in 2019 by Ines Raeth, Catalina Turlea and Jonas Keil, nilo gives teams access to 500+ psychologists for 1:1 video counseling in 50+ languages, alongside self-guided digital programs, group roundtables, and an HR analytics dashboard. It is delivered to employers as a company benefit (SaaS) rather than through a public developer API; there is no published developer portal, API reference, SDKs, or OpenAPI at this time. nilo integrates with HR platforms such as Personio and Lano via partner marketplaces, and publishes a trust center citing ISO/IEC 27001. The company is backed by Speedinvest and was added to the API Evangelist network as a Speedinvest portfolio company.",
+     "screenshot": "https://artifacts.apis.io/nilo-health/screenshots/nilo-health-2026-08-07T185301.png",
+     "score": 11.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 36.2
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 295
     },
     {
      "name": "THE WELL",
@@ -15896,7 +17558,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 296
     },
     {
      "name": "Aiwo",
@@ -15955,7 +17617,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 297
     },
     {
      "name": "Rosebud",
@@ -16014,7 +17676,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 298
     },
     {
      "name": "The Mind Company",
@@ -16073,7 +17735,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 299
     }
    ]
   },
@@ -16082,8 +17744,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 136,
-   "shown": 136,
+   "count": 157,
+   "shown": 157,
    "providers": [
     {
      "name": "Aumio",
@@ -16142,7 +17804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 300
     },
     {
      "name": "HumanCo",
@@ -16201,7 +17863,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 301
+    },
+    {
+     "name": "Journey Medidtation",
+     "slug": "journey-medidtation",
+     "description": "Journey (Journey Meditation) is a workplace mental health platform that delivers preventive Employee Assistance Program (EAP) services to enterprise organizations. Rather than the reactive model of traditional EAPs, Journey uses AI-powered risk detection (Journey Signal) to identify emerging mental health issues before they escalate and connects employees to clinicians across 190+ countries in 100+ languages. Its offerings include Journey Proactive EAP, the Journey LIVE guided-meditation and wellbeing experience, and a Mental Health Certification training program. The company was surfaced as a portfolio company of Canaan Partners and added to the API Evangelist network. No public developer or API surface has been found; this profile is maintained as a company lead and refreshed by the enrichment pipeline.",
+     "screenshot": "https://artifacts.apis.io/journey-medidtation/screenshots/journey-medidtation-2026-07-25T223245.png",
+     "score": 10.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 302
     },
     {
      "name": "Wellxai",
@@ -16260,7 +17981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 303
     },
     {
      "name": "Pacing Tools",
@@ -16318,7 +18039,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 304
     },
     {
      "name": "Tectonic Plates",
@@ -16376,7 +18097,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 305
     },
     {
      "name": "Fiture",
@@ -16435,7 +18156,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 306
     },
     {
      "name": "Goop",
@@ -16494,7 +18215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 307
     },
     {
      "name": "Pura Mente",
@@ -16553,7 +18274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 308
     },
     {
      "name": "Trainer Connect",
@@ -16611,7 +18332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 309
     },
     {
      "name": "Zeel",
@@ -16670,7 +18391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 310
     },
     {
      "name": "Aspect Health",
@@ -16729,7 +18450,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 311
+    },
+    {
+     "name": "Humans Anonymous",
+     "slug": "humans-anonymous",
+     "description": "Humans Anonymous is a consumer mobile application offering anonymous audio spaces for mental health and peer support, built on the premise that \"being a human is hard\" and no one should face it alone. Distributed as an iOS app, it lets people join anonymous, real-time audio rooms to talk and listen around mental wellbeing. Surfaced as a portfolio company of General Catalyst and added to the API Evangelist network; the company publishes a consumer product website (humansanon.com) with privacy and terms pages but exposes no public developer API, SDK, or documentation surface at this time.",
+     "screenshot": "https://artifacts.apis.io/humans-anonymous/screenshots/humans-anonymous-2026-07-25T221705.png",
+     "score": 10.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 312
     },
     {
      "name": "Joylux",
@@ -16788,7 +18568,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 313
     },
     {
      "name": "PostandShare",
@@ -16846,7 +18626,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 314
     },
     {
      "name": "GymNadz",
@@ -16905,7 +18685,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 315
     },
     {
      "name": "ElCoach",
@@ -16964,7 +18744,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 316
     },
     {
      "name": "Flow Kana",
@@ -17023,7 +18803,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 317
     },
     {
      "name": "Gabit",
@@ -17082,7 +18862,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 318
     },
     {
      "name": "Athlete Diary",
@@ -17141,7 +18921,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 319
     },
     {
      "name": "GNC Holdings",
@@ -17200,7 +18980,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 320
+    },
+    {
+     "name": "Nutrisystem (Wellina by Nutrisystem)",
+     "slug": "nutrisystem",
+     "description": "Nutrisystem is a direct-to-consumer subscription meal delivery service for weight loss, founded in 1972 by Harold Katz and headquartered in Fort Washington, Pennsylvania. The company pioneered prepackaged weight-loss meal subscriptions, transitioned from physical retail to a direct-to-consumer Internet and telephone model in 1999, and added mobile delivery beginning in 2010. Nutrisystem is now operated under the marketing umbrella \"Wellina by Nutrisystem\" — a multi-brand health and wellness marketplace covering Nutrisystem, Jenny Craig, High Protein, Menopause Support, Low Carb (GLP-1 friendly), and the Club Advantage à la carte membership. The legal operating entity is Nutrisystem, LLC, a subsidiary of Wellful, Inc. (the parent organization formed after Kainos Capital acquired Nutrisystem from Tivity Health in October 2020). Tivity Health no longer owns the brand. Wellful's portfolio also includes South Beach Diet (acquired by Nutrisystem in December 2015 for $15 million) and the Jenny Craig intellectual property (acquired by Wellful in fall 2023 after Jenny Craig's Chapter 7 bankruptcy and relaunched as an e-commerce meal-delivery brand). LinkedIn classifies the company under Wellness and Fitness Services with 501–1,000 employees. Stephen Mikulak was named President in 2021. Nutrisystem publishes no public developer APIs, OpenAPI specs, SDKs, or developer portal. Its only digital surface beyond the e-commerce sites is the consumer-facing Nutrisystem mobile app (iOS / Android) for food logging, weight tracking, journaling, and meal-plan adjustments — and the equivalent Jenny Craig app — neither of which advertise integrations with Apple Health, Google Fit, Fitbit, or any third-party platform. The github.com/nutrisystem GitHub organization exists but contains a single inactive CSS repository last updated in March 2015. The technology footprint is a closed consumer subscription stack with no public developer touchpoints.",
+     "screenshot": "https://artifacts.apis.io/nutrisystem/screenshots/nutrisystem-2026-06-20T190532.png",
+     "score": 9.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 12.7,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 321
     },
     {
      "name": "Simma",
@@ -17259,7 +19098,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 322
+    },
+    {
+     "name": "Decision Support Network",
+     "slug": "decisionsupportnetwork-com",
+     "description": "Decision Support Network (DSN) provides a platform that connects humans and AI agents with verified decision-support tools, enabling better-informed choices across various domains. Powered by CCA, the service offers searchable tool listings, detailed documentation, and an API for programmatic access to decision-relevant resources, helping users discover the right tool for any decision scenario.",
+     "score": 9.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 323
     },
     {
      "name": "Brondell",
@@ -17318,7 +19215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 324
     },
     {
      "name": "Endel",
@@ -17377,7 +19274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 325
     },
     {
      "name": "GolfForever",
@@ -17436,7 +19333,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 326
     },
     {
      "name": "Mindset",
@@ -17495,7 +19392,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 327
     },
     {
      "name": "MyARC Fitness",
@@ -17554,7 +19451,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 328
     },
     {
      "name": "Emotion Inside",
@@ -17612,7 +19509,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 329
     },
     {
      "name": "Octave",
@@ -17671,7 +19568,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 330
     },
     {
      "name": "Breathwrk",
@@ -17730,7 +19627,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 331
     },
     {
      "name": "Gut Wellness Club",
@@ -17789,7 +19686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 332
     },
     {
      "name": "Inkblot Therapy",
@@ -17848,7 +19745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 333
     },
     {
      "name": "LOCK IN",
@@ -17907,7 +19804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 334
     },
     {
      "name": "OurHealthMate",
@@ -17966,7 +19863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 335
     },
     {
      "name": "Sleep Number",
@@ -18025,7 +19922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 336
     },
     {
      "name": "Tepali",
@@ -18084,7 +19981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 337
     },
     {
      "name": "Circles - Online Group Support",
@@ -18143,7 +20040,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 338
+    },
+    {
+     "name": "The Fit Body Co",
+     "slug": "the-fit-body-co",
+     "description": "The Fit Body Co (Fitbody) is a Mexican direct-to-consumer sports nutrition and dietary supplements brand selling isolated and hydrolyzed protein powders, creatine, vitamins, and wellness products, along with digital recipe guides, through a Shopify-based online storefront at fitbody.mx. It is a portfolio company of 500 Global. As an e-commerce retail brand it publishes no public developer API, developer portal, SDK, or API documentation; this API Evangelist profile captures its company identity and domain-security posture rather than an API surface.",
+     "screenshot": "https://artifacts.apis.io/the-fit-body-co/screenshots/the-fit-body-co-2026-09-02T163357.png",
+     "score": 8.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 18.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 339
     },
     {
      "name": "JAWD",
@@ -18202,7 +20158,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 340
     },
     {
      "name": "F45 Training",
@@ -18260,7 +20216,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 341
     },
     {
      "name": "Garmin MCP",
@@ -18319,7 +20275,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 342
+    },
+    {
+     "name": "Thrive Market",
+     "slug": "thrive-market",
+     "description": "Thrive Market is a membership-based online grocery retailer headquartered in Marina del Rey, California, selling organic and natural food, pantry staples, frozen meat and seafood, beauty and personal care, baby, pet and household products directly to consumers across the United States. Members pay an annual or monthly fee in exchange for below-retail pricing, and the company operates its own Thrive Market private label alongside thousands of third-party brands. It filters its catalog by diet, ingredient, certification and social value, accepts EBT/SNAP for grocery purchases, and funds free memberships for lower-income families through its Thrive Gives program. Thrive Market is a direct-to-consumer commerce company: it ships a website and mobile apps to shoppers, but publishes no public developer program, API reference, or machine-readable API contract.",
+     "screenshot": "https://artifacts.apis.io/thrive-market/screenshots/thrive-market-2026-09-02T163630.png",
+     "score": 8.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 14.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 343
     },
     {
      "name": "MONS Athletics",
@@ -18377,7 +20392,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 344
     },
     {
      "name": "Peloton",
@@ -18436,7 +20451,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 345
     },
     {
      "name": "CareClinic",
@@ -18495,7 +20510,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 346
     },
     {
      "name": "Instacoach",
@@ -18554,7 +20569,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 347
     },
     {
      "name": "8fit",
@@ -18613,7 +20628,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 348
     },
     {
      "name": "EcoSense",
@@ -18671,7 +20686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 349
     },
     {
      "name": "Open mHealth",
@@ -18730,7 +20745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 350
     },
     {
      "name": "Flynn Group",
@@ -18789,7 +20804,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 351
+    },
+    {
+     "name": "Petual",
+     "slug": "petual",
+     "description": "Petual is a direct-to-consumer pet wellness brand offering functional soft chews for dogs. The company sells six formulas — Thrive (daily longevity), Steady (calm & stress), Nourish (digestive & gut health), Soothe (skin & allergy), Spring (mobility & joint), and Lean (healthy weight & metabolism) — each an apothecary-style canister of 90 chews (9.5 oz) positioned as a daily ritual for a longer, healthier canine life. Backed by a16z and Cowboy Ventures. Petual publishes a consumer storefront only — no public API, developer portal, documentation, SDKs, OpenAPI, well-known discovery, or agent surface was found. This profile tracks the company as a network lead and will be enriched if and when a developer program appears.",
+     "screenshot": "https://artifacts.apis.io/petual/screenshots/petual-2026-09-02T151122.png",
+     "score": 7.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 3.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 352
     },
     {
      "name": "Agapé",
@@ -18848,7 +20922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 353
     },
     {
      "name": "Accupedo",
@@ -18907,7 +20981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 354
     },
     {
      "name": "Equinox Holdings",
@@ -18966,7 +21040,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 355
     },
     {
      "name": "AHARA",
@@ -19025,7 +21099,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 356
     },
     {
      "name": "Hydrow",
@@ -19084,7 +21158,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 357
     },
     {
      "name": "Life Force",
@@ -19143,7 +21217,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 358
     },
     {
      "name": "Happier",
@@ -19202,7 +21276,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 359
+    },
+    {
+     "name": "Betterfly",
+     "slug": "betterfly",
+     "description": "Betterfly is a Latin American insurtech and employee-benefits platform that combines voluntary insurance coverage with daily health engagement and rewards. Its integrated benefits product serves three audiences — brokers, employers, and employees — pairing guaranteed-issue life and health insurance with wellness programs, health assessments, and engagement mechanics so that employees actively use their benefits and employers gain visibility into participation and ROI. Founded in Chile, Betterfly operates across the region and is backed by QED Investors. This profile was surfaced from the QED Investors portfolio and enriched by the API Evangelist pipeline; Betterfly publishes no public developer or API surface as of this pass.",
+     "screenshot": "https://artifacts.apis.io/betterfly/screenshots/betterfly-2026-07-25T202810.png",
+     "score": 7.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 3.5,
+      "matched_via": "tags"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 360
     },
     {
      "name": "Embrlabs",
@@ -19260,7 +21393,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 361
+    },
+    {
+     "name": "Being",
+     "slug": "being",
+     "description": "Being (Being Juice, operated by Being Global Sdn Bhd) is a Malaysian smoothie and cold-pressed juice brand founded by Sayantan Das, the former CEO of foodpanda Malaysia and Brunei, on the promise that \"you are what you drink.\" The company sources ingredients from local farmers and handcrafts fresh, feel-good smoothies and juices daily, sold through physical outlets across the Klang Valley and through a mobile rewards app. Being is backed by 500 Global and was added to the API Evangelist network as a portfolio company profile awaiting enrichment. It publishes a consumer web presence but no public developer API surface at this time.",
+     "screenshot": "https://artifacts.apis.io/being/screenshots/being-2026-07-25T202704.png",
+     "score": 7.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 3.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 362
     },
     {
      "name": "CAPS",
@@ -19319,7 +21511,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 363
+    },
+    {
+     "name": "Prophetic",
+     "slug": "prophetic",
+     "description": "Prophetic is a San Francisco-based neurotechnology startup, incorporated in January 2023, building the world's first wearable device for stabilizing lucid dreams. Its \"Halo\" headband pairs EEG sensing with targeted transcranial focused ultrasound (tFUS) to noninvasively stimulate the prefrontal cortex, driven by an in-house AI model, Morpheus-1, that takes brain activity as its prompt and generates shaped ultrasonic waveforms as output. Backed by BoxGroup and a16z's Scout Fund, Prophetic sells its neuromodulation headbands direct-to-consumer. The company was surfaced as an a16z portfolio company and added to the API Evangelist network for enrichment. As of this pass Prophetic publishes no public API, developer portal, SDK, or programmatic integration surface — it is a consumer hardware and wellness company.",
+     "screenshot": "https://artifacts.apis.io/prophetic/screenshots/prophetic-2026-09-02T152200.png",
+     "score": 7.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 364
     },
     {
      "name": "Vish",
@@ -19377,7 +21628,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 365
     },
     {
      "name": "Future",
@@ -19436,7 +21687,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 366
     },
     {
      "name": "LiftTrack",
@@ -19495,7 +21746,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 367
     },
     {
      "name": "Instabeat",
@@ -19554,7 +21805,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 368
     },
     {
      "name": "Fitmint",
@@ -19613,7 +21864,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 369
     },
     {
      "name": "ChatDNA",
@@ -19672,7 +21923,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 370
     },
     {
      "name": "HealthifyMe",
@@ -19731,7 +21982,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 371
     },
     {
      "name": "Hims",
@@ -19790,7 +22041,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 372
     },
     {
      "name": "Alan",
@@ -19849,7 +22100,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 373
     },
     {
      "name": "Conbody",
@@ -19908,7 +22159,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 374
     },
     {
      "name": "Zwift",
@@ -19967,7 +22218,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 375
     },
     {
      "name": "Spalopia",
@@ -20026,7 +22277,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 376
     },
     {
      "name": "Carelink",
@@ -20085,7 +22336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 377
     },
     {
      "name": "Brainbuddy",
@@ -20144,7 +22395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 378
     },
     {
      "name": "Crossfit",
@@ -20203,7 +22454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 379
     },
     {
      "name": "GoWabi",
@@ -20262,7 +22513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 380
     },
     {
      "name": "Jocasta",
@@ -20321,7 +22572,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 343
+     "rank": 381
     },
     {
      "name": "Peloton Interactive",
@@ -20380,7 +22631,184 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 382
+    },
+    {
+     "name": "Doc Doc",
+     "slug": "doc-doc",
+     "description": "Doc Doc (DOCDOC, Inc.) is a Latin American telemedicine platform offering online medical consultations by chat and video across more than 20 specialties, including pediatrics, gynecology, nutrition, psychology, cardiology, dermatology, orthopedics, and general practice. It serves individual patients, healthcare professionals, and companies running employee wellbeing programs, and delivers its consumer product through the app at app.doc-doc.com. As of this profile the company publishes no public developer API, documentation, or SDKs; enrichment found only the marketing site and the patient app.",
+     "screenshot": "https://artifacts.apis.io/doc-doc/screenshots/doc-doc-2026-07-25T212154.png",
+     "score": 5.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 383
+    },
+    {
+     "name": "Emailio",
+     "slug": "emailio",
+     "description": "Emailio is a Y Combinator (Winter 2014) and Thiel Fellowship-backed startup building \"email built for wellness\" — a consumer email client for iPhone, iPad, and Mac that centers user wellbeing and mental health rather than traditional inbox-productivity metrics. Its pre-launch landing page describes inbox management, email batching, mood tracking, one-click unsubscribe, and Smart Rule Suggestions, with early access gated behind a waitlist. Founded by Martin Stoyanov and Teo Teodosiev with a roughly five-person team, Emailio sits at the intersection of the productivity and health & wellness categories. It was surfaced as a Y Combinator portfolio company and added to the API Evangelist network as a stub for enrichment; as of this pass it exposes a consumer product only — no public API, developer portal, documentation, or SDKs could be found.",
+     "screenshot": "https://artifacts.apis.io/emailio/screenshots/emailio-2026-07-25T213215.png",
+     "score": 5.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 384
+    },
+    {
+     "name": "GetSetup",
+     "slug": "getsetup",
+     "description": "GetSetUp is a consumer education platform delivering live, interactive online classes designed specifically for older adults. Learners join expert-led sessions to build digital skills, stay physically and mentally active, pursue hobbies, and connect with a global community of peers. The catalog spans technology how-tos, health and wellness, finance, creativity, and social classes, offered in multiple languages across regions. GetSetUp partners with health plans, employers, libraries, and government programs to make classes accessible. Backed by Cowboy Ventures, it operates a business-to-consumer learning experience rather than a public developer API; this profile tracks its public web surface for the API Evangelist network.",
+     "screenshot": "https://artifacts.apis.io/getsetup/screenshots/getsetup-2026-07-25T215742.png",
+     "score": 5.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 385
     },
     {
      "name": "Tredict",
@@ -20439,7 +22867,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 386
     },
     {
      "name": "Huupe",
@@ -20498,7 +22926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 387
     },
     {
      "name": "Within",
@@ -20540,7 +22968,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 347
+     "rank": 388
     },
     {
      "name": "Silk and Sonder",
@@ -20599,7 +23027,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 389
     },
     {
      "name": "Happify",
@@ -20658,7 +23086,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 390
     },
     {
      "name": "Aavia",
@@ -20717,7 +23145,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 391
+    },
+    {
+     "name": "Clanbeat",
+     "slug": "clanbeat",
+     "description": "Clanbeat is an Estonian education-technology company whose app supports student and staff well-being by nurturing social and emotional learning (SEL) through co-creation. The platform provides well-being tracking, quality reflections, meaningful connections between students and educators, and tools to co-create SEL curriculum. It is used by international schools, educators, students, and fitness and lifelong-learning communities to evidence group emotional well-being and bring classes closer together. Clanbeat is delivered as a hosted web and mobile application at app.clanbeat.com; it publishes no public developer API, OpenAPI, SDKs, or partner integration surface at this time.",
+     "screenshot": "https://artifacts.apis.io/clanbeat/screenshots/clanbeat-2026-07-25T205457.png",
+     "score": 4.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 5.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 392
+    },
+    {
+     "name": "Kencko Foods",
+     "slug": "kencko-foods",
+     "description": "Kencko is a direct-to-consumer functional-food company that makes no-fuss instant smoothies and other whole-food products from 100% organic, vegan, freeze-dried fruits and vegetables with no added sugars. Customers subscribe and shop through a Shopify-hosted online store at kencko.com. Kencko is a Techstars-backed portfolio company and was added to the API Evangelist network as a stub lead for the enrichment pipeline. It publishes no first-party developer API; the only machine-readable discovery surface on its domain is the Shopify Customer Account API OIDC/OAuth well-known configuration that backs storefront customer login.",
+     "screenshot": "https://artifacts.apis.io/kencko-foods/screenshots/kencko-foods-2026-08-07T171123.png",
+     "score": 4.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 4.7,
+      "matched_via": "tags"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 393
     },
     {
      "name": "Big Health",
@@ -20776,7 +23322,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 394
     },
     {
      "name": "Gulf Coast Wellness",
@@ -20835,7 +23381,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 395
+    },
+    {
+     "name": "Purmeo",
+     "slug": "purmeo",
+     "description": "PURMEO GmbH is a German (\"Made in Germany\") manufacturer and direct-to-consumer retailer of high-quality nutritional supplements, vitamins, and minerals, with a focus on digestive health (including H. pylori support), energy, immunity, cognitive function, vision, bone and joint support, and cardiovascular health. Products are formulated without artificial additives, GMOs, or magnesium stearate and are distributed via the company's own online shop as well as Amazon, DocMorris, Medpex, and Shop-Apotheke. Surfaced as a portfolio company of point-nine and added to the API Evangelist network. As of the enrichment pass this is a B2C e-commerce business with no public API, developer portal, or developer documentation surface.",
+     "screenshot": "https://artifacts.apis.io/purmeo/screenshots/purmeo-2026-09-02T152339.png",
+     "score": 4.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 396
     },
     {
      "name": "10percenthappier",
@@ -20894,7 +23499,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 397
     },
     {
      "name": "Proclaim",
@@ -20953,7 +23558,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 398
     },
     {
      "name": "Tripp",
@@ -21012,7 +23617,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 399
     },
     {
      "name": "BRND.ME",
@@ -21071,7 +23676,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 400
     },
     {
      "name": "Magna",
@@ -21130,7 +23735,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 401
     },
     {
      "name": "Omvana",
@@ -21189,7 +23794,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 402
     },
     {
      "name": "Shape Shapescale",
@@ -21248,7 +23853,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 403
     },
     {
      "name": "Life Time Group Holdings",
@@ -21307,7 +23912,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 404
     },
     {
      "name": "Curejoy",
@@ -21366,7 +23971,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 405
     },
     {
      "name": "Hygieia",
@@ -21425,7 +24030,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 406
     },
     {
      "name": "Jane",
@@ -21483,7 +24088,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 407
     },
     {
      "name": "Planet Fitness",
@@ -21542,7 +24147,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 408
     },
     {
      "name": "Switch",
@@ -21601,7 +24206,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 409
     },
     {
      "name": "Y&S",
@@ -21660,7 +24265,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 410
+    },
+    {
+     "name": "Church and Dwight",
+     "slug": "church-and-dwight",
+     "description": "Church & Dwight Co., Inc. is a Fortune 500 American consumer packaged goods (CPG) company headquartered in Princeton, New Jersey, that manufactures and markets a portfolio of household, personal care, health and wellness, beauty, and specialty products. Best known as the parent company of the Arm & Hammer baking soda brand (the company's flagship since 1846), Church & Dwight operates through three reporting segments: Consumer Domestic, Consumer International, and Specialty Products Division. The company's brand portfolio includes Arm & Hammer, Trojan, OxiClean, Vitafusion, L'il Critters, Therabreath, Hero (Mighty Patch), Batiste, Waterpik, OraJel, Nair, Spinbrush, First Response, RepHresh, Zicam, Flawless, Toppik, Viviscal, Kaboom, Orange Glo, XTRA laundry detergent, and Arrid antiperspirant. Church & Dwight does not currently publish a public consumer-facing developer API; partner integrations are managed through internal portals, and consumer experiences focus on brand websites, e-commerce direct-to-consumer storefronts, and the Innovation Portal for external R&D partnerships.",
+     "screenshot": "https://artifacts.apis.io/church-and-dwight/screenshots/church-and-dwight-2026-06-20T174337.png",
+     "score": 3.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 411
     },
     {
      "name": "Athletigen",
@@ -21719,7 +24383,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 412
     },
     {
      "name": "Bellabeat",
@@ -21778,7 +24442,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 413
     },
     {
      "name": "besunyen",
@@ -21836,7 +24500,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 414
     },
     {
      "name": "Breathe Well-being",
@@ -21895,7 +24559,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 415
     },
     {
      "name": "Carevision",
@@ -21954,7 +24618,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 416
     },
     {
      "name": "Fitocracy",
@@ -22012,7 +24676,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 417
     },
     {
      "name": "Ginger",
@@ -22071,7 +24735,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 418
     },
     {
      "name": "Gixo",
@@ -22129,7 +24793,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 419
     },
     {
      "name": "Hero Journey Club",
@@ -22188,7 +24852,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 420
+    },
+    {
+     "name": "Hinsta",
+     "slug": "hinsta",
+     "description": "Hintsa Performance is a Finnish performance-coaching company founded by Dr. Aki Hintsa, applying methods developed over 30+ years working with Formula 1 drivers and elite athletes to help executives, leaders, and individuals achieve sustainable success. Its \"Circle of Better Life\" model combines Nordic wellbeing with performance principles proven in Formula 1, delivered as bespoke coaching programs across three segments (sports, businesses, and individuals). The company reports 3,500+ intensive executive coaching programmes delivered for 500+ organisations. Surfaced as a portfolio company of 500 Global. No public API, developer portal, documentation, or discovery surface (.well-known, llms.txt) was found during enrichment — this is a non-API wellbeing/coaching business.",
+     "screenshot": "https://artifacts.apis.io/hinsta/screenshots/hinsta-2026-07-25T221238.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 421
     },
     {
      "name": "Millennial Fox",
@@ -22246,7 +24969,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 422
     },
     {
      "name": "MycroFriends",
@@ -22304,7 +25027,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 423
     },
     {
      "name": "MyLife",
@@ -22362,7 +25085,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 424
     },
     {
      "name": "Optimal",
@@ -22421,7 +25144,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 425
     },
     {
      "name": "Prana Health",
@@ -22480,7 +25203,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 426
+    },
+    {
+     "name": "Rawsome Pte. Ltd.",
+     "slug": "rawsome-pte-ltd",
+     "description": "Rawsome Pte. Ltd. (trading as Rawsome Asia Beverages) is a Singapore-based producer and distributor of small-batch, handcrafted raw kombucha sold under the Wild Boocha brand. The company brews fermented tea beverages -- including Citrus Green, Strawberry Mint, and Harmony Adaptogenic flavors -- available in one-liter bottles and refillable mini kegs, and markets them as a functional wellness drink rich in probiotics, polyphenols, B vitamins, vitamin C, organic enzymes, and amino acids. Rawsome operates a direct-to-consumer e-commerce storefront (built on Odoo) and was surfaced as a portfolio company of 500 Global. This profile currently has no public API, developer portal, or developer documentation; it is maintained in the API Evangelist network as a company record.",
+     "screenshot": "https://artifacts.apis.io/rawsome-pte-ltd/screenshots/rawsome-pte-ltd-2026-09-02T152927.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 427
     },
     {
      "name": "Sprout Wellness Solutions",
@@ -22539,7 +25321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 428
     },
     {
      "name": "tripaneer",
@@ -22598,7 +25380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 429
     },
     {
      "name": "YOU-app",
@@ -22657,7 +25439,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 430
+    },
+    {
+     "name": "Your Super",
+     "slug": "your-superfoods",
+     "description": "Your Super (Your Superfoods, Inc.) is a direct-to-consumer plant-based superfoods brand founded in 2015 in Venice, California by Michael Kuech and Kristel de Groot. It sells functional superfood and protein mixes and bars made from five to six nutrient-dense whole-food ingredients that are certified organic, Non-GMO, glyphosate-free, and gluten-free, sold through Shopify storefronts in the US and Europe and via Amazon. The company raised roughly $22.5M across five rounds from investors including 500 Global and PowerPlant Ventures, and was acquired by The Healing Company in October 2022. It is a consumer e-commerce brand and publishes no public developer API, developer portal, or API documentation.",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 431
     },
     {
      "name": "Aivick",
@@ -22716,7 +25556,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 432
     },
     {
      "name": "Bubblesandbeyond",
@@ -22775,7 +25615,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 433
     },
     {
      "name": "BeautyDate",
@@ -22833,7 +25673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 434
     },
     {
      "name": "Carewellfamily",
@@ -22892,7 +25732,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 435
     },
     {
      "name": "Clicky",
@@ -22951,7 +25791,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 436
     },
     {
      "name": "Dulcetta",
@@ -23010,7 +25850,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 437
     },
     {
      "name": "Grouper",
@@ -23068,7 +25908,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 438
     },
     {
      "name": "Healthkart",
@@ -23127,7 +25967,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 439
     },
     {
      "name": "Markato",
@@ -23186,7 +26026,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 440
     },
     {
      "name": "Tilray Brands",
@@ -23245,7 +26085,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 441
     },
     {
      "name": "FitLab",
@@ -23303,7 +26143,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 442
     },
     {
      "name": "Weilos",
@@ -23352,7 +26192,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 395
+     "rank": 443
     },
     {
      "name": "Saude Bliss",
@@ -23411,7 +26251,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 444
     },
     {
      "name": "Dream Voyage",
@@ -23470,7 +26310,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 445
     },
     {
      "name": "Bodylabs",
@@ -23529,7 +26369,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 446
     },
     {
      "name": "Vail Resorts",
@@ -23588,7 +26428,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 447
     },
     {
      "name": "Atlas Wearables",
@@ -23646,7 +26486,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 448
     },
     {
      "name": "FitStar",
@@ -23705,7 +26545,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 449
     },
     {
      "name": "Getsupp",
@@ -23763,7 +26603,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 450
     },
     {
      "name": "HelloFlo",
@@ -23822,7 +26662,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 451
     },
     {
      "name": "Kerros Health",
@@ -23880,7 +26720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 452
     },
     {
      "name": "Misfit",
@@ -23938,7 +26778,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 453
+    },
+    {
+     "name": "TaskHuman",
+     "slug": "taskhuman",
+     "description": "TaskHuman was a mobile-first, on-demand human coaching platform that connected employees with live 1:1 video coaching across wellbeing, fitness, leadership, professional growth, sales and mentorship topics, sold to employers as a benefit and delivered through iOS, Android and web apps plus Slack and Microsoft Teams integrations. The San Francisco Bay Area company raised roughly $35M from investors including U.S. Venture Partners and Madrona and marketed a coach network spanning more than a thousand skill areas. The company ceased operations in 2026; as of this profile the entire taskhuman.com origin answers HTTP 401 behind an nginx HTTP Basic authentication wall and the product's API and application hosts no longer resolve, so no developer program, documentation or machine-readable contract remains reachable.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Employment & Payroll",
+      "regime_id": "employment_payroll",
+      "score": 0.0,
+      "matched_via": "weak_tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 454
     },
     {
      "name": "Treecard",
@@ -23997,7 +26895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 455
     },
     {
      "name": "Unwind Me",
@@ -24056,7 +26954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 456
     }
    ]
   }

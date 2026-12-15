@@ -1,6 +1,6 @@
 {
- "total": 321,
- "shown": 321,
+ "total": 329,
+ "shown": 329,
  "limit": 1000,
  "bands": [
   {
@@ -921,8 +921,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 36,
-   "shown": 36,
+   "count": 37,
+   "shown": 37,
    "providers": [
     {
      "name": "Bloomerang",
@@ -2518,6 +2518,64 @@
      "rank": 42
     },
     {
+     "name": "Remote Impact",
+     "slug": "remoteimpact-org",
+     "description": "Remote Impact connects job seekers with remote positions that have a social impact focus. The platform aggregates over 3,000 current remote impact jobs, offering personalized job matching and alerts for new listings. It aims to help individuals find meaningful remote work that contributes positively to society, supporting both employers and candidates in the growing remote impact job market.",
+     "score": 43.5,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 55.9,
+      "contract_governance": 22.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 20.9,
+      "access_clarity": 61.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 30.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 22.6,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 43
+    },
+    {
      "name": "Bonterra (fka EveryAction)",
      "slug": "bonterra-fka-everyaction",
      "description": "Bonterra (formerly EveryAction) is a social-good technology company whose EveryAction / NGP VAN platform powers fundraising, advocacy, organizing, and supporter engagement for nonprofits, unions, and political campaigns. The EveryAction 8 (EA8) REST API at api.securevan.com/v4 exposes people matching, contributions and recurring commitments, disbursements, events, survey questions, activist codes, canvass responses, bulk import and file-loading jobs, early-vote and voter-registration fields, employers/worksites, scores, printed lists, and MiniVAN exports. It uses HTTP Basic authentication with an application name and an API key scoped to a database mode (My Voters or My Campaign), and is documented on a ReadMe-hosted developer portal with a reference, recipes, changelog, and an llms.txt.",
@@ -2574,7 +2632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 44
     },
     {
      "name": "Genuine Good News",
@@ -2633,7 +2691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 45
     },
     {
      "name": "Internet2",
@@ -2692,7 +2750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 46
     },
     {
      "name": "Indiegogo",
@@ -2751,7 +2809,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 47
     },
     {
      "name": "vote.direct",
@@ -2809,7 +2867,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 48
     },
     {
      "name": "One Degree",
@@ -2868,7 +2926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 49
     },
     {
      "name": "SparkLaunch",
@@ -2926,7 +2984,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 50
     },
     {
      "name": "remem-me",
@@ -2985,7 +3043,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 51
     },
     {
      "name": "Mi Basket",
@@ -3043,7 +3101,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 52
     }
    ]
   },
@@ -3106,7 +3164,7 @@
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na"
      },
-     "rank": 52
+     "rank": 53
     },
     {
      "name": "Cars Helping Kids",
@@ -3164,7 +3222,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 54
     },
     {
      "name": "Sunbird AI",
@@ -3222,7 +3280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 55
     },
     {
      "name": "Arc Prize Foundation",
@@ -3281,7 +3339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 56
     },
     {
      "name": "Green Web Foundation",
@@ -3340,7 +3398,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 56
+     "rank": 57
     },
     {
      "name": "Fund Momentum",
@@ -3399,7 +3457,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 58
     },
     {
      "name": "Every.org",
@@ -3458,7 +3516,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 59
     },
     {
      "name": "Givecloud",
@@ -3517,7 +3575,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 60
     },
     {
      "name": "UnGovr",
@@ -3575,7 +3633,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 61
     },
     {
      "name": "Kindora",
@@ -3640,7 +3698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 62
     },
     {
      "name": "RunSignup",
@@ -3699,7 +3757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 63
     },
     {
      "name": "Boavizta",
@@ -3757,7 +3815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 64
     },
     {
      "name": "EverGiving",
@@ -3816,7 +3874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 65
     },
     {
      "name": "MobilityData",
@@ -3874,7 +3932,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 66
     },
     {
      "name": "Cheddar Up",
@@ -3933,7 +3991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 67
     },
     {
      "name": "Goodera",
@@ -3992,7 +4050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 68
     },
     {
      "name": "Gust",
@@ -4051,7 +4109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 69
     },
     {
      "name": "The Living Bread",
@@ -4110,7 +4168,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 70
     },
     {
      "name": "Blink Ledger Systems",
@@ -4169,7 +4227,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 71
     },
     {
      "name": "CharityAPI",
@@ -4228,7 +4286,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 72
     },
     {
      "name": "Candid",
@@ -4287,7 +4345,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 73
     },
     {
      "name": "Zeffy",
@@ -4346,7 +4404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 74
     },
     {
      "name": "Caper",
@@ -4405,7 +4463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 75
     },
     {
      "name": "High Performance Software Foundation",
@@ -4464,7 +4522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 76
     },
     {
      "name": "Feathr",
@@ -4523,7 +4581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 77
     },
     {
      "name": "Home Assistant",
@@ -4582,7 +4640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 78
     },
     {
      "name": "Opendata.cat",
@@ -4640,7 +4698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 79
     },
     {
      "name": "Koko",
@@ -4699,7 +4757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 80
     },
     {
      "name": "Wounded Warriors",
@@ -4757,7 +4815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 81
     },
     {
      "name": "Give Lively",
@@ -4816,7 +4874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 82
     },
     {
      "name": "PTPGE",
@@ -4874,7 +4932,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 83
     },
     {
      "name": "Submittable",
@@ -4933,7 +4991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 84
     },
     {
      "name": "WildApricot",
@@ -4992,7 +5050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 85
     },
     {
      "name": "iDonate",
@@ -5051,7 +5109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 86
     },
     {
      "name": "MemberClicks",
@@ -5110,7 +5168,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 87
     },
     {
      "name": "Wikisource",
@@ -5169,7 +5227,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 88
     },
     {
      "name": "Donorbox",
@@ -5228,7 +5286,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 89
     },
     {
      "name": "Giveffect",
@@ -5287,7 +5345,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 90
     },
     {
      "name": "crossandcovenant-co",
@@ -5346,7 +5404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 91
     },
     {
      "name": "Wikivoyage",
@@ -5405,7 +5463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 92
     },
     {
      "name": "Fourthwall",
@@ -5464,7 +5522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 93
     },
     {
      "name": "Neon One",
@@ -5523,7 +5581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 94
     },
     {
      "name": "Omaze",
@@ -5582,7 +5640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 95
     },
     {
      "name": "Common Sense Media",
@@ -5641,7 +5699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 96
     },
     {
      "name": "Skala",
@@ -5699,7 +5757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 97
     },
     {
      "name": "Feed America",
@@ -5757,7 +5815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 98
     },
     {
      "name": "apIAddicts",
@@ -5816,7 +5874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 99
     },
     {
      "name": "Stream Labs",
@@ -5875,7 +5933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 100
     },
     {
      "name": "Ko-fi",
@@ -5934,7 +5992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 101
     },
     {
      "name": "Double the Donation",
@@ -5993,7 +6051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 102
     },
     {
      "name": "Broad Institute",
@@ -6052,7 +6110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 103
     },
     {
      "name": "Lightning Social Ventures",
@@ -6111,7 +6169,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 104
     },
     {
      "name": "Aplos",
@@ -6170,7 +6228,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 105
     },
     {
      "name": "CauseComp",
@@ -6228,7 +6286,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 106
     },
     {
      "name": "Tithe.ly",
@@ -6287,7 +6345,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 107
     },
     {
      "name": "Little Green Light",
@@ -6346,7 +6404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 108
     },
     {
      "name": "sendifai",
@@ -6404,7 +6462,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 109
     },
     {
      "name": "The HDF Group",
@@ -6463,7 +6521,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 110
     },
     {
      "name": "FIRST",
@@ -6521,7 +6579,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 111
     },
     {
      "name": "Donately",
@@ -6580,7 +6638,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 112
     },
     {
      "name": "Humanitix",
@@ -6639,7 +6697,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 113
     },
     {
      "name": "Instrumentl",
@@ -6698,7 +6756,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 114
     },
     {
      "name": "Breeze ChMS",
@@ -6757,7 +6815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 115
     },
     {
      "name": "Emma",
@@ -6816,7 +6874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 116
     },
     {
      "name": "Rally Up",
@@ -6886,7 +6944,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 117
     }
    ]
   },
@@ -6895,8 +6953,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 105,
-   "shown": 105,
+   "count": 107,
+   "shown": 107,
    "providers": [
     {
      "name": "Qgiv",
@@ -6955,7 +7013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 118
     },
     {
      "name": "Classy",
@@ -7014,7 +7072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 119
     },
     {
      "name": "YourMembership",
@@ -7073,7 +7131,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 120
     },
     {
      "name": "Volunteer Matrix",
@@ -7139,7 +7197,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 121
     },
     {
      "name": "GoodUnited",
@@ -7205,7 +7263,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 122
     },
     {
      "name": "Coghelm",
@@ -7263,7 +7321,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 123
+    },
+    {
+     "name": "Church Community Builder (Pushpay)",
+     "slug": "pushpay",
+     "description": "Pushpay provides a church engagement platform that enables churches to accept donations, manage giving, and engage members through a unified mobile and web experience. The platform offers tools such as ChurchStaq, ParishStaq, and MAS for administration, along with integrations, analytics, and a secure payment infrastructure. Over 14,000 churches use Pushpay to streamline giving, improve donor development, and grow their congregations.",
+     "score": 24.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 28.6,
+      "developer_ergonomics": 39.5,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 26.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.8,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 124
     },
     {
      "name": "DonorPerfect",
@@ -7322,7 +7438,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 125
     },
     {
      "name": "Auctria",
@@ -7381,7 +7497,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 126
     },
     {
      "name": "Kindsight",
@@ -7440,7 +7556,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 127
     },
     {
      "name": "ScoreConso",
@@ -7498,7 +7614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 128
     },
     {
      "name": "EverTrue",
@@ -7557,7 +7673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 129
     },
     {
      "name": "Bright Funds",
@@ -7616,7 +7732,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 130
     },
     {
      "name": "TolaData",
@@ -7675,7 +7791,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 131
     },
     {
      "name": "VolunteerHub",
@@ -7734,7 +7850,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 130
+     "rank": 132
     },
     {
      "name": "KOA Labs",
@@ -7793,7 +7909,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 133
     },
     {
      "name": "US African Development Foundation",
@@ -7852,7 +7968,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 134
     },
     {
      "name": "Virtuous",
@@ -7911,7 +8027,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 135
     },
     {
      "name": "Bonfire",
@@ -7970,7 +8086,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 136
     },
     {
      "name": "NP Ledger",
@@ -8028,7 +8144,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 135
+     "rank": 137
     },
     {
      "name": "Tessitura",
@@ -8087,7 +8203,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 138
     },
     {
      "name": "Graphite Health",
@@ -8146,7 +8262,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 139
     },
     {
      "name": "CiviCRM",
@@ -8205,7 +8321,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 138
+     "rank": 140
     },
     {
      "name": "Cuseum",
@@ -8264,7 +8380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 141
     },
     {
      "name": "Funding Landscape",
@@ -8323,7 +8439,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 142
     },
     {
      "name": "NanoCart",
@@ -8381,7 +8497,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 143
     },
     {
      "name": "US AbilityOne Commission",
@@ -8440,7 +8556,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 144
     },
     {
      "name": "GrantSonar",
@@ -8499,7 +8615,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 145
     },
     {
      "name": "The Chancery Lane Project",
@@ -8565,7 +8681,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 146
     },
     {
      "name": "Georgia Prisoners' Speak",
@@ -8624,7 +8740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 147
     },
     {
      "name": "SignUp.com",
@@ -8683,7 +8799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 148
     },
     {
      "name": "Benevity",
@@ -8742,7 +8858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 147
+     "rank": 149
     },
     {
      "name": "Hiveround",
@@ -8801,7 +8917,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 150
     },
     {
      "name": "Loved Hall",
@@ -8860,7 +8976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 151
     },
     {
      "name": "PeanutButterJelly",
@@ -8918,7 +9034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 152
     },
     {
      "name": "Storyraise",
@@ -8977,7 +9093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 153
     },
     {
      "name": "Wealth Engine",
@@ -9036,7 +9152,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 154
     },
     {
      "name": "DonorDock",
@@ -9095,7 +9211,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 155
     },
     {
      "name": "Omatic Software",
@@ -9154,7 +9270,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 156
     },
     {
      "name": "RSL Collective",
@@ -9213,7 +9329,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 157
     },
     {
      "name": "Change.io",
@@ -9272,7 +9388,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 158
     },
     {
      "name": "CUDDLY",
@@ -9331,7 +9447,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 159
     },
     {
      "name": "DipJar",
@@ -9389,7 +9505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 160
     },
     {
      "name": "Fundraising Report Card",
@@ -9448,7 +9564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 161
     },
     {
      "name": "Groundswell",
@@ -9507,7 +9623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 162
     },
     {
      "name": "Civisanalytics",
@@ -9566,7 +9682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 163
     },
     {
      "name": "DonateStock",
@@ -9625,7 +9741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 164
     },
     {
      "name": "The 825",
@@ -9683,7 +9799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 165
     },
     {
      "name": "English Disc Golf Association",
@@ -9741,7 +9857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 166
     },
     {
      "name": "Literati",
@@ -9800,7 +9916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 167
     },
     {
      "name": "OEN",
@@ -9859,7 +9975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 168
     },
     {
      "name": "elijahdesent-com",
@@ -9917,7 +10033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 169
     },
     {
      "name": "Thrivent Financial",
@@ -9976,7 +10092,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 170
     },
     {
      "name": "Harness (nonprofit giving app)",
@@ -10035,7 +10151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 171
     },
     {
      "name": "Bayes Impact",
@@ -10094,7 +10210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 172
     },
     {
      "name": "RaiseKit",
@@ -10152,7 +10268,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 173
     },
     {
      "name": "The Giving Block",
@@ -10211,7 +10327,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 174
     },
     {
      "name": "Gravyty",
@@ -10270,7 +10386,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 175
     },
     {
      "name": "UOR Foundation",
@@ -10328,7 +10444,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 174
+     "rank": 176
     },
     {
      "name": "SoundExchange",
@@ -10387,7 +10503,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 177
     },
     {
      "name": "CommitChange",
@@ -10446,7 +10562,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 178
     },
     {
      "name": "ASCAP",
@@ -10504,7 +10620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 179
     },
     {
      "name": "DonorSearch",
@@ -10570,7 +10686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 180
     },
     {
      "name": "Tražim Stan",
@@ -10635,7 +10751,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 181
     },
     {
      "name": "Change.org",
@@ -10694,7 +10810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 182
     },
     {
      "name": "HandUp",
@@ -10753,7 +10869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 183
     },
     {
      "name": "FellowshipOne",
@@ -10811,7 +10927,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 184
     },
     {
      "name": "TED",
@@ -10877,7 +10993,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 185
     },
     {
      "name": "Bstow",
@@ -10936,7 +11052,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 186
     },
     {
      "name": "Daffy",
@@ -10995,7 +11111,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 187
     },
     {
      "name": "Schedules Direct",
@@ -11054,7 +11170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 188
     },
     {
      "name": "FreeWill",
@@ -11113,7 +11229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 189
     },
     {
      "name": "Open Path Psychotherapy Collective",
@@ -11171,7 +11287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 190
     },
     {
      "name": "The Wiley Rule",
@@ -11229,7 +11345,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 191
     },
     {
      "name": "Caremessage",
@@ -11288,7 +11404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 192
     },
     {
      "name": "Charity Miles",
@@ -11347,7 +11463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 193
     },
     {
      "name": "501c3.HELP",
@@ -11406,7 +11522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 194
     },
     {
      "name": "Nuclavis",
@@ -11465,7 +11581,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 193
+     "rank": 195
     },
     {
      "name": "ThankView",
@@ -11524,7 +11640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 196
     },
     {
      "name": "New Mexico Literacy Project",
@@ -11582,7 +11698,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 197
+    },
+    {
+     "name": "Ulule",
+     "slug": "ulule-com",
+     "description": "ulule-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.",
+     "score": 14.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 41.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 20.9,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 13.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 198
     },
     {
      "name": "Humanitru",
@@ -11641,7 +11815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 199
     },
     {
      "name": "80,000 Hours",
@@ -11700,7 +11874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 200
     },
     {
      "name": "EcoMap Technologies",
@@ -11759,7 +11933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 201
     },
     {
      "name": "Daxko",
@@ -11818,7 +11992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 202
     },
     {
      "name": "Numero",
@@ -11877,7 +12051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 203
     },
     {
      "name": "Countable",
@@ -11936,7 +12110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 204
     },
     {
      "name": "Fluxx",
@@ -11995,7 +12169,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 205
     },
     {
      "name": "Give With Legacy",
@@ -12054,7 +12228,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 206
     },
     {
      "name": "Kickstarter",
@@ -12113,7 +12287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 207
     },
     {
      "name": "Subsplash",
@@ -12172,7 +12346,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 208
     },
     {
      "name": "Watsi",
@@ -12231,7 +12405,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 209
     },
     {
      "name": "Video History Project",
@@ -12289,7 +12463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 210
     },
     {
      "name": "Cougar Mountain Software",
@@ -12348,7 +12522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 211
     },
     {
      "name": "Kita Bisa",
@@ -12407,7 +12581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 212
     },
     {
      "name": "Web3 Foundation",
@@ -12466,7 +12640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 213
     },
     {
      "name": "Instil",
@@ -12525,7 +12699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 214
     },
     {
      "name": "International Association of Oil & Gas Producers (IOGP)",
@@ -12584,7 +12758,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 215
     },
     {
      "name": "FundMiner",
@@ -12643,7 +12817,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 216
     },
     {
      "name": "Ascent Partners Foundation",
@@ -12702,7 +12876,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 217
     },
     {
      "name": "Linux Foundation",
@@ -12761,7 +12935,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 218
     },
     {
      "name": "MakeChoice",
@@ -12820,7 +12994,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 219
     },
     {
      "name": "DonorDrive",
@@ -12879,7 +13053,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 220
     },
     {
      "name": "Lincoln Institute of Land Policy",
@@ -12938,7 +13112,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 221
     },
     {
      "name": "International Map Industry Association (IMIA)",
@@ -12997,7 +13171,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 222
     },
     {
      "name": "GivingIQ",
@@ -13056,7 +13230,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 223
     },
     {
      "name": "Tickets 4 Pets",
@@ -13114,7 +13288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 224
     }
    ]
   },
@@ -13123,8 +13297,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 99,
-   "shown": 99,
+   "count": 104,
+   "shown": 104,
    "providers": [
     {
      "name": "Better Place Forests",
@@ -13183,7 +13357,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 225
     },
     {
      "name": "Veterans’ Rights",
@@ -13241,7 +13415,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 226
     },
     {
      "name": "The Grant Readiness Checklist",
@@ -13300,7 +13474,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 227
     },
     {
      "name": "U.S. Geospatial Intelligence Foundation (USGIF)",
@@ -13359,7 +13533,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 228
     },
     {
      "name": "EventMatey",
@@ -13417,7 +13591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 229
     },
     {
      "name": "Justack.ai",
@@ -13476,7 +13650,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 230
     },
     {
      "name": "National Institute of Building Sciences (NIBS)",
@@ -13535,7 +13709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 231
     },
     {
      "name": "GEOHuntsville",
@@ -13594,7 +13768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 232
     },
     {
      "name": "GivBee",
@@ -13653,7 +13827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 233
     },
     {
      "name": "Institut du Numérique Responsable",
@@ -13712,7 +13886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 234
     },
     {
      "name": "Sirum",
@@ -13771,7 +13945,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 235
     },
     {
      "name": "Boardable",
@@ -13830,7 +14004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 236
     },
     {
      "name": "Decision Support Network",
@@ -13888,7 +14062,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 237
     },
     {
      "name": "Pennsylvania Academy of the Fine Arts (PAFA)",
@@ -13947,7 +14121,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 238
     },
     {
      "name": "Acts Retirement-Life Communities",
@@ -14006,7 +14180,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 239
     },
     {
      "name": "ShopRaise",
@@ -14065,7 +14239,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 240
     },
     {
      "name": "HUB Ocean",
@@ -14124,7 +14298,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 241
+    },
+    {
+     "name": "Upworthy",
+     "slug": "upworthy",
+     "description": "Upworthy is a digital media company that creates and curates uplifting, inspirational, and socially relevant content. It focuses on storytelling that resonates with a broad audience, aiming to inspire positive change and share compelling narratives across its website and social platforms. The company leverages data-driven approaches to amplify stories that matter, engaging readers with high-quality articles, videos, and interactive media.",
+     "screenshot": "https://artifacts.apis.io/upworthy/screenshots/upworthy-2026-11-03T145512.png",
+     "score": 8.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 242
     },
     {
      "name": "CCI",
@@ -14183,7 +14416,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 243
     },
     {
      "name": "Prizeo",
@@ -14242,7 +14475,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 244
     },
     {
      "name": "Causes",
@@ -14301,7 +14534,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 245
     },
     {
      "name": "Forward Platform",
@@ -14360,7 +14593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 246
     },
     {
      "name": "Oravan",
@@ -14418,7 +14651,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 247
     },
     {
      "name": "Forward",
@@ -14477,7 +14710,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 248
     },
     {
      "name": "Open mHealth",
@@ -14536,7 +14769,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 249
     },
     {
      "name": "University Corporation for Atmospheric Research (UCAR)",
@@ -14595,7 +14828,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 250
     },
     {
      "name": "BoardEffect",
@@ -14654,7 +14887,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 251
     },
     {
      "name": "Pactman Nonprofit Check Plus API",
@@ -14712,7 +14945,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 252
     },
     {
      "name": "Constructor University Bremen gGmbH",
@@ -14771,7 +15004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 253
     },
     {
      "name": "Health Hope",
@@ -14830,7 +15063,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 254
     },
     {
      "name": "The Human Utility",
@@ -14889,7 +15122,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 255
     },
     {
      "name": "Javara",
@@ -14948,7 +15181,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 256
     },
     {
      "name": "Urban Structure Visualization Promotion Organization",
@@ -15007,7 +15240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 257
     },
     {
      "name": "Noora Health",
@@ -15066,7 +15299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 258
     },
     {
      "name": "FamilySearch Family Tree download + WebHints",
@@ -15125,7 +15358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 259
     },
     {
      "name": "New Story",
@@ -15184,7 +15417,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 260
+    },
+    {
+     "name": "Westbound Equity Partners",
+     "slug": "westbound-equity-partners",
+     "description": "Westbound Equity Partners is a venture capital firm that invests financial and social capital into values-aligned founding teams, aiming to build a virtuous cycle of wealth and opportunity. The firm backs ventures across workplace equity and wealth-building, climate tech and decarbonization, AI and advanced technology, and social impact, and supports founders through the Westbound Network of entrepreneurs, operators, and investors plus culture coaching and talent services. Portfolio companies include Esusu, Planet FWD, Syndio, Sierra, Mon Ami, The Browser Company, Conduit Tech, Manas AI, and Laborup. Surfaced as a portfolio company of foundry-group. Westbound publishes a marketing and careers website but no public developer or API program.",
+     "screenshot": "https://artifacts.apis.io/westbound-equity-partners/screenshots/westbound-equity-partners-2026-09-02T170629.png",
+     "score": 7.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 261
     },
     {
      "name": "Personify",
@@ -15243,7 +15535,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 262
     },
     {
      "name": "Riverside Research",
@@ -15302,7 +15594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 263
     },
     {
      "name": "CompGen DES / domus.genealogy.net historical building map",
@@ -15361,7 +15653,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 264
     },
     {
      "name": "Democracy Earth",
@@ -15420,7 +15712,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 265
     },
     {
      "name": "Causera",
@@ -15479,7 +15771,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 266
     },
     {
      "name": "OpenHistoricalMap time-aware basemap style",
@@ -15538,7 +15830,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 267
     },
     {
      "name": "Sortition Foundation",
@@ -15596,7 +15888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 268
     },
     {
      "name": "FAIR",
@@ -15654,7 +15946,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 269
     },
     {
      "name": "Grassroots Unwired",
@@ -15713,7 +16005,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 270
     },
     {
      "name": "Justicelibre",
@@ -15772,7 +16064,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 271
+    },
+    {
+     "name": "Educ-up",
+     "slug": "educ-up",
+     "description": "Educ-up is a French social-impact education group founded in 2016 by Mohamed El Mazzouji, headquartered in Saint-Denis, La Réunion with establishments in metropolitan France including Montreuil (Seine-Saint-Denis). It operates two consumer- and professional-facing brands rather than a software product: Domissori, launched in 2019, which places Montessori-trained educators in family homes for childcare, educational workshops and academic tutoring across Vannes, Chambéry, Lyon, Grenoble, Perpignan, Montpellier, Marseille and Saint-Denis; and Edacademy, a Qualiopi-certified training and apprenticeship centre for early-childhood and personal-care professions (CAP AEPE, Titre Pro ADVF, Bac Pro ASSP, parenting and Montessori support). The group also runs Ed'solidaire, a subsidy scheme that opens paid childcare to low-income families. Investors include Serena, M Capital, Inco Ventures, MakeSense and Racine2. Edacademy delivers its programmes through a self-hosted Moodle learning platform at formation.edacademy.fr, but that is an end-user LMS: as of August 2026 Educ-up publishes no developer portal, no API documentation and no machine-readable API contract, and its corporate domain educ-up.fr now redirects to a parked IONOS default site.",
+     "screenshot": "https://artifacts.apis.io/educ-up/screenshots/educ-up-2026-09-02T145329.png",
+     "score": 6.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 272
     },
     {
      "name": "Digitalhealthstrategies",
@@ -15831,7 +16182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 273
     },
     {
      "name": "Mentor Spaces",
@@ -15890,7 +16241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 274
     },
     {
      "name": "Every Mother",
@@ -15948,7 +16299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 275
     },
     {
      "name": "Data Food Consortium",
@@ -16006,7 +16357,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 276
     },
     {
      "name": "Khan Academy",
@@ -16065,7 +16416,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 277
     },
     {
      "name": "Brami",
@@ -16124,7 +16475,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 278
     },
     {
      "name": "Givecampus",
@@ -16183,7 +16534,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 279
     },
     {
      "name": "ACLU",
@@ -16242,7 +16593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 280
     },
     {
      "name": "Arc Institute",
@@ -16301,7 +16652,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 281
     },
     {
      "name": "AnnieCannons",
@@ -16359,7 +16710,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 282
     },
     {
      "name": "CauseVid",
@@ -16418,7 +16769,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 283
     },
     {
      "name": "Collateral Risk Network, Inc. (CRN)",
@@ -16477,7 +16828,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 284
     },
     {
      "name": "National Geospatial Collaborative (NGC)",
@@ -16536,7 +16887,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 285
     },
     {
      "name": "Opencurriculum",
@@ -16595,7 +16946,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 286
     },
     {
      "name": "ChurchTrac",
@@ -16654,7 +17005,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 287
     },
     {
      "name": "Internet Archive",
@@ -16713,7 +17064,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 288
     },
     {
      "name": "GetCalFresh",
@@ -16772,7 +17123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 289
     },
     {
      "name": "Monell Chemical Senses Center",
@@ -16831,7 +17182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 290
     },
     {
      "name": "Genoplan",
@@ -16890,7 +17241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 291
     },
     {
      "name": "Shibboleth Consortium",
@@ -16949,7 +17300,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 292
     },
     {
      "name": "Human DX",
@@ -17008,7 +17359,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 293
     },
     {
      "name": "Verra",
@@ -17067,7 +17418,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 294
     },
     {
      "name": "DataNexus MCP",
@@ -17125,7 +17476,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 295
+    },
+    {
+     "name": "SunFarmer",
+     "slug": "sunfarmer",
+     "description": "SunFarmer is a solar energy company operating primarily in Nepal that designs, installs, finances, and services solar power systems for health facilities, schools, agriculture, and businesses. Its mission is to make reliable solar energy affordable across underserved communities, powering water pumping, clinics, and irrigation. SunFarmer reports over 3.2 million cubic meters of water pumped, 1.5+ million units of clean electricity generated, and nearly 1.8 million kilograms of CO2 offset. It offers a \"Get Solar\" customer path and a \"Give Solar\" donation program. It is a direct-to-customer solar services and social-impact provider with no public developer API surface.",
+     "screenshot": "https://artifacts.apis.io/sunfarmer/screenshots/sunfarmer-2026-09-02T161138.png",
+     "score": 3.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 296
     },
     {
      "name": "Bytespree",
@@ -17184,7 +17594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 297
     },
     {
      "name": "OpenCola",
@@ -17243,7 +17653,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 298
     },
     {
      "name": "Dataro",
@@ -17301,7 +17711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 299
     },
     {
      "name": "Connexus",
@@ -17360,7 +17770,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 300
     },
     {
      "name": "ukrdigital-org",
@@ -17419,7 +17829,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 301
     },
     {
      "name": "Better Earth",
@@ -17478,7 +17888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 302
     },
     {
      "name": "Elwyn",
@@ -17537,7 +17947,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 303
+    },
+    {
+     "name": "Folia Water",
+     "slug": "folia-water",
+     "description": "Folia Water, Inc. is a clean-water social enterprise founded in 2016 by Jonathan Levine, Theresa Dankovich, and Cantwell Carson with the goal of bringing safe drinking water to 100 million people for pennies a day. The company manufactures Folia Filters, an affordable antimicrobial filter paper embedded with silver nanoparticles that kills 99.9999% of bacteria and 99.7% of viruses while removing protozoa and iron. Folia Water sells through distribution partners in emerging markets such as Bangladesh and is backed by 500 Global. It is a physical consumer-products manufacturer with no public developer platform, API, or SDK surface as of this profile.",
+     "screenshot": "https://artifacts.apis.io/folia-water/screenshots/folia-water-2026-10-11T104603.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 304
     },
     {
      "name": "Go Deed",
@@ -17596,7 +18065,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 305
     },
     {
      "name": "GrantIQ",
@@ -17655,7 +18124,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 306
     },
     {
      "name": "openEHR",
@@ -17713,7 +18182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 307
     },
     {
      "name": "WeDidIt",
@@ -17772,7 +18241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 308
     },
     {
      "name": "Win-Win",
@@ -17831,7 +18300,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 309
     },
     {
      "name": "Capital.xyz",
@@ -17890,7 +18359,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 310
     },
     {
      "name": "NGMN Alliance",
@@ -17948,7 +18417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 311
     },
     {
      "name": "AIAG",
@@ -18007,7 +18476,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 312
     },
     {
      "name": "Ecov",
@@ -18065,7 +18534,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 313
     },
     {
      "name": "Foundation for Ecological Security",
@@ -18124,7 +18593,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 314
     },
     {
      "name": "International Cartographic Association ICA",
@@ -18183,7 +18652,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 315
     },
     {
      "name": "OpenID Foundation",
@@ -18241,7 +18710,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 316
     },
     {
      "name": "Partners in Amphibian and Reptile Conservation (PARC)",
@@ -18299,7 +18768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 317
     },
     {
      "name": "Collegeconsortium",
@@ -18358,7 +18827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 318
     },
     {
      "name": "Freetech",
@@ -18417,7 +18886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 319
     },
     {
      "name": "Funderful",
@@ -18475,7 +18944,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 320
     },
     {
      "name": "Make School",
@@ -18534,7 +19003,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 321
     },
     {
      "name": "MinistrySafe",
@@ -18592,7 +19061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 322
     },
     {
      "name": "CrowdRise",
@@ -18651,7 +19120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 323
     },
     {
      "name": "Bempower",
@@ -18710,7 +19179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 324
     },
     {
      "name": "ChalkBooks",
@@ -18769,7 +19238,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 325
     },
     {
      "name": "Coolplanetlabs",
@@ -18828,7 +19297,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 326
     },
     {
      "name": "Immunity Project",
@@ -18886,7 +19355,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 327
     },
     {
      "name": "OpenToken",
@@ -18944,7 +19413,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 328
     }
    ]
   },
@@ -18960,7 +19429,7 @@
      "name": "Club Grants",
      "slug": "clubgrants-co-uk",
      "description": "Club Grants (clubgrants.co.uk) is a UK sports club funding finder operated by Ellul Solutions Ltd (Waterlooville, England). It helps amateur sports and community clubs find grants that are genuinely open, re-checking each fund's status and amounts at source (Sport England Movement Fund, National Lottery Awards for All, Reaching Communities, Football Foundation and the Scottish, Welsh and Northern Irish sports agencies), with an on-page eligibility checker, guides, citable datasets published as JSON, CSV and Markdown, an llms.txt index, and its own remote MCP server listed in the MCP Registry as uk.co.clubgrants/site.",
-     "rank": 321
+     "rank": 329
     }
    ]
   }

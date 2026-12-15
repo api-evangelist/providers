@@ -1,6 +1,6 @@
 {
- "total": 110,
- "shown": 110,
+ "total": 149,
+ "shown": 149,
  "limit": 1000,
  "bands": [
   {
@@ -207,8 +207,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 12,
-   "shown": 12,
+   "count": 14,
+   "shown": 14,
    "providers": [
     {
      "name": "Uber",
@@ -388,6 +388,64 @@
      "rank": 6
     },
     {
+     "name": "Chowdeck",
+     "slug": "chowdeck",
+     "description": "Chowdeck is a food, grocery and local market delivery platform operating primarily in Nigeria and surrounding regions. It connects users with restaurants, pharmacies, local markets, and stores, offering fast delivery of meals, groceries, drinks, medicines, and everyday essentials. The service emphasizes convenience, a wide selection of products, and reliable delivery to enhance everyday shopping experiences for its customers.",
+     "score": 49.3,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 67.9,
+      "contract_quality": 64.4,
+      "contract_governance": 79.1,
+      "operational_transparency": 21.4,
+      "developer_ergonomics": 46.5,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 24.5,
+      "matched_via": "fallback"
+     },
+     "agent_score": 35.7,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 7
+    },
+    {
      "name": "Grab",
      "slug": "grab",
      "description": "Grab is Southeast Asia's leading on-demand superapp, offering ride-hailing (GrabCar / GrabBike / GrabTaxi), food delivery (GrabFood), package delivery (GrabExpress), grocery and retail (GrabMart), digital payments (GrabPay), financial services (GrabFin), and a B2B / enterprise business unit (Grab for Business). Grab exposes a partner-grade developer platform at developer.grab.com covering ride pricing (Farefeed), delivery (Express, GrabFood, GrabMart), payments (GrabPay QR, One-Time Charge, Tokenisation, Grab POS), identity (Login with Grab), loyalty (GrabRewards / Points / GrabGifts), corporate accounts (Grab for Business), and digital products / bill payments via Grab Kios. The platform is OAuth 2.0 based with partner-issued client credentials.",
@@ -444,7 +502,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 7
+     "rank": 8
     },
     {
      "name": "Bolt",
@@ -503,7 +561,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 8
+     "rank": 9
     },
     {
      "name": "Uber Eats",
@@ -562,7 +620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "Petpooja",
@@ -621,7 +679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "Bevz",
@@ -680,7 +738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "Swoop",
@@ -739,7 +797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "Just Eat",
@@ -798,7 +856,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 14
+    },
+    {
+     "name": "Symphony",
+     "slug": "symphony-fr",
+     "description": "Symphony provides personalized, chef‑crafted meals delivered to customers in France. Founded in 2019 by two engineers, the service uses nutrition algorithms and AI to tailor menus to individual dietary preferences, goals, and constraints. Meals cost between €4 and €11, include delivery, and are sourced primarily from French producers. The company emphasizes quality, additive‑free ingredients, and a subscription‑free model, catering to entrepreneurs, athletes, and office teams.",
+     "score": 40.7,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 68.8,
+      "contract_governance": 22.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 39.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 17.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 40.0,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 15
     },
     {
      "name": "Barogo",
@@ -857,7 +973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 16
     },
     {
      "name": "GoJek",
@@ -916,7 +1032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 17
     }
    ]
   },
@@ -925,8 +1041,8 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 11,
-   "shown": 11,
+   "count": 13,
+   "shown": 13,
    "providers": [
     {
      "name": "GoTo Group (Gojek + Tokopedia)",
@@ -985,7 +1101,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 18
     },
     {
      "name": "Delivery Hero",
@@ -1044,7 +1160,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 19
     },
     {
      "name": "Wolt",
@@ -1103,7 +1219,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 20
     },
     {
      "name": "Takealot",
@@ -1161,7 +1277,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 21
     },
     {
      "name": "Gopuff",
@@ -1220,7 +1336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 22
     },
     {
      "name": "Taker",
@@ -1279,7 +1395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 23
     },
     {
      "name": "Getir",
@@ -1338,7 +1454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 24
     },
     {
      "name": "Deliveroo",
@@ -1397,7 +1513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 25
     },
     {
      "name": "UrbanPiper",
@@ -1456,7 +1572,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 26
+    },
+    {
+     "name": "ModifyHealth",
+     "slug": "modifyhealth",
+     "description": "ModifyHealth is a US direct-to-consumer medically tailored meal delivery company that ships fully prepared, dietitian-crafted meal programs nationwide with free shipping. Its programs include Monash University Low FODMAP Certified, Mediterranean, gluten-free, heart-friendly, diabetes-friendly, carb-conscious and GLP-1 support plans, sold to consumers directly and to health plans, employers, case managers and referring clinicians as a food-as-medicine benefit. The storefront runs on Shopify and exposes a real machine surface for agents: a published /llms.txt and /agents.md, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, and an unauthenticated MCP endpoint at /api/ucp/mcp serving 13 catalog, cart, checkout and order tools. ModifyHealth publishes no developer program, no OpenAPI, and no SDKs.",
+     "screenshot": "https://artifacts.apis.io/modifyhealth/screenshots/modifyhealth-2026-09-02T150612.png",
+     "score": 30.3,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 29.7,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 28.1,
+      "matched_via": "tags"
+     },
+     "agent_score": 30.1,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": "documented",
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 27
     },
     {
      "name": "Coupang",
@@ -1515,7 +1690,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 28
+    },
+    {
+     "name": "Everytable",
+     "slug": "everytable",
+     "description": "Everytable is a Los Angeles-based food company and social enterprise founded in 2015 by Sam Polk that sells scratch-cooked, ready-to-eat meals — bowls, salads, wraps, sandwiches, soups, kids meals and breakfast — through grab-and-go storefronts across Southern California and New York City, a home meal-delivery subscription, and food-service programs for workplaces (Everytable@WORK) and K-12 schools. Its variable-pricing model sets meal prices against the income level of each neighborhood it serves. Everytable runs no traditional developer program; its machine-readable surface is its Shopify storefront, which publishes agent-facing instructions at /agents.md and /llms.txt and implements the Universal Commerce Protocol (UCP) over an MCP endpoint for agent-driven catalog search, cart, and buyer-approved checkout, backed by Shopify Customer Account OAuth 2.0 / OpenID Connect.",
+     "screenshot": "https://artifacts.apis.io/everytable/screenshots/everytable-2026-08-07T165045.png",
+     "score": 28.5,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 71.7,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 34.9,
+      "access_clarity": 51.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 38.2,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": true,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": "documented",
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 29
     },
     {
      "name": "Sharebite",
@@ -1585,7 +1819,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 30
     }
    ]
   },
@@ -1594,8 +1828,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 30,
-   "shown": 30,
+   "count": 42,
+   "shown": 42,
    "providers": [
     {
      "name": "Zerocater",
@@ -1654,7 +1888,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 31
     },
     {
      "name": "2ndKitchen",
@@ -1713,7 +1947,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 32
+    },
+    {
+     "name": "Meals In Minutes, MIM",
+     "slug": "meals-in-minutes-mim",
+     "description": "Meals In Minutes (MIM) is a direct-to-consumer healthy meal company that sells portioned, prepped, vacuum-packed meal components — mix-and-match proteins, bases, and sides — delivered to the customer's door. The storefront at mealsinminutes.co runs on Shopify and is backed by 500 Global. While MIM publishes no bespoke developer API, its Shopify store natively exposes an agent-commerce surface: a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a hosted MCP endpoint at /api/ucp/mcp for buyer-approved agent checkout, Shopify Customer Accounts OpenID Connect (with a customer-account-mcp-api scope), a published /llms.txt and /agents.md with agent instructions, and the standard Shopify storefront product/collection JSON endpoints. This profile captures that agent-facing surface for the API Evangelist network.",
+     "screenshot": "https://artifacts.apis.io/meals-in-minutes-mim/screenshots/meals-in-minutes-mim-2026-08-07T172302.png",
+     "score": 23.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 58.3,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 25.6,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 22.7,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "platform",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 33
     },
     {
      "name": "Canuck Eats",
@@ -1771,7 +2064,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 34
+    },
+    {
+     "name": "Well Prepped Life",
+     "slug": "wellpreppedlife-com",
+     "description": "Well Prepped Life provides chef‑prepared, fresh meal delivery services in the San Francisco Bay Area, catering to families, seniors, and individuals with specific dietary needs. Customers choose from tiered plans—Foundation, Coordinated, and Personal Chef—each offering weekly meals, delivery, and personalized menu options. The service emphasizes organic ingredients, customizable portions, and transparent pricing, aiming to simplify healthy eating for busy households and those requiring medical‑diet planning.",
+     "score": 23.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 31.8,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 18.0,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 10.2,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": "derived",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 35
     },
     {
      "name": "EatStreet",
@@ -1830,7 +2181,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 36
     },
     {
      "name": "Noon",
@@ -1889,7 +2240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 37
     },
     {
      "name": "Lish",
@@ -1948,7 +2299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 38
     },
     {
      "name": "Kitopi",
@@ -2007,7 +2358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 39
     },
     {
      "name": "Daily Harvest",
@@ -2066,7 +2417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 40
     },
     {
      "name": "Zeew",
@@ -2125,7 +2476,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 41
     },
     {
      "name": "Postmates",
@@ -2184,7 +2535,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 42
     },
     {
      "name": "HungryPanda",
@@ -2243,7 +2594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 43
     },
     {
      "name": "COrdering",
@@ -2301,7 +2652,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 44
     },
     {
      "name": "Rappi",
@@ -2360,7 +2711,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 45
     },
     {
      "name": "Gobble",
@@ -2419,7 +2770,184 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 46
+    },
+    {
+     "name": "Calo",
+     "slug": "calo",
+     "description": "Calo is a food-tech company founded in Bahrain in 2019 that operates a personalized meal-subscription and delivery service. Nutritionist-designed, chef-prepared meals are portioned to each customer's health goals and lifestyle, with 80+ new meal options rotated weekly and flexible pause/cancel anytime. Built by chefs, nutritionists, and software engineers around proprietary nutritional algorithms, Calo has expanded to seven markets across the GCC and beyond (Saudi Arabia, United Arab Emirates, Kuwait, Qatar, Bahrain, and Oman), ordered through its consumer apps. Calo is backed by 500 Global. It is a consumer-facing product with no public developer API or documented client SDKs.",
+     "screenshot": "https://artifacts.apis.io/calo/screenshots/calo-2026-07-25T204244.png",
+     "score": 15.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 58.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 51.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 26.8,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "verified",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 47
+    },
+    {
+     "name": "Cookunity",
+     "slug": "cookunity",
+     "description": "CookUnity is the first chef-to-consumer meal marketplace, connecting award-winning chefs with food lovers nationwide. Chefs craft restaurant-quality meals in local kitchens and deliver them fresh, ready to heat in two minutes, with more than 300 rotating dishes spanning a wide range of cuisines and dietary options (keto, vegan, paleo, high-protein, gluten-free and more). Subscribers choose four to sixteen meals per week on a flexible weekly plan. The company also runs a chef marketplace onboarding culinary entrepreneurs, a CookUnity for Business program for corporate, healthcare and education clients, and gift cards. CookUnity is a consumer brand and does not publish a public developer API; this profile tracks its public web, identity, and domain-security surface. It was surfaced as a portfolio company of General Catalyst and Insight Partners.",
+     "screenshot": "https://artifacts.apis.io/cookunity/screenshots/cookunity-2026-07-25T210401.png",
+     "score": 14.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 18.6,
+      "access_clarity": 33.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 48
+    },
+    {
+     "name": "Astro Sea",
+     "slug": "astro-sea",
+     "description": "Astro (PT Astro Technologies Indonesia), operating at astronauts.id, is an Indonesian quick-commerce platform that delivers groceries and everyday essentials in as little as 15 minutes. Its consumer mobile apps (iOS and Android) offer more than 3,000 curated products spanning fresh produce, frozen goods, groceries, beauty, household items, and electronics, with 24/7 service across the Greater Jakarta (JADETABEK) region. Astro is backed by Lightspeed Venture Partners and was surfaced through that portfolio into the API Evangelist network. Astro is a business-to-consumer application company; it publishes a consumer app, a corporate site, and an RFC 9116 security contact, but does not currently expose a public developer API, OpenAPI definition, SDKs, or developer portal.",
+     "screenshot": "https://artifacts.apis.io/astro-sea/screenshots/astro-sea-2026-07-25T201513.png",
+     "score": 14.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 19.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 49
     },
     {
      "name": "Goldbelly",
@@ -2477,7 +3005,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 50
+    },
+    {
+     "name": "Linas Matkasse",
+     "slug": "linas-matkasse",
+     "description": "Linas Matkasse is a Swedish meal-kit subscription service that delivers pre-portioned ingredients and nutritionally calculated recipes to customers' homes each week. Customers pick from more than 150 weekly recipes across concepts such as Chef's Choice, Family Favorites, Quick & Easy, Calorie-Smart, Vegetarian, Gluten-Free and Lactose-Free, and can change their selection until Tuesday night before a Saturday-to-Monday delivery. The brand is operated by Cheffelo, a Scandinavian meal-kit group listed on Nasdaq First North Growth Market that also runs Godtlevert in Norway and RetNemt in Denmark and delivers roughly 17 million meals a year. Linas Matkasse runs a consumer subscription e-commerce storefront and a \"Mina Sidor\" customer account area; it publishes no public developer portal, API documentation, or SDKs.",
+     "screenshot": "https://artifacts.apis.io/linas-matkasse/screenshots/linas-matkasse-2026-07-25T225218.png",
+     "score": 14.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 51
     },
     {
      "name": "Marley Spoon",
@@ -2536,7 +3123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 52
     },
     {
      "name": "Club Feast",
@@ -2595,7 +3182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 53
     },
     {
      "name": "HUNGRY",
@@ -2654,7 +3241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 54
     },
     {
      "name": "Misfits Market",
@@ -2713,7 +3300,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 55
+    },
+    {
+     "name": "MEAL PLANET",
+     "slug": "meal-planet-holding-ltd",
+     "description": "MealPlanet (MEAL PLANET HOLDING LTD) is a UAE-based foodtech company, founded in 2024 by Khalid Baareh, that operates a meal-plan aggregation marketplace. Its consumer mobile app lets customers browse, compare, and subscribe to more than 500 personalised meal plans from 100+ trusted brands across the UAE, filtering by goal, calories, and dietary preferences, with flexible delivery and nutrition tracking. In 2024 the company closed a $6M seed round led by Middle East Venture Partners (MEVP) with participation from Sanabil 500 (the Sanabil Accelerator by 500 Global), AlTouq Group, Faith Capital, and Alturki Ventures, funding regional expansion beginning with Saudi Arabia. MealPlanet is a consumer-facing platform and publishes no public developer API, SDK, or documentation as of this enrichment pass.",
+     "screenshot": "https://artifacts.apis.io/meal-planet-holding-ltd/screenshots/meal-planet-holding-ltd-2026-08-07T172254.png",
+     "score": 13.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 56
     },
     {
      "name": "Shef",
@@ -2771,7 +3417,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 57
     },
     {
      "name": "ezCater",
@@ -2830,7 +3476,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 58
     },
     {
      "name": "Delivery Collective",
@@ -2889,7 +3535,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 59
     },
     {
      "name": "Imperfect Foods",
@@ -2948,7 +3594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 60
     },
     {
      "name": "Coco Robotics",
@@ -3007,7 +3653,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 61
     },
     {
      "name": "Dejbox (Refectory)",
@@ -3066,7 +3712,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 62
+    },
+    {
+     "name": "Tovala",
+     "slug": "tovala",
+     "description": "Tovala is a Chicago-based food-technology company that pairs a fresh meal delivery service with its proprietary smart countertop ovens. Weekly rotating, chef-crafted meals ship with QR codes that the Tovala Smart Oven (5-in-1) and Smart Oven Pro (6-in-1 with steam) scan to cook automatically, eliminating shopping, prepping, and cleanup. The company also offers GLP-1 balanced and high-protein menus, flexible meal plans, and a consumer mobile app backed by its api.tovala.com platform. Tovala is a Y Combinator portfolio company.",
+     "screenshot": "https://artifacts.apis.io/tovala/screenshots/tovala-2026-09-02T164000.png",
+     "score": 12.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 34.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 63
     },
     {
      "name": "Blue Apron",
@@ -3125,7 +3830,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 64
     },
     {
      "name": "Hungryroot",
@@ -3184,7 +3889,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 65
     },
     {
      "name": "Good Eggs",
@@ -3243,7 +3948,190 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 66
+    },
+    {
+     "name": "Country Delight",
+     "slug": "countrydelight",
+     "description": "Country Delight is an Indian direct-to-consumer subscription grocery brand, owned and operated by Beejapuri Dairy Private Limited, that delivers farm-fresh milk, dairy products (paneer, curd, ghee), fresh fruits and vegetables, pulses, atta and cereals, eggs, bread, oils and other everyday staples to subscribers' doorsteps by 7 AM every morning. Founded in 2015 in Gurugram, Haryana by co-founders Chakradhar Gade and Nitin Kaushal, the service runs entirely through a mobile-app-based subscription model with daily or weekly deliveries across Delhi-NCR, Mumbai, Pune, Bangalore, Chennai, Hyderabad, Chandigarh, Jaipur, Kolkata, Lucknow and other Indian cities. It is a consumer-facing dairy and grocery service — not a developer platform — and publishes no public API, developer portal or machine-readable contract.",
+     "score": 11.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 67
+    },
+    {
+     "name": "EAT Club",
+     "slug": "eat-club",
+     "description": "EAT Club is a corporate meal-delivery platform founded in 2010 in Redwood City, California by Kevin Yang and Rodrigo Santibanez, built around the idea of a \"virtual cafeteria\" for offices with no on-site dining. Instead of tray-style catering, each employee picks an individually packaged meal from a rotating daily menu produced by EAT Club's own kitchens and restaurant partners, and every order for a building arrives in one synchronized delivery. The company markets the program as an employee lunch benefit and reports 21 million meals delivered to roughly 1,145 companies across nine cities. Compass Group USA acquired EAT Club in October 2020 and folded its ordering, production and delivery technology into Compass Digital Labs, where it now underpins workplace, education and healthcare dining accounts across the US and Canada. The consumer-facing product is a React ordering app served from www.eatclub.com; EAT Club publishes no developer program, no API reference, no SDK and no machine-readable contract of any kind.",
+     "screenshot": "https://artifacts.apis.io/eat-club/screenshots/eat-club-2026-09-02T145321.png",
+     "score": 11.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 68
+    },
+    {
+     "name": "Grubtech",
+     "slug": "grubtech",
+     "description": "Grubtech provides a unified restaurant operations and management platform that centralizes online orders, POS integrations, and delivery services. The system offers modules for order management, kitchen display, delivery dispatch, analytics, and order fulfillment, serving single‑location restaurants, multi‑outlet brands, dark kitchens, grocery stores, and quick‑commerce operators.",
+     "screenshot": "https://artifacts.apis.io/grubtech/screenshots/grubtech-2026-12-08T213449.png",
+     "score": 11.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 12.7,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 69
     },
     {
      "name": "Gousto",
@@ -3302,7 +4190,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 70
+    },
+    {
+     "name": "lunchlab",
+     "slug": "lunchlab-corp",
+     "description": "lunchlab Corp. (런치랩) is a Seoul-based corporate lunch subscription and delivery service that brings daily meals to office teams across South Korea. It offers two rotating meal lines — a traditional home-style Korean lunch box and a \"Fresh Meal\" line of poke bowls and sandwiches — with delivery and pickup included for a flat per-meal price, employees choosing their meals through a mobile app while administrators manage orders and billing from a web dashboard. Surfaced as a 500 Global portfolio company and added to the API Evangelist network, lunchlab operates in the food-service / corporate-catering space and does not currently publish a public developer API, developer portal, or SDKs.",
+     "screenshot": "https://artifacts.apis.io/lunchlab-corp/screenshots/lunchlab-corp-2026-07-25T225730.png",
+     "score": 11.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 71
     },
     {
      "name": "Swish",
@@ -3361,7 +4308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 72
     }
    ]
   },
@@ -3370,8 +4317,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 54,
-   "shown": 54,
+   "count": 77,
+   "shown": 77,
    "providers": [
     {
      "name": "Swiggy",
@@ -3430,7 +4377,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 73
+    },
+    {
+     "name": "First Club",
+     "slug": "first-club",
+     "description": "FirstClub is a member-exclusive quick-commerce grocery platform operating in Bengaluru and Hyderabad, India, delivering curated, quality-inspected groceries in as little as 30 minutes from physical \"ClubHouses\" rather than traditional dark stores. The company targets India's top-tier consumers with only trusted, tasted, and tested products, screening out a published list of banned ingredients across categories including fruits and vegetables, dairy and eggs, bakery, staples, kids nutrition, packaged foods, snacks and beverages, health supplements, and cleaning essentials. FirstClub also offers a subscription model, \"FirstClub Mornings.\" Founded by ex-Flipkart executive Ayyappan R, the company is backed by Accel and RTP Global. It surfaces here as an API Evangelist network profile; FirstClub is a consumer mobile-app business and currently publishes no public developer API, SDK, or API documentation.",
+     "screenshot": "https://artifacts.apis.io/first-club/screenshots/first-club-2026-07-25T214559.png",
+     "score": 10.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 74
+    },
+    {
+     "name": "Zipline",
+     "slug": "zipline",
+     "description": "Zipline is a South San Francisco–headquartered autonomous logistics company operating the world's largest commercial drone delivery network, with more than two million customer deliveries flown across the United States, Rwanda, Ghana, Nigeria, Kenya, Côte d'Ivoire, and Japan. Zipline designs, builds, and operates two end-to-end aircraft platforms: Platform 1 (P1, \"Sparrow\"), a long-range fixed-wing aircraft that launches from a catapult, parachutes payloads from altitude, and is used primarily for national-scale healthcare logistics — delivering blood products, vaccines, medicines, and lab samples to hospitals and clinics — and Platform 2 (P2), a short-range hybrid VTOL aircraft with an autonomous tethered \"droid\" delivery vehicle that lowers packages from a hovering aircraft directly to a designated point on the ground, enabling precision quick-commerce delivery from restaurants, retailers, pharmacies, and hospitals. Zipline's customer roster includes Walmart, OhioHealth, Michigan Medicine, Cleveland Clinic, Mayo Clinic Florida, MultiCare, Sweetgreen, GNC, Jet's Pizza, the governments of Rwanda, Ghana, Nigeria, and Kenya, and Japan's Toyota Tsusho, with the P2 platform actively scaling across the Dallas–Fort Worth Metroplex, Pea Ridge (AR), and expanding into Houston and Phoenix in 2026. The company also operates one of the largest civil autonomous aviation stacks in the world — proprietary detect-and-avoid, route planning, weather, fleet operations, and flight-control software — and in 2025 received the first-ever FAA Part 135 BVLOS (beyond-visual-line-of-sight) operational approval permitting drone package delivery without visual observers. Zipline is a privately held company; its revenue model is drone-as-a-service contracts with healthcare systems, retailers, restaurant brands, and governments. There is no public developer API, SDK, OpenAPI/AsyncAPI specification, GitHub organization, status page, changelog, or self-service developer portal — integrations with customer systems (order management, EHR, WMS, dispatch) are delivered as managed enterprise integrations rather than as a public programmable API.",
+     "screenshot": "https://artifacts.apis.io/zipline/screenshots/zipline-2026-06-20T201921.png",
+     "score": 10.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 75
     },
     {
      "name": "Ordermark",
@@ -3489,7 +4554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 76
     },
     {
      "name": "Lanch",
@@ -3548,7 +4613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 77
     },
     {
      "name": "Starship Technologies",
@@ -3607,7 +4672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 78
     },
     {
      "name": "Dishpatch",
@@ -3666,7 +4731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 79
     },
     {
      "name": "Foodspark",
@@ -3725,7 +4790,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 80
+    },
+    {
+     "name": "Wheelocity",
+     "slug": "wheelocity",
+     "description": "Wheelocity (Wheelocity Fresh Private Limited) is a Bangalore, India based logistics and supply-chain company building daily fresh-produce and grocery delivery networks for underserved rural markets across India, which it frames as \"the access rails for Bharat commerce.\" Its phygital (online plus offline) model combines location intelligence, IoT hardware, cold-chain and predictive demand forecasting with an electric-vehicle first-mile and last-mile fleet and a consumer app branded WoW. The company reports serving more than one million households, running over 100,000 km of EV movement daily and avoiding tens of thousands of kilograms of produce waste each day. Wheelocity is a venture-backed operating company (Lightspeed Venture Partners portfolio) and, as of this profile, publishes no public developer portal, API documentation, or SDKs.",
+     "screenshot": "https://artifacts.apis.io/wheelocity/screenshots/wheelocity-2026-09-02T170654.png",
+     "score": 9.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 29.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 81
     },
     {
      "name": "Magicpin",
@@ -3784,7 +4908,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 82
+    },
+    {
+     "name": "Nutrisystem (Wellina by Nutrisystem)",
+     "slug": "nutrisystem",
+     "description": "Nutrisystem is a direct-to-consumer subscription meal delivery service for weight loss, founded in 1972 by Harold Katz and headquartered in Fort Washington, Pennsylvania. The company pioneered prepackaged weight-loss meal subscriptions, transitioned from physical retail to a direct-to-consumer Internet and telephone model in 1999, and added mobile delivery beginning in 2010. Nutrisystem is now operated under the marketing umbrella \"Wellina by Nutrisystem\" — a multi-brand health and wellness marketplace covering Nutrisystem, Jenny Craig, High Protein, Menopause Support, Low Carb (GLP-1 friendly), and the Club Advantage à la carte membership. The legal operating entity is Nutrisystem, LLC, a subsidiary of Wellful, Inc. (the parent organization formed after Kainos Capital acquired Nutrisystem from Tivity Health in October 2020). Tivity Health no longer owns the brand. Wellful's portfolio also includes South Beach Diet (acquired by Nutrisystem in December 2015 for $15 million) and the Jenny Craig intellectual property (acquired by Wellful in fall 2023 after Jenny Craig's Chapter 7 bankruptcy and relaunched as an e-commerce meal-delivery brand). LinkedIn classifies the company under Wellness and Fitness Services with 501–1,000 employees. Stephen Mikulak was named President in 2021. Nutrisystem publishes no public developer APIs, OpenAPI specs, SDKs, or developer portal. Its only digital surface beyond the e-commerce sites is the consumer-facing Nutrisystem mobile app (iOS / Android) for food logging, weight tracking, journaling, and meal-plan adjustments — and the equivalent Jenny Craig app — neither of which advertise integrations with Apple Health, Google Fit, Fitbit, or any third-party platform. The github.com/nutrisystem GitHub organization exists but contains a single inactive CSS repository last updated in March 2015. The technology footprint is a closed consumer subscription stack with no public developer touchpoints.",
+     "screenshot": "https://artifacts.apis.io/nutrisystem/screenshots/nutrisystem-2026-06-20T190532.png",
+     "score": 9.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 12.7,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 83
     },
     {
      "name": "Rebel Foods",
@@ -3843,7 +5026,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 84
+    },
+    {
+     "name": "Come Bien",
+     "slug": "come-bien",
+     "description": "Come Bien is a Mexican foodtech company operating a digital corporate cafeteria (comedor digital) that delivers fresh, home-style, nutritionally balanced meals to offices without requiring any on-site kitchen installation. Employees choose from a rotating seven-week cyclical menu each day, place their order through the Come Bien app, and receive individually bagged, ready-to-eat meals delivered to the workplace in 100% biodegradable packaging. A dedicated backoffice platform lets employers subsidize, administer, and gain full visibility into their team's food benefit. Backed by 500 Global, the company reports serving 100+ companies, 10,000+ employees, and more than 1.5M orders delivered.",
+     "screenshot": "https://artifacts.apis.io/come-bien/screenshots/come-bien-2026-07-25T210112.png",
+     "score": 8.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 23.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 85
     },
     {
      "name": "Flytrex",
@@ -3902,7 +5144,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 86
+    },
+    {
+     "name": "The Modern Milkman",
+     "slug": "the-modern-milkman",
+     "description": "The Modern Milkman is a UK doorstep delivery service that brings farm-fresh milk, groceries and household essentials to customers in returnable and reusable glass bottles or recyclable packaging, with flexible ordering and early-morning delivery. Founded to modernise the traditional milkround, the company focuses on reducing food waste and single-use plastic through a return-and-reuse model, local sourcing, and a subscription-style ordering experience delivered through its website and mobile apps. It was surfaced as a portfolio company of Insight Partners and added to the API Evangelist network for enrichment. The company publishes no public developer API, but does maintain an llms.txt for AI agents, a customer help centre, and a blog. Sector: consumer / direct-to-consumer grocery delivery.",
+     "screenshot": "https://artifacts.apis.io/the-modern-milkman/screenshots/the-modern-milkman-2026-09-02T163405.png",
+     "score": 8.8,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 87
     },
     {
      "name": "DailyMealz",
@@ -3961,7 +5262,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 88
+    },
+    {
+     "name": "Epicured",
+     "slug": "epicured",
+     "description": "Epicured provides low‑FODMAP meal delivery services, offering fresh, chef‑crafted meals designed for individuals with specific dietary needs. Their platform allows customers to select meals, manage subscriptions, and receive nutrition‑focused food directly to their door. The company emphasizes health, convenience, and personalized dietary support, catering to those managing IBS, Crohn’s disease, or other digestive sensitivities. Epicured’s mission is to make low‑FODMAP eating simple and enjoyable, backed by nutritionists and culinary experts.",
+     "score": 8.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 6.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 4.4,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 89
     },
     {
      "name": "Woowa Brothers",
@@ -4020,7 +5379,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 90
     },
     {
      "name": "Meituan",
@@ -4079,7 +5438,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 91
+    },
+    {
+     "name": "Breadfast",
+     "slug": "breadfast",
+     "description": "Breadfast is an Egyptian quick-commerce and online grocery platform, founded in 2017 in Cairo by Mostafa Amin, Muhammad Habib, and Abdallah Nofal. It delivers groceries, freshly baked bread, dairy, fresh produce, ready-to-eat meals, household essentials, pharmacy, and beauty products — more than 7,000 SKUs — to customers in roughly 60 minutes through a vertically integrated network of dark stores and company-owned bakeries, and also operates Breadfast Pay fintech services. The company serves 300,000+ active users across Cairo, Giza, Alexandria, and Mansoura and processes close to a million orders a month. Breadfast runs a consumer WordPress/WooCommerce marketing site and native iOS/Android apps and does not publish a public developer API; this profile tracks the company in the API Evangelist network.",
+     "screenshot": "https://artifacts.apis.io/breadfast/screenshots/breadfast-2026-07-25T203734.png",
+     "score": 7.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 19.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 92
     },
     {
      "name": "Kovzy Co.",
@@ -4138,7 +5556,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 93
+    },
+    {
+     "name": "Revolution Foods",
+     "slug": "revolution-foods",
+     "description": "Revolution Foods is an Oakland, California food company founded in 2006 by Kristin Groos Richmond and Kirsten Saenz Tobey that manufactures and delivers nutritious, freshly prepared meals to schools and senior communities. It is the largest K-12 school meal vendor in California, serving more than 35 million meals a year across 800+ schools and senior centers, with programs spanning district and charter school food service, after-school and summer meals, senior center dining and homebound delivery. The company has been a Certified B Corporation since 2009 and a Public Benefit Corporation since 2021, and reports a 100% audit pass rate across NSLP, SBP, CACFP, SFSP and Title III compliance. Customers order through Centro, a login-gated web ordering portal; Revolution Foods publishes no public developer program, API documentation, or machine-readable specification of any kind.",
+     "screenshot": "https://artifacts.apis.io/revolution-foods/screenshots/revolution-foods-2026-09-02T153725.png",
+     "score": 6.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 94
+    },
+    {
+     "name": "ApnaMart",
+     "slug": "apnamart",
+     "description": "ApnaMart (Apna Mart) is a Bengaluru-based Indian retail and quick-commerce company founded in 2022 by Chetan Kumar Garg and Abhishek Singh. It operates a network of franchise-model neighborhood grocery and FMCG stores combined with a 15-minute delivery app, serving customers across roughly 14 cities including tier-2 and tier-3 markets such as Ranchi, Hazaribagh, and Bilaspur. Backed by Accel, Peak XV, and Fundamentum, the company blends brick-and-mortar retail with on-demand delivery of daily essentials. ApnaMart is a consumer retail business and does not publish a public developer platform or API surface; this profile in the API Evangelist network captures its identity, domain-security posture, and published web properties.",
+     "screenshot": "https://artifacts.apis.io/apnamart/screenshots/apnamart-2026-07-25T200647.png",
+     "score": 6.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 95
     },
     {
      "name": "Sun Basket",
@@ -4197,7 +5733,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 96
     },
     {
      "name": "Foodology",
@@ -4256,7 +5792,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 97
     },
     {
      "name": "Hangry",
@@ -4315,7 +5851,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 98
     },
     {
      "name": "Huuva",
@@ -4374,7 +5910,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 99
     },
     {
      "name": "Curefoods",
@@ -4433,7 +5969,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 100
     },
     {
      "name": "Mathem",
@@ -4492,7 +6028,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 101
     },
     {
      "name": "Zomato",
@@ -4551,7 +6087,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 102
     },
     {
      "name": "Grain",
@@ -4610,7 +6146,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 103
     },
     {
      "name": "Barakah",
@@ -4669,7 +6205,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 104
     },
     {
      "name": "Honest Food Company",
@@ -4711,7 +6247,7 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 79
+     "rank": 105
     },
     {
      "name": "Yassir",
@@ -4770,7 +6306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 106
     },
     {
      "name": "Dispatch Goods",
@@ -4829,7 +6365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 107
     },
     {
      "name": "Bentocart",
@@ -4887,7 +6423,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 108
+    },
+    {
+     "name": "Doos",
+     "slug": "doos",
+     "description": "Doos is a Saudi-based quick-commerce (q-commerce) platform and mobile app that delivers groceries, fresh produce, beauty, gifting, pharmacy, and lifestyle products in minutes across Saudi Arabia. Founded in 2023 by Tala Al Sahsah, it operates cloud/dark stores in Jeddah and Riyadh with localised assortments, prices, and promotions by city and delivery zone, offering a bilingual (Arabic/English) shopping experience. Doos is backed by 500 Global and received a strategic investment from Jahez to accelerate its expansion in the Kingdom's growing quick-commerce sector. This is a consumer-facing storefront; no public developer program or API has been identified at this time.",
+     "screenshot": "https://artifacts.apis.io/doos/screenshots/doos-2026-07-25T212306.png",
+     "score": 3.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 109
     },
     {
      "name": "Popmeals",
@@ -4946,7 +6541,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 110
     },
     {
      "name": "Cloudeats",
@@ -5005,7 +6600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 111
     },
     {
      "name": "AllTaster",
@@ -5064,7 +6659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 112
     },
     {
      "name": "BerryKitchen",
@@ -5123,7 +6718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 113
     },
     {
      "name": "Dingdong Maicai",
@@ -5182,7 +6777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 114
     },
     {
      "name": "Haseel",
@@ -5241,7 +6836,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 115
+    },
+    {
+     "name": "jokr",
+     "slug": "jokr",
+     "description": "JOKR is an instant grocery and convenience delivery company headquartered in Luxembourg (JOKR S.a.r.L) that operates an online supermarket delivering fresh products and local brands to consumers within minutes or on a scheduled window through its mobile app. The service offers more than 10,000 products with AI-powered personalized recommendations and competitive supermarket pricing, and reports roughly 3 million app downloads and 5 million users. In Brazil it operates under the DAKI brand (soudaki.com), the leading online supermarket in cities including Sao Paulo and Belo Horizonte. JOKR is a consumer-facing quick-commerce business with no public developer API surface; this profile captures its identity and domain posture in the API Evangelist network. Backed by Balderton Capital, GGV Capital, and HV Capital.",
+     "screenshot": "https://artifacts.apis.io/jokr/screenshots/jokr-2026-07-25T223227.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 116
     },
     {
      "name": "Sweetgreen",
@@ -5300,7 +6954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 117
     },
     {
      "name": "TastyUrban",
@@ -5359,7 +7013,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 118
+    },
+    {
+     "name": "Zepto",
+     "slug": "zepto",
+     "description": "Zepto (Zepto Marketplace Private Limited) is an Indian quick-commerce grocery delivery company founded in 2021 that delivers groceries, fresh fruits and vegetables, meat, pet care, beauty and household products \"in minutes\" from a network of dark stores across major Indian cities. It operates a consumer-facing mobile app and website (zepto.com, formerly zeptonow.com) and publishes no public developer API, developer portal, or API documentation; its partner-facing surfaces are limited to merchant onboarding (Sell on Zepto / brands.zepto.co.in), delivery-partner and franchise programs. Backed by General Catalyst, Lightspeed Venture Partners and Y Combinator.",
+     "screenshot": "https://artifacts.apis.io/zepto/screenshots/zepto-2026-10-11T195232.png",
+     "score": 3.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 119
     },
     {
      "name": "Alibaba Local Services",
@@ -5417,7 +7130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 120
     },
     {
      "name": "All Day Kitchens",
@@ -5476,7 +7189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 121
     },
     {
      "name": "Caviar",
@@ -5535,7 +7248,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 122
     },
     {
      "name": "Dingdong",
@@ -5593,7 +7306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 123
     },
     {
      "name": "DwellSocial",
@@ -5652,7 +7365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 124
     },
     {
      "name": "Eatsii",
@@ -5711,7 +7424,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 125
     },
     {
      "name": "Freshmenu",
@@ -5770,7 +7483,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 126
+    },
+    {
+     "name": "GoodsMart International",
+     "slug": "goodsmart-international",
+     "description": "GoodsMart is a Cairo-based premium grocery and household e-commerce delivery startup serving compounds across 6th of October, Sheikh Zayed, and New Cairo. Founded by Rami Fawzi and co-founders (soft-launched 2014, officially launched 2015), it pioneered contactless overnight grocery delivery in Egypt, dropping orders into a pre-installed GoodsMart box outside the customer's home between midnight and 6am. The company operates a consumer-facing mobile app and web storefront for groceries, personal care, and home-care products. It has raised roughly $4.37M from investors including 500 Global, Sawari Ventures, Algebra Ventures, and Savour Ventures. As of this profile, GoodsMart publishes no public developer API, documentation, or developer portal; this remains a company/lead record in the API Evangelist network rather than an API provider.",
+     "screenshot": "https://artifacts.apis.io/goodsmart-international/screenshots/goodsmart-international-2026-07-25T220100.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 127
     },
     {
      "name": "Jüsto",
@@ -5829,7 +7601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 128
     },
     {
      "name": "Local Kitchens",
@@ -5888,7 +7660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 129
     },
     {
      "name": "Milano Vice",
@@ -5947,7 +7719,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 130
     },
     {
      "name": "Nextbite",
@@ -6006,7 +7778,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 131
     },
     {
      "name": "Skipthedishes",
@@ -6064,7 +7836,183 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 102
+     "rank": 132
+    },
+    {
+     "name": "The Rounds",
+     "slug": "the-rounds",
+     "description": "The Rounds was a membership-based sustainable grocery and household-goods delivery startup (backed by a16z and Redpoint Ventures) built around reusable packaging and reducing single-use waste. The company has since been wound down and folded into Misfits Market — as of this enrichment pass https://www.therounds.co/ returns an HTTP 301 redirect to a Misfits Market \"welcome-new-rounds\" landing page (\"Same Mission, More Groceries\"). No developer portal, API, documentation, or public API surface was found; api./docs./developer.therounds.co do not resolve. This profile is retained as a network lead with an acquired/defunct status.",
+     "screenshot": "https://artifacts.apis.io/the-rounds/screenshots/the-rounds-2026-09-02T163412.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 133
+    },
+    {
+     "name": "Zapp",
+     "slug": "zapp",
+     "description": "Zapp is a London-based premium quick-commerce (q-commerce) business that delivers daily essentials such as snacks, drinks, groceries, household items and pharmacy needs across central London in minutes, 24/7. Founded in 2020 by Navid Hadzaad and Joe Falter, the company operates a network of micro-fulfilment \"dark stores\" and a consumer mobile app (iOS and Android) rather than a public developer platform. Zapp is a venture-backed company whose investors include Lightspeed Venture Partners. As of this profile, Zapp exposes no public developer API, developer portal, or API documentation; it is a business-to-consumer delivery brand surfaced in the API Evangelist network as a company lead.",
+     "screenshot": "https://artifacts.apis.io/zapp/screenshots/zapp-2026-09-02T171448.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 134
+    },
+    {
+     "name": "Chow Central Inc",
+     "slug": "chow-central-inc",
+     "description": "Chow Central Inc operates a food ordering platform connecting customers with a wide range of restaurants across Lagos. The service enables users to browse menus, place orders, and receive deliveries, aiming to simplify meal selection and provide reliable, fast delivery experiences for urban diners.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 135
     },
     {
      "name": "Fantuan",
@@ -6123,7 +8071,124 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 136
+    },
+    {
+     "name": "Shef",
+     "slug": "myshef-com",
+     "description": "Shef is a company surfaced via the API Evangelist harvest backlog (source: vc-portfolio; backed by craft-ventures) and added to the network as a stub for full-pipeline profiling.",
+     "score": 1.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 39.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 137
+    },
+    {
+     "name": "ARIVE",
+     "slug": "getarive",
+     "description": "ARIVE (getarive.com) was an urban quick-commerce platform founded in Paris during the COVID-19 pandemic that delivered fashion, beauty, and lifestyle products to customers within hours. Operating across Berlin, Munich, Hamburg, Düsseldorf, Frankfurt, and Paris, it connected more than 500 brands and 200 local stores directly to young, convenience-focused urban shoppers. Backed by Balderton Capital, LaFamiglia, and Triple Point Capital with roughly €31.7M raised, the company ceased operations in mid-2023 following a sale of the business. No public API, developer portal, SDK, or other technical surface was ever published; this profile is retained for network and portfolio-graph completeness.",
+     "screenshot": "https://artifacts.apis.io/getarive/screenshots/getarive-2026-07-25T215716.png",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 138
     },
     {
      "name": "Caterwings",
@@ -6182,7 +8247,123 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 139
+    },
+    {
+     "name": "Door-to-Door Organic",
+     "slug": "door-to-door-organic",
+     "description": "Door to Door Organics was an organic and natural grocery home-delivery service founded in 1997 and headquartered in Louisville, Colorado. It delivered fresh local and organic produce boxes along with pantry staples, dairy, eggs, meat, and bread to homes and offices across roughly 17 states in the West, Midwest, and East Coast (including Washington, D.C.). Backed by Battery Ventures among others, the company raised about $44.4M over six rounds before abruptly ceasing operations in 2017. It was surfaced as a Battery Ventures portfolio company and added to the API Evangelist network as a lead. Enrichment found no public developer surface (no portal, documentation, OpenAPI, or API host); the company is defunct and publishes no API.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 140
+    },
+    {
+     "name": "Dunzo",
+     "slug": "dunzo",
+     "description": "Dunzo was an Indian hyperlocal delivery and quick-commerce platform founded in July 2014 in Bengaluru by Kabeer Biswas, Ankur Agarwal, Dalvir Suri and Mukund Jha, which grew from a WhatsApp group into an app-based service delivering groceries, food, medicines, pet supplies and same-city packages across up to nine Indian cities. Its Dunzo for Business (D4B) offering gave merchants last-mile delivery through a partner API and through multi-carrier aggregators. Backed by Google, Blume Ventures, Alteria Capital and Reliance Retail, the company was dissolved on 14 January 2025; the app and website were shut down and every Dunzo-operated host, including its merchant API, is now offline. This profile is retained as a historical record — Dunzo publishes no developer portal, documentation, specification or support channel today.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 141
     },
     {
      "name": "FreshDish",
@@ -6240,7 +8421,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 142
     },
     {
      "name": "Kitch",
@@ -6299,7 +8480,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 143
     },
     {
      "name": "Kitchen United",
@@ -6358,7 +8539,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 144
+    },
+    {
+     "name": "Looly's",
+     "slug": "loolys",
+     "description": "Looly's PBC (doing business as WeTheTrillions) was a San Francisco public benefit corporation founded in 2013 by Lamiaa Bounahmidi that reengineered preventative healthcare through microbiome science, evidence-based clinical research, telemedicine, and plant-based food. It delivered fresh, ready-to-eat plant-based meal and snack bundles targeted at chronic conditions such as IBS/SIBO, diabetes and PCOS, plus a fertility program. Backed by 500 Global and part of the API Evangelist network as a VC-portfolio lead, the company is a consumer food and health business with no public API surface. Its primary domain (wethetrillions.com) no longer resolves and the venture appears to be defunct/deadpooled.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 145
     },
     {
      "name": "OneKitchen",
@@ -6417,7 +8656,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 146
     },
     {
      "name": "plated",
@@ -6476,7 +8715,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 147
+    },
+    {
+     "name": "Simple Feast",
+     "slug": "simple-feast",
+     "description": "Simple Feast was a Danish plant-based, ready-to-eat meal company surfaced as a portfolio company of balderton-capital and added to the API Evangelist network as a stub for enrichment. As of this enrichment pass the consumer app host food.simplefeast.com no longer resolves and the root domain simplefeast.com is parked on one.com nameservers, so the company appears defunct. No developer portal, API, documentation, or other machine-readable API surface could be discovered during enrichment; this profile is retained as a historical portfolio lead.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 148
     },
     {
      "name": "SpoonRocket",
@@ -6534,7 +8831,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 149
     }
    ]
   }

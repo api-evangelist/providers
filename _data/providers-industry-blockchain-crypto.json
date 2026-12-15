@@ -1,5 +1,5 @@
 {
- "total": 2080,
+ "total": 2082,
  "shown": 1000,
  "limit": 1000,
  "bands": [
@@ -59228,7 +59228,7 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 485,
+   "count": 487,
    "shown": 0,
    "providers": []
   },

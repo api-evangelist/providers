@@ -1,6 +1,6 @@
 {
- "total": 356,
- "shown": 356,
+ "total": 396,
+ "shown": 396,
  "limit": 1000,
  "bands": [
   {
@@ -615,8 +615,8 @@
    "label": "Strong",
    "range": "54.3 – 66.4",
    "blurb": "Solid contracts, transparent operations, and an easy start.",
-   "count": 10,
-   "shown": 10,
+   "count": 12,
+   "shown": 12,
    "providers": [
     {
      "name": "Gaplessly",
@@ -685,6 +685,124 @@
      "rank": 11
     },
     {
+     "name": "Cvent Hospitality Cloud",
+     "slug": "cvent-hospitality-cloud",
+     "description": "Cvent Hospitality Cloud is the hotel and venue product line of the Cvent Platform. It includes the Cvent Supplier Network (the marketplace connecting event planners with hotels and venues for RFPs and bookings), Passkey (hotel room block and housing management), Venue Sourcing (venue search and discovery), and Sales & Catering (booking management, catering, and contracts). Programmatic access is delivered primarily through the Passkey RegLink REST APIs (with legacy SOAP and URL-based options) and the unified Cvent Platform REST API. Authentication uses OAuth 2.0 client credentials with the token endpoint at api-platform.cvent.com/ea/oauth2/token.",
+     "screenshot": "https://artifacts.apis.io/cvent-hospitality-cloud/screenshots/cvent-hospitality-cloud-2026-06-20T175403.png",
+     "score": 64.2,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 80.0,
+      "contract_quality": 65.2,
+      "contract_governance": 31.8,
+      "operational_transparency": 69.0,
+      "developer_ergonomics": 71.5,
+      "access_clarity": 38.3
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 28.4,
+      "matched_via": "fallback"
+     },
+     "agent_score": 57.9,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "verified",
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "verified",
+      "openapi_examples": "verified",
+      "rate_limit_signal": "documented",
+      "event_surface_described": "verified",
+      "agent_skills": "documented",
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "paginated",
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 12
+    },
+    {
+     "name": "Cvent Social Tables",
+     "slug": "cvent-social-tables",
+     "description": "Social Tables, a Cvent product, is event diagramming, room-design, and seating software for hospitality venues, hotels, and meeting planners. Planners design 2D / 3D floor plans, manage seating arrangements, build attendee guest lists, and collaborate with venues. Social Tables has been integrated into the Cvent Hospitality Cloud and Diagramming product line. The legacy Social Tables developer portal exposed a REST API for events, floor plans, and diagrams; new programmatic integration is generally delivered through the Cvent Platform REST API and the Cvent Diagramming product.",
+     "screenshot": "https://artifacts.apis.io/cvent-social-tables/screenshots/cvent-social-tables-2026-06-20T175404.png",
+     "score": 64.1,
+     "band": "strong",
+     "band_label": "Strong",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 53.2,
+      "contract_governance": 18.2,
+      "operational_transparency": 28.6,
+      "developer_ergonomics": 64.5,
+      "access_clarity": 85.1
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 45.1,
+      "matched_via": "fallback"
+     },
+     "agent_score": 39.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "derived",
+      "reversibility_documented": "documented",
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "partial",
+      "rate_limit_signal": "documented",
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": false,
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 13
+    },
+    {
      "name": "Ottimate",
      "slug": "ottimate",
      "description": "Ottimate (formerly Plate IQ) is an AI-powered accounts payable automation platform for restaurants, hospitality, and multi-location businesses. It captures and GL-codes invoices with high accuracy via its InstantCapture engine, automates approval workflows and PO/receipt matching in Core AP, and sends vendor payments via ACH, check, or virtual card through VendorPay. Ottimate exposes a partner-provisioned REST API (OpenAPI 3.1) over JSON with OAuth2 client-credentials plus API-key auth, idempotent writes, bulk and asynchronous operations, and ERP integrations for QuickBooks, NetSuite, Sage Intacct, Acumatica, and Microsoft Dynamics.",
@@ -741,7 +859,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 14
     },
     {
      "name": "Crunchtime Information Systems",
@@ -800,7 +918,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 15
     },
     {
      "name": "Grubhub",
@@ -859,7 +977,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 16
     },
     {
      "name": "Layout",
@@ -918,7 +1036,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 15
+     "rank": 17
     },
     {
      "name": "Flipdish",
@@ -984,7 +1102,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 18
     },
     {
      "name": "Olo",
@@ -1043,7 +1161,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 19
     },
     {
      "name": "Harri",
@@ -1102,7 +1220,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 20
     },
     {
      "name": "MarginEdge",
@@ -1161,7 +1279,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 21
     },
     {
      "name": "Workstream",
@@ -1220,7 +1338,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 22
     }
    ],
    "open": true
@@ -1290,7 +1408,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 23
     },
     {
      "name": "iZap.ai",
@@ -1349,7 +1467,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 22
+     "rank": 24
     },
     {
      "name": "Jefe",
@@ -1408,7 +1526,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 25
     },
     {
      "name": "Otter",
@@ -1467,7 +1585,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 26
     },
     {
      "name": "Deliverart",
@@ -1526,7 +1644,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 27
     },
     {
      "name": "Dish Directory",
@@ -1584,7 +1702,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 28
     },
     {
      "name": "Spoonacular",
@@ -1643,7 +1761,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 29
     },
     {
      "name": "CloudKitchens",
@@ -1702,7 +1820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 30
     },
     {
      "name": "Bear Robotics",
@@ -1761,7 +1879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 31
     },
     {
      "name": "7shifts",
@@ -1820,7 +1938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 32
     },
     {
      "name": "Sysco",
@@ -1879,7 +1997,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 31
+     "rank": 33
     },
     {
      "name": "Blackbird",
@@ -1938,7 +2056,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 34
     },
     {
      "name": "Eat App",
@@ -2004,7 +2122,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 35
     },
     {
      "name": "Quandoo",
@@ -2063,7 +2181,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 36
     },
     {
      "name": "Clover",
@@ -2122,7 +2240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 37
     },
     {
      "name": "OpenMenu",
@@ -2181,7 +2299,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 38
     },
     {
      "name": "Apicbase",
@@ -2240,7 +2358,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 39
     },
     {
      "name": "Duckhub",
@@ -2305,7 +2423,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 40
     },
     {
      "name": "Foursquare",
@@ -2364,7 +2482,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 41
     },
     {
      "name": "Uber Eats",
@@ -2423,7 +2541,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 42
     },
     {
      "name": "Petpooja",
@@ -2482,7 +2600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 41
+     "rank": 43
     },
     {
      "name": "Aramark",
@@ -2541,7 +2659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 44
     },
     {
      "name": "Fudo",
@@ -2600,7 +2718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 45
     },
     {
      "name": "restosignals-com",
@@ -2659,7 +2777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 46
     },
     {
      "name": "TheFork",
@@ -2718,7 +2836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 47
     },
     {
      "name": "Incentivio",
@@ -2777,7 +2895,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 48
     },
     {
      "name": "Tock",
@@ -2836,7 +2954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 49
     },
     {
      "name": "Venue Authority",
@@ -2895,7 +3013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 50
     },
     {
      "name": "Fresh KDS",
@@ -2954,7 +3072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 51
     },
     {
      "name": "BackResto",
@@ -3012,7 +3130,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 50
+     "rank": 52
     },
     {
      "name": "Just Eat",
@@ -3071,7 +3189,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 51
+     "rank": 53
     },
     {
      "name": "Tastewise",
@@ -3137,7 +3255,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 52
+     "rank": 54
     },
     {
      "name": "Tripleseat",
@@ -3196,7 +3314,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 53
+     "rank": 55
     },
     {
      "name": "Casey's General Stores",
@@ -3255,7 +3373,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 54
+     "rank": 56
     },
     {
      "name": "REKKI",
@@ -3314,7 +3432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 55
+     "rank": 57
     },
     {
      "name": "OpenTripMap",
@@ -3373,7 +3491,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 56
+     "rank": 58
     },
     {
      "name": "Edamam",
@@ -3432,7 +3550,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 57
+     "rank": 59
     },
     {
      "name": "MealMe",
@@ -3491,7 +3609,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 58
+     "rank": 60
     },
     {
      "name": "Starbucks",
@@ -3550,7 +3668,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 59
+     "rank": 61
     }
    ]
   },
@@ -3559,8 +3677,8 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 42,
-   "shown": 42,
+   "count": 43,
+   "shown": 43,
    "providers": [
     {
      "name": "SpotOn",
@@ -3619,7 +3737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 60
+     "rank": 62
     },
     {
      "name": "ColdSnap",
@@ -3678,7 +3796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 61
+     "rank": 63
     },
     {
      "name": "Restaurant365",
@@ -3737,7 +3855,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 62
+     "rank": 64
     },
     {
      "name": "Delivery Hero",
@@ -3796,7 +3914,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 63
+     "rank": 65
     },
     {
      "name": "Fourth",
@@ -3855,7 +3973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 64
+     "rank": 66
     },
     {
      "name": "Paytronix",
@@ -3914,7 +4032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 65
+     "rank": 67
     },
     {
      "name": "Tripadvisor",
@@ -3973,7 +4091,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 66
+     "rank": 68
     },
     {
      "name": "Wolt",
@@ -4032,7 +4150,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 67
+     "rank": 69
     },
     {
      "name": "Lunchbox",
@@ -4091,7 +4209,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 68
+     "rank": 70
     },
     {
      "name": "Ovation",
@@ -4165,7 +4283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 69
+     "rank": 71
     },
     {
      "name": "MarketMan",
@@ -4224,7 +4342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 70
+     "rank": 72
     },
     {
      "name": "Nory",
@@ -4283,7 +4401,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 71
+     "rank": 73
     },
     {
      "name": "Poster POS",
@@ -4342,7 +4460,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 72
+     "rank": 74
     },
     {
      "name": "Deliverect",
@@ -4401,7 +4519,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 73
+     "rank": 75
     },
     {
      "name": "TablesReady",
@@ -4460,7 +4578,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 74
+     "rank": 76
     },
     {
      "name": "Taker",
@@ -4519,7 +4637,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 75
+     "rank": 77
     },
     {
      "name": "Jelly",
@@ -4578,7 +4696,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 76
+     "rank": 78
     },
     {
      "name": "Restaurant Brands International",
@@ -4637,7 +4755,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 77
+     "rank": 79
     },
     {
      "name": "Getir",
@@ -4696,7 +4814,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 78
+     "rank": 80
     },
     {
      "name": "OlaClick",
@@ -4755,7 +4873,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 79
+     "rank": 81
     },
     {
      "name": "Deliveroo",
@@ -4814,7 +4932,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 80
+     "rank": 82
     },
     {
      "name": "Nutrical Solution",
@@ -4873,7 +4991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 81
+     "rank": 83
     },
     {
      "name": "Slice",
@@ -4932,7 +5050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 82
+     "rank": 84
     },
     {
      "name": "ItsaCheckmate",
@@ -4991,7 +5109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 83
+     "rank": 85
     },
     {
      "name": "LocBox Labs",
@@ -5057,7 +5175,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 84
+     "rank": 86
     },
     {
      "name": "Rainbow",
@@ -5116,7 +5234,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 85
+     "rank": 87
     },
     {
      "name": "Nutritionix",
@@ -5175,7 +5293,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 86
+     "rank": 88
     },
     {
      "name": "UrbanPiper",
@@ -5234,7 +5352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 87
+     "rank": 89
     },
     {
      "name": "New York Public Library What's On The Menu",
@@ -5293,7 +5411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 88
+     "rank": 90
     },
     {
      "name": "SevenRooms",
@@ -5352,7 +5470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 89
+     "rank": 91
     },
     {
      "name": "BlueCart",
@@ -5411,7 +5529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 90
+     "rank": 92
     },
     {
      "name": "Cuboh",
@@ -5470,7 +5588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 91
+     "rank": 93
     },
     {
      "name": "Tenzo",
@@ -5536,7 +5654,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 92
+     "rank": 94
     },
     {
      "name": "Popmenu",
@@ -5595,7 +5713,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 93
+     "rank": 95
     },
     {
      "name": "Vita Mojo International",
@@ -5661,7 +5779,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 94
+     "rank": 96
     },
     {
      "name": "Blazepizza",
@@ -5720,7 +5838,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 95
+     "rank": 97
     },
     {
      "name": "Everytable",
@@ -5779,7 +5897,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 96
+     "rank": 98
     },
     {
      "name": "TableCheck",
@@ -5838,7 +5956,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 97
+     "rank": 99
     },
     {
      "name": "Cheerfy",
@@ -5904,7 +6022,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 98
+     "rank": 100
     },
     {
      "name": "Hello Therma",
@@ -5963,7 +6081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 99
+     "rank": 101
     },
     {
      "name": "Chowly",
@@ -6022,7 +6140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 100
+     "rank": 102
     },
     {
      "name": "EntityIndex.ai",
@@ -6080,7 +6198,77 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 101
+     "rank": 103
+    },
+    {
+     "name": "Sharebite",
+     "slug": "sharebite",
+     "description": "Sharebite, Inc. is a New York City-based corporate meal benefits platform, founded in 2016 by Dilip Rao and Mohsin Memon, that lets employers fund and administer employee food programs across office, hybrid, and fully remote workforces in the United States, Canada, and the United Kingdom. Its products are Sharebite Passport (a programmatic virtual meal card usable anywhere Visa or Mastercard is accepted, with per-employee budgets and geographic and time-of-day ordering rules), Sharebite Stations (curated group ordering for office teams), Corporate Catering, and Engage. Every meal ordered on the platform triggers a donated meal through Feeding America and City Harvest partnerships — more than 15 million meals to date. Sharebite publishes a SafeBase/Drata trust center naming SOC 2, PCI DSS, GDPR and CCPA posture, a public status page, and an llms.txt, but it operates no public developer portal: the enterprise integration surface it markets (including a partner integration with Envoy that syncs office attendance data) is reachable only through its contact-sales flow.",
+     "screenshot": "https://artifacts.apis.io/sharebite/screenshots/sharebite-2026-09-02T155112.png",
+     "score": 26.5,
+     "band": "thin",
+     "band_label": "Thin",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 23.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 59.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 33.9,
+      "matched_via": "tags",
+      "jurisdictions_satisfied": 2,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       },
+       {
+        "standard": "ccpa",
+        "jurisdiction": "US"
+       }
+      ]
+     },
+     "agent_score": 1.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 104
     }
    ]
   },
@@ -6089,8 +6277,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 111,
-   "shown": 111,
+   "count": 123,
+   "shown": 123,
    "providers": [
     {
      "name": "getservd-me",
@@ -6149,7 +6337,66 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 102
+     "rank": 105
+    },
+    {
+     "name": "Zerocater",
+     "slug": "zerocater",
+     "description": "Zerocater is a San Francisco-founded corporate catering and workplace food company that builds and manages office food programs for businesses. It acts as an intermediary between employers and a curated network of local restaurants, caterers and chefs, covering daily corporate catering (buffet and individually boxed), chef-led on-site corporate cafeterias with snack and barista programs, and full-service event catering with on-site staffing. Its CaterAi product uses AI to recommend and assemble menus from a team's stated preferences, dietary restrictions and order history, and to book on-site staff and event decor. Zerocater states it serves 500+ companies across 12+ major U.S. metros including the SF Bay Area, New York, Austin, Boston, Los Angeles, Chicago, Washington DC, Seattle, Denver, Dallas, Atlanta, Philadelphia and Phoenix. It runs a customer-facing ordering web application at app.zerocater.com backed by an undocumented Django REST Framework token-authenticated JSON API (v3), whose hypermedia root index is served anonymously, and it publishes a first-party Python client library on PyPI.",
+     "screenshot": "https://artifacts.apis.io/zerocater/screenshots/zerocater-2026-09-02T171641.png",
+     "score": 25.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 25.6,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 17.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 5.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "documented",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 106
     },
     {
      "name": "foodnear.me",
@@ -6208,7 +6455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 103
+     "rank": 107
     },
     {
      "name": "Bikky",
@@ -6267,7 +6514,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 104
+     "rank": 108
     },
     {
      "name": "NCR Voyix",
@@ -6326,7 +6573,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 105
+     "rank": 109
     },
     {
      "name": "Tebi",
@@ -6385,7 +6632,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 106
+     "rank": 110
     },
     {
      "name": "WISK",
@@ -6444,7 +6691,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 107
+     "rank": 111
     },
     {
      "name": "2ndKitchen",
@@ -6503,7 +6750,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 108
+     "rank": 112
     },
     {
      "name": "FoodPhoto",
@@ -6562,7 +6809,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 109
+     "rank": 113
     },
     {
      "name": "Graphic Packaging",
@@ -6621,7 +6868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 110
+     "rank": 114
     },
     {
      "name": "Canuck Eats",
@@ -6679,7 +6926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 111
+     "rank": 115
     },
     {
      "name": "Avero",
@@ -6738,7 +6985,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 112
+     "rank": 116
     },
     {
      "name": "SnagRes",
@@ -6796,7 +7043,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 113
+     "rank": 117
     },
     {
      "name": "Conagra Brands",
@@ -6855,7 +7102,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 114
+     "rank": 118
     },
     {
      "name": "Garten",
@@ -6914,7 +7161,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 115
+     "rank": 119
+    },
+    {
+     "name": "Elyra",
+     "slug": "elyra",
+     "description": "Elyra is an AI-powered restaurant operations and reservation platform, backed by Y Combinator (Spring 2026 batch) and founded in Stockholm by Felix Odeberg Glasenapp and Alan Mando. The product combines an AI voice agent that answers reservation phone calls, an email concierge that handles confirmations and follow-ups, guest intelligence that builds diner profiles from preferences and booking history, smart table-allocation and walk-in optimization, plus analytics and campaign outreach tooling. It serves restaurant groups primarily across Scandinavia, addressing the roughly 40% of incoming calls restaurants miss and the booking delays that follow. Elyra operates as a business-facing SaaS application at app.elyrasystems.com and does not currently publish a public developer API, SDK, or developer portal.",
+     "screenshot": "https://artifacts.apis.io/elyra/screenshots/elyra-2026-07-25T213212.png",
+     "score": 21.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 23.8,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 59.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "AI & Biometrics",
+      "regime_id": "ai_biometrics",
+      "score": 17.3,
+      "matched_via": "residual_tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 120
     },
     {
      "name": "Essendant",
@@ -6973,7 +7279,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 116
+     "rank": 121
+    },
+    {
+     "name": "Qu POS",
+     "slug": "qu-pos",
+     "description": "Qu POS provides a comprehensive restaurant point‑of‑sale (POS) and intelligent commerce platform. Their solutions span omnichannel ordering, kitchen orchestration, smart payment processing, and unified data reporting, enabling restaurants to streamline operations, enhance guest experiences, and leverage AI‑driven insights. The platform integrates POS, kiosk, drive‑thru, online, and third‑party ordering, as well as energy and equipment intelligence, positioning Qu POS as a versatile partner for modern food service businesses.",
+     "screenshot": "https://artifacts.apis.io/qu-pos/screenshots/qu-pos-2026-11-03T141806.png",
+     "score": 21.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 58.9,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 41.2,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 12.5,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.3,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 122
     },
     {
      "name": "Daring Foods",
@@ -7032,7 +7397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 117
+     "rank": 123
     },
     {
      "name": "Adisyon",
@@ -7091,7 +7456,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 118
+     "rank": 124
     },
     {
      "name": "EatStreet",
@@ -7150,7 +7515,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 119
+     "rank": 125
     },
     {
      "name": "WOW! Momo",
@@ -7209,7 +7574,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 120
+     "rank": 126
+    },
+    {
+     "name": "Zenput",
+     "slug": "zenput",
+     "description": "Zenput (now Crunchtime Ops Execution) is an operations-execution platform for multi-unit restaurant and convenience-store operators, used across 60,000+ locations in 100+ countries to run task management, audits and food-safety compliance, temperature monitoring, food-prep labeling, and store-level operational workflows. Zenput exposes a RESTful HTTP API (documented at developer.zenput.com) for submissions/form data, locations, users and roles, teams, tasks, sensors, calendar events / operating hours, general attributes, and field-business-consultant (FBC) assignments. The API authenticates with a per-user X-API-TOKEN header, is versioned in the URL path (v1 and v3), and provides a large-batch submissions retrieval flow with token-based paging plus a staging environment for testing. Zenput was acquired by Crunchtime in 2022 and continues to operate its developer platform under the Zenput brand.",
+     "screenshot": "https://artifacts.apis.io/zenput/screenshots/zenput-2026-09-02T171616.png",
+     "score": 20.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 73.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 60.5,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 5.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 2.5,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 127
     },
     {
      "name": "MenuSifu",
@@ -7268,7 +7692,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 121
+     "rank": 128
     },
     {
      "name": "Scout",
@@ -7326,7 +7750,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 122
+     "rank": 129
+    },
+    {
+     "name": "Lish",
+     "slug": "lish",
+     "description": "Lish is a corporate catering and workplace food service company serving Seattle and the Bellevue/Eastside area of Washington, including Redmond and Kirkland. It connects employers with a curated roster of local partner chefs and runs the whole workplace meal program — menu curation, ordering, delivery and setup — across four service lines: subscription catering, PopUp restaurants that employees buy from directly, on-demand one-off catering, and occasion catering for breakfast, lunch, box lunches, happy hours, meetings and events. The company reports more than 3,000,000 meals served, 100+ curated menus from dozens of partner chefs, an average meal rating of 4.6 stars, and 97.8% of orders delivered on time within a 20-minute window, with dietary accommodation (gluten-free, vegetarian, vegan, dairy-free) as a stated focus. Lish describes an admin dashboard, budget tracking, GPS delivery tracking, Google Calendar and Outlook menu visibility and Slack feedback notifications, but these are end-user product integrations — Lish operates no developer program and publishes no product API. The only public, self-describing HTTP API is the WordPress REST API behind its marketing site, profiled here.",
+     "screenshot": "https://artifacts.apis.io/lish/screenshots/lish-2026-07-25T225325.png",
+     "score": 20.1,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 4.5,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 20.3,
+      "access_clarity": 42.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 15.8,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 130
     },
     {
      "name": "Kitopi",
@@ -7385,7 +7868,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 123
+     "rank": 131
     },
     {
      "name": "Revel Systems",
@@ -7444,7 +7927,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 124
+     "rank": 132
     },
     {
      "name": "StoreHub",
@@ -7503,7 +7986,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 125
+     "rank": 133
     },
     {
      "name": "Booking Holdings",
@@ -7562,7 +8045,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 126
+     "rank": 134
     },
     {
      "name": "Zenchef",
@@ -7621,7 +8104,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 127
+     "rank": 135
     },
     {
      "name": "SynergySuite",
@@ -7687,7 +8170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 128
+     "rank": 136
     },
     {
      "name": "Joy (ex-Privateaser)",
@@ -7746,7 +8229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 129
+     "rank": 137
     },
     {
      "name": "OpenTable",
@@ -7805,7 +8288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 130
+     "rank": 138
     },
     {
      "name": "Lavu",
@@ -7864,7 +8347,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 131
+     "rank": 139
+    },
+    {
+     "name": "Zuppler",
+     "slug": "zuppler",
+     "description": "Zuppler provides online ordering and restaurant revenue solutions, offering a platform for restaurants to manage orders, catering, multi‑brand operations, and marketplace integrations. Their services include white‑label solutions, mobile apps, loyalty programs, marketing automation, gift cards, AI‑driven upselling, and analytics, helping restaurants increase sales and streamline operations.",
+     "screenshot": "https://artifacts.apis.io/zuppler/screenshots/zuppler-2026-11-03T150556.png",
+     "score": 18.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 39.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 14.3,
+      "developer_ergonomics": 25.6,
+      "access_clarity": 40.4
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 13.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 140
     },
     {
      "name": "ConverseNow",
@@ -7923,7 +8465,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 132
+     "rank": 141
     },
     {
      "name": "Restroworks",
@@ -7982,7 +8524,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 133
+     "rank": 142
     },
     {
      "name": "Upside Services",
@@ -8041,7 +8583,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 134
+     "rank": 143
     },
     {
      "name": "Meal Ticket",
@@ -8100,7 +8642,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 135
+     "rank": 144
     },
     {
      "name": "Chick-fil-A",
@@ -8159,7 +8701,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 136
+     "rank": 145
     },
     {
      "name": "Sheetz",
@@ -8218,7 +8760,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 137
+     "rank": 146
     },
     {
      "name": "First Bite",
@@ -8277,7 +8819,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 138
+     "rank": 147
     },
     {
      "name": "Burger Singh",
@@ -8336,7 +8878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 139
+     "rank": 148
     },
     {
      "name": "Postmates",
@@ -8395,7 +8937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 140
+     "rank": 149
     },
     {
      "name": "HungryPanda",
@@ -8454,7 +8996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 141
+     "rank": 150
     },
     {
      "name": "Byte",
@@ -8513,7 +9055,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 142
+     "rank": 151
     },
     {
      "name": "Meal Ticket",
@@ -8572,7 +9114,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 143
+     "rank": 152
     },
     {
      "name": "COrdering",
@@ -8630,7 +9172,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 144
+     "rank": 153
     },
     {
      "name": "Resy",
@@ -8689,7 +9231,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 145
+     "rank": 154
     },
     {
      "name": "UpSalt",
@@ -8747,7 +9289,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 146
+     "rank": 155
     },
     {
      "name": "diningco-co-uk",
@@ -8800,7 +9342,7 @@
       "operation_distinctiveness": "na",
       "mcp_tool_quality": "na"
      },
-     "rank": 147
+     "rank": 156
     },
     {
      "name": "CAVA",
@@ -8859,7 +9401,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 148
+     "rank": 157
     },
     {
      "name": "Paxaver",
@@ -8917,7 +9459,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 149
+     "rank": 158
     },
     {
      "name": "Slang Ai",
@@ -8976,7 +9518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 150
+     "rank": 159
     },
     {
      "name": "Boostly",
@@ -9035,7 +9577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 151
+     "rank": 160
     },
     {
      "name": "Rappi",
@@ -9094,7 +9636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 152
+     "rank": 161
     },
     {
      "name": "LevelUp",
@@ -9153,7 +9695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 153
+     "rank": 162
     },
     {
      "name": "Chowbus",
@@ -9212,7 +9754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 154
+     "rank": 163
     },
     {
      "name": "Cluvi AI",
@@ -9270,7 +9812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 155
+     "rank": 164
     },
     {
      "name": "Tabit",
@@ -9329,7 +9871,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 156
+     "rank": 165
     },
     {
      "name": "Axamer",
@@ -9388,7 +9930,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 157
+     "rank": 166
     },
     {
      "name": "TenorOps",
@@ -9446,7 +9988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 158
+     "rank": 167
     },
     {
      "name": "Food Market Hub",
@@ -9505,7 +10047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 159
+     "rank": 168
     },
     {
      "name": "KITRO",
@@ -9564,7 +10106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 160
+     "rank": 169
     },
     {
      "name": "SeatSwiper",
@@ -9622,7 +10164,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 161
+     "rank": 170
+    },
+    {
+     "name": "Squadle",
+     "slug": "squadle",
+     "description": "Squadle is a food safety and operational compliance platform for multi-unit restaurant and foodservice operations. It combines IoT remote temperature monitoring (its Remote Temperature System) with digital food-safety checklists, shift management, and patented ZeroTouch technology that automates temperature logging and triggers corrective actions. The platform reports 3.3B+ completed tasks and 100M+ temperatures measured. Squadle was acquired by Crunchtime and now operates as part of the Crunchtime Operations Execution platform; the squadle.com domain redirects to crunchtime.com/squadle. No public API or developer platform is currently published.",
+     "screenshot": "https://artifacts.apis.io/squadle/screenshots/squadle-2026-09-02T160638.png",
+     "score": 14.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 37.2
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 17.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 171
     },
     {
      "name": "Mercanto",
@@ -9681,7 +10282,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 162
+     "rank": 172
     },
     {
      "name": "BevSpot",
@@ -9740,7 +10341,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 163
+     "rank": 173
     },
     {
      "name": "Choco",
@@ -9799,7 +10400,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 164
+     "rank": 174
     },
     {
      "name": "MYR",
@@ -9858,7 +10459,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 165
+     "rank": 175
+    },
+    {
+     "name": "Hey",
+     "slug": "hey",
+     "description": "heycater! is a B2B catering marketplace that connects companies with vetted catering partners across Germany and the United Kingdom, letting businesses request, compare, and book corporate food services through a single platform. Its service lines span heykantine! (daily office meals for teams of 50+), Meetings & Catering (event catering from 10 people drawing on 700+ vetted caterers), hey! Events (full-service event planning for ~100+ guests), and a Pantry Service for office beverages and snacks. The platform serves 2,500+ companies, including Spotify, Airbnb, Meta, and Salesforce, and has fulfilled more than 250,000 catering orders, returning comparable quotes within 48 hours at no cost. heycater! does not currently publish a public API or developer program; this profile captures its public web presence and domain-security posture.",
+     "screenshot": "https://artifacts.apis.io/hey/screenshots/hey-2026-07-25T221115.png",
+     "score": 14.5,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 46.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 176
     },
     {
      "name": "Alwans",
@@ -9917,7 +10577,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 166
+     "rank": 177
     },
     {
      "name": "Brinker International",
@@ -9976,7 +10636,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 167
+     "rank": 178
     },
     {
      "name": "Hostie",
@@ -10035,7 +10695,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 168
+     "rank": 179
     },
     {
      "name": "Freshket",
@@ -10094,7 +10754,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 169
+     "rank": 180
     },
     {
      "name": "Yum China",
@@ -10153,7 +10813,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 170
+     "rank": 181
     },
     {
      "name": "Res",
@@ -10212,7 +10872,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 171
+     "rank": 182
+    },
+    {
+     "name": "Straws Soda",
+     "slug": "strawssoda-com",
+     "description": "Straws Soda is a local soda shop in Batesville, Arkansas offering \"dirty\" sodas made with real flavors, Torani Puremade syrups, and fresh fruit. The shop provides drive‑thru pickup, online ordering, catering, and a rewards program. It serves the community with a variety of soda options, seasonal drinks, and merchandise, emphasizing a friendly, small‑town atmosphere.",
+     "score": 13.8,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 9.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.4,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 183
     },
     {
      "name": "Club Feast",
@@ -10271,7 +10989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 172
+     "rank": 184
     },
     {
      "name": "Diginn",
@@ -10330,7 +11048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 173
+     "rank": 185
     },
     {
      "name": "FoodA",
@@ -10389,7 +11107,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 174
+     "rank": 186
+    },
+    {
+     "name": "HUNGRY",
+     "slug": "hungry",
+     "description": "HUNGRY (Hungry Marketplace, Inc.) is an Arlington, Virginia workplace food platform that connects corporate clients to a curated network of independent chefs and local restaurants. Founded in 2016 by Jeff Grass, Eman Pahlavani and Shy Pahlevani, it operates four product lines — office catering, Group Order individual meal pre-ordering, live events and chef pop-ups, and snacks and pantry — plus HUNGRY Last Mile, its own delivery and logistics arm. The platform runs its own admin, chef/food-partner dashboard, client admin dashboard, ops captain app and consumer ordering marketplace across 24 US cities and, following the February 2026 merger with Toronto-based hungerhub, more than ten Canadian markets. Earlier acquisitions include NatureBox and Garten. HUNGRY publishes no public developer program: the backing API at api.tryhungry.com is a private first-party service for its own web and mobile clients, and no OpenAPI, GraphQL SDL, AsyncAPI, SDK or partner API reference is published anywhere on its public surface. The company does publish a dated, public engineering release-notes site, which is the only machine-adjacent technical artifact it makes available.",
+     "screenshot": "https://artifacts.apis.io/hungry/screenshots/hungry-2026-09-02T145759.png",
+     "score": 13.6,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 53.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 19.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 12.0,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "verified",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 187
     },
     {
      "name": "Tiff's Treats",
@@ -10448,7 +11225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 175
+     "rank": 188
     },
     {
      "name": "Chipotle Mexican Grill",
@@ -10507,7 +11284,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 176
+     "rank": 189
     },
     {
      "name": "FineDine",
@@ -10566,7 +11343,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 177
+     "rank": 190
     },
     {
      "name": "Yum Brands",
@@ -10625,7 +11402,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 178
+     "rank": 191
     },
     {
      "name": "FIFOplus",
@@ -10684,7 +11461,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 179
+     "rank": 192
     },
     {
      "name": "NeoTaste",
@@ -10743,7 +11520,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 180
+     "rank": 193
     },
     {
      "name": "TableApp",
@@ -10802,7 +11579,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 181
+     "rank": 194
     },
     {
      "name": "ezCater",
@@ -10861,7 +11638,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 182
+     "rank": 195
     },
     {
      "name": "PosDO",
@@ -10919,7 +11696,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 183
+     "rank": 196
     },
     {
      "name": "Delivery Collective",
@@ -10978,7 +11755,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 184
+     "rank": 197
     },
     {
      "name": "Tattle",
@@ -11037,7 +11814,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 185
+     "rank": 198
     },
     {
      "name": "Prime Roots",
@@ -11096,7 +11873,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 186
+     "rank": 199
     },
     {
      "name": "CAKE POS",
@@ -11155,7 +11932,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 187
+     "rank": 200
     },
     {
      "name": "US Foods",
@@ -11214,7 +11991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 188
+     "rank": 201
     },
     {
      "name": "Miso Robotics",
@@ -11273,7 +12050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 189
+     "rank": 202
     },
     {
      "name": "Squirrel Systems",
@@ -11332,7 +12109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 190
+     "rank": 203
     },
     {
      "name": "Boh",
@@ -11391,7 +12168,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 191
+     "rank": 204
     },
     {
      "name": "UPSIDE Foods",
@@ -11450,7 +12227,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 192
+     "rank": 205
     },
     {
      "name": "Jack in the Box",
@@ -11509,7 +12286,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 193
+     "rank": 206
     },
     {
      "name": "Partender",
@@ -11568,7 +12345,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 194
+     "rank": 207
     },
     {
      "name": "Dinii",
@@ -11627,7 +12404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 195
+     "rank": 208
     },
     {
      "name": "Its Good",
@@ -11686,7 +12463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 196
+     "rank": 209
     },
     {
      "name": "MOD Pizza",
@@ -11745,7 +12522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 197
+     "rank": 210
     },
     {
      "name": "PreciTaste",
@@ -11804,7 +12581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 198
+     "rank": 211
     },
     {
      "name": "Botrista",
@@ -11863,7 +12640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 199
+     "rank": 212
     },
     {
      "name": "86 Repairs",
@@ -11922,7 +12699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 200
+     "rank": 213
     },
     {
      "name": "Atmosfy",
@@ -11981,7 +12758,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 201
+     "rank": 214
     },
     {
      "name": "Jollibee Foods Corporation",
@@ -12040,7 +12817,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 202
+     "rank": 215
     },
     {
      "name": "Local",
@@ -12099,7 +12876,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 203
+     "rank": 216
     },
     {
      "name": "EAT Club",
@@ -12158,7 +12935,73 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 204
+     "rank": 217
+    },
+    {
+     "name": "Grubtech",
+     "slug": "grubtech",
+     "description": "Grubtech provides a unified restaurant operations and management platform that centralizes online orders, POS integrations, and delivery services. The system offers modules for order management, kitchen display, delivery dispatch, analytics, and order fulfillment, serving single‑location restaurants, multi‑outlet brands, dark kitchens, grocery stores, and quick‑commerce operators.",
+     "screenshot": "https://artifacts.apis.io/grubtech/screenshots/grubtech-2026-12-08T213449.png",
+     "score": 11.2,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 18.2,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 12.7,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "gdpr",
+        "jurisdiction": "EU"
+       }
+      ]
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 218
     },
     {
      "name": "Claim",
@@ -12217,7 +13060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 205
+     "rank": 219
     },
     {
      "name": "Fibmold",
@@ -12276,7 +13119,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 206
+     "rank": 220
     },
     {
      "name": "Stockeld Dreamery",
@@ -12335,7 +13178,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 207
+     "rank": 221
     },
     {
      "name": "TABLEALL",
@@ -12393,7 +13236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 208
+     "rank": 222
     },
     {
      "name": "Happy World",
@@ -12452,7 +13295,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 209
+     "rank": 223
     },
     {
      "name": "lunchlab",
@@ -12511,7 +13354,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 210
+     "rank": 224
     },
     {
      "name": "SpotHopper",
@@ -12570,7 +13413,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 211
+     "rank": 225
+    },
+    {
+     "name": "Swish",
+     "slug": "swish",
+     "description": "Swish (operated by Munchmart Technologies Private Limited) is a Bengaluru-based quick-commerce food delivery startup founded in 2024 that promises meals at your door in ten minutes. It runs a full-stack, vertically integrated model — owning its neighbourhood cloud kitchens (\"delight centres\"), sourcing and supply chain, proprietary ordering/routing technology, and its own last-mile delivery fleet — operating dense hyperlocal clusters of roughly 1.5–2 km. The company focuses on frequent, lower-ticket occasions such as breakfast, snacks, and late-night meals, and reports around 20,000 orders a day across Bengaluru micro-markets. Swish raised a $38M Series B led by Hara Global and Bain Capital Ventures with participation from Accel, valuing it at $139M post-money and bringing total funding to about $54M. Swish is a consumer mobile-app business and does not publish a public developer API, developer portal, or API documentation.",
+     "screenshot": "https://artifacts.apis.io/swish/screenshots/swish-2026-09-02T161412.png",
+     "score": 11.0,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 31.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 226
     },
     {
      "name": "The Dinner Table Club",
@@ -12628,7 +13530,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 212
+     "rank": 227
     }
    ]
   },
@@ -12637,8 +13539,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 143,
-   "shown": 143,
+   "count": 168,
+   "shown": 168,
    "providers": [
     {
      "name": "Swiggy",
@@ -12697,7 +13599,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 213
+     "rank": 228
+    },
+    {
+     "name": "Raydiant",
+     "slug": "raydiant",
+     "description": "Raydiant is a digital signage and in-location experience management platform for brick-and-mortar businesses, now operating under the Displai brand (raydiant.com redirects to displai.ai). The platform lets restaurants, retail stores, hospitality venues, commercial buildings, and schools manage branded content across networks of screens and kiosks from a central cloud dashboard. Core products include Displai Signage (multi-location content management), Displai Engage (employee engagement and gamification), Displai InSight (AI foot traffic and visitor analytics), and self-service ordering kiosks integrated with point-of-sale systems. Customers include Chick-fil-A, Macy's, Toyota, T-Mobile, and Red Bull. It runs a production cloud API at api.raydiant.com / api.displai.ai, but that surface is not publicly documented — there is no public developer portal, OpenAPI specification, SDK, or API reference. Originally added to the API Evangelist network as a Bloomberg Beta portfolio lead.",
+     "screenshot": "https://artifacts.apis.io/raydiant/screenshots/raydiant-2026-09-02T152926.png",
+     "score": 10.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 229
     },
     {
      "name": "Beengo",
@@ -12756,7 +13717,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 214
+     "rank": 230
     },
     {
      "name": "P.F. Chang's",
@@ -12815,7 +13776,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 215
+     "rank": 231
+    },
+    {
+     "name": "Faasos",
+     "slug": "faasos",
+     "description": "Faasos is an Indian cloud kitchen and food delivery brand that offers a variety of wraps, meals, and snacks through its network of over 400 kitchens across the country. Founded in 2004, the company focuses on fast, convenient, and flavorful meals designed for on‑the‑go consumers, leveraging a digital ordering platform and extensive delivery network. It serves more than 100 million orders annually and continues to expand its menu and locations, emphasizing quality, speed, and bold flavours.",
+     "score": 10.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 8.6,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 1.3,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 232
     },
     {
      "name": "Attain",
@@ -12873,7 +13892,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 216
+     "rank": 233
     },
     {
      "name": "Ordermark",
@@ -12932,7 +13951,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 217
+     "rank": 234
     },
     {
      "name": "Eazydiner",
@@ -12990,7 +14009,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 218
+     "rank": 235
     },
     {
      "name": "Lanch",
@@ -13049,7 +14068,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 219
+     "rank": 236
     },
     {
      "name": "Fiveguys",
@@ -13107,7 +14126,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 220
+     "rank": 237
     },
     {
      "name": "Golden Corral",
@@ -13166,7 +14185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 221
+     "rank": 238
     },
     {
      "name": "Subway",
@@ -13225,7 +14244,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 222
+     "rank": 239
     },
     {
      "name": "Dishpatch",
@@ -13284,7 +14303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 223
+     "rank": 240
     },
     {
      "name": "Foodspark",
@@ -13343,7 +14362,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 224
+     "rank": 241
     },
     {
      "name": "Salido",
@@ -13402,7 +14421,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 225
+     "rank": 242
     },
     {
      "name": "Wingstop",
@@ -13461,7 +14480,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 226
+     "rank": 243
     },
     {
      "name": "Domino's Pizza",
@@ -13520,7 +14539,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 227
+     "rank": 244
     },
     {
      "name": "Rebel Foods",
@@ -13579,7 +14598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 228
+     "rank": 245
     },
     {
      "name": "Silverware",
@@ -13638,7 +14657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 229
+     "rank": 246
     },
     {
      "name": "Wendys",
@@ -13697,7 +14716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 230
+     "rank": 247
     },
     {
      "name": "Eclipse Foods",
@@ -13756,7 +14775,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 231
+     "rank": 248
     },
     {
      "name": "Jamba Juice",
@@ -13815,7 +14834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 232
+     "rank": 249
     },
     {
      "name": "Acelerate",
@@ -13874,7 +14893,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 233
+     "rank": 250
     },
     {
      "name": "Burger King",
@@ -13933,7 +14952,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 234
+     "rank": 251
     },
     {
      "name": "Owner.com",
@@ -13992,7 +15011,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 235
+     "rank": 252
     },
     {
      "name": "ChowNow",
@@ -14051,7 +15070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 236
+     "rank": 253
     },
     {
      "name": "Honeygrow",
@@ -14110,7 +15129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 237
+     "rank": 254
     },
     {
      "name": "Qraved",
@@ -14169,7 +15188,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 238
+     "rank": 255
     },
     {
      "name": "TouchBistro",
@@ -14228,7 +15247,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 239
+     "rank": 256
     },
     {
      "name": "Woowa Brothers",
@@ -14287,7 +15306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 240
+     "rank": 257
     },
     {
      "name": "Rita's Italian Ice",
@@ -14346,7 +15365,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 241
+     "rank": 258
     },
     {
      "name": "Impossible Foods",
@@ -14405,7 +15424,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 242
+     "rank": 259
+    },
+    {
+     "name": "Saxbys Coffee",
+     "slug": "saxbys-coffee",
+     "description": "Saxbys is a Philadelphia-headquartered hospitality company founded in 2005 by Nick Bayer that operates a small chain of cafes across the U.S. East Coast and Midwest. The brand is unique for its \"Experiential Learning Platform\" (E.L.P.) — 100% student-run cafes embedded inside college and university campuses. Each E.L.P. cafe is operated by a Student Cafe Executive Officer (SCEO) who takes full responsibility for running the location while earning paid, experiential learning credit. Saxbys describes itself as \"a national education company and For Students, By Students\" with a mission to \"Make Life Better.\" Saxbys does not publish a public REST API, OpenAPI specification, SDK, developer portal, or partner integration program. The only public digital surfaces are the marketing website (saxbyscoffee.com), location-specific online ordering powered by BentoBox, a \"Saxbys Stories\" blog, and a mobile ordering / rewards app. The Saxbys GitHub organization exists but currently holds a single internal inventory-analyzer repository. This apis.yml records the company as a non-API hospitality + education brand for the API Evangelist network catalog.",
+     "screenshot": "https://artifacts.apis.io/saxbys-coffee/screenshots/saxbys-coffee-2026-06-20T193447.png",
+     "score": 8.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 11.6,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Education & Research",
+      "regime_id": "education",
+      "score": 3.9,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 260
     },
     {
      "name": "Honestgreens",
@@ -14464,7 +15542,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 243
+     "rank": 261
     },
     {
      "name": "Meituan",
@@ -14523,7 +15601,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 244
+     "rank": 262
     },
     {
      "name": "Craftable",
@@ -14582,7 +15660,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 263
     },
     {
      "name": "Epik Foods",
@@ -14640,7 +15718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 246
+     "rank": 264
     },
     {
      "name": "Flynn Group",
@@ -14699,7 +15777,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 265
     },
     {
      "name": "Hawaiian Bros",
@@ -14758,7 +15836,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 266
     },
     {
      "name": "Snackpass",
@@ -14817,7 +15895,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 267
+    },
+    {
+     "name": "Felfel",
+     "slug": "felfel",
+     "description": "FELFEL provides chef‑made office meals through smart‑fridge catering solutions. Founded in 2013, the company installs managed vending‑style fridges stocked daily with ultra‑fresh meals from top NYC restaurants, offering 24/7 access, premium coffee, and curated pantry snacks. Serving over 1,000 companies across the US and Switzerland, FELFEL emphasizes zero‑pre‑order, waste‑free dining, flexible pricing and employee wellbeing.",
+     "score": 7.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 268
     },
     {
      "name": "Meitre",
@@ -14876,7 +16012,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 269
     },
     {
      "name": "Restaurant Depot",
@@ -14934,7 +16070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 270
     },
     {
      "name": "Blendid",
@@ -14993,7 +16129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 271
     },
     {
      "name": "Cracker Barrel Old Country Store",
@@ -15052,7 +16188,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 272
     },
     {
      "name": "El Cheff",
@@ -15110,7 +16246,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 273
+    },
+    {
+     "name": "Foodles",
+     "slug": "foodles",
+     "description": "Foodles is a UK‑based workplace meals platform that designs, prepares and delivers fresh, healthy meals to office environments. Over nine years, they have built a sustainable, gourmet canteen concept, offering a range of dietary options, nutrition‑focused menus and a digital ordering system for employees. Their service aims to improve employee wellbeing, boost productivity and reduce the environmental impact of office catering. Foodles partners with employers to provide flexible subscription plans, catering to diverse workplace sizes and dietary needs.",
+     "screenshot": "https://artifacts.apis.io/foodles/screenshots/foodles-2026-12-08T210349.png",
+     "score": 7.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 274
     },
     {
      "name": "Chefs for Seniors",
@@ -15169,7 +16364,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 275
     },
     {
      "name": "Evergreens",
@@ -15227,7 +16422,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 276
     },
     {
      "name": "Hobart",
@@ -15286,7 +16481,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 277
     },
     {
      "name": "KitchenGrade",
@@ -15345,7 +16540,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 278
     },
     {
      "name": "Kovzy Co.",
@@ -15404,7 +16599,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 279
     },
     {
      "name": "Maman",
@@ -15463,7 +16658,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 280
     },
     {
      "name": "Ritual",
@@ -15522,7 +16717,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 281
     },
     {
      "name": "WebstaurantStore",
@@ -15580,7 +16775,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 282
+    },
+    {
+     "name": "Hawaiian Bros Island Grill",
+     "slug": "hawaiian-bros-island-grill",
+     "description": "Hawaiian Bros Island Grill is a fast‑casual restaurant chain offering island‑inspired plate lunches, catering, and rewards. Founded on the Aloha spirit, the brand emphasizes generous portions, community engagement, and a digital ordering experience across its locations in the United States.",
+     "screenshot": "https://artifacts.apis.io/hawaiian-bros-island-grill/screenshots/hawaiian-bros-island-grill-2026-12-08T214002.png",
+     "score": 6.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 39.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 283
     },
     {
      "name": "Mizam",
@@ -15638,7 +16892,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 284
     },
     {
      "name": "Apparta",
@@ -15697,7 +16951,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 285
+    },
+    {
+     "name": "Chipcitycookies",
+     "slug": "chipcitycookies",
+     "description": "Chipcitycookies is a bakery and catering company that offers a wide variety of cookie flavors across the United States. After operating for over a decade, the company announced the closure of its physical locations due to macro‑economic challenges but continues to ship cookies nationwide, provide catering services, and sell gift cards online. The site includes information on flavors, catering options, nutritional details, and a support portal for customers.",
+     "screenshot": "https://artifacts.apis.io/chipcitycookies/screenshots/chipcitycookies-2026-11-03T124046.png",
+     "score": 6.5,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 4.7,
+      "access_clarity": 10.6
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 286
     },
     {
      "name": "teaBOT",
@@ -15756,7 +17069,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 287
     },
     {
      "name": "Bassetts Ice Cream",
@@ -15815,7 +17128,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 288
     },
     {
      "name": "Revolution Foods",
@@ -15874,7 +17187,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 289
+    },
+    {
+     "name": "Avocado POS",
+     "slug": "avocado",
+     "description": "Avocado POS provides a modern point‑of‑sale platform for restaurants, cafés, and food trucks, combining in‑store payments, online ordering, kitchen displays, loyalty programs, and detailed reporting into a single cloud‑based solution. The service aims to streamline operations, improve customer experience, and give owners real‑time insights into sales and inventory.",
+     "score": 6.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 3.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 290
     },
     {
      "name": "MealPal",
@@ -15933,7 +17304,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 291
     },
     {
      "name": "McDonald's",
@@ -15992,7 +17363,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 292
     },
     {
      "name": "Science On Call",
@@ -16051,7 +17422,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 293
     },
     {
      "name": "Allset",
@@ -16110,7 +17481,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 294
     },
     {
      "name": "Cheetah",
@@ -16169,7 +17540,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 295
     },
     {
      "name": "Barbaro",
@@ -16227,7 +17598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 296
     },
     {
      "name": "DirectTap",
@@ -16286,7 +17657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 297
     },
     {
      "name": "Emtethal",
@@ -16345,7 +17716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 298
     },
     {
      "name": "Farmers Restaurant Group",
@@ -16403,7 +17774,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 299
+    },
+    {
+     "name": "Foodology",
+     "slug": "foodology",
+     "description": "Foodology is a Bogota-based food-tech company building what it calls the largest group of delivery-focused virtual restaurant brands in Latin America. Founded in 2019 by Daniela Izquierdo and Juan Guillermo Azuero, it operates a cloud-kitchen (ghost kitchen) model, creating restaurant brands from scratch and running them out of shared commissaries and kitchens so multiple brands share real estate, ingredients, and staff. Marquee brands include Brunch & Munch (the #1 breakfast delivery brand in Colombia) and Avocalia (a leading salad brand). Foodology runs more than 85 cloud kitchens across Colombia, Mexico, Brazil, and Peru and reports over 300,000 delivered orders per month. It is backed by Andreessen Horowitz (a16z), Base10/Base Partners, Wollef, Kayyak, Chimera, and artist Maluma, having raised a $15M Series A and a later $50M round. This profile was surfaced as an a16z portfolio company and added to the API Evangelist network; Foodology is a consumer food-delivery operator and does not publish a public developer API, SDKs, or developer portal.",
+     "screenshot": "https://artifacts.apis.io/foodology/screenshots/foodology-2026-07-25T214917.png",
+     "score": 5.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 300
     },
     {
      "name": "Hangry",
@@ -16462,7 +17892,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 301
     },
     {
      "name": "Huuva",
@@ -16521,7 +17951,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 302
     },
     {
      "name": "Shamrock Foods",
@@ -16580,7 +18010,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 303
     },
     {
      "name": "Bbot",
@@ -16639,7 +18069,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 304
+    },
+    {
+     "name": "Best Food Trucks",
+     "slug": "best-food-trucks",
+     "description": "Best Food Trucks (BFT) operates a food truck booking, scheduling, and mobile ordering platform that connects food truck vendors with property managers, office buildings, event organizers, and hungry customers. The platform lets locations schedule rotating food trucks, lets customers browse menus and place mobile orders ahead of time, and gives trucks a point-of-sale and payments surface for on-site service. Backed by Techstars, the company was surfaced as a portfolio-company lead and enriched into the API Evangelist network. This profile currently carries only public infrastructure and security artifacts; no public API, developer portal, or OpenAPI surface was discoverable during enrichment.",
+     "screenshot": "https://artifacts.apis.io/best-food-trucks/screenshots/best-food-trucks-2026-10-11T182813.png",
+     "score": 5.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 11.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 305
     },
     {
      "name": "Curefoods",
@@ -16698,7 +18187,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 306
+    },
+    {
+     "name": "Hungrymarketplace",
+     "slug": "hungrymarketplace",
+     "description": "Hungrymarketplace, operating under the brand HUNGRY, provides a workplace food‑catering platform that enables companies to order meals, snacks, and pantry items for their employees. The service offers group ordering, customizable menus, and a commitment to sustainability, including compostable packaging and tree‑planting initiatives. It aims to simplify catering logistics while fostering community and supporting local chefs.",
+     "screenshot": "https://artifacts.apis.io/hungrymarketplace/screenshots/hungrymarketplace-2026-12-08T215446.png",
+     "score": 5.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 307
     },
     {
      "name": "Zomato",
@@ -16757,7 +18305,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 308
     },
     {
      "name": "Elmenus",
@@ -16815,7 +18363,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 309
     },
     {
      "name": "Mad Mobile",
@@ -16874,7 +18422,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 310
     },
     {
      "name": "BentoBox",
@@ -16933,7 +18481,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 311
+    },
+    {
+     "name": "Burnt",
+     "slug": "burnt",
+     "description": "Burnt provides AI agents for foodservice distributors, automating back‑office tasks such as customer service, procurement, and credit control. Built by fourth‑generation food operators, the platform leverages large language models to streamline operations, reduce manual effort, and improve decision‑making across the supply chain. The company aims to modernize the food distribution industry with intelligent automation and data‑driven insights.",
+     "score": 5.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 312
     },
     {
      "name": "Grain",
@@ -16992,7 +18598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 313
     },
     {
      "name": "Aitme",
@@ -17034,7 +18640,49 @@
       "dynamic_client_registration": false,
       "agentic_commerce": false
      },
-     "rank": 287
+     "rank": 314
+    },
+    {
+     "name": "Honest Food Company",
+     "slug": "honest-food-company",
+     "description": "Honest Food Company GmbH is a Berlin-based cloud-kitchen / ghost-restaurant operator founded in 2017 that produced and delivered food under a portfolio of virtual delivery-only brands (Mamacita, Blattgold, Baba Noni, Beste Freunde, Holy Chicken, Clubkitchen) ordered through its own sites and third-party delivery platforms. Backed by Creandum and Index Ventures, it was acquired by Delivery Hero SE in February 2020 and folded into the Delivery Hero group; it operates no independent public developer/API surface. Added to the API Evangelist network as a Creandum portfolio lead. Sector: consumer / food delivery.",
+     "score": 5.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-09-24",
+     "schema_version": "0.22.0",
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false
+     },
+     "rank": 315
     },
     {
      "name": "HungryHub",
@@ -17093,7 +18741,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 316
     },
     {
      "name": "Botristatechnologyinc",
@@ -17152,7 +18800,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 317
     },
     {
      "name": "Country Style Cooking",
@@ -17211,7 +18859,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 290
+     "rank": 318
     },
     {
      "name": "Mixt",
@@ -17270,7 +18918,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 319
     },
     {
      "name": "Papa John's International",
@@ -17329,7 +18977,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 320
     },
     {
      "name": "奥赤坂 鮨 淡師",
@@ -17387,7 +19035,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 321
     },
     {
      "name": "Pacto",
@@ -17446,7 +19094,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 322
     },
     {
      "name": "Superb",
@@ -17505,7 +19153,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 323
     },
     {
      "name": "Chefs' Warehouse",
@@ -17564,7 +19212,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 324
     },
     {
      "name": "Phood Solutions",
@@ -17623,7 +19271,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 325
     },
     {
      "name": "Popmeals",
@@ -17682,7 +19330,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 326
     },
     {
      "name": "Presto Automation",
@@ -17741,7 +19389,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 327
+    },
+    {
+     "name": "Cloudeats",
+     "slug": "cloudeats",
+     "description": "CloudEats is a pioneer cloud restaurant company creating next‑generation digital brands and proprietary cloud kitchen technology. Based in Manila, it operates cloud kitchens across Southeast Asia, building persona‑driven online‑optimized brands and offering API integration with leading food delivery platforms for real‑time menu control and high conversion rates.",
+     "screenshot": "https://artifacts.apis.io/cloudeats/screenshots/cloudeats-2026-11-03T124512.png",
+     "score": 3.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 328
     },
     {
      "name": "AllTaster",
@@ -17800,7 +19507,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 300
+     "rank": 329
+    },
+    {
+     "name": "BerryKitchen",
+     "slug": "berrykitchen",
+     "description": "BerryKitchen (Berry Kitchen) was an Indonesian online catering and prepared-meal company founded in Jakarta in 2012 by Cynthia Tenggara. It took online orders for lunch boxes and bento meals aimed at office workers across Jabodetabek, and ran the full chain itself - supplier sourcing, cooking, packaging and last-mile delivery - rather than acting as a marketplace. It was backed by East Ventures and 500 Startups (now 500 Global) and was acquired by Yummy Corp in 2019, with the team folded into Yummy Corp's Yummybox unit and the founder subsequently exiting. BerryKitchen never published a public API, developer portal or SDKs, and its domain is no longer operated by the company, so this profile is catalogued for historical and VC portfolio-graph purposes only.",
+     "screenshot": "https://artifacts.apis.io/berrykitchen/screenshots/berrykitchen-2026-07-25T202748.png",
+     "score": 3.3,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 55.4,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 330
     },
     {
      "name": "Biryaniblues",
@@ -17859,7 +19625,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 301
+     "rank": 331
     },
     {
      "name": "Xiaomishu (订餐小秘书)",
@@ -17918,7 +19684,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 332
     },
     {
      "name": "Wawa",
@@ -17977,7 +19743,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 333
+    },
+    {
+     "name": "Asiasea",
+     "slug": "asiasea",
+     "description": "Asiasea provides comprehensive seafood catering solutions, offering a wide range of frozen and fresh marine products for restaurants, hotels, and catering services. Their platform showcases product catalogs, quality traceability, logistics services, and corporate culture, positioning them as a leading seafood supplier in the Chinese market.",
+     "screenshot": "https://artifacts.apis.io/asiasea/screenshots/asiasea-2026-10-11T180519.png",
+     "score": 3.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 53.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 334
     },
     {
      "name": "Ellis Coffee Company",
@@ -18036,7 +19861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 335
     },
     {
      "name": "Graham Holdings",
@@ -18094,7 +19919,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 336
     },
     {
      "name": "PathSpot",
@@ -18153,7 +19978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 337
     },
     {
      "name": "Sweetgreen",
@@ -18212,7 +20037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 338
     },
     {
      "name": "TastyUrban",
@@ -18271,7 +20096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 339
     },
     {
      "name": "Brooklyn Dumpling Shop",
@@ -18329,7 +20154,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 340
     },
     {
      "name": "Bloomin' Brands",
@@ -18388,7 +20213,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 341
     },
     {
      "name": "Brightloom",
@@ -18447,7 +20272,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 342
     },
     {
      "name": "Alibaba Local Services",
@@ -18505,7 +20330,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 343
+    },
+    {
+     "name": "All Day Kitchens",
+     "slug": "all-day-kitchens",
+     "description": "All Day Kitchens is a San Francisco-based cloud-kitchen (ghost kitchen) infrastructure company that operates a network of delivery-optimized commissary kitchens, letting restaurant brands expand into new markets and fulfill online delivery orders without building out their own physical locations. Often positioned as a \"Kitchen as a Service\" platform, it pairs shared kitchen capacity with software and operations for order routing, food preparation, and last-mile delivery hand-off. The company was added to the API Evangelist network as an a16z portfolio lead; as of this enrichment pass it publishes only a marketing landing page at www.alldaykitchens.com with no public developer portal, API, documentation, or event surface.",
+     "screenshot": "https://artifacts.apis.io/all-day-kitchens/screenshots/all-day-kitchens-2026-07-25T195634.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 344
     },
     {
      "name": "Asian Recs",
@@ -18564,7 +20448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 345
     },
     {
      "name": "Bareburger",
@@ -18623,7 +20507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 346
     },
     {
      "name": "Bite Squad",
@@ -18681,7 +20565,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 347
     },
     {
      "name": "Caviar",
@@ -18740,7 +20624,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 348
     },
     {
      "name": "chowbotics",
@@ -18799,7 +20683,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 317
+     "rank": 349
     },
     {
      "name": "Core-Mark Holding",
@@ -18858,7 +20742,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 350
+    },
+    {
+     "name": "Cosihospitality",
+     "slug": "cosihospitality",
+     "description": "Cosihospitality operates under the Così brand, providing catering services and fresh food ordering through its website getcosi.com. The company offers a range of menu options, location-based catering, and an online ordering platform for events and corporate clients. It serves multiple US cities, supports online quotes, loyalty programs, and integrates with third‑party delivery services. The platform includes detailed FAQs, a story about the brand, and contact options for catering inquiries.",
+     "screenshot": "https://artifacts.apis.io/cosihospitality/screenshots/cosihospitality-2026-11-03T125415.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 351
     },
     {
      "name": "Culinarybrands",
@@ -18917,7 +20860,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 352
     },
     {
      "name": "Dairyqueen",
@@ -18976,7 +20919,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 320
+     "rank": 353
     },
     {
      "name": "DwellSocial",
@@ -19035,7 +20978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 321
+     "rank": 354
     },
     {
      "name": "Eatsii",
@@ -19094,7 +21037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 355
     },
     {
      "name": "Food Advisor",
@@ -19152,7 +21095,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 323
+     "rank": 356
     },
     {
      "name": "Freshmenu",
@@ -19211,7 +21154,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 357
     },
     {
      "name": "Grub Street",
@@ -19270,7 +21213,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 358
     },
     {
      "name": "Jiumaojiu",
@@ -19329,7 +21272,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 359
     },
     {
      "name": "Local Kitchens",
@@ -19388,7 +21331,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 360
+    },
+    {
+     "name": "Milano Vice",
+     "slug": "milano-vice",
+     "description": "Milano Vice is a Berlin-based virtual restaurant company founded in 2021 by Rudolf Donauer and Dennis Murselovic (both ex-Delivery Hero) that operates a digitally-powered, delivery-first pizza brand. It partners with professional kitchens across German cities including Berlin, Cologne, Hamburg and Frankfurt to prepare and deliver handmade pizzas and pinsa to homes and offices, orderable through its own website and third-party delivery platforms such as Lieferando, Wolt and Uber Eats. It is a consumer food brand backed by Speedinvest, Coefficient Capital, True and Geschwister Oetker, and does not currently publish a public developer API surface. This profile was added to the API Evangelist network as a portfolio-lead stub.",
+     "screenshot": "https://artifacts.apis.io/milano-vice/screenshots/milano-vice-2026-08-07T172909.png",
+     "score": 2.6,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 361
     },
     {
      "name": "Nextbite",
@@ -19447,7 +21449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 328
+     "rank": 362
     },
     {
      "name": "Panera Bread",
@@ -19506,7 +21508,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 363
     },
     {
      "name": "Performance Food Group",
@@ -19565,7 +21567,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 330
+     "rank": 364
     },
     {
      "name": "Reserve *",
@@ -19624,7 +21626,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 365
     },
     {
      "name": "RVDS",
@@ -19683,7 +21685,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 366
     },
     {
      "name": "Skipthedishes",
@@ -19741,7 +21743,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 367
     },
     {
      "name": "Truffle",
@@ -19800,7 +21802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 368
     },
     {
      "name": "ypxfood",
@@ -19859,7 +21861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 369
     },
     {
      "name": "Pocket Menu",
@@ -19918,17 +21920,18 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 370
     },
     {
-     "name": "Avocado POS",
-     "slug": "avocado",
-     "description": "Avocado POS provides a modern point‑of‑sale platform for restaurants, cafés, and food trucks, combining in‑store payments, online ordering, kitchen displays, loyalty programs, and detailed reporting into a single cloud‑based solution. The service aims to streamline operations, improve customer experience, and give owners real‑time insights into sales and inventory.",
-     "score": 2.3,
+     "name": "Chenxianggui",
+     "slug": "chenxianggui",
+     "description": "Chenxianggui, also known as Shanghai Chenxianggui Catering Management Co., Ltd., appears in business registries as a Chinese catering and leasing company. Limited public information is available; it is listed on equity research platforms such as EquityZen and appears in Chinese company directories. No dedicated corporate website was identified during probing.",
+     "screenshot": "https://artifacts.apis.io/chenxianggui/screenshots/chenxianggui-2026-11-03T123957.png",
+     "score": 2.2,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 51.8,
+      "discoverability": 44.6,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
@@ -19939,10 +21942,10 @@
      "schema_version": "0.35.0",
      "regulatory": {
       "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
       "score": 0.0,
-      "matched_via": "tags"
+      "matched_via": "fallback"
      },
      "agent_score": 0.0,
      "agent_band": "human-only",
@@ -19976,7 +21979,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 371
+    },
+    {
+     "name": "Chow Central Inc",
+     "slug": "chow-central-inc",
+     "description": "Chow Central Inc operates a food ordering platform connecting customers with a wide range of restaurants across Lagos. The service enables users to browse menus, place orders, and receive deliveries, aiming to simplify meal selection and provide reliable, fast delivery experiences for urban diners.",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.1,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 372
     },
     {
      "name": "ESB",
@@ -20034,7 +22095,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 338
+     "rank": 373
     },
     {
      "name": "Fior",
@@ -20092,7 +22153,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 374
     },
     {
      "name": "Splash 360",
@@ -20151,7 +22212,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 375
     },
     {
      "name": "BIZZON",
@@ -20210,7 +22271,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 376
     },
     {
      "name": "Cayena",
@@ -20269,7 +22330,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 377
+    },
+    {
+     "name": "Kezaihui",
+     "slug": "kezaihui",
+     "description": "Kezaihui (再惠 / Zaihuihui (Shanghai) Network Technology Co., Ltd.) is a Shanghai-based Chinese SaaS platform for local-life-service commerce, providing offline merchants — primarily mid-tier restaurants plus entertainment, beauty, and hospitality businesses — with one-stop store-opening and digital-operations tooling. Founded around 2012, the company offers private-domain member and community management, trading-platform shop diagnostics and automated strategy recommendations, content-creator (influencer) marketing, multi-channel precision ad delivery, and the Hui Shenghuo (惠生活) rights-aggregation platform, helping merchants operate across Meituan, Douyin, Xiaohongshu, and Taobao. It reports serving hundreds of thousands of merchants across dozens of Chinese cities with more than 1,000 employees. Surfaced as a portfolio company of DCM Ventures and added to the API Evangelist network; no public developer program or API surface was found during enrichment.",
+     "screenshot": "https://artifacts.apis.io/kezaihui/screenshots/kezaihui-2026-07-25T223708.png",
+     "score": 1.9,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Payments",
+      "regime_id": "payments",
+      "score": 0.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 378
     },
     {
      "name": "Qlub",
@@ -20328,7 +22448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 379
     },
     {
      "name": "Darden Restaurants",
@@ -20387,7 +22507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 380
     },
     {
      "name": "Hostme",
@@ -20446,7 +22566,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 381
     },
     {
      "name": "Cheesecake Factory",
@@ -20505,7 +22625,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 382
     },
     {
      "name": "Texas Roadhouse",
@@ -20564,7 +22684,184 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 383
+    },
+    {
+     "name": "Baker Technologies",
+     "slug": "baker-technologies",
+     "description": "Baker Technologies (Baker) was a Denver, Colorado based customer relationship management (CRM) and marketing platform built for the cannabis industry, founded in 2014 by David Champion, Joel Milton, and Roger Obando. A graduate of the 500 Startups accelerator, Baker helped licensed dispensaries grow revenue and build customer relationships through online ordering, loyalty programs, SMS/text messaging, and analytics, and launched an expanded integrations program with a developer API connecting dispensaries to 20+ ancillary cannabis services. The company raised approximately $11.75M (including an $8M Series A) before being acquired by TILT Holdings in 2018. The trybaker.com domain is now parked and listed for sale, indicating the product has been discontinued; no live developer portal, API documentation, or specifications are publicly available.",
+     "screenshot": "https://artifacts.apis.io/baker-technologies/screenshots/baker-technologies-2026-07-25T202253.png",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 384
+    },
+    {
+     "name": "Butter Systems",
+     "slug": "butter-systems",
+     "description": "Butter Systems was a San Francisco restaurant-technology startup founded in 2013 by Sam Brin and Jon Li and backed by Y Combinator (batch S13). The company replaced the paper restaurant menu with a locked-down tablet at the table, letting diners browse an interactive menu, place food and drink orders on demand without waiting for a server, and request the check, while restaurant operators adjusted menu items, pricing, and promotions on the fly through a web back office. Butter Systems raised roughly $120K across two seed rounds in 2013 from Y Combinator and Fenox Venture Capital, and shut down in 2014. Y Combinator lists the company as inactive, and its buttersystems.com domain is now a parked \"domain may be for sale\" page. Butter Systems published no public API, developer portal, SDK, or machine-readable specification, and none survives in the Internet Archive record; it is retained in the API Evangelist network as a closed-company reference only.",
+     "screenshot": "https://artifacts.apis.io/butter-systems/screenshots/butter-systems-2026-07-25T204122.png",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 385
+    },
+    {
+     "name": "Caterwings",
+     "slug": "caterwings",
+     "description": "Caterwings was a European online catering marketplace connecting businesses with local caterers for office and event food ordering, surfaced in the API Evangelist network as a portfolio company of HV Capital. As of the July 2026 enrichment probe the brand appears to be retired: caterwings.com no longer serves a site (AWS S3 responds 403 AllAccessDisabled) and caterwings.de redirects to www.eatfirst.com, the corporate-catering platform operated by B2B Food Group of Berlin, which also runs the EatFirst and Feedr brands. No developer portal, API documentation, OpenAPI definition, SDK package, or GitHub organization could be found for Caterwings; this repo is retained as a historical network record with no live API surface.",
+     "screenshot": "https://artifacts.apis.io/caterwings/screenshots/caterwings-2026-07-25T204807.png",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 386
     },
     {
      "name": "Kitch",
@@ -20623,7 +22920,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 387
     },
     {
      "name": "Kitchen United",
@@ -20682,7 +22979,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 388
+    },
+    {
+     "name": "Kitchit",
+     "slug": "kitchit",
+     "description": "Kitchit was a San Francisco on-demand private-chef marketplace founded in 2011 by Brendan Marshall and Ian Ferguson. The service matched consumers with vetted professional chefs who shopped, cooked, served, and cleaned up a multi-course meal in the customer's own home, booked through the kitchit.com web and mobile storefront. In 2015 the company pivoted from fully customized menus to a lower-priced standardized product marketed as \"Kitchit Tonight,\" priced around $39 per person with a two-person minimum. Kitchit served more than 100,000 meals across roughly five years of operation and reported a net promoter score of 87. It raised approximately $8.1M, with investors including Andreessen Horowitz, Crosslink Capital, Javelin Venture Partners, and Otter Rock Capital. The company announced its shutdown in April 2016, with the founders citing a finite investment runway that ended amid broad upheaval in food-tech, alongside contemporaneous failures at SpoonRocket, Dinner Lab, and Kitchensurfing. Kitchit is defunct: it operates no website, developer portal, or public API today, and no public API surface was ever published. This profile is retained as a historical/defunct provider record for network completeness.",
+     "score": 0.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 0.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 389
     },
     {
      "name": "OneKitchen",
@@ -20741,7 +23096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 390
     },
     {
      "name": "Piestro",
@@ -20800,7 +23155,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 391
     },
     {
      "name": "Restorando",
@@ -20858,7 +23213,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 392
     },
     {
      "name": "Snapfinger",
@@ -20917,7 +23272,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 393
     },
     {
      "name": "Spectra",
@@ -20976,7 +23331,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 394
     },
     {
      "name": "Textaurant",
@@ -21035,7 +23390,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 395
     }
    ]
   },
@@ -21051,7 +23406,7 @@
      "name": "Eposvo",
      "slug": "eposvo-com",
      "description": "Eposvo provides an EPOS system for restaurant service, offering a free QR‑code menu cost tool and a paid till solution that handles orders, tables and menu printing. Founded in 2026, it targets UK restaurants with a cloud‑based platform and integrates with modern payment and reservation services.",
-     "rank": 356
+     "rank": 396
     }
    ]
   }

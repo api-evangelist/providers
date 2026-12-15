@@ -1,6 +1,6 @@
 {
- "total": 812,
- "shown": 812,
+ "total": 815,
+ "shown": 815,
  "limit": 1000,
  "bands": [
   {
@@ -16801,8 +16801,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 530,
-   "shown": 530,
+   "count": 533,
+   "shown": 533,
    "providers": [
     {
      "name": "Keen Technologies",
@@ -20160,6 +20160,64 @@
      "rank": 339
     },
     {
+     "name": "Casey",
+     "slug": "casey",
+     "description": "Casey Labs Insurance Services LLC, operating as Casey, is an independent insurance agency focused on providing business insurance solutions for small enterprises across the United States. Their services cover a wide range of sectors including commercial trucking, contracting, hospitality, and other operators. By partnering with over 100 carriers, Casey offers tailored policies such as general liability, workers’ compensation, commercial auto, and liquor liability, ensuring rapid response with licensed brokers contacting clients within the hour. The company emphasizes a streamlined, conversation‑driven approach to match businesses with appropriate coverage, leveraging technology to simplify the insurance buying experience.",
+     "score": 8.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 64.3,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Insurance",
+      "regime_id": "insurance",
+      "score": 7.0,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 340
+    },
+    {
      "name": "Chaparral Software",
      "slug": "chapsoft-com",
      "description": "Chaparral Software provides independent AI consulting and technical due diligence, leveraging 40 years of experience building production systems. They offer AI project audits, vendor assessments, and diagnostics to help leaders navigate AI decisions effectively.",
@@ -20216,7 +20274,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 341
     },
     {
      "name": "RPMGlobal",
@@ -20274,7 +20332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 342
     },
     {
      "name": "swapp1990-org",
@@ -20333,7 +20391,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 342
+     "rank": 343
     },
     {
      "name": "Absolute Home and Mortgage Automation Technologies",
@@ -20392,7 +20450,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 344
     },
     {
      "name": "Corning",
@@ -20451,7 +20509,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 345
     },
     {
      "name": "R1 RCM",
@@ -20510,7 +20568,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 346
     },
     {
      "name": "Truman's",
@@ -20569,7 +20627,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 347
     },
     {
      "name": "Newfront",
@@ -20628,7 +20686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 348
     },
     {
      "name": "Brilliant Light Power",
@@ -20687,7 +20745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 349
     },
     {
      "name": "Meituan",
@@ -20746,7 +20804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 350
     },
     {
      "name": "Peloton",
@@ -20805,7 +20863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 351
     },
     {
      "name": "MUSINSA",
@@ -20864,7 +20922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 352
     },
     {
      "name": "Quantum CX",
@@ -20922,7 +20980,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 353
     },
     {
      "name": "Aosongelectronics",
@@ -20981,7 +21039,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 354
     },
     {
      "name": "Engineering Leadership Conference",
@@ -21039,7 +21097,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 355
     },
     {
      "name": "Itamos Technologia",
@@ -21098,7 +21156,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 356
     },
     {
      "name": "PrimAxiom",
@@ -21156,7 +21214,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 357
     },
     {
      "name": "SoftBank",
@@ -21215,7 +21273,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 358
     },
     {
      "name": "Bidit",
@@ -21273,7 +21331,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 359
     },
     {
      "name": "eJoule Inc",
@@ -21331,7 +21389,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 360
     },
     {
      "name": "MainStreet",
@@ -21390,7 +21448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 360
+     "rank": 361
     },
     {
      "name": "Blackforestlabs01de",
@@ -21449,7 +21507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 362
     },
     {
      "name": "Beacon",
@@ -21507,7 +21565,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 363
     },
     {
      "name": "Beacon",
@@ -21565,7 +21623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 364
     },
     {
      "name": "Cfgi",
@@ -21624,7 +21682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 365
     },
     {
      "name": "Clevra",
@@ -21682,7 +21740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 366
     },
     {
      "name": "Gaudiy",
@@ -21741,7 +21799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 367
     },
     {
      "name": "Sykes Enterprises",
@@ -21800,7 +21858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 368
     },
     {
      "name": "Thales",
@@ -21859,7 +21917,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 369
     },
     {
      "name": "TTEC Holdings",
@@ -21918,7 +21976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 370
     },
     {
      "name": "DePoly",
@@ -21977,7 +22035,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 371
     },
     {
      "name": "Formation Bio",
@@ -22036,7 +22094,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 372
     },
     {
      "name": "PRH News",
@@ -22094,7 +22152,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 372
+     "rank": 373
     },
     {
      "name": "ThatGameCompany",
@@ -22153,7 +22211,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 374
     },
     {
      "name": "Gaianixx",
@@ -22212,7 +22270,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 375
     },
     {
      "name": "Knowledgework",
@@ -22271,7 +22329,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 376
     },
     {
      "name": "Fleet Space Technologies",
@@ -22330,7 +22388,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 376
+     "rank": 377
     },
     {
      "name": "Flying River",
@@ -22389,7 +22447,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 378
     },
     {
      "name": "Istra Research",
@@ -22448,7 +22506,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 378
+     "rank": 379
     },
     {
      "name": "Maximus",
@@ -22507,7 +22565,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 380
     },
     {
      "name": "Brainy",
@@ -22565,7 +22623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 381
     },
     {
      "name": "Circuit Clinical",
@@ -22624,7 +22682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 382
     },
     {
      "name": "Canoesoftware",
@@ -22682,7 +22740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 383
     },
     {
      "name": "Forterausa",
@@ -22741,7 +22799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 384
     },
     {
      "name": "Digg",
@@ -22800,7 +22858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 384
+     "rank": 385
     },
     {
      "name": "CHINT",
@@ -22859,7 +22917,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 386
     },
     {
      "name": "EY",
@@ -22918,7 +22976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 386
+     "rank": 387
     },
     {
      "name": "Lakeba",
@@ -22977,7 +23035,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 388
     },
     {
      "name": "Next Curve",
@@ -23035,7 +23093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 389
     },
     {
      "name": "Alisports",
@@ -23094,7 +23152,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 390
     },
     {
      "name": "Baozhunniu",
@@ -23153,7 +23211,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 391
     },
     {
      "name": "Diamond Foundry",
@@ -23212,7 +23270,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 392
     },
     {
      "name": "iTalent Digital",
@@ -23271,7 +23329,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 393
     },
     {
      "name": "Deepsight",
@@ -23330,7 +23388,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 394
     },
     {
      "name": "Elligohealthresearch",
@@ -23389,7 +23447,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 395
     },
     {
      "name": "Bindingsolutionslimited",
@@ -23448,7 +23506,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 396
     },
     {
      "name": "Pool",
@@ -23507,7 +23565,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 397
     },
     {
      "name": "RIVR",
@@ -23566,7 +23624,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 398
     },
     {
      "name": "AIT Austrian Institute of Technology GmbH",
@@ -23625,7 +23683,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 399
     },
     {
      "name": "Artlycoffee",
@@ -23684,7 +23742,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 400
     },
     {
      "name": "Kraken Robotics",
@@ -23743,7 +23801,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 401
     },
     {
      "name": "Metal Gear",
@@ -23802,7 +23860,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 402
     },
     {
      "name": "Adacel",
@@ -23861,7 +23919,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 403
     },
     {
      "name": "Aquaconnectindia",
@@ -23920,7 +23978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 404
     },
     {
      "name": "Golrang Ventures",
@@ -23979,7 +24037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 405
     },
     {
      "name": "CMC Materials",
@@ -24037,7 +24095,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 406
     },
     {
      "name": "Finogeeks",
@@ -24095,7 +24153,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 406
+     "rank": 407
     },
     {
      "name": "Beike",
@@ -24154,7 +24212,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 408
     },
     {
      "name": "Ancsonic",
@@ -24213,7 +24271,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 409
     },
     {
      "name": "Corpowerocean",
@@ -24272,7 +24330,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 410
     },
     {
      "name": "Eyeriss",
@@ -24331,7 +24389,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 411
     },
     {
      "name": "IAD",
@@ -24390,7 +24448,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 412
     },
     {
      "name": "HandsFree Labs, Inc.",
@@ -24449,7 +24507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 413
     },
     {
      "name": "Leo Celis",
@@ -24508,7 +24566,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 413
+     "rank": 414
     },
     {
      "name": "Brattea",
@@ -24567,7 +24625,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 415
     },
     {
      "name": "Cake",
@@ -24626,7 +24684,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 415
+     "rank": 416
     },
     {
      "name": "INESC TEC - Institute for Systems and Computer Engineering, Technology and Science",
@@ -24685,7 +24743,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 417
+    },
+    {
+     "name": "Canaan Partners Israel",
+     "slug": "canaan-partners-israel",
+     "description": "Canaan Partners Israel (CPI) is a venture capital fund focused on early‑stage technology investments in Israel. Founded by experienced entrepreneurs and investors, CPI works closely with founders to accelerate company building, providing strategic partners, industry expertise, and follow‑on capital. The firm leverages the global Canaan Partners network and on‑the‑ground presence in New York and Silicon Valley to help portfolio companies scale globally. CPI seeks long‑term partnerships with passionate entrepreneurs, offering access to top‑tier customers, experts, and a collaborative ecosystem to turn innovative ideas into successful businesses.",
+     "score": 5.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 8.5
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 9.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 418
     },
     {
      "name": "Convene",
@@ -24743,7 +24859,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 417
+     "rank": 419
     },
     {
      "name": "HCL Technologies",
@@ -24802,7 +24918,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 420
     },
     {
      "name": "What Led To",
@@ -24860,7 +24976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 421
     },
     {
      "name": "Betaworks",
@@ -24918,7 +25034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 422
     },
     {
      "name": "BYD",
@@ -24977,7 +25093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 421
+     "rank": 423
     },
     {
      "name": "Elucentmedical",
@@ -25035,7 +25151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 422
+     "rank": 424
     },
     {
      "name": "Fourth Take",
@@ -25094,7 +25210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 423
+     "rank": 425
     },
     {
      "name": "Milieu",
@@ -25153,7 +25269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 424
+     "rank": 426
     },
     {
      "name": "Gameon2",
@@ -25212,7 +25328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 425
+     "rank": 427
     },
     {
      "name": "Hitachi, Ltd., Central Research Laboratory",
@@ -25271,7 +25387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 426
+     "rank": 428
     },
     {
      "name": "Pinduoduo",
@@ -25330,7 +25446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 427
+     "rank": 429
     },
     {
      "name": "brewster",
@@ -25389,7 +25505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 428
+     "rank": 430
     },
     {
      "name": "Frontier Capital",
@@ -25447,7 +25563,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 429
+     "rank": 431
     },
     {
      "name": "International Institute of Information Technology Hyderabad (IIITH)",
@@ -25506,7 +25622,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 430
+     "rank": 432
     },
     {
      "name": "NEA Portfolio",
@@ -25564,7 +25680,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 431
+     "rank": 433
     },
     {
      "name": "Column98c0",
@@ -25623,7 +25739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 432
+     "rank": 434
     },
     {
      "name": "hOS",
@@ -25682,7 +25798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 433
+     "rank": 435
     },
     {
      "name": "Duane Morris",
@@ -25741,7 +25857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 434
+     "rank": 436
     },
     {
      "name": "Kinnevik",
@@ -25800,7 +25916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 435
+     "rank": 437
     },
     {
      "name": "Digital Brands Group",
@@ -25859,7 +25975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 436
+     "rank": 438
     },
     {
      "name": "Earth Force Technologies",
@@ -25918,7 +26034,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 439
     },
     {
      "name": "IIT Tirupati Navavishkar I-Hub Foundation (IITTNiF)",
@@ -25977,7 +26093,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 438
+     "rank": 440
     },
     {
      "name": "Navteca",
@@ -26036,7 +26152,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 441
+    },
+    {
+     "name": "Buoyant Aero",
+     "slug": "buoyant-aero",
+     "description": "Buoyant Aero designs, builds, and operates custom‑branded, zero‑emission automated blimps for events, brands, and aerial advertising. Their platform handles FAA approvals, flight planning, and real‑time telemetry, enabling clients to launch eye‑catching aerial campaigns over stadiums, conferences, city skylines, and more. The company leverages lightweight hydrogen‑filled envelopes and electric propulsion to provide sustainable, high‑visibility marketing solutions.",
+     "score": 4.0,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 50.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 6.3,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 5.4,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": "documented",
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 442
     },
     {
      "name": "Comdata",
@@ -26094,7 +26268,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 443
     },
     {
      "name": "Emil Hyltoft Eriksen",
@@ -26152,7 +26326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 444
     },
     {
      "name": "Enko",
@@ -26210,7 +26384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 445
     },
     {
      "name": "Market Vibe",
@@ -26269,7 +26443,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 446
     },
     {
      "name": "Marvell Technology",
@@ -26328,7 +26502,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 447
     },
     {
      "name": "Stillwater",
@@ -26387,7 +26561,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 445
+     "rank": 448
     },
     {
      "name": "AgVantage",
@@ -26446,7 +26620,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 446
+     "rank": 449
     },
     {
      "name": "CHG Healthcare",
@@ -26505,7 +26679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 450
     },
     {
      "name": "Hyperloop One",
@@ -26564,7 +26738,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 451
     },
     {
      "name": "onsemi",
@@ -26623,7 +26797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 449
+     "rank": 452
     },
     {
      "name": "Bjstudios",
@@ -26682,7 +26856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 453
     },
     {
      "name": "FTN Network",
@@ -26740,7 +26914,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 451
+     "rank": 454
     },
     {
      "name": "HyCom Core",
@@ -26799,7 +26973,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 452
+     "rank": 455
     },
     {
      "name": "TRAFFIC DRIVER s.r.o.",
@@ -26858,7 +27032,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 453
+     "rank": 456
     },
     {
      "name": "Shepherd",
@@ -26917,7 +27091,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 454
+     "rank": 457
     },
     {
      "name": "WAVUS",
@@ -26976,7 +27150,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 455
+     "rank": 458
     },
     {
      "name": "Altarock Energy",
@@ -27035,7 +27209,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 456
+     "rank": 459
     },
     {
      "name": "Core",
@@ -27094,7 +27268,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 457
+     "rank": 460
     },
     {
      "name": "Exponent Energy",
@@ -27152,7 +27326,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 458
+     "rank": 461
     },
     {
      "name": "Arcticherocore",
@@ -27211,7 +27385,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 459
+     "rank": 462
     },
     {
      "name": "Avenda Health",
@@ -27270,7 +27444,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 460
+     "rank": 463
     },
     {
      "name": "Blueshockrace",
@@ -27328,7 +27502,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 461
+     "rank": 464
     },
     {
      "name": "Clinova",
@@ -27387,7 +27561,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 462
+     "rank": 465
     },
     {
      "name": "Convergenc3",
@@ -27445,7 +27619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 463
+     "rank": 466
     },
     {
      "name": "Leocancercare",
@@ -27504,7 +27678,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 464
+     "rank": 467
     },
     {
      "name": "UGIX Programme Unit, Foundation for Science and Development (FSID)",
@@ -27563,7 +27737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 465
+     "rank": 468
     },
     {
      "name": "Fassto",
@@ -27621,7 +27795,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 466
+     "rank": 469
     },
     {
      "name": "Hunetplus",
@@ -27680,7 +27854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 467
+     "rank": 470
     },
     {
      "name": "Meta Platforms",
@@ -27739,7 +27913,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 468
+     "rank": 471
     },
     {
      "name": "PKO",
@@ -27798,7 +27972,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 469
+     "rank": 472
     },
     {
      "name": "Pack",
@@ -27857,7 +28031,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 470
+     "rank": 473
     },
     {
      "name": "Astra3",
@@ -27916,7 +28090,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 471
+     "rank": 474
     },
     {
      "name": "BearingPoint",
@@ -27974,7 +28148,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 472
+     "rank": 475
     },
     {
      "name": "Centillion",
@@ -28032,7 +28206,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 473
+     "rank": 476
     },
     {
      "name": "Cmesb169",
@@ -28091,7 +28265,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 474
+     "rank": 477
     },
     {
      "name": "Crescitalia",
@@ -28150,7 +28324,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 475
+     "rank": 478
     },
     {
      "name": "Cringle",
@@ -28208,7 +28382,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 476
+     "rank": 479
     },
     {
      "name": "IDC",
@@ -28266,7 +28440,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 477
+     "rank": 480
     },
     {
      "name": "AMD",
@@ -28325,7 +28499,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 478
+     "rank": 481
     },
     {
      "name": "Bellatrixaerospace",
@@ -28384,7 +28558,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 479
+     "rank": 482
     },
     {
      "name": "Broadbitbatteries",
@@ -28443,7 +28617,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 480
+     "rank": 483
     },
     {
      "name": "Iron Mountain",
@@ -28502,7 +28676,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 481
+     "rank": 484
     },
     {
      "name": "Sequence Holdings",
@@ -28561,7 +28735,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 482
+     "rank": 485
     },
     {
      "name": "Tata Advanced Systems Limited (TASL)",
@@ -28620,7 +28794,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 483
+     "rank": 486
     },
     {
      "name": "Attabotics",
@@ -28679,7 +28853,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 484
+     "rank": 487
     },
     {
      "name": "Autotalks",
@@ -28738,7 +28912,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 485
+     "rank": 488
     },
     {
      "name": "Guffey Holdings",
@@ -28797,7 +28971,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 486
+     "rank": 489
     },
     {
      "name": "Dohands",
@@ -28856,7 +29030,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 487
+     "rank": 490
     },
     {
      "name": "Ecellix",
@@ -28915,7 +29089,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 488
+     "rank": 491
     },
     {
      "name": "Envision Energy",
@@ -28974,7 +29148,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 489
+     "rank": 492
     },
     {
      "name": "Hydrexia",
@@ -29033,7 +29207,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 490
+     "rank": 493
     },
     {
      "name": "SK Ventures",
@@ -29092,7 +29266,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 491
+     "rank": 494
     },
     {
      "name": "Chasinginnovation",
@@ -29151,7 +29325,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 492
+     "rank": 495
     },
     {
      "name": "Guanhuasemiconductor",
@@ -29210,7 +29384,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 493
+     "rank": 496
     },
     {
      "name": "Micromine",
@@ -29268,7 +29442,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 494
+     "rank": 497
     },
     {
      "name": "National Institute of Advanced Industrial Science & Technology (AIST)",
@@ -29327,7 +29501,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 495
+     "rank": 498
     },
     {
      "name": "乐某",
@@ -29386,7 +29560,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 496
+     "rank": 499
     },
     {
      "name": "Aesthetic",
@@ -29445,7 +29619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 497
+     "rank": 500
     },
     {
      "name": "Alwans",
@@ -29504,7 +29678,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 498
+     "rank": 501
     },
     {
      "name": "Arista Networks",
@@ -29563,7 +29737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 499
+     "rank": 502
     },
     {
      "name": "Basetech",
@@ -29622,7 +29796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 500
+     "rank": 503
     },
     {
      "name": "BCD Semiconductor",
@@ -29680,7 +29854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 501
+     "rank": 504
     },
     {
      "name": "Boyinhearing",
@@ -29739,7 +29913,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 502
+     "rank": 505
     },
     {
      "name": "Breathmedical",
@@ -29798,7 +29972,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 503
+     "rank": 506
     },
     {
      "name": "Carticept Medical",
@@ -29856,7 +30030,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 504
+     "rank": 507
     },
     {
      "name": "Cellid3fd1",
@@ -29915,7 +30089,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 505
+     "rank": 508
     },
     {
      "name": "Cista",
@@ -29974,7 +30148,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 506
+     "rank": 509
     },
     {
      "name": "Core Loop Games",
@@ -30032,7 +30206,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 507
+     "rank": 510
     },
     {
      "name": "Coretsu",
@@ -30091,7 +30265,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 508
+     "rank": 511
     },
     {
      "name": "Covenant",
@@ -30150,7 +30324,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 509
+     "rank": 512
     },
     {
      "name": "Dglgroupllc",
@@ -30208,7 +30382,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 510
+     "rank": 513
     },
     {
      "name": "Dingdong",
@@ -30266,7 +30440,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 511
+     "rank": 514
     },
     {
      "name": "DSI Renal",
@@ -30324,7 +30498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 512
+     "rank": 515
     },
     {
      "name": "dstzc",
@@ -30383,7 +30557,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 513
+     "rank": 516
     },
     {
      "name": "Entegris",
@@ -30442,7 +30616,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 514
+     "rank": 517
     },
     {
      "name": "Geometer",
@@ -30501,7 +30675,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 515
+     "rank": 518
     },
     {
      "name": "Google",
@@ -30560,7 +30734,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 516
+     "rank": 519
     },
     {
      "name": "Hinge Technologies",
@@ -30619,7 +30793,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 517
+     "rank": 520
     },
     {
      "name": "JD Business",
@@ -30678,7 +30852,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 518
+     "rank": 521
     },
     {
      "name": "JIANT",
@@ -30737,7 +30911,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 519
+     "rank": 522
     },
     {
      "name": "Jocoos",
@@ -30796,7 +30970,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 520
+     "rank": 523
     },
     {
      "name": "Luxvisions Innovation",
@@ -30855,7 +31029,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 521
+     "rank": 524
     },
     {
      "name": "Nedap Healthcare",
@@ -30913,7 +31087,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 522
+     "rank": 525
     },
     {
      "name": "Peerless Systems",
@@ -30972,7 +31146,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 523
+     "rank": 526
     },
     {
      "name": "ReadnPick.com",
@@ -31030,7 +31204,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 524
+     "rank": 527
     },
     {
      "name": "Rusty on Mars",
@@ -31088,7 +31262,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 525
+     "rank": 528
     },
     {
      "name": "Wander *",
@@ -31147,7 +31321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 526
+     "rank": 529
     },
     {
      "name": "Acme In",
@@ -31205,7 +31379,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 527
+     "rank": 530
     },
     {
      "name": "Alphabet",
@@ -31264,7 +31438,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 528
+     "rank": 531
     },
     {
      "name": "Avalancheenergybb4f",
@@ -31323,7 +31497,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 529
+     "rank": 532
     },
     {
      "name": "BAJ Solar",
@@ -31382,7 +31556,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 530
+     "rank": 533
     },
     {
      "name": "Bmsertechnoogy",
@@ -31440,7 +31614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 531
+     "rank": 534
     },
     {
      "name": "BridgePhase",
@@ -31498,7 +31672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 532
+     "rank": 535
     },
     {
      "name": "Candelaastanteccompany",
@@ -31557,7 +31731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 533
+     "rank": 536
     },
     {
      "name": "Coherent",
@@ -31616,7 +31790,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 534
+     "rank": 537
     },
     {
      "name": "Curasen",
@@ -31675,7 +31849,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 535
+     "rank": 538
     },
     {
      "name": "Easycharger",
@@ -31733,7 +31907,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 536
+     "rank": 539
     },
     {
      "name": "Fylalaser",
@@ -31792,7 +31966,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 537
+     "rank": 540
     },
     {
      "name": "Gen Digital",
@@ -31851,7 +32025,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 538
+     "rank": 541
     },
     {
      "name": "Kedanewenergy",
@@ -31910,7 +32084,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 539
+     "rank": 542
     },
     {
      "name": "Aspirefoodgroup",
@@ -31969,7 +32143,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 540
+     "rank": 543
     },
     {
      "name": "Bitwise Industries",
@@ -32027,7 +32201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 541
+     "rank": 544
     },
     {
      "name": "Cosmic Shielding",
@@ -32086,7 +32260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 542
+     "rank": 545
     },
     {
      "name": "Definity",
@@ -32144,7 +32318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 543
+     "rank": 546
     },
     {
      "name": "Joyninsurance",
@@ -32203,7 +32377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 544
+     "rank": 547
     },
     {
      "name": "Monster",
@@ -32261,7 +32435,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 545
+     "rank": 548
     },
     {
      "name": "Semiconductor Manufacturing International Corporation (SMIC)",
@@ -32320,7 +32494,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 546
+     "rank": 549
     },
     {
      "name": "ADD Semiconductor",
@@ -32378,7 +32552,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 547
+     "rank": 550
     },
     {
      "name": "Agriyields",
@@ -32436,7 +32610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 548
+     "rank": 551
     },
     {
      "name": "Alameh, Nadine",
@@ -32494,7 +32668,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 549
+     "rank": 552
     },
     {
      "name": "Alerzo",
@@ -32553,7 +32727,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 550
+     "rank": 553
     },
     {
      "name": "Alexza Pharmaceuticals",
@@ -32612,7 +32786,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 551
+     "rank": 554
     },
     {
      "name": "Anmuquanintelligenttechnology",
@@ -32671,7 +32845,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 552
+     "rank": 555
     },
     {
      "name": "Aquafibertechnologies",
@@ -32730,7 +32904,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 553
+     "rank": 556
     },
     {
      "name": "Archway",
@@ -32789,7 +32963,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 554
+     "rank": 557
     },
     {
      "name": "Arnousedigitaldevices",
@@ -32848,7 +33022,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 555
+     "rank": 558
     },
     {
      "name": "Arrowyuantechnology",
@@ -32907,7 +33081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 556
+     "rank": 559
     },
     {
      "name": "Artyc",
@@ -32965,7 +33139,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 557
+     "rank": 560
     },
     {
      "name": "Asensingelectronics",
@@ -33024,7 +33198,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 558
+     "rank": 561
     },
     {
      "name": "Asiainfo",
@@ -33082,7 +33256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 559
+     "rank": 562
     },
     {
      "name": "Asteya",
@@ -33141,7 +33315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 560
+     "rank": 563
     },
     {
      "name": "Atechautomotiveelectronics",
@@ -33200,7 +33374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 561
+     "rank": 564
     },
     {
      "name": "Atlasconsolidated",
@@ -33259,7 +33433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 562
+     "rank": 565
     },
     {
      "name": "Avalonholographics",
@@ -33318,7 +33492,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 563
+     "rank": 566
     },
     {
      "name": "Avivauk",
@@ -33377,7 +33551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 564
+     "rank": 567
     },
     {
      "name": "Awantunai",
@@ -33436,7 +33610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 565
+     "rank": 568
     },
     {
      "name": "Baitube",
@@ -33495,7 +33669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 566
+     "rank": 569
     },
     {
      "name": "Bangsuntechnology",
@@ -33554,7 +33728,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 567
+     "rank": 570
     },
     {
      "name": "Baupal",
@@ -33613,7 +33787,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 568
+     "rank": 571
     },
     {
      "name": "Bcfbirdcagefoods",
@@ -33672,7 +33846,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 569
+     "rank": 572
     },
     {
      "name": "Beama123",
@@ -33731,7 +33905,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 570
+     "rank": 573
     },
     {
      "name": "Beijinghongyutechnology",
@@ -33790,7 +33964,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 571
+     "rank": 574
     },
     {
      "name": "Beijingqinghangbauhiniaequipmenttechnologyco",
@@ -33849,7 +34023,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 572
+     "rank": 575
     },
     {
      "name": "Benhuatechnology",
@@ -33908,7 +34082,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 573
+     "rank": 576
     },
     {
      "name": "Beyon",
@@ -33966,7 +34140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 574
+     "rank": 577
     },
     {
      "name": "Bigpicture",
@@ -34025,7 +34199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 575
+     "rank": 578
     },
     {
      "name": "Birdleap",
@@ -34083,7 +34257,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 576
+     "rank": 579
     },
     {
      "name": "Biren Technology",
@@ -34142,7 +34316,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 577
+     "rank": 580
     },
     {
      "name": "Bluefarmkorea",
@@ -34200,7 +34374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 578
+     "rank": 581
     },
     {
      "name": "Boaomingsai",
@@ -34259,7 +34433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 579
+     "rank": 582
     },
     {
      "name": "Boombox42b0",
@@ -34318,7 +34492,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 580
+     "rank": 583
     },
     {
      "name": "Boomerangmedical",
@@ -34377,7 +34551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 581
+     "rank": 584
     },
     {
      "name": "Boshihitech",
@@ -34436,7 +34610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 582
+     "rank": 585
     },
     {
      "name": "Bostonmaterials",
@@ -34495,7 +34669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 583
+     "rank": 586
     },
     {
      "name": "Bravecompany",
@@ -34554,7 +34728,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 584
+     "rank": 587
     },
     {
      "name": "Brickssoftware",
@@ -34613,7 +34787,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 585
+     "rank": 588
     },
     {
      "name": "Bridgb235",
@@ -34672,7 +34846,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 586
+     "rank": 589
     },
     {
      "name": "Bureau National d'Etudes Techniques et de Developpement (BNETD)",
@@ -34730,7 +34904,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 587
+     "rank": 590
     },
     {
      "name": "Bynd2",
@@ -34789,7 +34963,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 588
+     "rank": 591
     },
     {
      "name": "ByteDance Ltd.",
@@ -34847,7 +35021,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 589
+     "rank": 592
     },
     {
      "name": "C-Zero",
@@ -34906,7 +35080,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 590
+     "rank": 593
     },
     {
      "name": "Cadena8ba7",
@@ -34965,7 +35139,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 591
+     "rank": 594
     },
     {
      "name": "Caguuu",
@@ -35024,7 +35198,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 592
+     "rank": 595
     },
     {
      "name": "Calibrate313f",
@@ -35083,7 +35257,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 593
+     "rank": 596
     },
     {
      "name": "Califiafarms2",
@@ -35141,7 +35315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 594
+     "rank": 597
     },
     {
      "name": "Calmcarvehiclevision",
@@ -35200,7 +35374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 595
+     "rank": 598
     },
     {
      "name": "Candy Digital",
@@ -35258,7 +35432,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 596
+     "rank": 599
     },
     {
      "name": "Canonicalltd",
@@ -35316,7 +35490,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 597
+     "rank": 600
     },
     {
      "name": "Catenoid",
@@ -35375,7 +35549,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 598
+     "rank": 601
     },
     {
      "name": "Chenxinsemiconductor",
@@ -35433,7 +35607,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 599
+     "rank": 602
     },
     {
      "name": "Chicv",
@@ -35492,7 +35666,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 600
+     "rank": 603
     },
     {
      "name": "China Sciences Runyu",
@@ -35551,7 +35725,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 601
+     "rank": 604
     },
     {
      "name": "Chonghuisemiconductor",
@@ -35610,7 +35784,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 602
+     "rank": 605
     },
     {
      "name": "Chuantumicroelectronics",
@@ -35669,7 +35843,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 603
+     "rank": 606
     },
     {
      "name": "Chunfenghuayu",
@@ -35728,7 +35902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 604
+     "rank": 607
     },
     {
      "name": "Cinqmusic",
@@ -35787,7 +35961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 605
+     "rank": 608
     },
     {
      "name": "Citiview Group",
@@ -35845,7 +36019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 606
+     "rank": 609
     },
     {
      "name": "Citizend7ce",
@@ -35904,7 +36078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 607
+     "rank": 610
     },
     {
      "name": "Clickocom",
@@ -35963,7 +36137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 608
+     "rank": 611
     },
     {
      "name": "Cloudhelixinc",
@@ -36022,7 +36196,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 609
+     "rank": 612
     },
     {
      "name": "Cloudtechnologyd0bf",
@@ -36081,7 +36255,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 610
+     "rank": 613
     },
     {
      "name": "Cncfe76",
@@ -36140,7 +36314,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 611
+     "rank": 614
     },
     {
      "name": "Condogroup",
@@ -36198,7 +36372,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 612
+     "rank": 615
     },
     {
      "name": "Delphina",
@@ -36250,7 +36424,7 @@
       "pagination_ratio": "na",
       "operation_distinctiveness": "na"
      },
-     "rank": 613
+     "rank": 616
     },
     {
      "name": "Detecon International GmbH",
@@ -36308,7 +36482,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 614
+     "rank": 617
     },
     {
      "name": "Directinjectiontechnologies",
@@ -36366,7 +36540,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 615
+     "rank": 618
     },
     {
      "name": "Don.na",
@@ -36425,7 +36599,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 616
+     "rank": 619
     },
     {
      "name": "Dufouraerospace",
@@ -36484,7 +36658,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 617
+     "rank": 620
     },
     {
      "name": "Dura Software",
@@ -36543,7 +36717,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 618
+     "rank": 621
     },
     {
      "name": "Dynaflow1eee",
@@ -36601,7 +36775,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 619
+     "rank": 622
     },
     {
      "name": "EKUK (Estonia)",
@@ -36660,7 +36834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 620
+     "rank": 623
     },
     {
      "name": "Elevatefarms",
@@ -36718,7 +36892,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 621
+     "rank": 624
     },
     {
      "name": "Engitist",
@@ -36776,7 +36950,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 622
+     "rank": 625
     },
     {
      "name": "Enhanced Digital Group",
@@ -36834,7 +37008,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 623
+     "rank": 626
     },
     {
      "name": "Enigma2",
@@ -36892,7 +37066,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 624
+     "rank": 627
     },
     {
      "name": "ESB",
@@ -36950,7 +37124,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 625
+     "rank": 628
     },
     {
      "name": "Fathomcomputing",
@@ -37008,7 +37182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 626
+     "rank": 629
     },
     {
      "name": "Fineheart",
@@ -37066,7 +37240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 627
+     "rank": 630
     },
     {
      "name": "FitLab",
@@ -37124,7 +37298,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 628
+     "rank": 631
     },
     {
      "name": "Geminus",
@@ -37182,7 +37356,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 629
+     "rank": 632
     },
     {
      "name": "Grand Junction",
@@ -37240,7 +37414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 630
+     "rank": 633
     },
     {
      "name": "Grupoa",
@@ -37299,7 +37473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 631
+     "rank": 634
     },
     {
      "name": "H2o2",
@@ -37358,7 +37532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 632
+     "rank": 635
     },
     {
      "name": "Halio",
@@ -37417,7 +37591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 633
+     "rank": 636
     },
     {
      "name": "HCL",
@@ -37475,7 +37649,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 634
+     "rank": 637
     },
     {
      "name": "Hechennewmaterial",
@@ -37534,7 +37708,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 635
+     "rank": 638
     },
     {
      "name": "Hexa3d",
@@ -37593,7 +37767,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 636
+     "rank": 639
     },
     {
      "name": "Hongchenginnovation",
@@ -37652,7 +37826,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 637
+     "rank": 640
     },
     {
      "name": "ICT Consult",
@@ -37710,7 +37884,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 638
+     "rank": 641
     },
     {
      "name": "Imagoworks",
@@ -37769,7 +37943,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 639
+     "rank": 642
     },
     {
      "name": "Industrial Technology Research Institute",
@@ -37827,7 +38001,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 640
+     "rank": 643
     },
     {
      "name": "Invoe474",
@@ -37886,7 +38060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 641
+     "rank": 644
     },
     {
      "name": "Laojinmofang",
@@ -37945,7 +38119,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 642
+     "rank": 645
     },
     {
      "name": "Lilz",
@@ -38004,7 +38178,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 643
+     "rank": 646
     },
     {
      "name": "Linekong International Co., Ltd.",
@@ -38062,7 +38236,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 644
+     "rank": 647
     },
     {
      "name": "Luanqitechnology",
@@ -38121,7 +38295,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 645
+     "rank": 648
     },
     {
      "name": "Match Group",
@@ -38180,7 +38354,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 646
+     "rank": 649
     },
     {
      "name": "Nasdaq Private Market",
@@ -38239,7 +38413,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 647
+     "rank": 650
     },
     {
      "name": "Noded",
@@ -38297,7 +38471,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 648
+     "rank": 651
     },
     {
      "name": "Norm",
@@ -38355,7 +38529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 649
+     "rank": 652
     },
     {
      "name": "PRS Technologie Gesellschaft mbH",
@@ -38413,7 +38587,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 650
+     "rank": 653
     },
     {
      "name": "Robert Bosch",
@@ -38471,7 +38645,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 651
+     "rank": 654
     },
     {
      "name": "toytalk",
@@ -38529,7 +38703,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 652
+     "rank": 655
     },
     {
      "name": "Webvan",
@@ -38587,7 +38761,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 653
+     "rank": 656
     },
     {
      "name": "Freetech",
@@ -38646,7 +38820,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 654
+     "rank": 657
     },
     {
      "name": "Bhubai",
@@ -38705,7 +38879,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 655
+     "rank": 658
     },
     {
      "name": "Boss",
@@ -38764,7 +38938,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 656
+     "rank": 659
     },
     {
      "name": "Darewise",
@@ -38822,7 +38996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 657
+     "rank": 660
     },
     {
      "name": "ProvenPin",
@@ -38880,7 +39054,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 658
+     "rank": 661
     },
     {
      "name": "Axialhealthcare",
@@ -38939,7 +39113,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 659
+     "rank": 662
     },
     {
      "name": "Bartymedical",
@@ -38998,7 +39172,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 660
+     "rank": 663
     },
     {
      "name": "Brightsidec784",
@@ -39057,7 +39231,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 661
+     "rank": 664
     },
     {
      "name": "Capsule3",
@@ -39116,7 +39290,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 662
+     "rank": 665
     },
     {
      "name": "Aoshitechnology",
@@ -39175,7 +39349,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 663
+     "rank": 666
     },
     {
      "name": "Bbb3",
@@ -39234,7 +39408,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 664
+     "rank": 667
     },
     {
      "name": "Carrerlift",
@@ -39292,7 +39466,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 665
+     "rank": 668
     },
     {
      "name": "HotChalk",
@@ -39350,7 +39524,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 666
+     "rank": 669
     },
     {
      "name": "IAC/InterActiveCorp",
@@ -39408,7 +39582,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 667
+     "rank": 670
     },
     {
      "name": "Institute for Infocomm Research",
@@ -39466,7 +39640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 668
+     "rank": 671
     },
     {
      "name": "kitch",
@@ -39525,7 +39699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 669
+     "rank": 672
     },
     {
      "name": "PC Connection",
@@ -39583,7 +39757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 670
+     "rank": 673
     },
     {
      "name": "Peking University International Sci-Tech Innovation Center at Lin-gang Special Area, China (Shanghai) Pilot Free Trade Zone (PKU-IICSH)",
@@ -39641,7 +39815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 671
+     "rank": 674
     },
     {
      "name": "Accelex",
@@ -39699,7 +39873,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 672
+     "rank": 675
     },
     {
      "name": "Aciex",
@@ -39757,7 +39931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 673
+     "rank": 676
     },
     {
      "name": "Agility Applications Ltd.",
@@ -39815,7 +39989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 674
+     "rank": 677
     },
     {
      "name": "Alice8d5d",
@@ -39874,7 +40048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 675
+     "rank": 678
     },
     {
      "name": "Amca7b19",
@@ -39933,7 +40107,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 676
+     "rank": 679
     },
     {
      "name": "Andalin",
@@ -39992,7 +40166,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 677
+     "rank": 680
     },
     {
      "name": "Anseen",
@@ -40051,7 +40225,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 678
+     "rank": 681
     },
     {
      "name": "Antworkshop60ff",
@@ -40110,7 +40284,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 679
+     "rank": 682
     },
     {
      "name": "Aopengyiliao",
@@ -40169,7 +40343,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 680
+     "rank": 683
     },
     {
      "name": "Arcboatcompany",
@@ -40228,7 +40402,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 681
+     "rank": 684
     },
     {
      "name": "Ariasystems",
@@ -40287,7 +40461,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 682
+     "rank": 685
     },
     {
      "name": "Armada1118",
@@ -40346,7 +40520,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 683
+     "rank": 686
     },
     {
      "name": "Armonica",
@@ -40405,7 +40579,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 684
+     "rank": 687
     },
     {
      "name": "Arraycomm",
@@ -40464,7 +40638,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 685
+     "rank": 688
     },
     {
      "name": "Atlasspaceoperations",
@@ -40523,7 +40697,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 686
+     "rank": 689
     },
     {
      "name": "Auradae7",
@@ -40582,7 +40756,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 687
+     "rank": 690
     },
     {
      "name": "Autox3bc1",
@@ -40641,7 +40815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 688
+     "rank": 691
     },
     {
      "name": "Avalanchetechnology",
@@ -40700,7 +40874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 689
+     "rank": 692
     },
     {
      "name": "Avibra",
@@ -40759,7 +40933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 690
+     "rank": 693
     },
     {
      "name": "Bagelcode",
@@ -40818,7 +40992,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 691
+     "rank": 694
     },
     {
      "name": "Baims",
@@ -40877,7 +41051,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 692
+     "rank": 695
     },
     {
      "name": "Baisios",
@@ -40936,7 +41110,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 693
+     "rank": 696
     },
     {
      "name": "Basebittechnologies",
@@ -40995,7 +41169,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 694
+     "rank": 697
     },
     {
      "name": "Basisd271",
@@ -41054,7 +41228,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 695
+     "rank": 698
     },
     {
      "name": "Beijingruidaentechnologyco",
@@ -41113,7 +41287,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 696
+     "rank": 699
     },
     {
      "name": "Belong336d",
@@ -41172,7 +41346,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 697
+     "rank": 700
     },
     {
      "name": "Berkeley Networks",
@@ -41230,7 +41404,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 698
+     "rank": 701
     },
     {
      "name": "Betatechnologies1ecd",
@@ -41289,7 +41463,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 699
+     "rank": 702
     },
     {
      "name": "Bindad75",
@@ -41348,7 +41522,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 700
+     "rank": 703
     },
     {
      "name": "Bintangchip",
@@ -41407,7 +41581,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 701
+     "rank": 704
     },
     {
      "name": "Biophilia",
@@ -41466,7 +41640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 702
+     "rank": 705
     },
     {
      "name": "Bitwave163d",
@@ -41524,7 +41698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 703
+     "rank": 706
     },
     {
      "name": "Blinker2",
@@ -41583,7 +41757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 704
+     "rank": 707
     },
     {
      "name": "Bloxroutelabs",
@@ -41641,7 +41815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 705
+     "rank": 708
     },
     {
      "name": "Blue Planet",
@@ -41699,7 +41873,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 706
+     "rank": 709
     },
     {
      "name": "Bmlltechnologies1cec",
@@ -41757,7 +41931,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 707
+     "rank": 710
     },
     {
      "name": "Bobanetwork",
@@ -41816,7 +41990,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 708
+     "rank": 711
     },
     {
      "name": "Boltstartupdevelopment",
@@ -41875,7 +42049,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 709
+     "rank": 712
     },
     {
      "name": "Bonanzle",
@@ -41934,7 +42108,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 710
+     "rank": 713
     },
     {
      "name": "Boredprogrammers",
@@ -41993,7 +42167,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 711
+     "rank": 714
     },
     {
      "name": "Bounce2",
@@ -42052,7 +42226,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 712
+     "rank": 715
     },
     {
      "name": "Bringittechnologies",
@@ -42111,7 +42285,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 713
+     "rank": 716
     },
     {
      "name": "Bthltd",
@@ -42170,7 +42344,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 714
+     "rank": 717
     },
     {
      "name": "Bureau National d'Etudes Techniques et de Developpement (BNETD)",
@@ -42229,7 +42403,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 715
+     "rank": 718
     },
     {
      "name": "Bureau6b80",
@@ -42288,7 +42462,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 716
+     "rank": 719
     },
     {
      "name": "Butter6f77",
@@ -42347,7 +42521,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 717
+     "rank": 720
     },
     {
      "name": "Buzzybfd9",
@@ -42406,7 +42580,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 718
+     "rank": 721
     },
     {
      "name": "Bynetdc62",
@@ -42465,7 +42639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 719
+     "rank": 722
     },
     {
      "name": "Camber2b5b",
@@ -42524,7 +42698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 720
+     "rank": 723
     },
     {
      "name": "Campfirecd2d",
@@ -42583,7 +42757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 721
+     "rank": 724
     },
     {
      "name": "Candor",
@@ -42642,7 +42816,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 722
+     "rank": 725
     },
     {
      "name": "Castingn",
@@ -42701,7 +42875,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 723
+     "rank": 726
     },
     {
      "name": "Chalo8f9c",
@@ -42760,7 +42934,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 724
+     "rank": 727
     },
     {
      "name": "Check2a75",
@@ -42819,7 +42993,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 725
+     "rank": 728
     },
     {
      "name": "Chengliantechnology",
@@ -42878,7 +43052,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 726
+     "rank": 729
     },
     {
      "name": "Chicory",
@@ -42937,7 +43111,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 727
+     "rank": 730
     },
     {
      "name": "Chituotechnology",
@@ -42996,7 +43170,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 728
+     "rank": 731
     },
     {
      "name": "Choose5cef",
@@ -43055,7 +43229,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 729
+     "rank": 732
     },
     {
      "name": "Chuhangtech",
@@ -43114,7 +43288,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 730
+     "rank": 733
     },
     {
      "name": "Ciderb40f",
@@ -43173,7 +43347,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 731
+     "rank": 734
     },
     {
      "name": "Clasp",
@@ -43232,7 +43406,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 732
+     "rank": 735
     },
     {
      "name": "Cloud Lake Technology, LLC",
@@ -43290,7 +43464,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 733
+     "rank": 736
     },
     {
      "name": "Clover36c1",
@@ -43349,7 +43523,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 734
+     "rank": 737
     },
     {
      "name": "Codi2000",
@@ -43408,7 +43582,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 735
+     "rank": 738
     },
     {
      "name": "Colaiacomo, Lucio",
@@ -43466,7 +43640,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 736
+     "rank": 739
     },
     {
      "name": "Communebbcd",
@@ -43525,7 +43699,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 737
+     "rank": 740
     },
     {
      "name": "Cred6ab0",
@@ -43583,7 +43757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 738
+     "rank": 741
     },
     {
      "name": "Crisp123",
@@ -43641,7 +43815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 739
+     "rank": 742
     },
     {
      "name": "Crossnokaye",
@@ -43700,7 +43874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 740
+     "rank": 743
     },
     {
      "name": "Cubixel",
@@ -43759,7 +43933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 741
+     "rank": 744
     },
     {
      "name": "Daiz",
@@ -43817,7 +43991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 742
+     "rank": 745
     },
     {
      "name": "Damaoniu",
@@ -43875,7 +44049,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 743
+     "rank": 746
     },
     {
      "name": "Dipnet LLC U",
@@ -43933,7 +44107,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 744
+     "rank": 747
     },
     {
      "name": "Doffb12",
@@ -43991,7 +44165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 745
+     "rank": 748
     },
     {
      "name": "Earth849a",
@@ -44049,7 +44223,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 746
+     "rank": 749
     },
     {
      "name": "Efginternational",
@@ -44107,7 +44281,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 747
+     "rank": 750
     },
     {
      "name": "Enigmatechnologies",
@@ -44165,7 +44339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 748
+     "rank": 751
     },
     {
      "name": "Ephemera",
@@ -44223,7 +44397,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 749
+     "rank": 752
     },
     {
      "name": "Ethice171",
@@ -44281,7 +44455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 750
+     "rank": 753
     },
     {
      "name": "Evolumi",
@@ -44339,7 +44513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 751
+     "rank": 754
     },
     {
      "name": "Facilitroninc",
@@ -44397,7 +44571,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 752
+     "rank": 755
     },
     {
      "name": "Falcontechnology",
@@ -44455,7 +44629,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 753
+     "rank": 756
     },
     {
      "name": "Famous",
@@ -44513,7 +44687,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 754
+     "rank": 757
     },
     {
      "name": "Fifthfloor",
@@ -44571,7 +44745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 755
+     "rank": 758
     },
     {
      "name": "Flrish",
@@ -44630,7 +44804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 756
+     "rank": 759
     },
     {
      "name": "Fngweishenzhenxiokuotechnology",
@@ -44689,7 +44863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 757
+     "rank": 760
     },
     {
      "name": "Foxtale",
@@ -44748,7 +44922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 758
+     "rank": 761
     },
     {
      "name": "Gaonengjishi",
@@ -44807,7 +44981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 759
+     "rank": 762
     },
     {
      "name": "Goatapp",
@@ -44866,7 +45040,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 760
+     "rank": 763
     },
     {
      "name": "Gomecano",
@@ -44925,7 +45099,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 761
+     "rank": 764
     },
     {
      "name": "Guanyutechnology541d",
@@ -44984,7 +45158,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 762
+     "rank": 765
     },
     {
      "name": "Harbinger6b7e",
@@ -45043,7 +45217,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 763
+     "rank": 766
     },
     {
      "name": "Human",
@@ -45101,7 +45275,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 764
+     "rank": 767
     },
     {
      "name": "Huzhoushenke",
@@ -45160,7 +45334,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 765
+     "rank": 768
     },
     {
      "name": "Ichirou",
@@ -45219,7 +45393,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 766
+     "rank": 769
     },
     {
      "name": "Icleaguetechnology",
@@ -45278,7 +45452,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 767
+     "rank": 770
     },
     {
      "name": "Ifwe",
@@ -45337,7 +45511,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 768
+     "rank": 771
     },
     {
      "name": "Ilife4e0b",
@@ -45396,7 +45570,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 769
+     "rank": 772
     },
     {
      "name": "Inteluck Corporation",
@@ -45455,7 +45629,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 770
+     "rank": 773
     },
     {
      "name": "Inventureseu",
@@ -45514,7 +45688,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 771
+     "rank": 774
     },
     {
      "name": "Iodine Software",
@@ -45573,7 +45747,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 772
+     "rank": 775
     },
     {
      "name": "Isalab",
@@ -45632,7 +45806,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 773
+     "rank": 776
     },
     {
      "name": "iVexSol",
@@ -45690,7 +45864,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 774
+     "rank": 777
     },
     {
      "name": "Jdmro",
@@ -45749,7 +45923,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 775
+     "rank": 778
     },
     {
      "name": "Jetblanc",
@@ -45808,7 +45982,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 776
+     "rank": 779
     },
     {
      "name": "Jiangsujiahe",
@@ -45867,7 +46041,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 777
+     "rank": 780
     },
     {
      "name": "Jingtedatechnology",
@@ -45926,7 +46100,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 778
+     "rank": 781
     },
     {
      "name": "Jitolabs",
@@ -45985,7 +46159,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 779
+     "rank": 782
     },
     {
      "name": "Jixiangtechnology",
@@ -46044,7 +46218,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 780
+     "rank": 783
     },
     {
      "name": "JustFood",
@@ -46103,7 +46277,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 781
+     "rank": 784
     },
     {
      "name": "Juweitechnology",
@@ -46162,7 +46336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 782
+     "rank": 785
     },
     {
      "name": "Kddiamerica",
@@ -46221,7 +46395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 783
+     "rank": 786
     },
     {
      "name": "Kesibeili",
@@ -46280,7 +46454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 784
+     "rank": 787
     },
     {
      "name": "Kingtigertechnology",
@@ -46339,7 +46513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 785
+     "rank": 788
     },
     {
      "name": "Kiwia4cf",
@@ -46398,7 +46572,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 786
+     "rank": 789
     },
     {
      "name": "Knowrefed4",
@@ -46457,7 +46631,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 787
+     "rank": 790
     },
     {
      "name": "Kreaae93",
@@ -46516,7 +46690,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 788
+     "rank": 791
     },
     {
      "name": "Kunhuatechnology",
@@ -46575,7 +46749,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 789
+     "rank": 792
     },
     {
      "name": "Lejiantech",
@@ -46634,7 +46808,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 790
+     "rank": 793
     },
     {
      "name": "Lemonex",
@@ -46693,7 +46867,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 791
+     "rank": 794
     },
     {
      "name": "Lesmiraculeux",
@@ -46752,7 +46926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 792
+     "rank": 795
     },
     {
      "name": "Letinarcoltd",
@@ -46811,7 +46985,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 793
+     "rank": 796
     },
     {
      "name": "Liegeymullerpons",
@@ -46870,7 +47044,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 794
+     "rank": 797
     },
     {
      "name": "Loxunkuangteng",
@@ -46929,7 +47103,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 795
+     "rank": 798
     },
     {
      "name": "Luchentechnology8371",
@@ -46988,7 +47162,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 796
+     "rank": 799
     },
     {
      "name": "Luckyfck",
@@ -47047,7 +47221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 797
+     "rank": 800
     },
     {
      "name": "Micron Technology",
@@ -47106,7 +47280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 798
+     "rank": 801
     },
     {
      "name": "Neutral Tandem",
@@ -47164,7 +47338,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 799
+     "rank": 802
     },
     {
      "name": "Revelio",
@@ -47222,7 +47396,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 800
+     "rank": 803
     },
     {
      "name": "Lam Research",
@@ -47281,7 +47455,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 801
+     "rank": 804
     },
     {
      "name": "Ehealth",
@@ -47339,7 +47513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 802
+     "rank": 805
     },
     {
      "name": "Qorvo",
@@ -47398,7 +47572,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 803
+     "rank": 806
     },
     {
      "name": "TSMC",
@@ -47457,7 +47631,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 804
+     "rank": 807
     },
     {
      "name": "Insight Enterprises",
@@ -47516,7 +47690,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 805
+     "rank": 808
     },
     {
      "name": "Microchip Technology",
@@ -47574,7 +47748,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 806
+     "rank": 809
     },
     {
      "name": "GameStop",
@@ -47633,7 +47807,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 807
+     "rank": 810
     },
     {
      "name": "Samara Aerospace",
@@ -47692,7 +47866,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 808
+     "rank": 811
     },
     {
      "name": "Digital Realty Trust",
@@ -47751,7 +47925,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 809
+     "rank": 812
     },
     {
      "name": "Bianlifeng",
@@ -47809,7 +47983,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 810
+     "rank": 813
     },
     {
      "name": "Infravision",
@@ -47867,7 +48041,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 811
+     "rank": 814
     },
     {
      "name": "Innostarsemiconductor",
@@ -47926,7 +48100,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 812
+     "rank": 815
     }
    ]
   }

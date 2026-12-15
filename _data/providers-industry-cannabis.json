@@ -1,6 +1,6 @@
 {
- "total": 49,
- "shown": 49,
+ "total": 53,
+ "shown": 53,
  "limit": 1000,
  "bands": [
   {
@@ -137,9 +137,68 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 5,
-   "shown": 5,
+   "count": 6,
+   "shown": 6,
    "providers": [
+    {
+     "name": "HempData",
+     "slug": "hempdata-io",
+     "description": "HempData provides free, citation‑backed data on U.S. hemp regulations, statutes, bills, and enforcement actions across all 50 states and DC. Their API offers endpoints for compliance checks, state profiles, and regulatory queries, all without signup or payment, supporting developers building hemp‑related applications.",
+     "screenshot": "https://artifacts.apis.io/hempdata-io/screenshots/hempdata-io-2026-12-08T214353.png",
+     "score": 53.8,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 76.8,
+      "contract_quality": 64.9,
+      "contract_governance": 22.0,
+      "operational_transparency": 45.2,
+      "developer_ergonomics": 46.5,
+      "access_clarity": 48.9
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 35.3,
+      "matched_via": "fallback"
+     },
+     "agent_score": 20.1,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 3
+    },
     {
      "name": "Nabis",
      "slug": "nabis",
@@ -197,7 +256,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 3
+     "rank": 4
     },
     {
      "name": "Treez",
@@ -256,7 +315,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 4
+     "rank": 5
     },
     {
      "name": "Green Check Verified",
@@ -315,7 +374,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 5
+     "rank": 6
     },
     {
      "name": "Confident Cannabis",
@@ -374,7 +433,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 6
+     "rank": 7
     },
     {
      "name": "Canix",
@@ -433,7 +492,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 7
+     "rank": 8
     }
    ],
    "open": true
@@ -502,7 +561,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 8
+     "rank": 9
     },
     {
      "name": "Happy Cabbage Analytics",
@@ -561,7 +620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 9
+     "rank": 10
     },
     {
      "name": "Leafly",
@@ -620,7 +679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 10
+     "rank": 11
     },
     {
      "name": "Dutchie",
@@ -678,7 +737,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 11
+     "rank": 12
     },
     {
      "name": "Meadow",
@@ -737,7 +796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 12
+     "rank": 13
     },
     {
      "name": "Otreeba",
@@ -795,7 +854,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 13
+     "rank": 14
     }
    ]
   },
@@ -804,8 +863,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 13,
-   "shown": 13,
+   "count": 15,
+   "shown": 15,
    "providers": [
     {
      "name": "Flowhub",
@@ -864,7 +923,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 14
+     "rank": 15
     },
     {
      "name": "Willie's Reserve",
@@ -923,7 +982,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 15
+     "rank": 16
     },
     {
      "name": "Binske",
@@ -982,7 +1041,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 16
+     "rank": 17
     },
     {
      "name": "Grok & Mon",
@@ -1040,7 +1099,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 17
+     "rank": 18
     },
     {
      "name": "GreenCycle Compound Atlas",
@@ -1099,7 +1158,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 18
+     "rank": 19
     },
     {
      "name": "Grassroots Cannabis",
@@ -1165,7 +1224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 19
+     "rank": 20
     },
     {
      "name": "Growlink",
@@ -1224,7 +1283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 20
+     "rank": 21
     },
     {
      "name": "AEssenseGrows",
@@ -1283,7 +1342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 21
+     "rank": 22
     },
     {
      "name": "Mechoulam",
@@ -1342,7 +1401,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 22
+     "rank": 23
     },
     {
      "name": "Weedmaps",
@@ -1401,7 +1460,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 23
+     "rank": 24
     },
     {
      "name": "Hemper",
@@ -1460,7 +1519,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 24
+     "rank": 25
     },
     {
      "name": "PharmaCann",
@@ -1519,7 +1578,125 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 25
+     "rank": 26
+    },
+    {
+     "name": "Helsama",
+     "slug": "helsama-se",
+     "description": "Helsama är Skandinaviens enda CBD‑hampa, odlad på Gotland under Nordens långa sommardagar. Företaget erbjuder högkvalitativ CBD‑produkt med tredjepartsanalyser som visar 8,83 % CBDA jämfört med 6,64 % i italiensk jämförelse. Verksamheten drivs av Helsama OÜ med filial i Sverige, registrerad under org‑nr 516414‑1961.",
+     "screenshot": "https://artifacts.apis.io/helsama-se/screenshots/helsama-se-2026-12-08T214331.png",
+     "score": 12.3,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 66.7,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 2.3,
+      "access_clarity": 17.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Health",
+      "regime_id": "health",
+      "score": 15.6,
+      "matched_via": "tags"
+     },
+     "agent_score": 3.4,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 27
+    },
+    {
+     "name": "High Beauty",
+     "slug": "high-beauty",
+     "description": "High Beauty is a clean beauty skincare brand that formulates its entire collection with nutrient‑dense hempseed oil as the hero ingredient. The line is vegan, cruelty‑free, and uses certified organic components, powered by solar energy. Products are free of parabens, sulfates, gluten, pesticides, and other harmful chemicals, offering a legal, sustainable alternative for consumers seeking high‑quality, environmentally conscious skincare solutions.",
+     "screenshot": "https://artifacts.apis.io/high-beauty/screenshots/high-beauty-2026-12-08T214611.png",
+     "score": 11.9,
+     "band": "emerging",
+     "band_label": "Emerging",
+     "facets": {
+      "discoverability": 75.0,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 7.8,
+      "matched_via": "fallback"
+     },
+     "agent_score": 4.4,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": false,
+      "agentic_commerce": "platform",
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 28
     },
     {
      "name": "Herb",
@@ -1578,7 +1755,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 26
+     "rank": 29
     }
    ]
   },
@@ -1587,8 +1764,8 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 23,
-   "shown": 23,
+   "count": 24,
+   "shown": 24,
    "providers": [
     {
      "name": "Green Sky Labs",
@@ -1647,7 +1824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 27
+     "rank": 30
     },
     {
      "name": "FindWeedNY",
@@ -1705,7 +1882,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 28
+     "rank": 31
     },
     {
      "name": "Jane (iHeartJane)",
@@ -1764,7 +1941,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 29
+     "rank": 32
     },
     {
      "name": "Flow Kana",
@@ -1823,7 +2000,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 30
+     "rank": 33
     },
     {
      "name": "LeafWorks",
@@ -1882,7 +2059,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 31
+     "rank": 34
     },
     {
      "name": "Canway",
@@ -1941,7 +2118,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 32
+     "rank": 35
     },
     {
      "name": "TaxNexus",
@@ -1999,7 +2176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 33
+     "rank": 36
     },
     {
      "name": "Green Thumb Industries",
@@ -2058,7 +2235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 34
+     "rank": 37
     },
     {
      "name": "Connected Cannabis",
@@ -2117,7 +2294,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 35
+     "rank": 38
     },
     {
      "name": "Ascend Wellness Holdings",
@@ -2175,7 +2352,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 36
+     "rank": 39
     },
     {
      "name": "Curaleaf Holdings",
@@ -2234,7 +2411,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 37
+     "rank": 40
     },
     {
      "name": "Constancetherapeutics",
@@ -2293,7 +2470,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 38
+     "rank": 41
     },
     {
      "name": "Central Coast Agriculture",
@@ -2352,7 +2529,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 39
+     "rank": 42
     },
     {
      "name": "Henry’s Original",
@@ -2411,7 +2588,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 40
+     "rank": 43
     },
     {
      "name": "Metrc",
@@ -2470,7 +2647,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 41
+     "rank": 44
     },
     {
      "name": "Gossamer Bio",
@@ -2529,7 +2706,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 42
+     "rank": 45
     },
     {
      "name": "Duane Morris",
@@ -2588,7 +2765,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 43
+     "rank": 46
     },
     {
      "name": "Hound Labs",
@@ -2647,7 +2824,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 44
+     "rank": 47
     },
     {
      "name": "Eaze",
@@ -2706,7 +2883,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 45
+     "rank": 48
     },
     {
      "name": "Tilray Brands",
@@ -2765,7 +2942,66 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 46
+     "rank": 49
+    },
+    {
+     "name": "ADM Labs",
+     "slug": "adm-labs",
+     "description": "ADM Labs is a Denver, Colorado hemp processor founded in 2017 by Arman Motiwalla as a subsidiary of ADM Group, running an extraction facility on Tejon Street that manufactured and wholesaled hemp-derived extracts - biomass, premium smokable, crude, distillate, isolate and water-soluble CBD, plus newer exotic cannabinoids - with white-label formulation for retail brands. It is a physical-goods manufacturer, not a software business, and never ran a developer program: its 2018-2021 site was a WordPress marketing site whose only transactional surface was a hosted Zoho Commerce storefront at store.adm-labs.com, with no API, SDK, webhook or developer link in its navigation. The company has since rebranded as Hemp Corp, which its original LinkedIn page still carries, and both adm-labs.com and the successor hempcorpusa.com now serve parking pages.",
+     "screenshot": "https://artifacts.apis.io/adm-labs/screenshots/adm-labs-2026-10-11T092816.png",
+     "score": 2.2,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 44.6,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-12-12",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 0.0,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 50
     },
     {
      "name": "Cannafarm",
@@ -2824,7 +3060,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 47
+     "rank": 51
     },
     {
      "name": "LEUNE",
@@ -2883,7 +3119,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 48
+     "rank": 52
     },
     {
      "name": "Baker Technologies",
@@ -2942,7 +3178,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 49
+     "rank": 53
     }
    ]
   }

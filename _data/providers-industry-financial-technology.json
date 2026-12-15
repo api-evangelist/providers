@@ -1,5 +1,5 @@
 {
- "total": 2649,
+ "total": 2663,
  "shown": 1000,
  "limit": 1000,
  "bands": [
@@ -13725,8 +13725,8 @@
    "label": "Developing",
    "range": "39.3 – 54.2",
    "blurb": "Real signal across most facets with visible, nameable gaps.",
-   "count": 387,
-   "shown": 387,
+   "count": 390,
+   "shown": 390,
    "providers": [
     {
      "name": "Billie",
@@ -14815,6 +14815,64 @@
      "rank": 244
     },
     {
+     "name": "Chart",
+     "slug": "chart",
+     "description": "Chart provides instant, real‑time access to verified tax transcripts and financial records from the IRS, enabling fintech companies and financial institutions to integrate comprehensive tax data into their products. The platform offers a SaaS solution that aggregates, normalizes, and delivers tax information via APIs, supporting compliance, risk assessment, and customer onboarding workflows.",
+     "score": 53.6,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 66.1,
+      "contract_quality": 68.0,
+      "contract_governance": 79.1,
+      "operational_transparency": 35.7,
+      "developer_ergonomics": 48.8,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-14",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 18.6,
+      "matched_via": "fallback"
+     },
+     "agent_score": 40.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": "verified",
+      "agent_skills": false,
+      "well_known_catalog": true,
+      "consent_identity": false,
+      "agent_card": "conformant",
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 245
+    },
+    {
      "name": "Cora",
      "slug": "cora",
      "description": "Cora is a Brazilian digital bank (conta PJ) for small and medium businesses, offering fee-free business checking, Pix, boletos, transfers, payment initiation and financial management. Its developer platform exposes REST APIs for registered boleto and carnê issuance, Pix QR code generation, account data, balance and statement queries, payment and transfer initiation (including DARF and GPS tax payments), webhook notifications, and municipal service invoice (NFS-e) issuance. Cora offers two integration modalities — Direct Integration (mutual-TLS certificate plus OAuth2 client-credentials) and Cora Partnership — with a Stage sandbox for testing. Backed by QED Investors and Ribbit Capital.",
@@ -14871,7 +14929,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 245
+     "rank": 246
     },
     {
      "name": "Cashfree Payments",
@@ -14930,7 +14988,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 246
+     "rank": 247
     },
     {
      "name": "Syntage",
@@ -14989,7 +15047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 247
+     "rank": 248
     },
     {
      "name": "Anrok",
@@ -15048,7 +15106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 248
+     "rank": 249
     },
     {
      "name": "Aspire",
@@ -15107,7 +15165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 249
+     "rank": 250
     },
     {
      "name": "Payrix",
@@ -15166,7 +15224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 250
+     "rank": 251
     },
     {
      "name": "Baselayer",
@@ -15225,7 +15283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 251
+     "rank": 252
     },
     {
      "name": "Commonwealth Bank",
@@ -15284,7 +15342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 252
+     "rank": 253
     },
     {
      "name": "Diligent",
@@ -15350,7 +15408,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 253
+     "rank": 254
     },
     {
      "name": "GrowSurf",
@@ -15420,7 +15478,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 254
+     "rank": 255
     },
     {
      "name": "TabaPay",
@@ -15479,7 +15537,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 255
+     "rank": 256
     },
     {
      "name": "Teya",
@@ -15538,7 +15596,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 256
+     "rank": 257
     },
     {
      "name": "Underly",
@@ -15597,7 +15655,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 257
+     "rank": 258
     },
     {
      "name": "Allocations",
@@ -15656,7 +15714,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 258
+     "rank": 259
     },
     {
      "name": "Kard",
@@ -15715,7 +15773,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 259
+     "rank": 260
     },
     {
      "name": "Tesseract",
@@ -15774,7 +15832,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 260
+     "rank": 261
     },
     {
      "name": "Wagestream",
@@ -15833,7 +15891,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 261
+     "rank": 262
     },
     {
      "name": "eToro",
@@ -15892,7 +15950,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 262
+     "rank": 263
     },
     {
      "name": "ROZO",
@@ -15950,7 +16008,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 263
+     "rank": 264
     },
     {
      "name": "AltoIRA",
@@ -16009,7 +16067,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 264
+     "rank": 265
     },
     {
      "name": "Increase",
@@ -16068,7 +16126,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 265
+     "rank": 266
     },
     {
      "name": "Titus",
@@ -16127,7 +16185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 266
+     "rank": 267
     },
     {
      "name": "Hifi",
@@ -16186,7 +16244,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 267
+     "rank": 268
     },
     {
      "name": "Cobee by Pluxee",
@@ -16245,7 +16303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 268
+     "rank": 269
     },
     {
      "name": "Greenspark",
@@ -16304,7 +16362,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 269
+     "rank": 270
     },
     {
      "name": "Veritus",
@@ -16363,7 +16421,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 270
+     "rank": 271
     },
     {
      "name": "Blockchain.com",
@@ -16422,7 +16480,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 271
+     "rank": 272
     },
     {
      "name": "Overflow",
@@ -16481,7 +16539,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 272
+     "rank": 273
     },
     {
      "name": "Safello",
@@ -16540,7 +16598,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 273
+     "rank": 274
     },
     {
      "name": "Worldline",
@@ -16599,7 +16657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 274
+     "rank": 275
     },
     {
      "name": "Bitnob",
@@ -16657,7 +16715,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 275
+     "rank": 276
     },
     {
      "name": "Leegality",
@@ -16716,7 +16774,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 276
+     "rank": 277
     },
     {
      "name": "Prometeo",
@@ -16782,7 +16840,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 277
+     "rank": 278
     },
     {
      "name": "Razorpay",
@@ -16841,7 +16899,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 278
+     "rank": 279
     },
     {
      "name": "Scrip",
@@ -16899,7 +16957,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 279
+     "rank": 280
     },
     {
      "name": "Alpha Vantage",
@@ -16958,7 +17016,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 280
+     "rank": 281
     },
     {
      "name": "Halliday",
@@ -17017,7 +17075,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 281
+     "rank": 282
     },
     {
      "name": "Klump",
@@ -17076,7 +17134,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 282
+     "rank": 283
     },
     {
      "name": "BILL",
@@ -17135,7 +17193,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 283
+     "rank": 284
     },
     {
      "name": "Fiserv",
@@ -17194,7 +17252,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 284
+     "rank": 285
     },
     {
      "name": "Fund That Flip",
@@ -17253,7 +17311,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 285
+     "rank": 286
     },
     {
      "name": "Moniepoint",
@@ -17312,7 +17370,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 286
+     "rank": 287
     },
     {
      "name": "Block",
@@ -17371,7 +17429,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 287
+     "rank": 288
     },
     {
      "name": "CoinGate",
@@ -17430,7 +17488,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 288
+     "rank": 289
     },
     {
      "name": "Enfuce",
@@ -17489,7 +17547,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 289
+     "rank": 290
     },
     {
      "name": "Gridlines",
@@ -17548,7 +17606,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 290
+     "rank": 291
     },
     {
      "name": "Paraşüt",
@@ -17607,7 +17665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 291
+     "rank": 292
     },
     {
      "name": "Aeropay",
@@ -17666,7 +17724,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 292
+     "rank": 293
     },
     {
      "name": "Bond",
@@ -17725,7 +17783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 293
+     "rank": 294
     },
     {
      "name": "Ledge",
@@ -17791,7 +17849,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 294
+     "rank": 295
     },
     {
      "name": "Digiotech Solutions Private Limited",
@@ -17850,7 +17908,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 295
+     "rank": 296
     },
     {
      "name": "Homebot",
@@ -17920,7 +17978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 296
+     "rank": 297
     },
     {
      "name": "Upward Financial",
@@ -17979,7 +18037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 297
+     "rank": 298
     },
     {
      "name": "Slope",
@@ -18038,7 +18096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 298
+     "rank": 299
     },
     {
      "name": "Telleroo",
@@ -18097,7 +18155,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 299
+     "rank": 300
     },
     {
      "name": "AbacatePay",
@@ -18156,7 +18214,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 300
+     "rank": 301
     },
     {
      "name": "Corelayer",
@@ -18215,7 +18273,7 @@
       "oss_agent_tooling": "na",
       "cli": "full"
      },
-     "rank": 301
+     "rank": 302
     },
     {
      "name": "DeFi Fintech Directory",
@@ -18273,7 +18331,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 302
+     "rank": 303
     },
     {
      "name": "Puzzle",
@@ -18332,7 +18390,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 303
+     "rank": 304
     },
     {
      "name": "Contalink",
@@ -18391,7 +18449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 304
+     "rank": 305
     },
     {
      "name": "Deutsche Bank",
@@ -18450,7 +18508,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 305
+     "rank": 306
     },
     {
      "name": "Fipto",
@@ -18524,7 +18582,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 306
+     "rank": 307
     },
     {
      "name": "Paga",
@@ -18583,7 +18641,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 307
+     "rank": 308
     },
     {
      "name": "TrustLayer",
@@ -18642,7 +18700,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 308
+     "rank": 309
     },
     {
      "name": "Afriex",
@@ -18701,7 +18759,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 309
+     "rank": 310
     },
     {
      "name": "Carta",
@@ -18760,7 +18818,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 310
+     "rank": 311
     },
     {
      "name": "ClearBank",
@@ -18819,7 +18877,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 311
+     "rank": 312
     },
     {
      "name": "Wealth.com",
@@ -18878,7 +18936,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 312
+     "rank": 313
     },
     {
      "name": "Datanomik",
@@ -18944,7 +19002,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 313
+     "rank": 314
     },
     {
      "name": "Denim",
@@ -19003,7 +19061,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 314
+     "rank": 315
     },
     {
      "name": "FxSocket",
@@ -19069,7 +19127,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 315
+     "rank": 316
     },
     {
      "name": "Lean Technologies",
@@ -19128,7 +19186,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 316
+     "rank": 317
     },
     {
      "name": "Mercado Pago",
@@ -19187,7 +19245,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 317
+     "rank": 318
     },
     {
      "name": "PayStand",
@@ -19246,7 +19304,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 318
+     "rank": 319
     },
     {
      "name": "Ramp Network",
@@ -19312,7 +19370,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 319
+     "rank": 320
     },
     {
      "name": "Sponge",
@@ -19371,7 +19429,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 320
+     "rank": 321
     },
     {
      "name": "DualEntry",
@@ -19430,7 +19488,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 321
+     "rank": 322
     },
     {
      "name": "EdfaPay",
@@ -19489,7 +19547,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 322
+     "rank": 323
     },
     {
      "name": "Numerai",
@@ -19548,7 +19606,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 323
+     "rank": 324
     },
     {
      "name": "Upvest",
@@ -19607,7 +19665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 324
+     "rank": 325
     },
     {
      "name": "DogPay",
@@ -19665,7 +19723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 325
+     "rank": 326
     },
     {
      "name": "Yuno",
@@ -19724,7 +19782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 326
+     "rank": 327
     },
     {
      "name": "Jiko",
@@ -19783,7 +19841,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 327
+     "rank": 328
     },
     {
      "name": "MoMo",
@@ -19842,7 +19900,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 328
+     "rank": 329
     },
     {
      "name": "Zest Equity",
@@ -19901,7 +19959,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 329
+     "rank": 330
     },
     {
      "name": "Merit Systems",
@@ -19960,7 +20018,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 330
+     "rank": 331
     },
     {
      "name": "AutoRFP.ai",
@@ -20019,7 +20077,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 331
+     "rank": 332
     },
     {
      "name": "Axle",
@@ -20078,7 +20136,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 332
+     "rank": 333
     },
     {
      "name": "Cable",
@@ -20137,7 +20195,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 333
+     "rank": 334
     },
     {
      "name": "Decentro",
@@ -20196,7 +20254,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 334
+     "rank": 335
     },
     {
      "name": "GoCardless",
@@ -20255,7 +20313,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 335
+     "rank": 336
     },
     {
      "name": "inFakt",
@@ -20321,7 +20379,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 336
+     "rank": 337
     },
     {
      "name": "Marqeta",
@@ -20380,7 +20438,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 337
+     "rank": 338
     },
     {
      "name": "Nevermined",
@@ -20438,7 +20496,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 338
+     "rank": 339
     },
     {
      "name": "Even Financial",
@@ -20497,7 +20555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 339
+     "rank": 340
     },
     {
      "name": "Simplifipay",
@@ -20556,7 +20614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 340
+     "rank": 341
     },
     {
      "name": "AdvicePay",
@@ -20615,7 +20673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 341
+     "rank": 342
     },
     {
      "name": "Form3",
@@ -20681,7 +20739,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 342
+     "rank": 343
     },
     {
      "name": "PayWithMyBank (Trustly)",
@@ -20740,7 +20798,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 343
+     "rank": 344
     },
     {
      "name": "BCB Group",
@@ -20799,7 +20857,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 344
+     "rank": 345
     },
     {
      "name": "Clara",
@@ -20858,7 +20916,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 345
+     "rank": 346
     },
     {
      "name": "Column",
@@ -20917,7 +20975,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 346
+     "rank": 347
     },
     {
      "name": "first direct",
@@ -20983,7 +21041,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 347
+     "rank": 348
     },
     {
      "name": "Bridge",
@@ -21042,7 +21100,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 348
+     "rank": 349
     },
     {
      "name": "Shieldpay",
@@ -21101,7 +21159,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 349
+     "rank": 350
     },
     {
      "name": "Worldpay",
@@ -21160,7 +21218,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 350
+     "rank": 351
     },
     {
      "name": "BillingEngine",
@@ -21219,7 +21277,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 351
+     "rank": 352
     },
     {
      "name": "CoinList",
@@ -21278,7 +21336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 352
+     "rank": 353
     },
     {
      "name": "Tiingo",
@@ -21337,7 +21395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 353
+     "rank": 354
     },
     {
      "name": "Wayflyer",
@@ -21396,7 +21454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 354
+     "rank": 355
     },
     {
      "name": "Q2",
@@ -21455,7 +21513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 355
+     "rank": 356
     },
     {
      "name": "Routefusion",
@@ -21514,7 +21572,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 356
+     "rank": 357
     },
     {
      "name": "Fourthline",
@@ -21573,7 +21631,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 357
+     "rank": 358
     },
     {
      "name": "Luno",
@@ -21632,7 +21690,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 358
+     "rank": 359
     },
     {
      "name": "AnyGas",
@@ -21691,7 +21749,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 359
+     "rank": 360
     },
     {
      "name": "DocuWriter.ai",
@@ -21749,7 +21807,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 360
+     "rank": 361
     },
     {
      "name": "Flexa",
@@ -21808,7 +21866,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 361
+     "rank": 362
     },
     {
      "name": "Oumla",
@@ -21867,7 +21925,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 362
+     "rank": 363
     },
     {
      "name": "Solaris",
@@ -21941,7 +21999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 363
+     "rank": 364
     },
     {
      "name": "TaxJar",
@@ -22000,7 +22058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 364
+     "rank": 365
     },
     {
      "name": "Lithic",
@@ -22059,7 +22117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 365
+     "rank": 366
     },
     {
      "name": "Tradier",
@@ -22118,7 +22176,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 366
+     "rank": 367
     },
     {
      "name": "Cadana",
@@ -22177,7 +22235,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 367
+     "rank": 368
     },
     {
      "name": "Qover",
@@ -22243,7 +22301,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 368
+     "rank": 369
     },
     {
      "name": "Asaas",
@@ -22302,7 +22360,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 369
+     "rank": 370
     },
     {
      "name": "Finero",
@@ -22361,7 +22419,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 370
+     "rank": 371
     },
     {
      "name": "Bloomberg Proprietary Technologies",
@@ -22420,7 +22478,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 371
+     "rank": 372
     },
     {
      "name": "JustiFi",
@@ -22486,7 +22544,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 372
+     "rank": 373
     },
     {
      "name": "Request Finance",
@@ -22545,7 +22603,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 373
+     "rank": 374
     },
     {
      "name": "Due",
@@ -22604,7 +22662,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 374
+     "rank": 375
     },
     {
      "name": "Figure Technology Solutions",
@@ -22663,7 +22721,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 375
+     "rank": 376
     },
     {
      "name": "Silverfin",
@@ -22722,7 +22780,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 376
+     "rank": 377
     },
     {
      "name": "Banyan Systems",
@@ -22781,7 +22839,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 377
+     "rank": 378
     },
     {
      "name": "Verified",
@@ -22846,7 +22904,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 378
+     "rank": 379
     },
     {
      "name": "Klarix",
@@ -22905,7 +22963,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 379
+     "rank": 380
     },
     {
      "name": "Remitly",
@@ -22964,7 +23022,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 380
+     "rank": 381
     },
     {
      "name": "Tesser",
@@ -23023,7 +23081,72 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 381
+     "rank": 382
+    },
+    {
+     "name": "Combinely",
+     "slug": "combinely",
+     "description": "Combinely provides AI coworker agents for US accounting firms, offering automated bookkeeping, payroll, and tax preparation tools. Their platform, Coco, integrates with existing accounting software to generate draft work that accountants review, aiming to increase efficiency and reduce manual effort. Founded in 2024, Combinely is backed by Y Combinator and focuses on AI-driven solutions for the accounting industry.",
+     "score": 48.2,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 57.1,
+      "contract_quality": 62.1,
+      "contract_governance": 79.1,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 16.3,
+      "access_clarity": 59.1
+     },
+     "scored_at": "2026-12-15",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 22.7,
+      "matched_via": "fallback",
+      "jurisdictions_satisfied": 1,
+      "jurisdictions": [
+       {
+        "standard": "ccpa",
+        "jurisdiction": "US"
+       }
+      ]
+     },
+     "agent_score": 35.3,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "mostly",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "served",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 383
     },
     {
      "name": "Cellulant",
@@ -23082,7 +23205,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 382
+     "rank": 384
     },
     {
      "name": "lemon.markets",
@@ -23141,7 +23264,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 383
+     "rank": 385
     },
     {
      "name": "Malga",
@@ -23200,7 +23323,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 384
+     "rank": 386
     },
     {
      "name": "N3XT",
@@ -23259,7 +23382,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 385
+     "rank": 387
     },
     {
      "name": "Bitpanda",
@@ -23325,7 +23448,7 @@
       "oss_agent_tooling": "na",
       "cli": "full"
      },
-     "rank": 386
+     "rank": 388
     },
     {
      "name": "Capchase",
@@ -23391,7 +23514,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 387
+     "rank": 389
     },
     {
      "name": "Xe",
@@ -23449,7 +23572,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 388
+     "rank": 390
     },
     {
      "name": "Centrapay",
@@ -23508,7 +23631,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 389
+     "rank": 391
     },
     {
      "name": "Grain",
@@ -23567,7 +23690,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 390
+     "rank": 392
     },
     {
      "name": "Iyzico",
@@ -23626,7 +23749,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 391
+     "rank": 393
     },
     {
      "name": "M-Pesa (Safaricom Daraja)",
@@ -23685,7 +23808,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 392
+     "rank": 394
     },
     {
      "name": "180 Insurance",
@@ -23751,7 +23874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 393
+     "rank": 395
     },
     {
      "name": "Lokta",
@@ -23810,7 +23933,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 394
+     "rank": 396
     },
     {
      "name": "Strise",
@@ -23876,7 +23999,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 395
+     "rank": 397
     },
     {
      "name": "Upgrade",
@@ -23935,7 +24058,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 396
+     "rank": 398
     },
     {
      "name": "Citcon",
@@ -23994,7 +24117,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 397
+     "rank": 399
     },
     {
      "name": "Defacto",
@@ -24064,7 +24187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 398
+     "rank": 400
     },
     {
      "name": "LendKey",
@@ -24123,7 +24246,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 399
+     "rank": 401
     },
     {
      "name": "Mesh Payments",
@@ -24193,7 +24316,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 400
+     "rank": 402
     },
     {
      "name": "Moment",
@@ -24252,7 +24375,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 401
+     "rank": 403
     },
     {
      "name": "Przelewy24",
@@ -24311,7 +24434,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 402
+     "rank": 404
     },
     {
      "name": "Rakuten",
@@ -24370,7 +24493,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 403
+     "rank": 405
     },
     {
      "name": "Vezgo",
@@ -24429,7 +24552,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 404
+     "rank": 406
     },
     {
      "name": "Toku",
@@ -24488,7 +24611,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 405
+     "rank": 407
     },
     {
      "name": "Ava Protocol",
@@ -24547,7 +24670,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 406
+     "rank": 408
     },
     {
      "name": "BlackRock",
@@ -24605,7 +24728,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 407
+     "rank": 409
     },
     {
      "name": "Cardtonic",
@@ -24664,7 +24787,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 408
+     "rank": 410
     },
     {
      "name": "ModernFi",
@@ -24723,7 +24846,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 409
+     "rank": 411
     },
     {
      "name": "NALA",
@@ -24782,7 +24905,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 410
+     "rank": 412
     },
     {
      "name": "R2",
@@ -24841,7 +24964,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 411
+     "rank": 413
     },
     {
      "name": "Meld.io",
@@ -24900,7 +25023,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 412
+     "rank": 414
     },
     {
      "name": "Clearstreet8e71",
@@ -24959,7 +25082,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 413
+     "rank": 415
     },
     {
      "name": "Djamo",
@@ -25018,7 +25141,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 414
+     "rank": 416
     },
     {
      "name": "subotiz-com",
@@ -25077,7 +25200,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 415
+     "rank": 417
     },
     {
      "name": "Equifax",
@@ -25136,7 +25259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 416
+     "rank": 418
     },
     {
      "name": "Teller",
@@ -25195,7 +25318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 417
+     "rank": 419
     },
     {
      "name": "Adfin",
@@ -25254,7 +25377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 418
+     "rank": 420
     },
     {
      "name": "Canopy",
@@ -25313,7 +25436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 419
+     "rank": 421
     },
     {
      "name": "End Close",
@@ -25372,7 +25495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 420
+     "rank": 422
     },
     {
      "name": "Falcon",
@@ -25431,7 +25554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 421
+     "rank": 423
     },
     {
      "name": "Danske Bank (UK)",
@@ -25497,7 +25620,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 422
+     "rank": 424
     },
     {
      "name": "Payflex",
@@ -25556,7 +25679,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 423
+     "rank": 425
     },
     {
      "name": "Ubble",
@@ -25622,7 +25745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 424
+     "rank": 426
     },
     {
      "name": "SumUp",
@@ -25681,7 +25804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 425
+     "rank": 427
     },
     {
      "name": "Togai",
@@ -25740,7 +25863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 426
+     "rank": 428
     },
     {
      "name": "AskMiles AI",
@@ -25799,7 +25922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 427
+     "rank": 429
     },
     {
      "name": "NoRekey",
@@ -25858,7 +25981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 428
+     "rank": 430
     },
     {
      "name": "Oper Credits",
@@ -25924,7 +26047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 429
+     "rank": 431
     },
     {
      "name": "Truework",
@@ -25983,7 +26106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 430
+     "rank": 432
     },
     {
      "name": "Canoe Intelligence",
@@ -26042,7 +26165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 431
+     "rank": 433
     },
     {
      "name": "Dejavoo",
@@ -26100,7 +26223,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 432
+     "rank": 434
     },
     {
      "name": "Montonio",
@@ -26159,7 +26282,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 433
+     "rank": 435
     },
     {
      "name": "Nopan",
@@ -26225,7 +26348,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 434
+     "rank": 436
     },
     {
      "name": "Zest",
@@ -26284,7 +26407,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 435
+     "rank": 437
     },
     {
      "name": "PayEngine",
@@ -26343,7 +26466,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 436
+     "rank": 438
     },
     {
      "name": "Rootline",
@@ -26402,7 +26525,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 437
+     "rank": 439
     },
     {
      "name": "Visa",
@@ -26461,7 +26584,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 438
+     "rank": 440
     },
     {
      "name": "WICK FUNDED — The AI-Native Simulated Prop Firm",
@@ -26519,7 +26642,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 439
+     "rank": 441
     },
     {
      "name": "401GO",
@@ -26578,7 +26701,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 440
+     "rank": 442
     },
     {
      "name": "AnyTax",
@@ -26637,7 +26760,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 441
+     "rank": 443
     },
     {
      "name": "Forwardly",
@@ -26696,7 +26819,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 442
+     "rank": 444
     },
     {
      "name": "Lorum",
@@ -26755,7 +26878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 443
+     "rank": 445
     },
     {
      "name": "Agora",
@@ -26814,7 +26937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 444
+     "rank": 446
     },
     {
      "name": "Intercontinental Exchange",
@@ -26880,7 +27003,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 445
+     "rank": 447
     },
     {
      "name": "Mudrex",
@@ -26939,7 +27062,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 446
+     "rank": 448
     },
     {
      "name": "x402 Agent Pay",
@@ -26997,7 +27120,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 447
+     "rank": 449
     },
     {
      "name": "Logostream",
@@ -27055,7 +27178,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 448
+     "rank": 450
     },
     {
      "name": "Simetrik",
@@ -27114,7 +27237,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 449
+     "rank": 451
     },
     {
      "name": "AiFinPay",
@@ -27173,7 +27296,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 450
+     "rank": 452
     },
     {
      "name": "Conekta",
@@ -27232,7 +27355,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 451
+     "rank": 453
     },
     {
      "name": "Verisk",
@@ -27291,7 +27414,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 452
+     "rank": 454
     },
     {
      "name": "Parafi",
@@ -27350,7 +27473,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 453
+     "rank": 455
     },
     {
      "name": "Interswitch",
@@ -27409,7 +27532,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 454
+     "rank": 456
     },
     {
      "name": "Kanmon",
@@ -27468,7 +27591,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 455
+     "rank": 457
     },
     {
      "name": "Holvi",
@@ -27534,7 +27657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 456
+     "rank": 458
     },
     {
      "name": "Interhyp",
@@ -27593,7 +27716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 457
+     "rank": 459
     },
     {
      "name": "Loon Finance",
@@ -27652,7 +27775,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 458
+     "rank": 460
     },
     {
      "name": "Wells Fargo",
@@ -27711,7 +27834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 459
+     "rank": 461
     },
     {
      "name": "TietoEVRY",
@@ -27770,7 +27893,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 460
+     "rank": 462
     },
     {
      "name": "Wompi",
@@ -27829,7 +27952,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 461
+     "rank": 463
     },
     {
      "name": "Bread Financial",
@@ -27888,7 +28011,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 462
+     "rank": 464
     },
     {
      "name": "Credilinq.ai",
@@ -27947,7 +28070,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 463
+     "rank": 465
     },
     {
      "name": "fabrica-land",
@@ -28006,7 +28129,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 464
+     "rank": 466
     },
     {
      "name": "NexPay",
@@ -28064,7 +28187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 465
+     "rank": 467
     },
     {
      "name": "Snabber",
@@ -28122,7 +28245,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 466
+     "rank": 468
     },
     {
      "name": "PayJoy",
@@ -28181,7 +28304,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 467
+     "rank": 469
     },
     {
      "name": "Pred",
@@ -28240,7 +28363,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 468
+     "rank": 470
     },
     {
      "name": "Jodo",
@@ -28299,7 +28422,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 469
+     "rank": 471
     },
     {
      "name": "Chime",
@@ -28358,7 +28481,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 470
+     "rank": 472
     },
     {
      "name": "Human Interest",
@@ -28428,7 +28551,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 471
+     "rank": 473
     },
     {
      "name": "JIFFY.ai",
@@ -28487,7 +28610,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 472
+     "rank": 474
     },
     {
      "name": "mansaapi-com",
@@ -28546,7 +28669,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 473
+     "rank": 475
     },
     {
      "name": "SchemaExtract",
@@ -28605,7 +28728,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 474
+     "rank": 476
     },
     {
      "name": "Sunbit",
@@ -28671,7 +28794,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 475
+     "rank": 477
     },
     {
      "name": "Yorkshire Building Society",
@@ -28737,7 +28860,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 476
+     "rank": 478
     },
     {
      "name": "Kushki",
@@ -28796,7 +28919,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 477
+     "rank": 479
     },
     {
      "name": "Payem",
@@ -28855,7 +28978,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 478
+     "rank": 480
     },
     {
      "name": "Ping++",
@@ -28914,7 +29037,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 479
+     "rank": 481
     },
     {
      "name": "TreasurySpring",
@@ -28973,7 +29096,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 480
+     "rank": 482
     },
     {
      "name": "Invio",
@@ -29032,7 +29155,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 481
+     "rank": 483
     },
     {
      "name": "Advance Intelligence Group",
@@ -29091,7 +29214,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 482
+     "rank": 484
     },
     {
      "name": "Checkout",
@@ -29150,7 +29273,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 483
+     "rank": 485
     },
     {
      "name": "Polygon Labs",
@@ -29209,7 +29332,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 484
+     "rank": 486
     },
     {
      "name": "Column Tax",
@@ -29268,7 +29391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 485
+     "rank": 487
     },
     {
      "name": "PayGlocal",
@@ -29327,7 +29450,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 486
+     "rank": 488
     },
     {
      "name": "Sheeva",
@@ -29386,7 +29509,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 487
+     "rank": 489
     },
     {
      "name": "Starling Bank",
@@ -29452,7 +29575,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 488
+     "rank": 490
     },
     {
      "name": "Waniwani",
@@ -29511,7 +29634,7 @@
       "oss_agent_tooling": "na",
       "cli": "full"
      },
-     "rank": 489
+     "rank": 491
     },
     {
      "name": "Caplight",
@@ -29570,7 +29693,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 490
+     "rank": 492
     },
     {
      "name": "Iugu",
@@ -29629,7 +29752,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 491
+     "rank": 493
     },
     {
      "name": "MandateGuard (Ingenious AI)",
@@ -29688,7 +29811,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 492
+     "rank": 494
     },
     {
      "name": "Resistant AI",
@@ -29747,7 +29870,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 493
+     "rank": 495
     },
     {
      "name": "Seismic Systems",
@@ -29806,7 +29929,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 494
+     "rank": 496
     },
     {
      "name": "Robinhood",
@@ -29865,7 +29988,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 495
+     "rank": 497
     },
     {
      "name": "Agora Data",
@@ -29924,7 +30047,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 496
+     "rank": 498
     },
     {
      "name": "Brick",
@@ -29983,7 +30106,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 497
+     "rank": 499
     },
     {
      "name": "Torque",
@@ -30041,7 +30164,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 498
+     "rank": 500
     },
     {
      "name": "OFX",
@@ -30100,7 +30223,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 499
+     "rank": 501
     },
     {
      "name": "Splitit",
@@ -30159,7 +30282,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 500
+     "rank": 502
     },
     {
      "name": "WealthKernel",
@@ -30218,7 +30341,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 501
+     "rank": 503
     },
     {
      "name": "Forum",
@@ -30277,7 +30400,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 502
+     "rank": 504
     },
     {
      "name": "Landytech",
@@ -30336,7 +30459,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 503
+     "rank": 505
     },
     {
      "name": "Kredivo",
@@ -30395,7 +30518,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 504
+     "rank": 506
     },
     {
      "name": "Valon",
@@ -30454,7 +30577,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 505
+     "rank": 507
     },
     {
      "name": "WireWatch (Ingenious AI)",
@@ -30512,7 +30635,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 506
+     "rank": 508
     },
     {
      "name": "PayFast",
@@ -30571,7 +30694,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 507
+     "rank": 509
     },
     {
      "name": "Broadridge",
@@ -30630,7 +30753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 508
+     "rank": 510
     },
     {
      "name": "Veem",
@@ -30689,7 +30812,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 509
+     "rank": 511
     },
     {
      "name": "Interchecks",
@@ -30748,7 +30871,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 510
+     "rank": 512
     },
     {
      "name": "Klutch",
@@ -30807,7 +30930,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 511
+     "rank": 513
     },
     {
      "name": "Charles Schwab",
@@ -30866,7 +30989,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 512
+     "rank": 514
     },
     {
      "name": "corenexis-com",
@@ -30925,7 +31048,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 513
+     "rank": 515
     },
     {
      "name": "Yokoy",
@@ -30991,7 +31114,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 514
+     "rank": 516
     },
     {
      "name": "Green Dot",
@@ -31057,7 +31180,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 515
+     "rank": 517
     },
     {
      "name": "Open Payments",
@@ -31116,7 +31239,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 516
+     "rank": 518
     },
     {
      "name": "Era",
@@ -31175,7 +31298,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 517
+     "rank": 519
     },
     {
      "name": "Fence",
@@ -31234,7 +31357,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 518
+     "rank": 520
     },
     {
      "name": "SwitchWize",
@@ -31292,7 +31415,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 519
+     "rank": 521
     },
     {
      "name": "Butterpayments",
@@ -31358,7 +31481,65 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 520
+     "rank": 522
+    },
+    {
+     "name": "Callbook AI",
+     "slug": "callbook-ai",
+     "description": "Callbook AI is an AI‑powered collections agency that locates, contacts, and negotiates with borrowers via calls, SMS, and email. Backed by Y Combinator, it offers a REST API for triggering calls, receiving webhooks, generating voice notes, and retrieving analytics, helping lenders automate and optimize debt‑recovery workflows.",
+     "score": 42.4,
+     "band": "developing",
+     "band_label": "Developing",
+     "facets": {
+      "discoverability": 69.6,
+      "contract_quality": 53.3,
+      "contract_governance": 79.1,
+      "operational_transparency": 9.5,
+      "developer_ergonomics": 23.3,
+      "access_clarity": 27.7
+     },
+     "scored_at": "2026-12-13",
+     "schema_version": "0.35.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 22.7,
+      "matched_via": "fallback"
+     },
+     "agent_score": 31.6,
+     "agent_band": "agent-ready",
+     "agent_dims": {
+      "spec_presence": true,
+      "agentic_access": "unknown",
+      "reversibility_documented": false,
+      "mcp_server": "documented",
+      "auth_clarity": "bearer",
+      "idempotency": false,
+      "error_semantics": "derived",
+      "openapi_examples": "verified",
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "distinct",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na",
+      "oss_agent_tooling": "na",
+      "cli": "na"
+     },
+     "rank": 523
     },
     {
      "name": "Causa Prima",
@@ -31417,7 +31598,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 521
+     "rank": 524
     },
     {
      "name": "Maven",
@@ -31476,7 +31657,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 522
+     "rank": 525
     },
     {
      "name": "Bloom Credit",
@@ -31535,7 +31716,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 523
+     "rank": 526
     },
     {
      "name": "Onsi",
@@ -31594,7 +31775,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 524
+     "rank": 527
     },
     {
      "name": "Breeze.cash",
@@ -31653,7 +31834,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 525
+     "rank": 528
     },
     {
      "name": "Coventry Building Society",
@@ -31723,7 +31904,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 526
+     "rank": 529
     },
     {
      "name": "imbawallet-com",
@@ -31782,7 +31963,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 527
+     "rank": 530
     },
     {
      "name": "Orum",
@@ -31841,7 +32022,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 528
+     "rank": 531
     },
     {
      "name": "Blockaid",
@@ -31900,7 +32081,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 529
+     "rank": 532
     },
     {
      "name": "Fonoa",
@@ -31959,7 +32140,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 530
+     "rank": 533
     },
     {
      "name": "Fundrise",
@@ -32018,7 +32199,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 531
+     "rank": 534
     },
     {
      "name": "Temenos Transact",
@@ -32077,7 +32258,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 532
+     "rank": 535
     },
     {
      "name": "Chase UK",
@@ -32143,7 +32324,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 533
+     "rank": 536
     },
     {
      "name": "Musaffa",
@@ -32202,7 +32383,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 534
+     "rank": 537
     },
     {
      "name": "Nav",
@@ -32261,7 +32442,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 535
+     "rank": 538
     },
     {
      "name": "Yapily",
@@ -32320,7 +32501,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 536
+     "rank": 539
     },
     {
      "name": "Monerium",
@@ -32379,7 +32560,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 537
+     "rank": 540
     },
     {
      "name": "Fin",
@@ -32438,7 +32619,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 538
+     "rank": 541
     },
     {
      "name": "Re",
@@ -32497,7 +32678,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 539
+     "rank": 542
     },
     {
      "name": "Rapidfolio",
@@ -32556,7 +32737,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 540
+     "rank": 543
     },
     {
      "name": "Howler",
@@ -32615,7 +32796,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 541
+     "rank": 544
     },
     {
      "name": "Nymcard",
@@ -32674,7 +32855,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 542
+     "rank": 545
     },
     {
      "name": "CashFlo",
@@ -32733,7 +32914,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 543
+     "rank": 546
     },
     {
      "name": "Kroo",
@@ -32799,7 +32980,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 544
+     "rank": 547
     },
     {
      "name": "Monzo",
@@ -32858,7 +33039,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 545
+     "rank": 548
     },
     {
      "name": "Oddpool",
@@ -32917,7 +33098,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 546
+     "rank": 549
     },
     {
      "name": "Two",
@@ -32976,7 +33157,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 547
+     "rank": 550
     },
     {
      "name": "Bits Technology",
@@ -33042,7 +33223,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 548
+     "rank": 551
     },
     {
      "name": "Fintary",
@@ -33101,7 +33282,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 549
+     "rank": 552
     },
     {
      "name": "Mammoth Media",
@@ -33160,7 +33341,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 550
+     "rank": 553
     },
     {
      "name": "Primer",
@@ -33219,7 +33400,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 551
+     "rank": 554
     },
     {
      "name": "Wallee",
@@ -33277,7 +33458,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 552
+     "rank": 555
     },
     {
      "name": "patternfetch-com",
@@ -33336,7 +33517,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 553
+     "rank": 556
     },
     {
      "name": "Billieio",
@@ -33395,7 +33576,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 554
+     "rank": 557
     },
     {
      "name": "Fazz",
@@ -33454,7 +33635,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 555
+     "rank": 558
     },
     {
      "name": "Fenbeitong",
@@ -33513,7 +33694,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 556
+     "rank": 559
     },
     {
      "name": "Kriya",
@@ -33572,7 +33753,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 557
+     "rank": 560
     },
     {
      "name": "zopa",
@@ -33638,7 +33819,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 558
+     "rank": 561
     },
     {
      "name": "Cumbuca",
@@ -33697,7 +33878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 559
+     "rank": 562
     },
     {
      "name": "Linq.gg",
@@ -33756,7 +33937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 560
+     "rank": 563
     },
     {
      "name": "Roadsync",
@@ -33815,7 +33996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 561
+     "rank": 564
     },
     {
      "name": "Kill Bill",
@@ -33874,7 +34055,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 562
+     "rank": 565
     },
     {
      "name": "Nestcoin",
@@ -33933,7 +34114,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 563
+     "rank": 566
     },
     {
      "name": "IDRX",
@@ -33992,7 +34173,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 564
+     "rank": 567
     },
     {
      "name": "KeySavvy",
@@ -34051,7 +34232,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 565
+     "rank": 568
     },
     {
      "name": "Pintu",
@@ -34110,7 +34291,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 566
+     "rank": 569
     },
     {
      "name": "Shelter",
@@ -34169,7 +34350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 567
+     "rank": 570
     },
     {
      "name": "StockTwits",
@@ -34228,7 +34409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 568
+     "rank": 571
     },
     {
      "name": "UK Open Banking",
@@ -34287,7 +34468,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 569
+     "rank": 572
     },
     {
      "name": "CFX Labs",
@@ -34346,7 +34527,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 570
+     "rank": 573
     },
     {
      "name": "Emisso",
@@ -34404,7 +34585,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 571
+     "rank": 574
     },
     {
      "name": "Palla",
@@ -34470,7 +34651,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 572
+     "rank": 575
     },
     {
      "name": "RentRollAPI",
@@ -34528,7 +34709,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 573
+     "rank": 576
     },
     {
      "name": "Tamara",
@@ -34587,7 +34768,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 574
+     "rank": 577
     },
     {
      "name": "Amazon Payment Services",
@@ -34646,7 +34827,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 575
+     "rank": 578
     },
     {
      "name": "Leo1",
@@ -34705,7 +34886,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 576
+     "rank": 579
     },
     {
      "name": "Payple",
@@ -34764,7 +34945,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 577
+     "rank": 580
     },
     {
      "name": "Qentaz",
@@ -34823,7 +35004,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 578
+     "rank": 581
     },
     {
      "name": "XAUConnect",
@@ -34888,7 +35069,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 579
+     "rank": 582
     },
     {
      "name": "Bitnomial",
@@ -34947,7 +35128,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 580
+     "rank": 583
     },
     {
      "name": "Lemon Cash",
@@ -35006,7 +35187,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 581
+     "rank": 584
     },
     {
      "name": "PinkWallet",
@@ -35064,7 +35245,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 582
+     "rank": 585
     },
     {
      "name": "AstroPay",
@@ -35123,7 +35304,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 583
+     "rank": 586
     },
     {
      "name": "Recognise Bank",
@@ -35189,7 +35370,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 584
+     "rank": 587
     },
     {
      "name": "Scratchpay",
@@ -35248,7 +35429,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 585
+     "rank": 588
     },
     {
      "name": "TSB Bank",
@@ -35314,7 +35495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 586
+     "rank": 589
     },
     {
      "name": "2328",
@@ -35373,7 +35554,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 587
+     "rank": 590
     },
     {
      "name": "JupiterInvoice",
@@ -35432,7 +35613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 588
+     "rank": 591
     },
     {
      "name": "luniumpay-com",
@@ -35491,7 +35672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 589
+     "rank": 592
     },
     {
      "name": "Reachware",
@@ -35550,7 +35731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 590
+     "rank": 593
     },
     {
      "name": "Bank of Ireland (UK)",
@@ -35616,7 +35797,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 591
+     "rank": 594
     },
     {
      "name": "Epoint",
@@ -35675,7 +35856,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 592
+     "rank": 595
     },
     {
      "name": "Fidel",
@@ -35734,7 +35915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 593
+     "rank": 596
     },
     {
      "name": "Goldman Sachs",
@@ -35793,7 +35974,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 594
+     "rank": 597
     },
     {
      "name": "Nova Credit",
@@ -35852,7 +36033,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 595
+     "rank": 598
     },
     {
      "name": "Banco Inter",
@@ -35911,7 +36092,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 596
+     "rank": 599
     },
     {
      "name": "Easebuzz",
@@ -35970,7 +36151,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 597
+     "rank": 600
     },
     {
      "name": "LawPay",
@@ -36029,7 +36210,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 598
+     "rank": 601
     },
     {
      "name": "Topi",
@@ -36088,7 +36269,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 599
+     "rank": 602
     },
     {
      "name": "AlgoVesta",
@@ -36147,7 +36328,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 600
+     "rank": 603
     },
     {
      "name": "Apurata",
@@ -36206,7 +36387,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 601
+     "rank": 604
     },
     {
      "name": "BitOasis",
@@ -36265,7 +36446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 602
+     "rank": 605
     },
     {
      "name": "CoinSwitch",
@@ -36324,7 +36505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 603
+     "rank": 606
     },
     {
      "name": "Infinicept",
@@ -36383,7 +36564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 604
+     "rank": 607
     },
     {
      "name": "PayAI",
@@ -36441,7 +36622,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 605
+     "rank": 608
     },
     {
      "name": "Addepar",
@@ -36500,7 +36681,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 606
+     "rank": 609
     },
     {
      "name": "Taurus",
@@ -36559,7 +36740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 607
+     "rank": 610
     },
     {
      "name": "adorsys",
@@ -36629,7 +36810,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 608
+     "rank": 611
     },
     {
      "name": "BRL",
@@ -36688,7 +36869,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 609
+     "rank": 612
     },
     {
      "name": "Roe AI",
@@ -36747,7 +36928,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 610
+     "rank": 613
     },
     {
      "name": "flowpay.io",
@@ -36806,7 +36987,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 611
+     "rank": 614
     },
     {
      "name": "Public",
@@ -36865,7 +37046,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 612
+     "rank": 615
     },
     {
      "name": "QUODD",
@@ -36924,7 +37105,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 613
+     "rank": 616
     }
    ]
   },
@@ -36934,7 +37115,7 @@
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
    "count": 349,
-   "shown": 350,
+   "shown": 349,
    "providers": [
     {
      "name": "Flanks",
@@ -37004,7 +37185,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 614
+     "rank": 617
     },
     {
      "name": "Prizeout",
@@ -37063,7 +37244,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 615
+     "rank": 618
     },
     {
      "name": "Bank of America",
@@ -37122,7 +37303,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 616
+     "rank": 619
     },
     {
      "name": "clientvo-com",
@@ -37175,7 +37356,7 @@
       "operation_distinctiveness": "distinct",
       "mcp_tool_quality": "na"
      },
-     "rank": 617
+     "rank": 620
     },
     {
      "name": "Origin",
@@ -37234,7 +37415,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 618
+     "rank": 621
     },
     {
      "name": "AZA Finance",
@@ -37293,7 +37474,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 619
+     "rank": 622
     },
     {
      "name": "canopypay-io",
@@ -37352,7 +37533,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 620
+     "rank": 623
     },
     {
      "name": "Zwapgrid",
@@ -37418,7 +37599,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 621
+     "rank": 624
     },
     {
      "name": "Cashplus Bank",
@@ -37484,7 +37665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 622
+     "rank": 625
     },
     {
      "name": "Factuarea",
@@ -37542,7 +37723,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 623
+     "rank": 626
     },
     {
      "name": "NatWest Group",
@@ -37601,7 +37782,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 624
+     "rank": 627
     },
     {
      "name": "PayU",
@@ -37660,7 +37841,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 625
+     "rank": 628
     },
     {
      "name": "Steadily",
@@ -37719,7 +37900,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 626
+     "rank": 629
     },
     {
      "name": "TrustBench",
@@ -37777,7 +37958,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 627
+     "rank": 630
     },
     {
      "name": "Xoxoday",
@@ -37836,7 +38017,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 628
+     "rank": 631
     },
     {
      "name": "FDC3",
@@ -37895,7 +38076,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 629
+     "rank": 632
     },
     {
      "name": "Nevlo",
@@ -37960,7 +38141,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 630
+     "rank": 633
     },
     {
      "name": "Pleo",
@@ -38019,7 +38200,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 631
+     "rank": 634
     },
     {
      "name": "Treasury Prime",
@@ -38078,7 +38259,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 632
+     "rank": 635
     },
     {
      "name": "Nasdaq",
@@ -38137,7 +38318,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 633
+     "rank": 636
     },
     {
      "name": "StockGro",
@@ -38196,7 +38377,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 634
+     "rank": 637
     },
     {
      "name": "Zenskar",
@@ -38255,7 +38436,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 635
+     "rank": 638
     },
     {
      "name": "GoTo Group (Gojek + Tokopedia)",
@@ -38314,7 +38495,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 636
+     "rank": 639
     },
     {
      "name": "IMMIX",
@@ -38373,7 +38554,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 637
+     "rank": 640
     },
     {
      "name": "MockLab",
@@ -38432,7 +38613,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 638
+     "rank": 641
     },
     {
      "name": "MoneyHash",
@@ -38491,7 +38672,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 639
+     "rank": 642
     },
     {
      "name": "Pave Bank",
@@ -38550,7 +38731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 640
+     "rank": 643
     },
     {
      "name": "Currencyfair",
@@ -38609,7 +38790,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 641
+     "rank": 644
     },
     {
      "name": "Jack Henry & Associates",
@@ -38668,7 +38849,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 642
+     "rank": 645
     },
     {
      "name": "Atrato",
@@ -38727,7 +38908,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 643
+     "rank": 646
     },
     {
      "name": "Checkout.com",
@@ -38786,7 +38967,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 644
+     "rank": 647
     },
     {
      "name": "CME Group",
@@ -38845,7 +39026,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 645
+     "rank": 648
     },
     {
      "name": "Loqate",
@@ -38904,7 +39085,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 646
+     "rank": 649
     },
     {
      "name": "Cobre",
@@ -38963,7 +39144,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 647
+     "rank": 650
     },
     {
      "name": "journalize-dev",
@@ -39022,7 +39203,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 648
+     "rank": 651
     },
     {
      "name": "SavvyMoney",
@@ -39081,7 +39262,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 649
+     "rank": 652
     },
     {
      "name": "Billogram",
@@ -39140,7 +39321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 650
+     "rank": 653
     },
     {
      "name": "iTick",
@@ -39199,7 +39380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 651
+     "rank": 654
     },
     {
      "name": "Zerodha",
@@ -39258,7 +39439,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 652
+     "rank": 655
     },
     {
      "name": "Mantic",
@@ -39317,7 +39498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 653
+     "rank": 656
     },
     {
      "name": "Paysend",
@@ -39387,7 +39568,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 654
+     "rank": 657
     },
     {
      "name": "Flex Financial Services",
@@ -39446,7 +39627,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 655
+     "rank": 658
     },
     {
      "name": "Mangopay",
@@ -39505,7 +39686,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 656
+     "rank": 659
     },
     {
      "name": "Ualá",
@@ -39564,7 +39745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 657
+     "rank": 660
     },
     {
      "name": "PayJunction",
@@ -39623,7 +39804,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 658
+     "rank": 661
     },
     {
      "name": "ShopUp",
@@ -39682,7 +39863,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 659
+     "rank": 662
     },
     {
      "name": "Krosos",
@@ -39741,7 +39922,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 660
+     "rank": 663
     },
     {
      "name": "PreAuth (Instacash)",
@@ -39800,7 +39981,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 661
+     "rank": 664
     },
     {
      "name": "TAXO",
@@ -39859,7 +40040,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 662
+     "rank": 665
     },
     {
      "name": "Talo Pay",
@@ -39918,7 +40099,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 663
+     "rank": 666
     },
     {
      "name": "Gigaverse AI",
@@ -39984,7 +40165,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 664
+     "rank": 667
     },
     {
      "name": "Middesk",
@@ -40043,7 +40224,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 665
+     "rank": 668
     },
     {
      "name": "Galileo Financial Technologies",
@@ -40102,7 +40283,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 666
+     "rank": 669
     },
     {
      "name": "Glide",
@@ -40161,7 +40342,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 667
+     "rank": 670
     },
     {
      "name": "GB Bank",
@@ -40227,7 +40408,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 668
+     "rank": 671
     },
     {
      "name": "Kick",
@@ -40286,7 +40467,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 669
+     "rank": 672
     },
     {
      "name": "Provable",
@@ -40345,7 +40526,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 670
+     "rank": 673
     },
     {
      "name": "Sequence Markets",
@@ -40404,7 +40585,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 671
+     "rank": 674
     },
     {
      "name": "Loot Rush Games",
@@ -40463,7 +40644,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 672
+     "rank": 675
     },
     {
      "name": "QuickPay",
@@ -40521,7 +40702,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 673
+     "rank": 676
     },
     {
      "name": "ALVIERE",
@@ -40580,7 +40761,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 674
+     "rank": 677
     },
     {
      "name": "Bitpagos",
@@ -40638,7 +40819,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 675
+     "rank": 678
     },
     {
      "name": "Gondola",
@@ -40697,7 +40878,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 676
+     "rank": 679
     },
     {
      "name": "Mambu",
@@ -40756,7 +40937,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 677
+     "rank": 680
     },
     {
      "name": "fineconomy",
@@ -40815,7 +40996,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 678
+     "rank": 681
     },
     {
      "name": "Metro Bank",
@@ -40881,7 +41062,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 679
+     "rank": 682
     },
     {
      "name": "Polly",
@@ -40940,7 +41121,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 680
+     "rank": 683
     },
     {
      "name": "Relendi",
@@ -40998,7 +41179,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 681
+     "rank": 684
     },
     {
      "name": "Acorn Finance",
@@ -41057,7 +41238,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 682
+     "rank": 685
     },
     {
      "name": "BackBase",
@@ -41116,7 +41297,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 683
+     "rank": 686
     },
     {
      "name": "Autoservicefinancelimited",
@@ -41175,7 +41356,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 684
+     "rank": 687
     },
     {
      "name": "Gigstack",
@@ -41234,7 +41415,7 @@
       "oss_agent_tooling": "na",
       "cli": "full"
      },
-     "rank": 685
+     "rank": 688
     },
     {
      "name": "PagBank",
@@ -41293,7 +41474,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 686
+     "rank": 689
     },
     {
      "name": "Finmid",
@@ -41352,7 +41533,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 687
+     "rank": 690
     },
     {
      "name": "Liquid",
@@ -41411,7 +41592,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 688
+     "rank": 691
     },
     {
      "name": "Webull",
@@ -41470,7 +41651,7 @@
       "oss_agent_tooling": "na",
       "cli": "half"
      },
-     "rank": 689
+     "rank": 692
     },
     {
      "name": "GCash",
@@ -41529,7 +41710,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 690
+     "rank": 693
     },
     {
      "name": "Kanastra",
@@ -41588,7 +41769,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 691
+     "rank": 694
     },
     {
      "name": "Banked",
@@ -41647,7 +41828,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 692
+     "rank": 695
     },
     {
      "name": "Cheddar Up",
@@ -41706,7 +41887,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 693
+     "rank": 696
     },
     {
      "name": "Fawry",
@@ -41765,7 +41946,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 694
+     "rank": 697
     },
     {
      "name": "Outpost",
@@ -41824,7 +42005,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 695
+     "rank": 698
     },
     {
      "name": "Stabledrop",
@@ -41882,7 +42063,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 696
+     "rank": 699
     },
     {
      "name": "Cleartax",
@@ -41941,7 +42122,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 697
+     "rank": 700
     },
     {
      "name": "Ajaib",
@@ -42000,7 +42181,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 698
+     "rank": 701
     },
     {
      "name": "LayerX",
@@ -42059,7 +42240,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 699
+     "rank": 702
     },
     {
      "name": "Number26",
@@ -42125,7 +42306,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 700
+     "rank": 703
     },
     {
      "name": "QI Tech",
@@ -42184,7 +42365,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 701
+     "rank": 704
     },
     {
      "name": "einvoicewiz",
@@ -42242,7 +42423,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 702
+     "rank": 705
     },
     {
      "name": "Shift4 Payments",
@@ -42301,7 +42482,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 703
+     "rank": 706
     },
     {
      "name": "BALAD",
@@ -42360,7 +42541,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 704
+     "rank": 707
     },
     {
      "name": "Stablesea",
@@ -42419,7 +42600,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 705
+     "rank": 708
     },
     {
      "name": "Loopay",
@@ -42478,7 +42659,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 706
+     "rank": 709
     },
     {
      "name": "ADVANCE.AI",
@@ -42537,7 +42718,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 707
+     "rank": 710
     },
     {
      "name": "Astor",
@@ -42595,7 +42776,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 708
+     "rank": 711
     },
     {
      "name": "Treezor",
@@ -42654,7 +42835,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 709
+     "rank": 712
     },
     {
      "name": "Bud Financial",
@@ -42713,7 +42894,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 710
+     "rank": 713
     },
     {
      "name": "Capital One",
@@ -42779,7 +42960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 711
+     "rank": 714
     },
     {
      "name": "Cacheflow",
@@ -42838,7 +43019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 712
+     "rank": 715
     },
     {
      "name": "Payer",
@@ -42897,7 +43078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 713
+     "rank": 716
     },
     {
      "name": "Tandem Bank",
@@ -42963,7 +43144,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 714
+     "rank": 717
     },
     {
      "name": "BillDesk",
@@ -43022,7 +43203,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 715
+     "rank": 718
     },
     {
      "name": "Buxfer",
@@ -43081,7 +43262,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 716
+     "rank": 719
     },
     {
      "name": "Debbie Collect",
@@ -43140,7 +43321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 717
+     "rank": 720
     },
     {
      "name": "Scotiabank",
@@ -43199,7 +43380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 718
+     "rank": 721
     },
     {
      "name": "DriveWealth",
@@ -43258,7 +43439,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 719
+     "rank": 722
     },
     {
      "name": "Fatora",
@@ -43317,7 +43498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 720
+     "rank": 723
     },
     {
      "name": "FinDefend",
@@ -43375,7 +43556,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 721
+     "rank": 724
     },
     {
      "name": "Insurely",
@@ -43445,7 +43626,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 722
+     "rank": 725
     },
     {
      "name": "Paulibytes UG (haftungsbeschränkt)",
@@ -43503,7 +43684,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 723
+     "rank": 726
     },
     {
      "name": "Qliro",
@@ -43562,7 +43743,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 724
+     "rank": 727
     },
     {
      "name": "Visa Acceptance",
@@ -43621,7 +43802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 725
+     "rank": 728
     },
     {
      "name": "Aqueduct",
@@ -43680,7 +43861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 726
+     "rank": 729
     },
     {
      "name": "Cadence",
@@ -43746,7 +43927,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 727
+     "rank": 730
     },
     {
      "name": "DiligenceVault",
@@ -43804,7 +43985,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 728
+     "rank": 731
     },
     {
      "name": "Greenly",
@@ -43863,7 +44044,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 729
+     "rank": 732
     },
     {
      "name": "Imperative Execution",
@@ -43922,7 +44103,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 730
+     "rank": 733
     },
     {
      "name": "Mettle",
@@ -43992,7 +44173,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 731
+     "rank": 734
     },
     {
      "name": "Tratta",
@@ -44051,7 +44232,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 732
+     "rank": 735
     },
     {
      "name": "Carry1st",
@@ -44110,7 +44291,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 733
+     "rank": 736
     },
     {
      "name": "Hnry",
@@ -44169,7 +44350,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 734
+     "rank": 737
     },
     {
      "name": "Hypercore",
@@ -44228,7 +44409,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 735
+     "rank": 738
     },
     {
      "name": "Notbank",
@@ -44286,7 +44467,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 736
+     "rank": 739
     },
     {
      "name": "OpenNode",
@@ -44345,7 +44526,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 737
+     "rank": 740
     },
     {
      "name": "Verifone",
@@ -44404,7 +44585,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 738
+     "rank": 741
     },
     {
      "name": "Wisetack",
@@ -44463,7 +44644,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 739
+     "rank": 742
     },
     {
      "name": "Fideo",
@@ -44522,7 +44703,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 740
+     "rank": 743
     },
     {
      "name": "Flinks",
@@ -44581,7 +44762,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 741
+     "rank": 744
     },
     {
      "name": "Melio",
@@ -44640,7 +44821,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 742
+     "rank": 745
     },
     {
      "name": "Bitwise",
@@ -44699,7 +44880,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 743
+     "rank": 746
     },
     {
      "name": "Handelsbanken UK",
@@ -44773,7 +44954,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 744
+     "rank": 747
     },
     {
      "name": "Muse Finance",
@@ -44832,7 +45013,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 745
+     "rank": 748
     },
     {
      "name": "CyberSource",
@@ -44891,7 +45072,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 746
+     "rank": 749
     },
     {
      "name": "Goji",
@@ -44950,7 +45131,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 747
+     "rank": 750
     },
     {
      "name": "PayPay",
@@ -45009,7 +45190,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 748
+     "rank": 751
     },
     {
      "name": "The Western Union Company",
@@ -45068,7 +45249,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 749
+     "rank": 752
     },
     {
      "name": "Thought Machine",
@@ -45127,7 +45308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 750
+     "rank": 753
     },
     {
      "name": "Airbase",
@@ -45186,7 +45367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 751
+     "rank": 754
     },
     {
      "name": "Receeve",
@@ -45245,7 +45426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 752
+     "rank": 755
     },
     {
      "name": "Affirm",
@@ -45304,7 +45485,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 753
+     "rank": 756
     },
     {
      "name": "LIQID Investments",
@@ -45363,7 +45544,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 754
+     "rank": 757
     },
     {
      "name": "Space Invoices",
@@ -45421,7 +45602,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 755
+     "rank": 758
     },
     {
      "name": "Abwab Ai",
@@ -45480,7 +45661,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 756
+     "rank": 759
     },
     {
      "name": "Funding Circle",
@@ -45539,7 +45720,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 757
+     "rank": 760
     },
     {
      "name": "Gridspace",
@@ -45605,7 +45786,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 758
+     "rank": 761
     },
     {
      "name": "MoneyGraph.AI",
@@ -45663,7 +45844,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 759
+     "rank": 762
     },
     {
      "name": "Vantiv",
@@ -45721,7 +45902,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 760
+     "rank": 763
     },
     {
      "name": "Coincover",
@@ -45780,7 +45961,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 761
+     "rank": 764
     },
     {
      "name": "MoneyGram",
@@ -45839,7 +46020,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 762
+     "rank": 765
     },
     {
      "name": "TrueAccord",
@@ -45898,7 +46079,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 763
+     "rank": 766
     },
     {
      "name": "agoreum-xyz",
@@ -45957,7 +46138,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 764
+     "rank": 767
     },
     {
      "name": "Carousel",
@@ -46015,7 +46196,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 765
+     "rank": 768
     },
     {
      "name": "JOBOX.ai",
@@ -46074,7 +46255,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 766
+     "rank": 769
     },
     {
      "name": "Balance",
@@ -46140,7 +46321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 767
+     "rank": 770
     },
     {
      "name": "EBANX",
@@ -46199,7 +46380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 768
+     "rank": 771
     },
     {
      "name": "Lunch Flow",
@@ -46265,7 +46446,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 769
+     "rank": 772
     },
     {
      "name": "Iress",
@@ -46324,7 +46505,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 770
+     "rank": 773
     },
     {
      "name": "AINumbers.co",
@@ -46383,7 +46564,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 771
+     "rank": 774
     },
     {
      "name": "BlueLeaf",
@@ -46442,7 +46623,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 772
+     "rank": 775
     },
     {
      "name": "MedBill Analyzer",
@@ -46501,7 +46682,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 773
+     "rank": 776
     },
     {
      "name": "PulseFeed",
@@ -46559,7 +46740,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 774
+     "rank": 777
     },
     {
      "name": "Sezzle",
@@ -46618,7 +46799,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 775
+     "rank": 778
     },
     {
      "name": "The ID",
@@ -46677,7 +46858,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 776
+     "rank": 779
     },
     {
      "name": "Embat",
@@ -46736,7 +46917,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 777
+     "rank": 780
     },
     {
      "name": "Travelers",
@@ -46795,7 +46976,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 778
+     "rank": 781
     },
     {
      "name": "ePayPolicy",
@@ -46860,7 +47041,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 779
+     "rank": 782
     },
     {
      "name": "Lendflow",
@@ -46919,7 +47100,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 780
+     "rank": 783
     },
     {
      "name": "Toshl",
@@ -46978,7 +47159,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 781
+     "rank": 784
     },
     {
      "name": "Cardcom",
@@ -47036,7 +47217,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 782
+     "rank": 785
     },
     {
      "name": "Credgenics",
@@ -47095,7 +47276,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 783
+     "rank": 786
     },
     {
      "name": "PAYJN",
@@ -47153,7 +47334,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 784
+     "rank": 787
     },
     {
      "name": "Efí",
@@ -47212,7 +47393,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 785
+     "rank": 788
     },
     {
      "name": "Flip",
@@ -47271,7 +47452,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 786
+     "rank": 789
     },
     {
      "name": "AgentCollect",
@@ -47330,7 +47511,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 787
+     "rank": 790
     },
     {
      "name": "Celcoin",
@@ -47389,7 +47570,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 788
+     "rank": 791
     },
     {
      "name": "Nomba",
@@ -47448,7 +47629,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 789
+     "rank": 792
     },
     {
      "name": "Zip",
@@ -47507,7 +47688,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 790
+     "rank": 793
     },
     {
      "name": "Uncapped",
@@ -47566,7 +47747,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 791
+     "rank": 794
     },
     {
      "name": "Niva",
@@ -47625,7 +47806,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 792
+     "rank": 795
     },
     {
      "name": "Powens",
@@ -47684,7 +47865,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 793
+     "rank": 796
     },
     {
      "name": "Rain",
@@ -47743,7 +47924,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 794
+     "rank": 797
     },
     {
      "name": "Ayoconnect",
@@ -47802,7 +47983,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 795
+     "rank": 798
     },
     {
      "name": "Fincura",
@@ -47861,7 +48042,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 796
+     "rank": 799
     },
     {
      "name": "Truv",
@@ -47920,7 +48101,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 797
+     "rank": 800
     },
     {
      "name": "Unlimit",
@@ -47978,7 +48159,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 798
+     "rank": 801
     },
     {
      "name": "Visible.vc",
@@ -48037,7 +48218,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 799
+     "rank": 802
     },
     {
      "name": "PayNearMe",
@@ -48096,7 +48277,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 800
+     "rank": 803
     },
     {
      "name": "Tazama",
@@ -48155,7 +48336,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 801
+     "rank": 804
     },
     {
      "name": "AgentPay",
@@ -48214,7 +48395,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 802
+     "rank": 805
     },
     {
      "name": "TIAA",
@@ -48273,7 +48454,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 803
+     "rank": 806
     },
     {
      "name": "LayUp Technologies",
@@ -48332,7 +48513,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 804
+     "rank": 807
     },
     {
      "name": "Tuum",
@@ -48391,7 +48572,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 805
+     "rank": 808
     },
     {
      "name": "River Markets",
@@ -48450,7 +48631,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 806
+     "rank": 809
     },
     {
      "name": "Fyle",
@@ -48509,7 +48690,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 807
+     "rank": 810
     },
     {
      "name": "Cuenca",
@@ -48568,7 +48749,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 808
+     "rank": 811
     },
     {
      "name": "finalpos-com",
@@ -48627,7 +48808,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 809
+     "rank": 812
     },
     {
      "name": "Xendit",
@@ -48686,7 +48867,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 810
+     "rank": 813
     },
     {
      "name": "Cloud Maven",
@@ -48745,7 +48926,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 811
+     "rank": 814
     },
     {
      "name": "Ribbon",
@@ -48804,7 +48985,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 812
+     "rank": 815
     },
     {
      "name": "Alta5",
@@ -48863,7 +49044,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 813
+     "rank": 816
     },
     {
      "name": "One Trading",
@@ -48922,7 +49103,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 814
+     "rank": 817
     },
     {
      "name": "SimCorp Dimension",
@@ -48981,7 +49162,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 815
+     "rank": 818
     },
     {
      "name": "Turtlemint",
@@ -49040,7 +49221,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 816
+     "rank": 819
     },
     {
      "name": "Avaloq",
@@ -49099,7 +49280,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 817
+     "rank": 820
     },
     {
      "name": "Koalaboox",
@@ -49158,7 +49339,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 818
+     "rank": 821
     },
     {
      "name": "Interactive Brokers",
@@ -49217,7 +49398,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 819
+     "rank": 822
     },
     {
      "name": "Clip",
@@ -49276,7 +49457,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 820
+     "rank": 823
     },
     {
      "name": "Grazzy",
@@ -49335,7 +49516,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 821
+     "rank": 824
     },
     {
      "name": "Black Knight",
@@ -49394,7 +49575,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 822
+     "rank": 825
     },
     {
      "name": "Casap",
@@ -49453,7 +49634,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 823
+     "rank": 826
     },
     {
      "name": "Gorila",
@@ -49512,7 +49693,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 824
+     "rank": 827
     },
     {
      "name": "Sandbox Banking",
@@ -49571,7 +49752,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 825
+     "rank": 828
     },
     {
      "name": "Xfers",
@@ -49630,7 +49811,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 826
+     "rank": 829
     },
     {
      "name": "Cielo",
@@ -49689,7 +49870,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 827
+     "rank": 830
     },
     {
      "name": "FinContext",
@@ -49754,7 +49935,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 828
+     "rank": 831
     },
     {
      "name": "Formance",
@@ -49813,7 +49994,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 829
+     "rank": 832
     },
     {
      "name": "LiquidTrust",
@@ -49883,7 +50064,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 830
+     "rank": 833
     },
     {
      "name": "Matrixport",
@@ -49942,7 +50123,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 831
+     "rank": 834
     },
     {
      "name": "Brite Payments",
@@ -50001,7 +50182,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 832
+     "rank": 835
     },
     {
      "name": "Incognia",
@@ -50060,7 +50241,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 833
+     "rank": 836
     },
     {
      "name": "Prestmit",
@@ -50119,7 +50300,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 834
+     "rank": 837
     },
     {
      "name": "Prosper",
@@ -50178,7 +50359,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 835
+     "rank": 838
     },
     {
      "name": "Spliceforms",
@@ -50237,7 +50418,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 836
+     "rank": 839
     },
     {
      "name": "ZayZoon",
@@ -50295,7 +50476,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 837
+     "rank": 840
     },
     {
      "name": "SimpleNexus",
@@ -50354,7 +50535,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 838
+     "rank": 841
     },
     {
      "name": "Yeeld",
@@ -50413,7 +50594,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 839
+     "rank": 842
     },
     {
      "name": "SBC",
@@ -50472,7 +50653,7 @@
       "oss_agent_tooling": "na",
       "cli": "three_quarters"
      },
-     "rank": 840
+     "rank": 843
     },
     {
      "name": "Ambrook",
@@ -50531,7 +50712,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 841
+     "rank": 844
     },
     {
      "name": "Encompass",
@@ -50590,7 +50771,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 842
+     "rank": 845
     },
     {
      "name": "PhonePe",
@@ -50649,7 +50830,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 843
+     "rank": 846
     },
     {
      "name": "47620-xyz",
@@ -50708,7 +50889,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 844
+     "rank": 847
     },
     {
      "name": "AOPAY Technology",
@@ -50767,7 +50948,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 845
+     "rank": 848
     },
     {
      "name": "Elavon",
@@ -50826,7 +51007,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 846
+     "rank": 849
     },
     {
      "name": "Traiana",
@@ -50885,7 +51066,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 847
+     "rank": 850
     },
     {
      "name": "MainStreet",
@@ -50951,7 +51132,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 848
+     "rank": 851
     },
     {
      "name": "Black Ore Technologies",
@@ -51010,7 +51191,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 849
+     "rank": 852
     },
     {
      "name": "Coteriee1d3",
@@ -51069,7 +51250,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 850
+     "rank": 853
     },
     {
      "name": "Settled",
@@ -51127,7 +51308,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 851
+     "rank": 854
     },
     {
      "name": "Zeni",
@@ -51186,7 +51367,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 852
+     "rank": 855
     },
     {
      "name": "Venmo",
@@ -51245,7 +51426,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 853
+     "rank": 856
     },
     {
      "name": "Alt Bank",
@@ -51304,7 +51485,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 854
+     "rank": 857
     },
     {
      "name": "Apexxfintech",
@@ -51363,7 +51544,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 855
+     "rank": 858
     },
     {
      "name": "Capital Markets Gateway",
@@ -51422,7 +51603,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 856
+     "rank": 859
     },
     {
      "name": "Fibe",
@@ -51481,7 +51662,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 857
+     "rank": 860
     },
     {
      "name": "FINOS",
@@ -51540,7 +51721,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 858
+     "rank": 861
     },
     {
      "name": "Impact Tech",
@@ -51599,7 +51780,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 859
+     "rank": 862
     },
     {
      "name": "Quaderno",
@@ -51658,7 +51839,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 860
+     "rank": 863
     },
     {
      "name": "Jaris",
@@ -51717,7 +51898,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 861
+     "rank": 864
     },
     {
      "name": "Novicap",
@@ -51776,7 +51957,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 862
+     "rank": 865
     },
     {
      "name": "Nexi",
@@ -51835,7 +52016,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 863
+     "rank": 866
     },
     {
      "name": "Pismo",
@@ -51894,7 +52075,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 864
+     "rank": 867
     },
     {
      "name": "Builttechnologiesinc",
@@ -51953,7 +52134,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 865
+     "rank": 868
     },
     {
      "name": "getfleek-app",
@@ -52012,7 +52193,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 866
+     "rank": 869
     },
     {
      "name": "KOMOJU",
@@ -52071,7 +52252,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 867
+     "rank": 870
     },
     {
      "name": "Phyllo",
@@ -52130,7 +52311,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 868
+     "rank": 871
     },
     {
      "name": "Remitian",
@@ -52189,7 +52370,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 869
+     "rank": 872
     },
     {
      "name": "Global Payments",
@@ -52248,7 +52429,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 870
+     "rank": 873
     },
     {
      "name": "Hypto",
@@ -52307,7 +52488,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 871
+     "rank": 874
     },
     {
      "name": "Lightyear",
@@ -52366,7 +52547,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 872
+     "rank": 875
     },
     {
      "name": "Onafriq",
@@ -52425,7 +52606,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 873
+     "rank": 876
     },
     {
      "name": "Bitso",
@@ -52484,7 +52665,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 874
+     "rank": 877
     },
     {
      "name": "Fave",
@@ -52543,7 +52724,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 875
+     "rank": 878
     },
     {
      "name": "Quiltt",
@@ -52602,7 +52783,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 876
+     "rank": 879
     },
     {
      "name": "Sphere",
@@ -52661,7 +52842,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 877
+     "rank": 880
     },
     {
      "name": "bKash",
@@ -52720,7 +52901,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 878
+     "rank": 881
     },
     {
      "name": "Blend",
@@ -52779,7 +52960,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 879
+     "rank": 882
     },
     {
      "name": "Pomelo",
@@ -52838,7 +53019,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 880
+     "rank": 883
     },
     {
      "name": "Tipalti",
@@ -52897,7 +53078,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 881
+     "rank": 884
     },
     {
      "name": "Unit21",
@@ -52956,7 +53137,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 882
+     "rank": 885
     },
     {
      "name": "Ifthenpay",
@@ -53022,7 +53203,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 883
+     "rank": 886
     },
     {
      "name": "TransUnion",
@@ -53081,7 +53262,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 884
+     "rank": 887
     },
     {
      "name": "HiPay",
@@ -53140,7 +53321,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 885
+     "rank": 888
     },
     {
      "name": "Kueski",
@@ -53199,7 +53380,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 886
+     "rank": 889
     },
     {
      "name": "PolySign",
@@ -53258,7 +53439,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 887
+     "rank": 890
     },
     {
      "name": "Vishwa",
@@ -53317,7 +53498,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 888
+     "rank": 891
     },
     {
      "name": "Chimoney",
@@ -53376,7 +53557,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 889
+     "rank": 892
     },
     {
      "name": "Kaaj",
@@ -53435,7 +53616,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 890
+     "rank": 893
     },
     {
      "name": "Midtrans",
@@ -53494,7 +53675,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 891
+     "rank": 894
     },
     {
      "name": "OPay",
@@ -53553,7 +53734,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 892
+     "rank": 895
     },
     {
      "name": "Sila",
@@ -53612,7 +53793,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 893
+     "rank": 896
     },
     {
      "name": "Stooq",
@@ -53671,7 +53852,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 894
+     "rank": 897
     },
     {
      "name": "Toss Payments",
@@ -53730,7 +53911,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 895
+     "rank": 898
     },
     {
      "name": "Eshares",
@@ -53788,7 +53969,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 896
+     "rank": 899
     },
     {
      "name": "Kora",
@@ -53847,7 +54028,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 897
+     "rank": 900
     },
     {
      "name": "Zocks",
@@ -53906,7 +54087,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 898
+     "rank": 901
     },
     {
      "name": "ADDX",
@@ -53965,7 +54146,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 899
+     "rank": 902
     },
     {
      "name": "Kivra",
@@ -54024,7 +54205,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 900
+     "rank": 903
     },
     {
      "name": "Depay",
@@ -54083,7 +54264,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 901
+     "rank": 904
     },
     {
      "name": "TerraPay",
@@ -54142,7 +54323,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 902
+     "rank": 905
     },
     {
      "name": "Numeric",
@@ -54201,7 +54382,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 903
+     "rank": 906
     },
     {
      "name": "Centrifuge",
@@ -54260,7 +54441,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 904
+     "rank": 907
     },
     {
      "name": "CrowdHealth",
@@ -54326,7 +54507,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 905
+     "rank": 908
     },
     {
      "name": "Good Leap",
@@ -54385,7 +54566,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 906
+     "rank": 909
     },
     {
      "name": "Tap Payments",
@@ -54444,7 +54625,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 907
+     "rank": 910
     },
     {
      "name": "2C2P",
@@ -54503,7 +54684,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 908
+     "rank": 911
     },
     {
      "name": "Lendo",
@@ -54562,7 +54743,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 909
+     "rank": 912
     },
     {
      "name": "Thoropass",
@@ -54621,7 +54802,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 910
+     "rank": 913
     },
     {
      "name": "10x Banking Technology Services",
@@ -54680,7 +54861,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 911
+     "rank": 914
     },
     {
      "name": "Flatpay",
@@ -54739,7 +54920,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 912
+     "rank": 915
     },
     {
      "name": "Geidea",
@@ -54798,7 +54979,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 913
+     "rank": 916
     },
     {
      "name": "Total System Services",
@@ -54857,7 +55038,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 914
+     "rank": 917
     },
     {
      "name": "Vauld",
@@ -54916,7 +55097,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 915
+     "rank": 918
     },
     {
      "name": "BillGO",
@@ -54975,7 +55156,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 916
+     "rank": 919
     },
     {
      "name": "Octobat",
@@ -55034,7 +55215,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 917
+     "rank": 920
     },
     {
      "name": "OpenFin",
@@ -55093,7 +55274,7 @@
       "oss_agent_tooling": "na",
       "cli": "quarter"
      },
-     "rank": 918
+     "rank": 921
     },
     {
      "name": "Swedbank Pay",
@@ -55152,7 +55333,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 919
+     "rank": 922
     },
     {
      "name": "Bancadia",
@@ -55210,7 +55391,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 920
+     "rank": 923
     },
     {
      "name": "Finexio",
@@ -55268,7 +55449,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 921
+     "rank": 924
     },
     {
      "name": "MyFatoorah",
@@ -55327,7 +55508,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 922
+     "rank": 925
     },
     {
      "name": "Qapital",
@@ -55386,7 +55567,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 923
+     "rank": 926
     },
     {
      "name": "Salt Edge",
@@ -55445,7 +55626,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 924
+     "rank": 927
     },
     {
      "name": "Aspora",
@@ -55504,7 +55685,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 925
+     "rank": 928
     },
     {
      "name": "Computop",
@@ -55563,7 +55744,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 926
+     "rank": 929
     },
     {
      "name": "Orbii",
@@ -55622,7 +55803,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 927
+     "rank": 930
     },
     {
      "name": "Qiwi",
@@ -55681,7 +55862,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 928
+     "rank": 931
     },
     {
      "name": "Sardine",
@@ -55740,7 +55921,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 929
+     "rank": 932
     },
     {
      "name": "Zeal",
@@ -55799,7 +55980,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 930
+     "rank": 933
     },
     {
      "name": "Juspay",
@@ -55858,7 +56039,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 931
+     "rank": 934
     },
     {
      "name": "Nivelo",
@@ -55917,7 +56098,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 932
+     "rank": 935
     },
     {
      "name": "CAIS",
@@ -55976,7 +56157,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 933
+     "rank": 936
     },
     {
      "name": "EMTECH",
@@ -56035,7 +56216,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 934
+     "rank": 937
     },
     {
      "name": "Moyasar",
@@ -56094,7 +56275,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 935
+     "rank": 938
     },
     {
      "name": "EZBILL",
@@ -56152,7 +56333,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 936
+     "rank": 939
     },
     {
      "name": "Reflexivity",
@@ -56211,7 +56392,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 937
+     "rank": 940
     },
     {
      "name": "Fincra",
@@ -56270,7 +56451,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 938
+     "rank": 941
     },
     {
      "name": "Forest Admin",
@@ -56329,7 +56510,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 939
+     "rank": 942
     },
     {
      "name": "Notice",
@@ -56388,7 +56569,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 940
+     "rank": 943
     },
     {
      "name": "Truss",
@@ -56447,7 +56628,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 941
+     "rank": 944
     },
     {
      "name": "Debitura",
@@ -56506,7 +56687,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 942
+     "rank": 945
     },
     {
      "name": "ScoreInvest",
@@ -56564,7 +56745,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 944
+     "rank": 946
     },
     {
      "name": "PayCargo",
@@ -56634,7 +56815,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 945
+     "rank": 947
     },
     {
      "name": "Atomic",
@@ -56693,7 +56874,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 946
+     "rank": 948
     },
     {
      "name": "FillStub",
@@ -56751,7 +56932,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 947
+     "rank": 949
     },
     {
      "name": "Routable",
@@ -56810,7 +56991,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 948
+     "rank": 950
     },
     {
      "name": "contix-es",
@@ -56869,7 +57050,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 949
+     "rank": 951
     },
     {
      "name": "Gluwa",
@@ -56928,7 +57109,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 950
+     "rank": 952
     },
     {
      "name": "Titleman",
@@ -56986,7 +57167,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 951
+     "rank": 953
     },
     {
      "name": "Yodlee",
@@ -57045,7 +57226,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 952
+     "rank": 954
     },
     {
      "name": "Payman AI, Inc",
@@ -57104,7 +57285,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 953
+     "rank": 955
     },
     {
      "name": "Paysafe",
@@ -57163,7 +57344,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 954
+     "rank": 956
     },
     {
      "name": "Zip",
@@ -57222,7 +57403,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 955
+     "rank": 957
     },
     {
      "name": "RugShield",
@@ -57281,7 +57462,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 956
+     "rank": 958
     },
     {
      "name": "Synctera",
@@ -57340,7 +57521,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 957
+     "rank": 959
     },
     {
      "name": "Duitku",
@@ -57399,7 +57580,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 958
+     "rank": 960
     },
     {
      "name": "Heru",
@@ -57458,7 +57639,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 959
+     "rank": 961
     },
     {
      "name": "InFlow",
@@ -57517,7 +57698,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 960
+     "rank": 962
     },
     {
      "name": "Kikoff",
@@ -57576,7 +57757,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 961
+     "rank": 963
     },
     {
      "name": "PayActiv",
@@ -57642,7 +57823,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 962
+     "rank": 964
     },
     {
      "name": "Payhawk",
@@ -57701,7 +57882,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 963
+     "rank": 965
     }
    ]
   },
@@ -57710,8 +57891,8 @@
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 839,
-   "shown": 37,
+   "count": 843,
+   "shown": 35,
    "providers": [
     {
      "name": "Ladder",
@@ -57770,7 +57951,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 964
+     "rank": 966
     },
     {
      "name": "Mantle",
@@ -57829,7 +58010,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 965
+     "rank": 967
     },
     {
      "name": "Nuvei",
@@ -57888,7 +58069,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 966
+     "rank": 968
     },
     {
      "name": "Shakepay",
@@ -57954,7 +58135,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 967
+     "rank": 969
     },
     {
      "name": "Trust & Will",
@@ -58020,7 +58201,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 968
+     "rank": 970
     },
     {
      "name": "AgentSmyth",
@@ -58079,7 +58260,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 969
+     "rank": 971
     },
     {
      "name": "Bloqit",
@@ -58138,7 +58319,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 970
+     "rank": 972
     },
     {
      "name": "Finicom",
@@ -58197,7 +58378,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 971
+     "rank": 973
     },
     {
      "name": "Billease",
@@ -58256,7 +58437,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 972
+     "rank": 974
     },
     {
      "name": "Changelly",
@@ -58315,7 +58496,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 973
+     "rank": 975
     },
     {
      "name": "Cloud9trader",
@@ -58374,7 +58555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 974
+     "rank": 976
     },
     {
      "name": "Fragment",
@@ -58433,7 +58614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 975
+     "rank": 977
     },
     {
      "name": "Goodvest",
@@ -58492,7 +58673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 976
+     "rank": 978
     },
     {
      "name": "Klarna Kosma",
@@ -58551,7 +58732,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 977
+     "rank": 979
     },
     {
      "name": "Beycome",
@@ -58609,7 +58790,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 978
+     "rank": 980
     },
     {
      "name": "Octane",
@@ -58668,7 +58849,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 979
+     "rank": 981
     },
     {
      "name": "Paytm",
@@ -58727,7 +58908,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 980
+     "rank": 982
     },
     {
      "name": "Thunes",
@@ -58786,7 +58967,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 981
+     "rank": 983
     },
     {
      "name": "Track",
@@ -58845,7 +59026,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 982
+     "rank": 984
     },
     {
      "name": "Zoho Payments",
@@ -58904,7 +59085,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 983
+     "rank": 985
     },
     {
      "name": "Covercy",
@@ -58962,7 +59143,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 984
+     "rank": 986
     },
     {
      "name": "PayZen",
@@ -59021,7 +59202,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 985
+     "rank": 987
     },
     {
      "name": "Vindicia",
@@ -59080,7 +59261,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 986
+     "rank": 988
     },
     {
      "name": "AdvisorFinder",
@@ -59139,7 +59320,7 @@
       "oss_agent_tooling": "na",
       "cli": false
      },
-     "rank": 987
+     "rank": 989
     },
     {
      "name": "Fyers",
@@ -59198,7 +59379,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 988
+     "rank": 990
     },
     {
      "name": "CallSign",
@@ -59257,7 +59438,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 989
+     "rank": 991
     },
     {
      "name": "Salsa",
@@ -59316,7 +59497,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 990
+     "rank": 992
     },
     {
      "name": "Wasabil",
@@ -59374,7 +59555,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 991
+     "rank": 993
     },
     {
      "name": "Woodstock",
@@ -59433,7 +59614,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 992
+     "rank": 994
     },
     {
      "name": "Aplazo",
@@ -59492,7 +59673,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 993
+     "rank": 995
     },
     {
      "name": "Ballerine",
@@ -59550,7 +59731,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 994
+     "rank": 996
     },
     {
      "name": "FundGuard",
@@ -59609,7 +59790,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 995
+     "rank": 997
     },
     {
      "name": "Spinwheel",
@@ -59668,7 +59849,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 996
+     "rank": 998
     },
     {
      "name": "Boosted.ai",
@@ -59734,7 +59915,7 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 997
+     "rank": 999
     },
     {
      "name": "Esusu",
@@ -59793,124 +59974,6 @@
       "oss_agent_tooling": "na",
       "cli": "na"
      },
-     "rank": 998
-    },
-    {
-     "name": "OFX (OzForex)",
-     "slug": "ozforex",
-     "description": "OFX (formerly OzForex) is a global money-transfer and international-payments company that has been moving and managing money globally for over 25 years, trading as USForex Inc. in North America. Beyond consumer and business FX, OFX offers a partner Payments API: a RESTful API for international mass payments to 170+ countries in 50+ currencies, covering live exchange-rate quotes, recipient account management, and automated payment processing for invoices, payroll, and bulk supplier payments. Developers can build and test against an open sandbox environment before going live, authenticating with API keys. OFX is a registered Money Service Business with FinCEN (NMLS #1021624) and a licensed money transmitter across multiple U.S. states.",
-     "screenshot": "https://artifacts.apis.io/ozforex/screenshots/ozforex-2026-08-07T191224.png",
-     "score": 25.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 66.1,
-      "contract_quality": 0.0,
-      "contract_governance": 18.2,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 37.2,
-      "access_clarity": 42.6
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 21.4,
-      "matched_via": "tags"
-     },
-     "agent_score": 2.5,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 999
-    },
-    {
-     "name": "Wallex",
-     "slug": "wallex",
-     "description": "Wallex is a Singapore-headquartered cross-border payments and business banking platform for businesses across Southeast Asia and Greater China. Its Partner API is a JSON REST API that lets platforms embed multi-currency wallets, issue virtual collection accounts, run FX conversions, send cross-border payments to beneficiaries, and onboard and KYC their own members. The API is organised around a hierarchical account model (Standard and Partner accounts, Individual and Company entities, Regular and Lite KYC) and covers authentication, balances, beneficiaries, collections, collection requests, conversions, currencies, deductions, funding, internal transfers, payments, users, and webhooks. Wallex is a portfolio company of 500 Global.",
-     "screenshot": "https://artifacts.apis.io/wallex/screenshots/wallex-2026-09-02T170414.png",
-     "score": 25.0,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 39.0,
-      "contract_governance": 4.5,
-      "operational_transparency": 26.2,
-      "developer_ergonomics": 27.3,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Payments",
-      "regime_id": "payments",
-      "score": 9.8,
-      "matched_via": "tags"
-     },
-     "agent_score": 25.0,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": "documented",
-      "openapi_examples": false,
-      "rate_limit_signal": "documented",
-      "event_surface_described": "verified",
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
      "rank": 1000
     }
    ]
@@ -59920,7 +59983,7 @@
    "label": "Minimal",
    "range": "0 – 10.9",
    "blurb": "Index entry only; little beyond a description and a link.",
-   "count": 848,
+   "count": 855,
    "shown": 0,
    "providers": []
   }
