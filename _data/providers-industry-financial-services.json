@@ -1,5 +1,5 @@
 {
- "total": 1368,
+ "total": 1367,
  "shown": 1000,
  "limit": 1000,
  "bands": [
@@ -15754,7 +15754,7 @@
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 158,
+   "count": 157,
    "shown": 158,
    "providers": [
     {
@@ -24925,65 +24925,6 @@
       "cli": "na"
      },
      "rank": 412
-    },
-    {
-     "name": "Murex",
-     "slug": "murex",
-     "description": "Murex is a global fintech leader in trading, treasury, risk management and post-trade operations software. Their MX.3 platform provides comprehensive solutions for capital markets across asset classes.",
-     "screenshot": "https://artifacts.apis.io/murex/screenshots/murex-2026-06-20T185859.png",
-     "score": 26.8,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 62.5,
-      "contract_quality": 60.8,
-      "contract_governance": 9.8,
-      "operational_transparency": 11.9,
-      "developer_ergonomics": 14.0,
-      "access_clarity": 6.4
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Securities & Market Data",
-      "regime_id": "securities_market_data",
-      "score": 15.7,
-      "matched_via": "weak_tags"
-     },
-     "agent_score": 24.2,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": "documented",
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "partial",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "partial",
-      "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 413
     },
     {
      "name": "Point11",

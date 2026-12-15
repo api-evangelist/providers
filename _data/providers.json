@@ -282474,14 +282474,6 @@
    "url": "https://providers.apis.io/providers/murena/"
   },
   {
-   "description": "Murex is a global fintech leader in trading, treasury, risk management and post-trade operations software. Their MX.3 platform provides comprehensive solutions for capital markets across asset classes.",
-   "name": "Murex",
-   "screenshot": "https://artifacts.apis.io/murex/screenshots/murex-2026-06-20T185859.png",
-   "slug": "murex",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/murex/"
-  },
-  {
    "description": "Murf is an AI voice generation platform offering studio-quality voiceovers in 20+ languages with 130+ voices. Public APIs include Falcon TTS (ultra-fast streaming), Text-to-Speech Gen 2 (studio quality), Dubbing, Voice Changer, Translation, and Voice Isolator. The Murf API is REST-based at https://api.murf.ai with regional alternatives (us-east, us-west, in, global). OpenAPI 3.1 published.",
    "name": "Murf",
    "screenshot": "https://artifacts.apis.io/murf/screenshots/murf-2026-06-20T185902.png",
