@@ -77261,13 +77261,6 @@
    "url": "https://providers.apis.io/providers/bytechef/"
   },
   {
-   "description": "ByteCosts provides an independent, no‑login AI cost intelligence platform that aggregates pricing for over 8,600 LLM models, GPU rentals, and SaaS AI services across 327 providers. Users can estimate monthly AI workload costs, compare models, and verify source‑backed pricing data. The site offers tools, data downloads, research blog posts, and a help center, all without requiring authentication.",
-   "name": "ByteCosts",
-   "slug": "bytecosts",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/bytecosts/"
-  },
-  {
    "description": "ByteDance is a global technology company founded in 2012 and headquartered in Beijing, operating across roughly 120 cities with more than 150,000 employees. It builds content, creativity, and productivity platforms powered by machine learning, including TikTok and Douyin (short-form video), Toutiao (news aggregation), CapCut (video editing), Lark/Feishu (enterprise collaboration), Pico (virtual reality), and the Volcano Engine cloud and AI platform. ByteDance maintains an active open source presence on GitHub with 400+ public repositories spanning AI agent frameworks, infrastructure, and media tooling. It was surfaced in the API Evangelist network as a portfolio company of altimeter-capital, coatue, ggv-capital, HSG, idg-capital, softbank-vision-fund, and tiger-global.",
    "name": "ByteDance",
    "screenshot": "https://artifacts.apis.io/bytedance/screenshots/bytedance-2026-07-25T204143.png",

@@ -1,12 +1,12 @@
 {
- "total": 13797,
+ "total": 13796,
  "bands": [
   {
    "band": "emerging",
    "label": "Emerging",
    "range": "11 – 26.1",
    "blurb": "More than an index entry but still mostly links rather than artifacts.",
-   "count": 13797,
+   "count": 13796,
    "providers": [
     {
      "name": "17hats",
@@ -442762,66 +442762,6 @@
       "cli": "na"
      },
      "rank": 7217
-    },
-    {
-     "name": "ByteCosts",
-     "slug": "bytecosts",
-     "url": "https://providers.apis.io/providers/bytecosts/",
-     "type": "API Provider",
-     "description": "ByteCosts provides an independent, no‑login AI cost intelligence platform that aggregates pricing for over 8,600 LLM models, GPU rentals, and SaaS AI services across 327 providers. Users can estimate monthly AI workload costs, compare models, and verify source‑backed pricing data. The site offers tools, data downloads, research blog posts, and a help center, all without requiring authentication.",
-     "score": 16.3,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 64.3,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 29.5,
-      "access_clarity": 25.5
-     },
-     "scored_at": "2026-12-12",
-     "schema_version": "0.35.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 7.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 2.3,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": "documented",
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na",
-      "oss_agent_tooling": "na",
-      "cli": "na"
-     },
-     "rank": 7218
     },
     {
      "name": "CACI International",
